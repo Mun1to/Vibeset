@@ -297,7 +297,7 @@ export default function PortadaPeticion({ t, lang }) {
             </div>
 
             {!ancho && puestas.includes('c') && <p className="mt-4 font-semibold text-tinta">{q.hecho}</p>}
-            <CopiarAgente t={p.copia} texto={texto} etiqueta={q.copiar} clase="boton-2 max-sm:w-full" className="mt-4">
+            <CopiarAgente t={p.copia} texto={texto} etiqueta={q.copiar} clase={`boton-2 max-sm:w-full ${puestas.length === q.frases.length ? 'border-tinta bg-tinta text-[var(--v-suelo)] hover:bg-tinta' : ''}`} className="mt-4">
               <button type="button" onClick={abrir} disabled={!html} className="boton-2 max-sm:w-full">
                 <SquareArrowOutUpRight size={16} />
                 {q.abrir}

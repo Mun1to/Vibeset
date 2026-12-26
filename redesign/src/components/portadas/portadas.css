@@ -42,7 +42,7 @@
   .p2-cabeza, .p2-pedido, .p2-frases { padding-inline: 1rem; }
   .p2-pedido { margin-block: .7rem .6rem; }
   .p2-movil { display: grid; justify-items: center; margin-inline: calc(-1rem - 1px); }
-  .p2-movil .movil > div { scroll-margin-top: 80px; }
+  .p2-movil .movil > div { scroll-margin-top: 62px; }
   .p2-frases { margin-top: .45rem; }
 }
 @media (30rem <= width < 64rem) {

@@ -57,6 +57,7 @@ export const PORTADAS = {
       seLlama: 'Se llama',
       copiar: 'Copiar para tu agente',
       queCopia: 'Es la petición entera: pégala en el asistente que uses.',
+      pide: 'Se pide así: «que la respuesta crezca con el texto».',
       noCopia: 'Tu navegador no deja copiar desde aquí. En su página puedes seleccionarla a mano.',
       // Dónde se pega y qué se mira, al copiarla en la pared.
       tras: (que) => (que?.startsWith('Comprueba') ? `Pégala en el asistente que uses y c${que.slice(1)}` : `Pégala en el asistente que uses. ${que ? `Cuando te la dé, ${que[0].toLowerCase()}${que.slice(1)}` : ''}`),
@@ -83,7 +84,7 @@ export const PORTADAS = {
       intro: 'Le pedimos esto a un agente, una IA que además escribe los archivos:',
       // Por cuántos fallos quedan, de ninguno a los tres.
       quedan: ['Los tres, arreglados', 'Queda uno', 'Quedan dos', 'Dejó tres fallos'],
-      ayuda: 'Enciende la frase que arregla cada uno.',
+      ayuda: 'Añade la frase que arregla cada uno.',
       ayudaMovil: 'Toca uno para arreglarlo.',
       hecho: 'Cambia cada [corchete] por tu dato.',
       hechoMovil: 'Ya puedes copiar la petición, aquí abajo.',
@@ -102,7 +103,7 @@ export const PORTADAS = {
         },
         {
           clave: 'c',
-          mal: 'Precios inventados: solo lo avisa en letra pequeña.',
+          mal: 'Precios inventados: solo lo avisa al final.',
           bien: 'Ahora deja [corchetes] para tus datos.',
           frase: 'Nada inventado: pon [corchetes] en los precios y los datos que no te he dado.',
         },
@@ -234,6 +235,7 @@ export const PORTADAS = {
       seLlama: 'It is called',
       copiar: 'Copy for your agent',
       queCopia: 'It is the whole request: paste it into the assistant you use.',
+      pide: 'Ask for it like this: “let the answer grow with its text”.',
       noCopia: 'Your browser does not allow copying from here. On its page you can select it by hand.',
       tras: (que) => (que?.startsWith('Check') ? `Paste it into the assistant you use and c${que.slice(1)}` : `Paste it into the assistant you use. ${que ? `When you get it back, ${que[0].toLowerCase()}${que.slice(1)}` : ''}`),
       comprueba: 'When you get it back, check:',
@@ -258,7 +260,7 @@ export const PORTADAS = {
       archivo: 'Give it to me as a single HTML file.',
       intro: 'We gave this to an agent, an AI that also writes the files:',
       quedan: ['All three fixed', 'One left', 'Two left', 'It left three mistakes'],
-      ayuda: 'Switch on the sentence that fixes each one.',
+      ayuda: 'Add the sentence that fixes each one.',
       ayudaMovil: 'Tap one to fix it.',
       hecho: 'Swap each [bracket] for your own details.',
       hechoMovil: 'You can copy the request now, down here.',
@@ -277,7 +279,7 @@ export const PORTADAS = {
         },
         {
           clave: 'c',
-          mal: 'Made-up prices: only the small print says so.',
+          mal: 'Made-up prices: it only says so at the end.',
           bien: 'Now it leaves [brackets] for your details.',
           frase: 'Nothing made up: put [brackets] for any price or fact I have not given you.',
         },
