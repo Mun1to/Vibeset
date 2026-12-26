@@ -33,13 +33,14 @@ const ALTO_VISTA = 300
 function Vista({ encargo, lang, delante }) {
   const html = useEjemplo(encargo, lang, encargo.acabada)
   const [caja, w] = useAncho()
-  // La calculadora cabe entera; las webs, a tamaño de ordenador para que se vea la portada.
+  // Las pequeñas se ven enteras, sin cortar nada: la calculadora en su ancho y las webs a
+  // tamaño de ordenador.
   const cabe = encargo.key === 'check'
-  const ancho = cabe ? 360 : delante ? Math.max(w / 1.15, 390) : 1180
-  const escala = cabe ? ALTO_VISTA / 440 : w / ancho
+  const escala = delante ? Math.min(1.15, w / 390) : ALTO_VISTA / (cabe ? 440 : 900)
+  const ancho = cabe ? 360 : w / escala
   return (
     <div ref={caja} className={cabe ? 'gu-vista gu-cabe' : 'gu-vista'} aria-hidden="true" data-demo>
-      {html && w > 0 && <Pagina html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={cabe ? 440 : 1100} escala={escala} />}
+      {html && w > 0 && <Pagina html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={cabe ? 440 : 900} escala={escala} />}
     </div>
   )
 }
