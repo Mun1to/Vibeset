@@ -1,10 +1,16 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, Copy } from 'lucide-react'
 import CodeBlock from './CodeBlock'
+import CopiarAgente from './CopiarAgente'
+import EjemploSkill from './skill/EjemploSkill'
+import Texto from './Texto'
 import FavButton from './FavButton'
 import CopiarEnlace from './CopiarEnlace'
-import { authorOf, hasOwnRepo, MERCADO, repoLabel, repoOf, skillFile, skillPath, skillTree, slugOf } from '../data/skills'
+import { authorOf, hasOwnRepo, MERCADO, repoLabel, repoOf, skillFile, skillPath, skillPeticion, slugOf } from '../data/skills'
+import { EJEMPLOS_SKILL } from '../data/skillsEjemplo'
+import { useCopiar } from '../lib/copiar'
 import { rutaDe } from '../lib/rutas'
 
 const DOCS = 'https://code.claude.com/docs/en/skills'
@@ -38,153 +44,130 @@ const CAMPOS = {
   },
 }
 
-export default function SkillDetail({ t, lang, item, group, fav, onToggleFav }) {
+// Cuántas líneas del archivo se enseñan de entrada: hay skills de trescientas.
+const LINEAS = 42
+
+// Un comando para pegar, con su botón. Van sueltos y no juntos porque Claude Code lee el
+// primero y toma lo que venga detrás como si fuera parte de él.
+function Orden({ t, texto }) {
+  const [estado, copiar] = useCopiar()
+  return (
+    <button type="button" data-copiar onClick={() => copiar(texto)} className="mt-1.5 flex w-full min-h-12 items-center gap-3 border border-linea-viva bg-panel px-3.5 text-left cursor-pointer hover:border-tinta transition-colors">
+      <code className="min-w-0 flex-1 font-mono text-[13px] break-words">{texto}</code>
+      {estado === 'hecho' ? <Check size={16} className="text-esmeralda brinca shrink-0" /> : <Copy size={16} className="shrink-0" />}
+      <span className="sr-only">{t.compCopy}</span>
+    </button>
+  )
+}
+
+// La ficha de una skill, en el orden de quien no ha usado ninguna: qué hace, cómo se pone, un
+// uso de verdad (lo que se escribe y lo que contesta) y el archivo entero.
+export default function SkillDetail({ t, lang, item, fav, onToggleFav }) {
   const d = item[lang]
   const slug = slugOf(item, lang)
   const campos = ['name', 'description', ...(item.extra || []).map(([k]) => k)]
   const autor = authorOf(item)
+  const ejemplo = EJEMPLOS_SKILL[item.key]
+  const archivo = skillFile(item, lang)
+  const lineas = archivo.split('\n')
+  const [entero, setEntero] = useState(lineas.length <= LINEAS + 8)
 
   return (
     <motion.section
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="px-6 sm:px-10 py-10 max-w-4xl xl:max-w-[1800px] mx-auto"
+      className="px-4 min-[380px]:px-6 sm:px-10 py-6 sm:py-10 max-w-3xl lg:max-w-[1500px] mx-auto"
     >
       <Link
         to={rutaDe('skills', null, lang)}
-        className="inline-flex items-center gap-1.5 min-h-6 px-1.5 -mx-1.5 text-sm text-tinta-suave hover:text-tinta transition-colors mb-6"
+        className="inline-flex items-center gap-1.5 min-h-11 px-1.5 -mx-1.5 text-sm text-tinta-suave hover:text-tinta transition-colors"
       >
         <ArrowLeft size={14} />
         {t.skillBack}
       </Link>
 
-      {/* En pantalla ancha son dos columnas: a la izquierda la skill (cabecera y el
-          SKILL.md, que es lo que se lee) y a la derecha lo que se hace con ella
-          (instalar, dónde vive, cómo se usa, qué significa cada campo). Debajo de
-          xl los dos envoltorios desaparecen (`contents`) y las piezas se ordenan con
-          `order`: cabecera, instalar, SKILL.md y el resto. Es el orden de siempre, y
-          el comando de instalación sigue siendo lo primero que se puede copiar. */}
-      <div className="flex flex-col xl:grid xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] xl:gap-x-14 xl:items-start">
-        <div className="contents xl:block xl:min-w-0">
-          <div className="order-1">
-            <div className="flex items-start justify-between gap-4">
-              <h1 className="text-3xl font-extrabold tracking-tight">{d.label}</h1>
-              <div className="flex items-center gap-2 shrink-0">
-                <CopiarEnlace t={t} />
-                <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} />
-              </div>
+      <div className="mt-2 grid grid-cols-1 items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1fr)_25rem]">
+        <div>
+          <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">{d.label}</h1>
+            <div className="flex items-center gap-2 shrink-0">
+              <CopiarEnlace t={t} />
+              <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} grande />
             </div>
-
-            <div className="font-mono text-[13px] text-blue-600 dark:text-blue-400 mt-1.5">/{slug}</div>
-
-            {/* Autoría y código: quién la escribió y dónde vive de verdad el archivo.
-                Una skill aportada por otra persona trae su propio autor y su repo. */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-xs text-tinta-suave">
-              <span>
-                {t.skillBy}{' '}
-                <a
-                  href={autor.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center min-h-6 font-medium text-tinta-fuerte hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                >
-                  {autor.name}
-                </a>
-              </span>
-              <span className="text-tinta-suave">·</span>
-              <a
-                href={repoOf(item)}
-                target="_blank"
-                rel="noreferrer"
-                title={hasOwnRepo(item) ? t.skillOwnRepo : t.skillInThisRepo}
-                className="inline-flex items-center gap-1 min-h-6 font-mono hover:text-blue-600 dark:hover:text-blue-400 transition-colors break-all"
-              >
-                {repoLabel(item)}
-                <ArrowUpRight size={11} />
-              </a>
-            </div>
-
-            <p className="text-tinta-suave mt-4 max-w-2xl leading-relaxed">{d.what}</p>
-            <p className="text-sm text-tinta-suave mt-2 max-w-2xl leading-relaxed">
-              <b className="text-tinta-suave">{t.skillWhen}:</b> {d.when}
-            </p>
-            {group && (
-              <div className="font-mono text-[12px] uppercase tracking-wider text-tinta-suave mt-3">{group.label[lang]}</div>
-            )}
           </div>
-
-          <div className="order-3 mt-8">
-            <CodeBlock t={t} title="SKILL.md" code={skillFile(item, lang)} />
-          </div>
+          <p className="mt-3 text-base sm:text-lg text-tinta max-w-[62ch] text-pretty">{d.what}</p>
+          <p className="mt-2 text-sm text-tinta-fuerte max-w-[68ch] text-pretty">{d.when}</p>
         </div>
 
-        {/* El carril sigue a la vista mientras se lee el SKILL.md, que en cuatro de
-            las skills mide de dos a cuatro pantallas y dejaba debajo de él un vacío
-            de ese tamaño. Si no cabe en la ventana se desplaza por dentro, como la
-            barra lateral del catálogo, y no se corta por abajo. El `p-1` con `-m-1`
-            deja sitio al anillo de foco, que se dibuja por fuera de la caja y el
-            `overflow` recortaría, sin mover nada de sitio. */}
-        <div className="contents xl:block xl:min-w-0 xl:[&>:first-child]:mt-0 xl:sticky xl:top-[calc(57px+1.5rem)] xl:max-h-[calc(100vh-57px-3rem)] xl:overflow-y-auto xl:overscroll-contain xl:p-1 xl:-m-1">
-          {/* Lo primero accionable de la página, como en cualquier galería de
-              componentes: el comando que la instala, listo para copiar. */}
-          {item.plugin && (
-            <div className="order-2 mt-8">
-              <h2 className="text-[12px] font-bold uppercase tracking-wider text-tinta-suave mb-3">{t.skillInstall}</h2>
-              <p className="text-sm text-tinta-suave mb-4 max-w-2xl leading-relaxed">{t.skillInstallText}</p>
-              <CodeBlock
-                t={t}
-                title="claude code"
-                code={`/plugin marketplace add ${MERCADO}\n/plugin install ${item.plugin}`}
-              />
-            </div>
-          )}
-
-          <div className="order-4 mt-10">
-            <h2 className="text-[12px] font-bold uppercase tracking-wider text-tinta-suave mb-3">{t.skillWhere}</h2>
-            <p className="text-sm text-tinta-suave mb-4 max-w-2xl leading-relaxed">{t.skillWhereText}</p>
-            <CodeBlock
-              t={t}
-              title={t.skillFolder}
-              code={`${skillTree(item, lang)}\n\n${t.skillPersonal}: ${skillPath(item, 'personal', lang)}\n${t.skillProject}: ${skillPath(item, 'proyecto', lang)}`}
-            />
+        {item.plugin ? (
+          <ol className="flex flex-col gap-4 text-sm text-tinta">
+            {[`/plugin marketplace add ${MERCADO}`, `/plugin install ${item.plugin}`].map((orden, i) => (
+              <li key={orden}>
+                <p>{i + 1}. {t.skillPega[i]}</p>
+                <Orden t={t} texto={orden} />
+              </li>
+            ))}
+            <li>3. <Texto texto={t.skillLlama(slug)} /></li>
+          </ol>
+        ) : (
+          <div>
+            <CopiarAgente t={t} texto={skillPeticion(item, lang)} />
+            <p className="mt-3 text-sm text-tinta text-pretty"><Texto texto={t.skillLaCrea(slug)} /></p>
           </div>
+        )}
+      </div>
 
-          <div className="order-5 mt-10">
-            <h2 className="text-[12px] font-bold uppercase tracking-wider text-tinta-suave mb-3">{t.skillUse}</h2>
-            <p className="text-sm text-tinta-suave max-w-2xl leading-relaxed">
-              {t.skillUseText(slug)}
-            </p>
-          </div>
+      {ejemplo && <div className="mt-9 border-t border-linea pt-8 lg:mt-14 lg:pt-12"><EjemploSkill ejemplo={ejemplo} lang={lang} t={t} /></div>}
 
-          <div className="order-6 mt-10">
-            <h2 className="text-[12px] font-bold uppercase tracking-wider text-tinta-suave mb-3">{t.skillFields}</h2>
-            <div className="flex flex-col gap-2">
+      <section className="mt-12 border-t border-linea pt-8 grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-[25rem_minmax(0,1fr)]">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight">{t.skillArchivo}</h2>
+          <p className="mt-3 text-base text-tinta text-pretty break-words"><Texto texto={t.skillMano(skillPath(item, 'proyecto', lang), skillPath(item, 'personal', lang))} /></p>
+
+          <details className="plegado mt-7 border-y border-linea">
+            <summary className="text-sm font-bold">{t.skillFields}</summary>
+            <dl className="pb-5 flex flex-col gap-3 text-sm">
               {campos.map((c) => (
-                <div key={c} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-                  <span className="font-mono text-xs text-tinta-fuerte sm:w-56 shrink-0">{c}</span>
-                  <span className="text-sm text-tinta-suave leading-relaxed">
-                    {CAMPOS[c] ? CAMPOS[c][lang] : ''}
-                  </span>
+                <div key={c}>
+                  <dt className="font-mono text-[13px] text-tinta">{c}</dt>
+                  <dd className="text-tinta-fuerte text-pretty">{CAMPOS[c] ? CAMPOS[c][lang] : ''}</dd>
                 </div>
               ))}
-            </div>
-          </div>
+              <a href={DOCS} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 min-h-11 font-semibold text-tinta hover:text-acento transition-colors">
+                {t.skillDocs}
+                <ArrowUpRight size={14} />
+              </a>
+            </dl>
+          </details>
 
-          {/* La fuente del formato, discreta, como en las fichas de componentes. */}
-          <div className="order-7 mt-12 pt-5 border-t border-linea/60">
+          <p className="mt-4 flex flex-wrap items-center gap-x-4 text-sm text-tinta-suave">
+            <span>
+              {t.skillBy}{' '}
+              <a href={autor.url} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-11 font-semibold text-tinta hover:text-acento transition-colors">{autor.name}</a>
+            </span>
             <a
-              href={DOCS}
+              href={repoOf(item)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 min-h-6 font-mono text-[12px] text-tinta-suave hover:text-tinta transition-colors break-all"
+              title={hasOwnRepo(item) ? t.skillOwnRepo : t.skillInThisRepo}
+              className="inline-flex items-center gap-1 min-h-11 text-tinta-fuerte hover:text-acento transition-colors"
             >
-              {t.skillDocs} {DOCS.replace('https://', '')}
-              <ArrowUpRight size={11} />
+              {repoLabel(item)}
+              <ArrowUpRight size={13} />
             </a>
-          </div>
+          </p>
         </div>
-      </div>
+
+        <div className="min-w-0">
+          <CodeBlock t={t} title="SKILL.md" code={entero ? archivo : lineas.slice(0, LINEAS).join('\n')} copia={archivo} />
+          {!entero && (
+            <button type="button" className="boton-2 mt-3 max-sm:w-full" onClick={() => setEntero(true)}>
+              {t.skillEntero(lineas.length - LINEAS)}
+            </button>
+          )}
+        </div>
+      </section>
     </motion.section>
   )
 }

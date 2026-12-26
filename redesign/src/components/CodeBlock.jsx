@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 
-export default function CodeBlock({ t, title, code }) {
+// `copia` es lo que se lleva el botón cuando en pantalla solo se enseña una parte.
+export default function CodeBlock({ t, title, code, copia = code }) {
   const [copied, setCopied] = useState(false)
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(code)
+      await navigator.clipboard.writeText(copia)
       setCopied(true)
       setTimeout(() => setCopied(false), 1600)
     } catch {

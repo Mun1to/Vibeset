@@ -26,7 +26,8 @@ import { CONCEPT_EXAMPLES } from '../data/conceptExamples.js'
 import { CONCEPT_EXAMPLES_EN } from '../data/conceptExamplesEn.js'
 import { FICHAS_CONCEPTO } from '../data/conceptosFicha.js'
 import { COMPONENT_ITEMS, COMPONENT_GROUPS, nombreDe, formatoKb, originalDe, etiquetasDe } from '../data/components.js'
-import { SKILL_ITEMS } from '../data/skills.js'
+import { MERCADO, SKILL_ITEMS, skillFile, skillPath } from '../data/skills.js'
+import { EJEMPLOS_SKILL } from '../data/skillsEjemplo.js'
 import { CONSEJOS, CONSEJO_GRUPOS } from '../data/consejos.js'
 import { trozosDe } from './marcado.js'
 import { NIVELES, PASOS } from '../data/guia.js'
@@ -232,9 +233,19 @@ const fichaSkill = (s, t, lang) => {
   return `
   <h1>${esc(d.label ?? s.name)}</h1>
   ${p(d.what)}
-  ${bloque(t.skillWhen, d.when)}
-  ${d.body ? `<h2>SKILL.md</h2><pre><code>${esc(d.body)}</code></pre>` : ''}`
+  ${p(d.when)}
+  ${s.plugin ? ul([`${esc(t.skillPega[0])} <code>/plugin marketplace add ${MERCADO}</code>`, `${esc(t.skillPega[1])} <code>/plugin install ${esc(s.plugin)}</code>`]) : ''}
+  ${usoDeSkill(EJEMPLOS_SKILL[s.key], t, lang)}
+  <h2>${esc(t.skillArchivo)}</h2>
+  <p>${marcadoHtml(t.skillMano(skillPath(s, 'proyecto', lang), skillPath(s, 'personal', lang)))}</p>
+  <pre><code>${esc(skillFile(s, lang))}</code></pre>`
 }
+
+const usoDeSkill = (x, t, lang) => (x ? `
+  <h2>${esc(t.skillEscribes)}</h2><p><code>${esc(x[lang].escribes)}</code></p>
+  <h2>${esc(t.skillContesta)}</h2>
+  ${x[lang].contesta.split('\n\n').map((trozo) => `<p>${marcadoHtml(trozo)}</p>`).join('')}
+  ${p(t.skillQuien(x.modelo, fechaLarga(x.fecha, lang)))}` : '')
 
 const listaConsejos = (t, lang) => `
   <h1>${esc(t.consejosTitle)} (${esc(t.beta)})</h1>

@@ -3731,17 +3731,18 @@ export function skillFile(item, lang) {
   return lineas.join('\n')
 }
 
+// La petición que instala la skill: el agente crea el archivo en la carpeta que lee él. Las
+// rutas son las de la documentación de cada uno (2026-12-26): Claude Code lee `.claude`,
+// Codex lee `.agents`, Cursor lee las dos y Copilot, `.github`.
+export function skillPeticion(item, lang) {
+  const archivo = `skills/${slugOf(item, lang)}/SKILL.md`
+  const intro = lang === 'en'
+    ? `Create this skill in my project, with exactly this content. The file is .claude/${archivo} if you are Claude Code, .agents/${archivo} if you are Codex or Cursor, and .github/${archivo} if you are Copilot.`
+    : `Crea esta skill en mi proyecto, con este contenido exacto. El archivo es .claude/${archivo} si eres Claude Code, .agents/${archivo} si eres Codex o Cursor y .github/${archivo} si eres Copilot.`
+  return `${intro}\n\n${skillFile(item, lang)}`
+}
+
 export const skillPath = (item, ambito, lang) =>
   ambito === 'proyecto'
     ? `.claude/skills/${slugOf(item, lang)}/SKILL.md`
     : `~/.claude/skills/${slugOf(item, lang)}/SKILL.md`
-
-// Árbol de la carpeta, tal y como queda en disco.
-export function skillTree(item, lang) {
-  const raiz = `${slugOf(item, lang)}/`
-  const hijos = item.files.map((f, i, arr) => {
-    const rama = i === arr.length - 1 ? '└── ' : '├── '
-    return rama + f
-  })
-  return [raiz, ...hijos].join('\n')
-}

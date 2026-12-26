@@ -1,0 +1,35 @@
+/* La ficha de una skill: un uso de verdad arriba y cómo ponerla debajo. */
+
+.sk-ejemplo { display: grid; gap: 1.75rem; }
+.sk-ejemplo h2 { font-size: var(--text-sm); font-weight: 500; color: var(--v-tinta-suave); }
+.sk-escribes p { margin-top: .35rem; font-size: clamp(1.05rem, .5rem + 1.9vw, 2.1rem); line-height: 1.35; font-weight: 500; color: var(--v-tinta); overflow-wrap: anywhere; }
+.sk-escribes p > span { color: var(--v-tinta-suave); }
+
+.sk-contesta { min-width: 0; color: var(--v-tinta); }
+.sk-suelto { margin-top: .5rem; max-width: 66ch; text-wrap: pretty; }
+.sk-punto { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); margin: 2.25rem 0 0 -1rem; padding-left: 1rem; box-shadow: inset 2px 0 0 transparent; transition: box-shadow 160ms ease; }
+.sk-punto + .sk-suelto { margin-top: 2rem; }
+.sk-punto[data-activo] { box-shadow: inset 2px 0 0 var(--v-acento); }
+.sk-punto p { max-width: 66ch; text-wrap: pretty; overflow-wrap: break-word; }
+.sk-punto p + p { margin-top: .45rem; }
+.sk-numero { font-size: var(--text-lg); line-height: 1.35; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sk-que { font-size: var(--text-lg); line-height: 1.35; }
+.sk-quien { margin-top: 1.5rem; font-size: var(--text-xs); color: var(--v-tinta-suave); }
+
+/* La página revisada, con sus líneas al margen. */
+.sk-pagina { justify-self: center; margin: 0; padding-inline: 1.65rem; }
+.sk-hoja { position: relative; }
+.sk-recorte { position: absolute; inset: 0; overflow: hidden; border: 1px solid var(--v-linea-viva); background: #fff; }
+.sk-recorte iframe { display: block; border: 0; transform-origin: 0 0; pointer-events: none; }
+.sk-pagina figcaption { margin-top: .6rem; }
+.sk-marca { position: absolute; outline: 1px solid var(--v-acento); outline-offset: 2px; }
+.sk-marca::before { content: ''; position: absolute; top: 50%; right: 100%; width: calc(var(--fuera) + 1rem); height: 1px; background: var(--v-acento); }
+.sk-marca > span { position: absolute; top: 50%; right: calc(100% + var(--fuera) + 1.1rem); translate: 0 -50%; padding-right: .25rem; font: 700 13px/1 var(--font-mono); color: var(--v-tinta); }
+.sk-marca-der::before { right: auto; left: 100%; }
+.sk-marca-der > span { right: auto; left: calc(100% + var(--fuera) + 1.1rem); padding: 0 0 0 .25rem; }
+.sk-marca[data-activo] { outline-width: 2px; background: rgb(37 99 235 / .12); }
+
+@media (width >= 1024px) {
+  .sk-ejemplo { grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 3rem; row-gap: 2.25rem; }
+  .sk-pagina { grid-area: 1 / 2 / span 2; }
+}
