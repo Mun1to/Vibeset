@@ -37,6 +37,7 @@ const Quien = lazy(() => import('./components/QuienView'))
 const PORTADAS_NUEVAS = {
   1: lazy(() => import('./components/portadas/PortadaPared')),
   2: lazy(() => import('./components/portadas/PortadaPeticion')),
+  3: lazy(() => import('./components/portadas/PortadaSenala')),
 }
 
 // Lo que ocupa el contenido mientras llega: la ventana entera. Si no, el pie se asoma un

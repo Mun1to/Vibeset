@@ -25,6 +25,9 @@ export const PORTADAS = {
       consejos: 'Frases cortas de quien ya se ha equivocado.',
       languages: 'Para qué sirve cada uno y qué revisar si lo escribe tu agente.',
       seLlama: (n) => `Ese panel de cristal se llama ${n.toLowerCase()}`,
+      abrir: (n) => `Abrir ${n}`,
+      revisada: 'La página que revisó',
+      cota: (px) => `la página, a ${px} píxeles`,
     },
     preguntas: [
       { q: '¿Cuesta algo?', a: 'No. Ni cuenta, ni plan de pago, ni nadie siguiéndote.' },
@@ -83,6 +86,44 @@ export const PORTADAS = {
       sin: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 26 veces sin esas frases: en ninguna caben los tres planes.',
       con: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 24 veces con las tres frases: las 24 salieron bien.',
     },
+    senala: {
+      pista: 'Señala algo de este ejemplo y te digo cómo se llama.',
+      toca: 'Toca una parte de este ejemplo y te digo cómo pedirla.',
+      ejemplo: 'Web de ejemplo',
+      dentro: 'Todo lo del ejemplo sale de aquí, con su código.',
+      concepto: 'Esa barra que se queda arriba mientras bajas se llama sticky',
+      pidelo: 'Se pide así:',
+      ficha: 'Ver su ficha',
+      // Cómo se lo dirías a un agente ahora que sabes cómo se llama. Las claves son las piezas
+      // del catálogo con las que está hecha la web de ejemplo.
+      pide: {
+        textoDestello: 'Que un brillo cruce el titular al pasar el ratón.',
+        headerPildora: 'Un menú con una píldora que se desliza hasta donde señalo.',
+        asciiObject: 'Mi logo en 3D, dibujado con letras y girando.',
+        botonCristal: 'Un botón con una luz que siga al ratón.',
+        galeriaPaneles: 'Una fila de fotos en la que se ensancha la que señalo.',
+        curvasNivel: 'De fondo, las líneas de un mapa de montaña que suban por donde paso.',
+        acordeonFaq: 'Una lista de preguntas que se abren de una en una.',
+      },
+      web: {
+        marca: 'Rutas a pie',
+        menu: ['Rutas', 'Fechas', 'Qué llevar', 'Contacto'],
+        titulo: ['Este sábado,', 'al monte'],
+        sub: 'Cuatro rutas de un día, con guía.',
+        boton: 'Me apunto',
+        rutas: [
+          { etiqueta: 'El acantilado', detalle: '8 kilómetros, cuatro horas.' },
+          { etiqueta: 'La cascada', detalle: '6 kilómetros, tres horas.' },
+          { etiqueta: 'Los prados', detalle: '11 kilómetros, al atardecer.' },
+          { etiqueta: 'El mirador', detalle: '14 kilómetros, para piernas fuertes.' },
+        ],
+        preguntas: [
+          { q: '¿Y si llueve?', a: 'Se sale igual, salvo tormenta. Te avisamos la noche antes.' },
+          { q: '¿Puedo llevar a mi perro?', a: 'Sí, atado. A la cascada no, que el camino es estrecho.' },
+          { q: '¿Qué tengo que llevar?', a: 'Botas, dos litros de agua y algo de abrigo.' },
+        ],
+      },
+    },
   },
 
   en: {
@@ -105,6 +146,9 @@ export const PORTADAS = {
       consejos: 'Short lines from people who already got it wrong.',
       languages: 'What each one is for, and what to check when your agent writes it.',
       seLlama: (n) => `That glass panel is called ${n.toLowerCase()}`,
+      abrir: (n) => `Open ${n}`,
+      revisada: 'The page it reviewed',
+      cota: (px) => `the page, at ${px} pixels`,
     },
     preguntas: [
       { q: 'Does it cost anything?', a: 'No. No account, no paid plan and nobody tracking you.' },
@@ -162,6 +206,42 @@ export const PORTADAS = {
       fuera: 'Cut off',
       sin: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 26 times without those lines: the three plans never fit.',
       con: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 24 times with all three lines: all 24 came out right.',
+    },
+    senala: {
+      pista: 'Point at anything here and I will tell you its name.',
+      toca: 'Tap any part of this example and I will tell you how to ask for it.',
+      ejemplo: 'Example site',
+      dentro: 'Everything in the example comes from here, code included.',
+      concepto: 'That bar that stays at the top while you scroll is called sticky',
+      pidelo: 'Ask for it like this:',
+      ficha: 'See its page',
+      pide: {
+        textoDestello: 'A glint that crosses the headline when the mouse goes over it.',
+        headerPildora: 'A menu with a pill that slides to whatever I point at.',
+        asciiObject: 'My logo in 3D, drawn with letters and slowly turning.',
+        botonCristal: 'A button with a light that follows the mouse.',
+        galeriaPaneles: 'A row of photos where the one I point at gets wider.',
+        curvasNivel: 'Behind it all, the lines of a mountain map, rising wherever I go.',
+        acordeonFaq: 'A list of questions that open one at a time.',
+      },
+      web: {
+        marca: 'Day walks',
+        menu: ['Walks', 'Dates', 'What to bring', 'Contact'],
+        titulo: ['This Saturday,', 'uphill'],
+        sub: 'Four day walks with a guide.',
+        boton: 'Count me in',
+        rutas: [
+          { etiqueta: 'Cliff', detalle: '5 miles, four hours.' },
+          { etiqueta: 'Waterfall', detalle: '4 miles, three hours.' },
+          { etiqueta: 'Meadows', detalle: '7 miles, at sunset.' },
+          { etiqueta: 'Viewpoint', detalle: '9 miles, for strong legs.' },
+        ],
+        preguntas: [
+          { q: 'What if it rains?', a: 'We still go, unless there is a storm. We tell you the night before.' },
+          { q: 'Can I bring my dog?', a: 'Yes, on a leash. Not to the waterfall: the path is narrow.' },
+          { q: 'What do I need?', a: 'Boots, plenty of water and something warm.' },
+        ],
+      },
     },
   },
 }

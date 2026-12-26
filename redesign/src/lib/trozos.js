@@ -46,7 +46,7 @@ function deUnIdioma(lang) {
     },
     skill: {
       nombre: skill[lang].label, slug: slugClave(SKILL), modelo: ejemplo.modelo, fecha: ejemplo.fecha,
-      escribes: ejemplo[lang].escribes,
+      pagina: ejemplo.pagina, senala: ejemplo.senala, escribes: ejemplo[lang].escribes,
       // Solo los fallos que encontró, que son los renglones numerados de su respuesta.
       contesta: ejemplo[lang].contesta.split('\n').filter((x) => /^\d+\. /.test(x)).map((x) => x.replace(/^\d+\. /, '')),
     },

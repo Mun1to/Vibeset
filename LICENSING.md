@@ -180,8 +180,8 @@ their origin install command, never the code in `canvasui/` or `arlan/`. Compone
 declared MIT and point at their file in this repository. The same goes for the external registries
 it federates: it indexes and links them, it does not rehost them.
 
-The photographs in `redesign/public/demo/` come from [Lorem Picsum](https://picsum.photos) and are
-only there to give the demos something to distort.
+The photographs in `redesign/public/demo/` and `redesign/src/assets/senala/` come from
+[Lorem Picsum](https://picsum.photos) and are only there to give the demos something to distort.
 
 ## Contributing
 
