@@ -32,6 +32,7 @@ import { NIVELES, PASOS } from '../data/guia.js'
 import { ENCARGOS } from '../data/encargos.js'
 import { mensajeFalta, peticionEntera } from './encargo.js'
 import { fechaLarga } from './fecha.js'
+import { AUTOR, PROMESAS } from '../data/quien.js'
 import { rutaDe, slugClave, slugConcepto, slugLenguaje } from './rutas.js'
 
 const SECCIONES = ['languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
@@ -66,7 +67,8 @@ function cabecera(t, vista, lang) {
   return `<header>${a(rutaDe('home', null, lang), 'Vibeset')}${ul(enlaces)}</header>`
 }
 
-const pie = (t) => `<footer>${a('https://github.com/Mun1to/Vibeset', t.githubAria)}</footer>`
+const pie = (t, lang) =>
+  `<footer>${ul([a(rutaDe('about', null, lang), t.nav.about), a('https://github.com/Mun1to/Vibeset', t.githubAria)])}</footer>`
 
 // ---------------------------------------------------------------- las vistas
 
@@ -290,6 +292,12 @@ const encargo = (e, t, lang) => {
   ${p(t.encargoFirma(fechaLarga(e.fecha, lang), e.probado))}`
 }
 
+const quien = (t, lang) => `
+  <h1>${esc(t.quienTitulo)}</h1>
+  ${ul([a(rutaDe('guia', 'first-link', lang), t.quienEmpezar)])}
+  ${PROMESAS.map((x) => `<h2>${esc(x[lang].titulo)}</h2>${p(x[lang].texto)}<p>${
+    a(x.encargo ? rutaDe('guia', x.encargo, lang) : x.url, x[lang].boton)}</p>`).join('')}`
+
 const noHay = (t) => `<h1>${esc(t.noHayTitulo)}</h1>${p(t.noHayTexto)}`
 
 // ------------------------------------------------------------------- público
@@ -306,9 +314,10 @@ export function contenidoDePagina({ vista, ficha, lang, t }) {
     : vista === 'concepts' ? (ficha ? fichaConcepto(ficha, t, lang) : listaConceptos(t, lang))
     : vista === 'consejos' ? listaConsejos(t, lang)
     : vista === 'guia' ? (ficha ? encargo(ficha, t, lang) : guia(t, lang))
+    : vista === 'about' ? quien(t, lang)
     : home(t, lang)
 
-  return `${cabecera(t, vista, lang)}<main>${cuerpo}</main>${pie(t)}`
+  return `${cabecera(t, vista, lang)}<main>${cuerpo}</main>${pie(t, lang)}`
 }
 
 // El nombre a secas, para las migas: el título de la página lleva detrás lo que se
@@ -370,7 +379,7 @@ export function jsonLdDePagina({ vista, ficha, lang, t, base, url, titulo, descr
       mainEntityOfPage: url,
       inLanguage: lang === 'en' ? 'en' : 'es',
       image: `${base}/brand/${lang === 'en' ? 'og-en' : 'og'}.png`,
-      author: { '@type': 'Person', name: 'Munir Torres', url: 'https://munito.dev' },
+      author: { '@type': 'Person', name: AUTOR.nombre, url: AUTOR.url },
       publisher: { '@id': `${base}/#organizacion` },
       datePublished: ficha.fecha,
       dateModified: ficha.revisado,

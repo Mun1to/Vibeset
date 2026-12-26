@@ -51,6 +51,7 @@ const SECCIONES = {
   resources: ['src/data/resources.js'],
   consejos: ['src/data/consejos.js'],
   guia: ['src/data/guia.js'],
+  about: ['src/data/quien.js'],
 }
 
 const PORTADA = ['src/data/i18n.js', 'src/components/LandingView.jsx']

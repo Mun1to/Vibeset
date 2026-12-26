@@ -29,6 +29,7 @@ const Guia = lazy(() => import('./components/GuiaView'))
 // Los encargos de la guía traen sus pasos y sus ejemplos, así que viajan por su cuenta:
 // ni la portada ni la propia guía los necesitan para pintarse.
 const Encargo = lazy(() => import('./components/EncargoView'))
+const Quien = lazy(() => import('./components/QuienView'))
 
 export default function App() {
   // Ya no devuelve nada: el tema sigue al sistema en vivo y no hay interruptor
@@ -50,7 +51,8 @@ export default function App() {
   const rutaRota = seccion === null
   const enGuia = seccion === 'guia'
   const enEncargo = enGuia && ficha !== null
-  const enCatalogo = !rutaRota && !enGuia && activeNav !== 'home'
+  const enQuien = seccion === 'about'
+  const enCatalogo = !rutaRota && !enGuia && !enQuien && activeNav !== 'home'
 
   // Cada cambio de página empieza arriba, como en cualquier sitio con enlaces.
   useEffect(() => { window.scrollTo({ top: 0 }) }, [location.pathname])
@@ -67,9 +69,9 @@ export default function App() {
     () => metaDePagina({ vista: rutaRota ? '404' : enGuia ? 'guia' : 'home', ficha: null, lang, t }),
     [rutaRota, enGuia, lang, t],
   )
-  // Y se calla mientras hay catálogo o un encargo delante: si escribiera siempre,
-  // machacaría el título que acaban de poner ellos en cuanto algo lo hiciera repintar.
-  useMeta({ ...meta, ruta: location.pathname, activo: !enCatalogo && !enEncargo })
+  // Y se calla mientras delante hay una pantalla que se titula sola: si escribiera
+  // siempre, machacaría su título en cuanto algo lo hiciera repintar.
+  useMeta({ ...meta, ruta: location.pathname, activo: !enCatalogo && !enEncargo && !enQuien })
 
   // Cambiar de idioma es ir a la MISMA página en la otra dirección, no cambiar
   // un estado: si solo cambiara el estado, la barra de direcciones seguiría
@@ -128,6 +130,10 @@ export default function App() {
         ) : enEncargo ? (
           <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
             <Encargo lang={lang} slug={ficha} />
+          </Suspense>
+        ) : enQuien ? (
+          <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
+            <Quien lang={lang} />
           </Suspense>
         ) : (
           // En un 404 la columna del contenido se vuelve flex para que el aviso

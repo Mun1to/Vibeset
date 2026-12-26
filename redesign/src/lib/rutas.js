@@ -2,7 +2,7 @@
 // la aplicación por dentro. Las rutas van en inglés, como el README y las claves
 // de navegación; «consejos» es la única que cambia de nombre al salir.
 
-export const SECCIONES = ['home', 'guia', 'languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
+export const SECCIONES = ['home', 'guia', 'languages', 'resources', 'concepts', 'components', 'skills', 'consejos', 'about']
 
 const RUTA_DE_SECCION = {
   home: '/',
@@ -16,7 +16,13 @@ const RUTA_DE_SECCION = {
   components: '/components',
   skills: '/skills',
   consejos: '/tips',
+  // Quién hace esto y cómo se comprueba. Se llega desde el pie.
+  about: '/about',
 }
+
+// Las direcciones que no tienen nada colgando: `/inventado` no es «la portada con
+// una ficha rara», y `/about/loquesea` tampoco existe.
+const SIN_FICHAS = new Set(['home', 'about'])
 
 const SECCION_DE_RUTA = Object.fromEntries(
   Object.entries(RUTA_DE_SECCION).map(([seccion, ruta]) => [ruta, seccion]),
@@ -93,11 +99,9 @@ export function leerRuta(pathname) {
   const padre = limpio.slice(0, corte) || '/'
   const ficha = decodeURIComponent(limpio.slice(corte + 1))
   const seccionPadre = SECCION_DE_RUTA[padre]
-  // La portada no tiene fichas colgando, así que `/inventado` no es «la portada
-  // con una ficha rara»: es una dirección que no existe. Sin esta comprobación
-  // cualquier palabra suelta se leía como la portada, y el 404 solo llegaba
-  // porque el servidor no encontraba el archivo.
-  if (seccionPadre && seccionPadre !== 'home' && ficha) return { seccion: seccionPadre, ficha, lang }
+  // Sin esta comprobación cualquier palabra suelta se leía como la portada, y el
+  // 404 solo llegaba porque el servidor no encontraba el archivo.
+  if (seccionPadre && !SIN_FICHAS.has(seccionPadre) && ficha) return { seccion: seccionPadre, ficha, lang }
 
   return { seccion: null, ficha: null, lang }
 }

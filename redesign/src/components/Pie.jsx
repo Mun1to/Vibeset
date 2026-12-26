@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import { ArrowUpRight, Languages } from 'lucide-react'
+import { rutaDe } from '../lib/rutas'
 
 // El pie vivía dentro de la portada, así que en las seis vistas de catálogo no
 // existía: quien llega por un buscador a una ficha suelta, la lee y se va, no
@@ -24,6 +26,12 @@ export default function Pie({ t, totals, lang, onToggleLang }) {
           {t.stats({ langs: totals.langs, res: totals.res, concepts: totals.concepts, skills: totals.skills })}
         </p>
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-1" aria-label={t.pieTitulo}>
+          <Link
+            to={rutaDe('about', null, lang)}
+            className="pulsable inline-flex items-center min-h-6 text-xs font-medium text-tinta-suave hover:text-tinta transition-colors"
+          >
+            {t.nav.about}
+          </Link>
           {ENLACES.map(({ clave, url }) => (
             <a
               key={clave}

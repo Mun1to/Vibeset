@@ -31,6 +31,7 @@ async function rutasDelSitio() {
     ...ENCARGOS.map((e) => ({
       ruta: rutaDe('guia', e.key, lang), prioridad: '0.8', vista: 'guia', ficha: e, lang,
     })),
+    { ruta: rutaDe('about', null, lang), prioridad: '0.5', vista: 'about', ficha: null, lang },
     ...['languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
       .map((s) => ({ ruta: rutaDe(s, null, lang), prioridad: '0.9', vista: s, ficha: null, lang })),
     ...LANGUAGES.map((l) => ({
