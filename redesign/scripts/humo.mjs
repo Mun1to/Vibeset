@@ -108,22 +108,24 @@ grupo('portada 3', async ({ ir, ev, enviar, copiado, comprobar }) => {
   for (const [lang, movil] of [['es', false], ['en', true]]) {
     if (movil) await enviar('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
     await ir(`${lang === 'en' ? '/en' : '/'}?opcion=3`)
-    comprobar(`${lang}: la web tiene cinco partes`, await ev(`document.querySelectorAll('[data-parte]').length`) === 5)
-    comprobar(`${lang}: ${movil ? 'en el móvil no hay ninguna abierta' : 'ya hay una señalada'}`, await ev(`document.querySelectorAll('.c3-suyo').length`) === (movil ? 0 : 1))
+    comprobar(`${lang}: la web tiene cuatro partes`, await ev(`document.querySelectorAll('[data-parte]').length`) === 4)
+    comprobar(`${lang}: al entrar no hay ninguna señalada`, await ev(`document.querySelectorAll('.c3-suyo').length`) === 0)
+    if (!movil) comprobar(`${lang}: y dice qué hacer`, (await ev(`document.querySelector('.c3-invita').textContent`)) === PORTADAS[lang].senala.invita)
     for (const [id, { nombre, ruta, peticion }] of Object.entries(SENALADAS[lang])) {
       await ev(`document.querySelector('[data-parte="${id}"]').click()`)
       await esperar(300)
       comprobar(`${lang}: señala ${nombre}, y solo eso`, await suyo() === `${nombre} ${ruta}`, await suyo())
+      if (movil) {
+        await esperar(700)
+        const libre = await ev(`(() => {
+          const hoja = document.querySelector('.c3-suyo').getBoundingClientRect(), p = document.querySelector('[data-parte="${id}"]').getBoundingClientRect()
+          return hoja.bottom <= innerHeight + 1 && p.bottom <= hoja.top + 1
+        })()`)
+        comprobar(`${lang}: y la hoja no la tapa`, libre)
+      }
       await ev(`document.querySelector('.c3-suyo .c-negro').click()`)
       await esperar(150)
       comprobar(`${lang}: y copia su petición`, await copiado() === peticion, (await copiado()).slice(0, 80))
-      if (!movil) {
-        const llega = await ev(`(() => {
-          const l = document.querySelector('.c3-encima').getBoundingClientRect(), p = document.querySelector('[data-parte="${id}"]').getBoundingClientRect()
-          return l.top >= p.top && l.top <= p.bottom && Math.abs(l.right - p.left) < 12
-        })()`)
-        comprobar(`${lang}: y su línea llega hasta ella`, llega)
-      }
     }
     if (movil) {
       await ev(`document.querySelector('.c3-cerrar').click()`)
