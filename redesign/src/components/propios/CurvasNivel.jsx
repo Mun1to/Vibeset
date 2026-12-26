@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useGain } from './movimiento'
 import { useCaja } from './lienzo'
-import { crearPantalla, colorAVec3 } from './gl'
+import { crearPantalla, colorAVec3, RUIDO } from './gl'
 import './CurvasNivel.css'
 
 // Un fondo de curvas de nivel, como un mapa topográfico que respira. Código PROPIO,
@@ -43,19 +43,7 @@ uniform float uRelieve;
 uniform vec3 uColor;
 uniform vec3 uFondo;
 
-float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
-}
-
-float ruido(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
+${RUIDO}
 
 float fbm(vec2 p) {
   float v = 0.0;
@@ -191,8 +179,11 @@ export default function CurvasNivel({
       return
     }
     let id = 0
+    let inicio
     const bucle = (ms) => {
-      pintar((ms / 1000) * par.current.velocidad * par.current.g)
+      // Cuenta desde que se ve, y así arranca siempre en el mismo terreno.
+      inicio ??= ms
+      pintar(((ms - inicio) / 1000) * par.current.velocidad * par.current.g)
       id = requestAnimationFrame(bucle)
     }
     id = requestAnimationFrame(bucle)

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useGain } from './movimiento'
 import { useCaja } from './lienzo'
-import { crearPantalla } from './gl'
+import { crearPantalla, RUIDO } from './gl'
 import './PinturaMetal.css'
 
 // Un texto (o una forma) hecho de metal líquido. Código PROPIO, escrito desde cero: el
@@ -46,19 +46,7 @@ uniform float uBrillo;
 uniform float uDisp;
 uniform float uSesgo;
 
-float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
-}
-
-float ruido(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
+${RUIDO}
 
 float fbm(vec2 p) {
   float v = 0.0;

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useGain } from './movimiento'
 import { useCaja } from './lienzo'
-import { crearPantalla, colorAVec3 } from './gl'
+import { crearPantalla, colorAVec3, RUIDO } from './gl'
 import './HazLaser.css'
 
 // Un haz de luz que cae sobre una superficie, con niebla, vetas y polvo. Código PROPIO,
@@ -45,19 +45,7 @@ uniform float uNiebla;
 uniform float uSemilla;
 uniform vec3 uColor;
 
-float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
-}
-
-float ruido(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
-             mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
+${RUIDO}
 
 float fbm(vec2 p) {
   float v = 0.0;
@@ -110,8 +98,8 @@ void main() {
     float esc = k == 0 ? 17.0 : 29.0;
     vec2 g = vec2(s * esc * 0.8 + uT * (0.35 + float(k) * 0.2), ancho * esc * 1.9 + uSemilla * 3.0 * float(k + 1));
     vec2 c = floor(g);
-    float r = hash(c + float(k) * 7.3);
-    vec2 f = fract(g) - 0.5 - 0.3 * (vec2(hash(c * 1.7), hash(c * 2.3)) - 0.5);
+    float r = azar(c + float(k) * 7.0);
+    vec2 f = fract(g) - 0.5 - 0.3 * (vec2(azar(c + 53.0), azar(c + 111.0)) - 0.5);
     float mota = smoothstep(0.1, 0.0, length(f)) * step(0.84, r) * (0.55 + 0.45 * sin(uT * 3.0 + r * 40.0));
     polvo += mota * exp(-(e * e) / (w * w * 40.0));
   }

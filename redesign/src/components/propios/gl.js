@@ -107,6 +107,37 @@ export function crearPantalla(lienzo, fuenteFragmento) {
   }
 }
 
+// El azar de los shaders y el ruido suave que sale de él, para pegarlo al principio de uno.
+//
+// La receta de siempre (multiplicar la esquina por un número con decimales y quedarse con la
+// parte decimal) no vale: el compilador de la tarjeta gráfica reordena las cuentas, la misma
+// esquina vista desde dos celdas vecinas sale con dos valores, y la imagen se parte en una
+// cuadrícula. Y solo pasa en una tarjeta de verdad, así que una captura hecha sin ella sale
+// bien. Aquí todo son enteros pequeños, que un número de 32 bits guarda exactos: se ordenen
+// como se ordenen las cuentas, sale lo mismo. Elevar al cubo y quedarse con el resto de
+// dividir entre 251 baraja los 251 valores sin repetir ninguno.
+export const RUIDO = `
+vec4 resto(vec4 n) { return n - 251.0 * floor((n + 0.5) / 251.0); }
+vec4 barajar(vec4 n) { return resto(resto(n * n) * n); }
+
+// De 0 a 1, y siempre lo mismo para la misma celda. Las dos coordenadas, enteras.
+float azar(vec2 celda) {
+  return barajar(barajar(resto(vec4(celda.x))) + resto(vec4(celda.y))).x / 250.0;
+}
+
+float ruido(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = p - i;
+  f = f * f * (3.0 - 2.0 * f);
+  // Las cuatro esquinas de la celda, de una vez.
+  vec4 x = resto(i.x + vec4(0.0, 1.0, 0.0, 1.0));
+  vec4 y = resto(i.y + vec4(0.0, 0.0, 1.0, 1.0));
+  vec4 h = barajar(barajar(x) + y) / 250.0;
+  vec2 lado = mix(h.xz, h.yw, f.x);
+  return mix(lado.x, lado.y, f.y);
+}
+`
+
 // «#rrggbb» a tres números de 0 a 1, que es lo que pide un `vec3`.
 export function colorAVec3(hex) {
   const n = parseInt(hex.replace('#', ''), 16)
