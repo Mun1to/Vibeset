@@ -67,8 +67,8 @@ export const I18N = {
     // envejece sola: el día que entre el ciento uno, el texto miente y nadie
     // se acuerda de este archivo.
     langsSub: (n) => `${n} lenguajes con ficha comparable: para qué sirven, quién los hizo, qué se escribe en ellos y cómo se ven de verdad.`,
-    resTitle: 'Recursos de desarrollo',
-    resSub: 'Páginas y herramientas recomendadas para maquetar, animar y dar estilo a tus webs y apps.',
+    resTitle: 'Recursos',
+    resSub: 'Las webs que se tienen abiertas mientras se construye: cómo es cada una, si es gratis y si pide cuenta.',
     conceptsTitle: 'Conceptos de diseño web',
     conceptsSub: 'Base de técnicas de diseño web y scroll interactivo, para recordarlas de un vistazo.',
     vistoEn: 'Visto en',
@@ -156,8 +156,8 @@ export const I18N = {
     pieAuditar: 'Audit it yourself',
     gridTitle: 'Coding languages',
     langsSub: (n) => `${n} languages with comparable profiles: what they are for, who made them, what you write in them and how they really look.`,
-    resTitle: 'Developer resources',
-    resSub: 'Recommended pages and tools to lay out, animate and style your sites and apps.',
+    resTitle: 'Resources',
+    resSub: 'The sites you keep open while you build: what each one looks like, whether it is free and whether it needs an account.',
     conceptsTitle: 'Web design concepts',
     conceptsSub: 'A quick reference of web design and interactive scroll techniques, to bring them back at a glance.',
     vistoEn: 'Seen on',

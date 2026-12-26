@@ -1,0 +1,51 @@
+/* La sección Recursos: cinco para empezar en grande y el directorio entero debajo, cada
+   web con su foto. */
+
+.rc-foto { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 16 / 10; background: var(--color-panel); border: 1px solid var(--v-linea); transition: border-color 160ms ease; }
+.rc-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.rc-foto span { font: 700 1.5rem/1 var(--font-mono); text-transform: uppercase; color: var(--v-tinta-suave); }
+
+.rc { position: relative; display: grid; min-width: 0; }
+/* El enlace cubre la ficha entera; la estrella se queda por encima. */
+.rc a::after { content: ''; position: absolute; inset: 0; }
+.rc a:focus-visible { outline: none; }
+.rc:has(a:focus-visible) { outline: 2px solid var(--v-acento); outline-offset: 4px; }
+.rc:hover .rc-foto { border-color: var(--v-tinta); }
+.rc:hover h3 { color: var(--v-acento); }
+.rc h3 { font-weight: 600; color: var(--v-tinta); }
+.rc-que { font-size: var(--text-sm); line-height: 1.45; color: var(--v-tinta-fuerte); text-wrap: pretty; }
+.rc-dinero { font-size: var(--text-xs); color: var(--v-tinta-suave); }
+.rc > button { position: absolute; z-index: 1; top: 0; right: 0; }
+
+/* En fila: la foto pequeña a la izquierda. Es como va el directorio. */
+.rc-fila { grid-template-columns: 7rem minmax(0, 1fr); gap: 0 .9rem; align-items: start; }
+.rc-fila h3 { padding-right: 1.75rem; line-height: 1.3; }
+.rc-fila .rc-que { margin-top: .1rem; }
+.rc-fila .rc-dinero { margin-top: .25rem; }
+.rc-lista { display: grid; gap: 1.25rem; padding-block: .25rem 1.5rem; }
+
+/* En alto: la foto arriba, del tamaño de una foto. */
+.rc-alta { gap: .75rem; align-content: start; }
+.rc-alta h3 { padding-right: 2rem; font-size: var(--text-base); }
+.rc-alta > button { top: auto; bottom: 0; }
+.rc-alta .rc-dinero { margin-top: .2rem; }
+
+/* Las cinco para empezar. */
+.rc-cinco { display: grid; gap: 1.5rem; }
+.rc-grupo { border-top: 1px solid var(--v-linea); }
+.rc-grupo > h2, .rc-grupo > summary { font-size: var(--text-lg); font-weight: 600; color: var(--v-tinta); }
+
+@media (width >= 640px) {
+  .rc-cinco { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+  /* La primera ocupa el alto de las otras cuatro: su foto crece hasta llenarlo. */
+  .rc-cinco > :first-child { grid-area: span 2 / span 2; grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
+  .rc-cinco > :first-child .rc-foto { aspect-ratio: auto; min-height: 20rem; }
+  .rc-cinco > :first-child h3 { font-size: var(--text-xl); }
+  .rc-cinco > :first-child .rc-que { font-size: var(--text-base); }
+  .rc-lista { grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); gap: 1.5rem 2rem; padding-block: 1.1rem 2.25rem; }
+  .rc-lista-alta { grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); gap: 2.25rem 1.5rem; }
+  .rc-grupo > h2 { padding-top: 1.25rem; }
+}
+@media (width >= 640px) and (width < 1024px) {
+  .rc-cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

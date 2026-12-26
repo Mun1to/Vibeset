@@ -1,6 +1,16 @@
 // El catálogo de recursos. Nació volcado del index.html vanilla, pero desde el
 // 2026-08-20 se edita a mano aquí: ese HTML ya no se sirve y no es la fuente.
 // El orden de los grupos es el que se ve en pantalla.
+
+// Las cinco para empezar: todas gratis y sin cuenta, y con lo que vas a hacer en cada una.
+export const PRIMERAS = [
+  { web: 'MDN Web Docs', es: 'Para mirar cómo se hace algo. Es la chuleta de toda la web, y está en español.', en: 'For looking up how something is done. The reference for the whole web.' },
+  { web: 'Realtime Colors', es: 'Para elegir colores y letra viéndolos puestos.', en: 'For picking colors and fonts while seeing them in place.' },
+  { web: 'Lucide', es: 'Para los iconos de cualquier proyecto.', en: 'For the icons in any project.' },
+  { web: 'HyperUI', es: 'Para copiar una pieza ya hecha.', en: 'For copying a piece that is already made.' },
+  { web: 'PageSpeed Insights', es: 'Para saber qué va lento en tu web.', en: 'For finding out what is slow on your site.' },
+]
+
 export const RESOURCES = [
  {
   "key": "ai",

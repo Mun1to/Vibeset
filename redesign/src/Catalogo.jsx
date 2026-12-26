@@ -386,6 +386,7 @@ export default function Catalogo({ lang }) {
           )
         )}
         {vista === 'components' && (
+            entera={resCat === 'all' && !resQuery && !resFavOnly}
           openComp ? (
             COMPONENT_ITEMS.find((c) => c.key === openComp).clase === 'referencia' ? (
               <ComponentRef
