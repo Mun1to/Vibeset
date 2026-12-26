@@ -78,6 +78,9 @@ export function tokenResuelto(nombre) {
   return valor
 }
 
+// Ningún texto de la interfaz por debajo de esto.
+export const LETRA_MINIMA = 12
+
 // Recorre un árbol y devuelve lo que incumple los suelos de la casa. Se usa
 // sobre la propia página y sobre las rutas reales cargadas en un iframe, así que
 // mide la web de verdad y no una maqueta que se le parece.
@@ -107,8 +110,8 @@ export function auditar(raiz) {
       const grande = px >= 24 || (px >= 18.66 && Number(cs.fontWeight) >= 700)
       const c = contraste(cs.color, fondoReal(el))
       if (c < (grande ? 3 : 4.5)) fallos.contraste.push({ que: nombre(el), valor: c, px })
-      // El 11px monoespaciado es la firma de la casa y se queda; por debajo, no.
-      if (px < 11) fallos.letraMinuscula.push({ que: nombre(el), px })
+      // El muro de Consejos lleva su propia letra, a 11,5, y se queda como está.
+      if (px < (el.closest('.cj-muro') ? 11 : LETRA_MINIMA)) fallos.letraMinuscula.push({ que: nombre(el), px })
     }
 
     if (el.matches('a, button, input, select, [role="button"]')) {
@@ -145,5 +148,54 @@ export function auditar(raiz) {
     }
   }
 
+  return fallos
+}
+
+// Lo que se sale de la pantalla por los lados, o lo corta la caja en la que está.
+//
+// El documento no lo denuncia: `main` recorta lo que sobra, así que no aparece ninguna barra
+// de desplazamiento y el texto cortado se queda cortado y ya está. Hay que mirarlo palabra
+// por palabra, y se mide el texto de verdad y no su caja, porque una palabra larga se sale de
+// un párrafo que mide lo que tiene que medir.
+export function seSale(raiz) {
+  const doc = raiz.ownerDocument ?? document
+  const ventana = doc.defaultView ?? window
+  const ancho = doc.documentElement.clientWidth
+  const fallos = []
+  const estilos = new Map()
+  const estilo = (el) => estilos.get(el) ?? estilos.set(el, ventana.getComputedStyle(el)).get(el)
+
+  const mirar = (el, r, que) => {
+    if (r.width < 2 || r.height < 2) return
+    if (el.closest('[aria-hidden="true"], [data-demo], .sr-only')) return
+    if (estilo(el).visibility === 'hidden') return
+    let izquierda = 0
+    let derecha = ancho
+    for (let n = el; n && n !== doc.body; n = n.parentElement) {
+      const { overflowX, textOverflow } = estilo(n)
+      // Una caja que se desplaza por dentro enseña el resto al arrastrarla, y los puntos
+      // suspensivos ya dicen que falta un trozo.
+      if (overflowX === 'auto' || overflowX === 'scroll' || textOverflow === 'ellipsis') return
+      if ((overflowX === 'hidden' || overflowX === 'clip') && n !== el) {
+        const c = n.getBoundingClientRect()
+        izquierda = Math.max(izquierda, c.left)
+        derecha = Math.min(derecha, c.right)
+      }
+    }
+    const sobra = Math.round(Math.max(r.right - derecha, izquierda - r.left))
+    if (sobra > 1) fallos.push({ que: que.trim().replace(/\s+/g, ' ').slice(0, 34), sobra })
+  }
+
+  for (const el of raiz.querySelectorAll('a, button, input, select, textarea, img, iframe, svg')) {
+    mirar(el, el.getBoundingClientRect(), el.textContent || el.getAttribute('aria-label') || `<${el.tagName.toLowerCase()}>`)
+  }
+  const textos = doc.createTreeWalker(raiz, ventana.NodeFilter.SHOW_TEXT)
+  const rango = doc.createRange()
+  while (textos.nextNode()) {
+    const nodo = textos.currentNode
+    if (!nodo.textContent.trim() || nodo.parentElement.closest('script, style, noscript, template')) continue
+    rango.selectNodeContents(nodo)
+    mirar(nodo.parentElement, rango.getBoundingClientRect(), nodo.textContent)
+  }
   return fallos
 }

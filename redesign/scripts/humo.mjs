@@ -1,321 +1,403 @@
 // Prueba de humo: que la web haga lo que promete, contra el `dist` de verdad.
 //
-//   pnpm humo
+//   pnpm humo              todo
+//   pnpm humo encargo      solo los grupos cuyo nombre lleva esa palabra
 //
-// Existe por el reparto de peso del 2026-08-21: el catálogo y sus datos se
-// separaron de la portada y ahora llegan con `lazy()` al pisar una sección. Es
-// un cambio que no rompe la compilación cuando se estropea; se rompe en el
-// navegador y en silencio, así que hace falta algo que lo mire.
+// Existe por el reparto de peso del 2026-08-21: el catálogo y sus datos se separaron de la
+// portada y ahora llegan con `lazy()` al pisar una sección. Es un cambio que no rompe la
+// compilación cuando se estropea; se rompe en el navegador y en silencio, así que hace falta
+// algo que lo mire.
 //
-// Cubre lo que un cambio de arquitectura puede llevarse por delante sin avisar:
-// que cada sección pinte su contenido, que los filtros de la dirección filtren,
-// que una ficha abra la suya, que lo que no existe sea un 404 de verdad, que el
-// buscador global encuentre después de traerse su índice, que el pie lleve al
-// otro idioma y que no salte ninguna excepción por el camino.
+// Es hermano de `pnpm auditar`: aquel mira si la web se VE bien, este si FUNCIONA.
 //
-// Es hermano de `pnpm auditar`: aquel mira si la web se VE bien, este si
-// FUNCIONA. Los dos hablan el protocolo de Chrome a mano para no meter un
-// navegador de trescientos megas en las dependencias.
-
-import { createServer } from 'node:http'
-import { spawn } from 'node:child_process'
-import { stat, mkdtemp, rm } from 'node:fs/promises'
-import { createReadStream } from 'node:fs'
-import { join, extname, dirname } from 'node:path'
-import { tmpdir } from 'node:os'
-import { fileURLToPath } from 'node:url'
-import { existsSync } from 'node:fs'
+// Cada grupo corre en su propia pestaña, con su propio almacenamiento, y varios a la vez:
+// ninguno puede contar con lo que haya hecho otro.
+import { A_LA_VEZ, abrir, esperar, repartir } from './navegador.mjs'
 import { COMPONENT_ITEMS, originalDe } from '../src/data/components.js'
-import { slugClave } from '../src/lib/rutas.js'
+import { CONCEPTS } from '../src/data/concepts.js'
+import { FICHAS_CONCEPTO } from '../src/data/conceptosFicha.js'
+import { ENCARGOS } from '../src/data/encargos.js'
+import { TEXTOS } from '../src/data/i18nDentro.js'
+import { PROMESAS } from '../src/data/quien.js'
+import { empaquetar } from '../src/lib/encargo.js'
+import { slugClave, slugConcepto } from '../src/lib/rutas.js'
 
-const DIST = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist')
-const PUERTO = 4188
-const DEP = 9345
-const esperar = (ms) => new Promise((ok) => setTimeout(ok, ms))
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/json', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain' }
-const existe = async (p) => { try { return (await stat(p)).isFile() } catch { return false } }
+const GRUPOS = []
+const grupo = (nombre, prueba) => GRUPOS.push({ nombre, prueba })
+const J = JSON.stringify
+const CONCEPTOS = CONCEPTS.flatMap((g) => g.items)
+const enTrozos = (lista, n) => Array.from({ length: Math.ceil(lista.length / n) }, (_, i) => lista.slice(i * n, i * n + n))
 
-const server = createServer(async (req, res) => {
-  const ruta = decodeURIComponent(new URL(req.url, 'http://x').pathname)
-  for (const c of [join(DIST, ruta), join(DIST, `${ruta}.html`), join(DIST, ruta, 'index.html'), join(DIST, ruta === '/' ? 'index.html' : '404.html')]) {
-    if (await existe(c)) { res.writeHead(200, { 'content-type': TIPOS[extname(c)] ?? 'application/octet-stream' }); return createReadStream(c).pipe(res) }
+grupo('portada', async ({ ir, ev, comprobar }) => {
+  await ir('/')
+  comprobar('seis secciones', await ev(`document.querySelectorAll('main a[href^="/"]').length >= 6`))
+  comprobar('ventana de código con sus pestañas',
+    await ev(`[...document.querySelectorAll('button')].filter(b=>['Python','JavaScript','Rust','Go'].includes(b.textContent.trim())).length === 4`))
+  comprobar('hay código dentro', await ev(`(document.querySelector('pre')?.innerText ?? '').length > 15`), await ev(`(document.querySelector('pre')?.innerText ?? '').slice(0,30)`))
+  comprobar('título', (await ev('document.title')).includes('Vibeset'), await ev('document.title'))
+})
+
+grupo('lenguajes', async ({ ir, ev, comprobar }) => {
+  await ir('/languages')
+  const fichas = await ev(`document.querySelectorAll('#grid article').length`)
+  comprobar('24 fichas de entrada', fichas === 24, `${fichas}`)
+  comprobar('la lateral tiene categorías', await ev(`document.querySelectorAll('aside button').length > 5`))
+  await ir('/languages?cat=movil')
+  const conFiltro = await ev(`document.querySelectorAll('#grid article').length`)
+  comprobar('filtra por categoría desde la dirección', conFiltro === 7, `${conFiltro} fichas de móvil`)
+  await ir('/languages/rust')
+  comprobar('ficha de Rust: h1', await ev(`document.querySelector('h1')?.textContent.trim()`) === 'Rust')
+  comprobar('ficha de Rust: título de pestaña', (await ev('document.title')).startsWith('Rust'), await ev('document.title'))
+})
+
+grupo('secciones', async ({ ir, ev, comprobar }) => {
+  for (const [ruta, sel, min] of [
+    ['/resources', 'main a[target="_blank"]', 20],
+    ['/concepts', 'main .relative.bg-panel', 5],
+    ['/components', 'main a[href*="/components/"]', 5],
+    ['/skills', 'main .cursor-pointer', 18],
+    ['/tips', 'main .cursor-pointer, main .consejo, main figure', 3],
+  ]) {
+    await ir(ruta)
+    const cuantos = await ev(`document.querySelectorAll(${J(sel)}).length`)
+    comprobar(`${ruta} pinta contenido`, cuantos >= min, `${cuantos} elementos`)
   }
-  res.writeHead(404); res.end('no')
-})
-await new Promise((ok) => server.listen(PUERTO, '127.0.0.1', ok))
-
-const perfil = await mkdtemp(join(tmpdir(), 'humo-'))
-const CANDIDATOS = [
-  process.env.NAVEGADOR,
-  'C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium',
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-].filter(Boolean)
-const EXE = CANDIDATOS.find((p) => existsSync(p))
-if (!EXE) { console.error('  No encuentro Chrome, Brave ni Edge. Pon la ruta en la variable NAVEGADOR.'); process.exit(2) }
-if (!existsSync(join(DIST, 'index.html'))) { console.error('  No hay dist. Lanza `pnpm build` antes.'); process.exit(2) }
-
-const proc = spawn(EXE,
-  ['--headless=new', `--remote-debugging-port=${DEP}`, `--user-data-dir=${perfil}`, '--no-first-run', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' })
-let wsUrl
-for (let i = 0; i < 60; i++) { try { const r = await fetch(`http://127.0.0.1:${DEP}/json/version`); if (r.ok) { wsUrl = (await r.json()).webSocketDebuggerUrl; break } } catch {} await esperar(250) }
-
-const ws = new WebSocket(wsUrl); const pend = new Map(); const oy = new Set(); let n = 0
-const listo = new Promise((ok) => { ws.onopen = ok })
-ws.onmessage = (e) => { const m = JSON.parse(e.data); if (m.id && pend.has(m.id)) { const { ok, mal } = pend.get(m.id); pend.delete(m.id); m.error ? mal(new Error(m.error.message)) : ok(m.result) } else if (m.method) for (const f of oy) f(m) }
-const en = (method, params = {}, sid) => listo.then(() => new Promise((ok, mal) => { const id = ++n; pend.set(id, { ok, mal }); ws.send(JSON.stringify({ id, method, params, ...(sid ? { sessionId: sid } : {}) })) }))
-const evento = (nom, ms = 20000) => new Promise((ok, mal) => { const r = setTimeout(() => { oy.delete(f); mal(new Error('timeout ' + nom)) }, ms); const f = (m) => { if (m.method === nom) { clearTimeout(r); oy.delete(f); ok(m.params) } }; oy.add(f) })
-
-const { targetId } = await en('Target.createTarget', { url: 'about:blank' })
-const { sessionId } = await en('Target.attachToTarget', { targetId, flatten: true })
-await en('Page.enable', {}, sessionId); await en('Runtime.enable', {}, sessionId)
-await en('Emulation.setDeviceMetricsOverride', { width: 1440, height: 950, deviceScaleFactor: 1, mobile: false }, sessionId)
-
-const errores = []
-oy.add((m) => {
-  if (m.method === 'Runtime.exceptionThrown') errores.push(m.params.exceptionDetails?.text + ' ' + (m.params.exceptionDetails?.exception?.description ?? ''))
 })
 
-const ev = async (expr) => {
-  const { result, exceptionDetails } = await en('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }, sessionId)
-  if (exceptionDetails) throw new Error(exceptionDetails.text + ' ' + (exceptionDetails.exception?.description ?? ''))
-  return result.value
-}
-const ir = async (ruta) => {
-  await en('Page.navigate', { url: `http://127.0.0.1:${PUERTO}${ruta}` }, sessionId)
-  await evento('Page.loadEventFired')
-  for (let i = 0; i < 60; i++) { if (await ev('document.querySelector("#root")?.childElementCount ?? 0') > 0) break; await esperar(150) }
-  await esperar(900)
-}
+// Dónde se pinta el aviso de «aquí no hay nada»: centrado en su hueco y con el pie al final
+// de la ventana. Pegado a la izquierda y con el pie a media pantalla llegó a pasar, y no lo
+// dice ninguna otra comprobación porque el texto y el estado son los correctos.
+grupo('lo que no existe', async ({ ir, ev, comprobar }) => {
+  const rutas = ['/inventado', '/languages/no-existe', '/concepts/no-existe', '/components/no-existe', '/skills/no-existe', '/start/no-existe', '/about/no-existe', '/en/start/no-existe']
+  for (const ruta of rutas) {
+    await ir(ruta)
+    const g = await ev(`(() => {
+      const s = document.querySelector('#principal section'); const p = document.querySelector('footer')
+      if (!s || !p) return null
+      const a = s.getBoundingClientRect(); const b = p.getBoundingClientRect()
+      return { texto: s.innerText.includes('404'), descentrado: Math.round(Math.abs(a.left + a.width / 2 - document.documentElement.clientWidth / 2)), pieSobra: Math.round(Math.abs(b.bottom - innerHeight)) }
+    })()`)
+    comprobar(`${ruta} es un 404 centrado y con el pie al final`, !!g && g.texto && g.descentrado <= 2 && g.pieSobra <= 2, J(g))
+  }
+})
 
-let fallos = 0
-const comprobar = (nombre, ok, detalle = '') => {
-  console.log(`  ${ok ? '✓' : '✗'} ${nombre}${detalle ? ': ' + detalle : ''}`)
-  if (!ok) fallos++
-}
-
-// 1. La portada
-await ir('/')
-comprobar('portada: seis secciones', await ev(`document.querySelectorAll('main a[href^="/"]').length >= 6`))
-comprobar('portada: ventana de código con sus pestañas',
-  await ev(`[...document.querySelectorAll('button')].filter(b=>['Python','JavaScript','Rust','Go'].includes(b.textContent.trim())).length === 4`))
-comprobar('portada: hay código dentro', await ev(`(document.querySelector('pre')?.innerText ?? '').length > 15`), await ev(`(document.querySelector('pre')?.innerText ?? '').slice(0,30)`))
-comprobar('portada: título', await ev('document.title').then(x => x.includes('Vibeset')), await ev('document.title'))
-
-// 2. Lenguajes, su lista y sus filtros
-await ir('/languages')
-comprobar('lenguajes: 24 fichas de entrada', await ev(`document.querySelectorAll('#grid article').length`) === 24,
-  String(await ev(`document.querySelectorAll('#grid article').length`)))
-comprobar('lenguajes: la lateral tiene categorías', await ev(`document.querySelectorAll('aside button').length > 5`))
-await ir('/languages?cat=movil')
-const conFiltro = await ev(`document.querySelectorAll('#grid article').length`)
-comprobar('lenguajes: filtra por categoría desde la URL', conFiltro === 7, `${conFiltro} fichas de móvil`)
-
-// 3. Una ficha
-await ir('/languages/rust')
-comprobar('ficha de Rust: h1', await ev(`document.querySelector('h1')?.textContent.trim()`) === 'Rust')
-comprobar('ficha de Rust: título de pestaña', (await ev('document.title')).startsWith('Rust'), await ev('document.title'))
-
-// 4. Las otras secciones
-for (const [ruta, sel, min] of [['/resources', 'main a[target="_blank"]', 20], ['/concepts', 'main .relative.bg-panel', 5], ['/components', 'main a[href*="/components/"]', 5], ['/skills', 'main .cursor-pointer', 18], ['/tips', 'main .cursor-pointer, main .consejo, main figure', 3]]) {
-  await ir(ruta)
-  const cuantos = await ev(`document.querySelectorAll(${JSON.stringify(sel)}).length`)
-  comprobar(`${ruta}: pinta contenido`, cuantos >= min, `${cuantos} elementos`)
-}
-
-// 5. El 404 de ruta y el de ficha
-await ir('/inventado')
-comprobar('/inventado es un 404', await ev(`document.body.innerText.includes('404') || !!document.querySelector('[data-404]') || document.title.includes('404') || document.body.innerText.length < 900`),
-  (await ev('document.title')))
-// Dónde se pinta el aviso: centrado en su hueco y con el pie al final de la ventana.
-// Pegado a la izquierda y con el pie a media pantalla llegó a pasar, y no lo dice
-// ninguna otra comprobación porque el texto y el estado son los correctos.
-const geometria404 = `(() => { const s = document.querySelector('#principal section'); const p = document.querySelector('footer'); if (!s || !p) return null; const a = s.getBoundingClientRect(); const b = p.getBoundingClientRect(); return { descentrado: Math.round(Math.abs(a.left + a.width / 2 - innerWidth / 2)), pieSobra: Math.round(Math.abs(b.bottom - innerHeight)) } })()`
-const g1 = await ev(geometria404)
-comprobar('/inventado: el aviso va centrado y el pie al final', !!g1 && g1.descentrado <= 2 && g1.pieSobra <= 2, JSON.stringify(g1))
-await ir('/languages/no-existe')
-comprobar('/languages/no-existe es un 404', await ev(`!document.querySelector('#grid')`), await ev('document.title'))
-const g2 = await ev(geometria404)
-comprobar('/languages/no-existe: el aviso va centrado y el pie al final', !!g2 && g2.descentrado <= 2 && g2.pieSobra <= 2, JSON.stringify(g2))
-
-// El carril de una skill larga (columna derecha: instalar, dónde va, cómo se usa) se
-// queda a la vista mientras se lee el SKILL.md. Dejó de hacerlo cuando `main` llevaba
+// El carril de una skill larga (columna derecha: instalar, dónde va, cómo se usa) se queda a
+// la vista mientras se lee el SKILL.md. Dejó de hacerlo cuando `main` llevaba
 // `overflow-hidden`, que rompe `position: sticky`, y el carril se iba pantallas arriba.
-await ir('/skills/criteria')
-const carril = await ev(`(async () => { const g = document.querySelector('main section > div.flex.flex-col'); const r = g?.children[1]; if (!r) return null; scrollTo(0, 1200); await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))); const b = r.getBoundingClientRect(); return { top: Math.round(b.top), abajo: Math.round(b.bottom), vh: innerHeight } })()`)
-comprobar('skill larga: el carril se queda a la vista al bajar', !!carril && carril.top >= 0 && carril.top <= 100 && carril.abajo <= carril.vh, JSON.stringify(carril))
+grupo('skill larga', async ({ ir, ev, comprobar }) => {
+  await ir('/skills/criteria')
+  const carril = await ev(`(async () => { const g = document.querySelector('main section > div.flex.flex-col'); const r = g?.children[1]; if (!r) return null; scrollTo(0, 1200); await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))); const b = r.getBoundingClientRect(); return { top: Math.round(b.top), abajo: Math.round(b.bottom), vh: innerHeight } })()`)
+  comprobar('el carril se queda a la vista al bajar', !!carril && carril.top >= 0 && carril.top <= 100 && carril.abajo <= carril.vh, J(carril))
+})
 
 // Los mandos de la ficha los lee un lector de pantalla: cada campo con su nombre, y el
 // interruptor con su rol y su estado. Las auditorías de contraste y de tamaño no lo ven,
-// porque no miran el árbol de accesibilidad: un `select` sin nombre y un botón que hacía
-// de interruptor sin decir si estaba activado pasaron meses sin que nada se pusiera rojo.
-await ir('/components/cloth')
-const sinNombre = await ev(`[...document.querySelectorAll('main select, main input')].filter((e) => !e.getAttribute('aria-label') && !(e.labels && e.labels.length)).length`)
-comprobar('mandos de la ficha: cada campo tiene nombre', sinNombre === 0, `${sinNombre} sin nombre`)
-await ir('/components/contador-sube')
-const interruptor = await ev(`(async () => { const b = document.querySelector('main [role=switch]'); if (!b) return null; const antes = b.getAttribute('aria-checked'); b.click(); await new Promise((ok) => setTimeout(ok, 150)); return { antes, despues: b.getAttribute('aria-checked') } })()`)
-comprobar('mandos de la ficha: el interruptor anuncia su estado', !!interruptor && interruptor.antes !== interruptor.despues && ['true', 'false'].includes(interruptor.antes), JSON.stringify(interruptor))
+// porque no miran el árbol de accesibilidad: un `select` sin nombre y un botón que hacía de
+// interruptor sin decir si estaba activado pasaron meses sin que nada se pusiera rojo.
+grupo('mandos de una ficha', async ({ ir, ev, comprobar }) => {
+  await ir('/components/cloth')
+  const sinNombre = await ev(`[...document.querySelectorAll('main select, main input')].filter((e) => !e.getAttribute('aria-label') && !(e.labels && e.labels.length)).length`)
+  comprobar('cada campo tiene nombre', sinNombre === 0, `${sinNombre} sin nombre`)
+  await ir('/components/contador-sube')
+  const interruptor = await ev(`(async () => { const b = document.querySelector('main [role=switch]'); if (!b) return null; const antes = b.getAttribute('aria-checked'); b.click(); await new Promise((ok) => setTimeout(ok, 150)); return { antes, despues: b.getAttribute('aria-checked') } })()`)
+  comprobar('el interruptor anuncia su estado', !!interruptor && interruptor.antes !== interruptor.despues && ['true', 'false'].includes(interruptor.antes), J(interruptor))
+  // La región `status` dentro de un botón no cuenta para su nombre: el botón de «Pensando» se
+  // quedaba sin él para un lector de pantalla. La frase va dentro como texto y el anuncio, fuera.
+  await ir('/components/linea-pensando')
+  const lp = await ev(`(() => { const b = document.querySelector('main .lp-cabecera'); const s = document.querySelector('main .lp-sr[role=status]'); return b && s ? { dentro: !!b.querySelector('[role=status]'), nombre: b.innerText.trim().length > 0, anuncio: s.textContent.length > 0 } : null })()`)
+  comprobar('línea de pensando: el botón tiene nombre y el anuncio va fuera', !!lp && !lp.dentro && lp.nombre && lp.anuncio, J(lp))
+})
 
-// La región `status` dentro de un botón no cuenta para su nombre: el botón de «Pensando» se
-// quedaba sin él para un lector de pantalla. La frase va dentro como texto y el anuncio, fuera.
-await ir('/components/linea-pensando')
-const lp = await ev(`(() => { const b = document.querySelector('main .lp-cabecera'); const s = document.querySelector('main .lp-sr[role=status]'); return b && s ? { dentro: !!b.querySelector('[role=status]'), nombre: b.innerText.trim().length > 0, anuncio: s.textContent.length > 0 } : null })()`)
-comprobar('línea de pensando: el botón tiene nombre y el anuncio va fuera', !!lp && !lp.dentro && lp.nombre && lp.anuncio, JSON.stringify(lp))
+grupo('buscador', async ({ ir, ev, escribir, comprobar }) => {
+  await ir('/')
+  await ev(`[...document.querySelectorAll('button')].find(b => /Buscar|Search/i.test(b.textContent))?.click()`)
+  await esperar(900)
+  await escribir('input[type=text], input:not([type])', 'rust')
+  await esperar(700)
+  const resultados = await ev(`document.body.innerText.match(/Rust/g)?.length ?? 0`)
+  comprobar('encuentra «rust» tras cargar su índice', resultados > 0, `${resultados} apariciones`)
+})
 
-// 6. El buscador global, que ahora carga su índice al abrirse
-await ir('/')
-await ev(`[...document.querySelectorAll('button')].find(b => /Buscar|Search/i.test(b.textContent))?.click()`)
-await esperar(1200)
-await ev(`(() => { const i = document.querySelector('input[type=text], input:not([type])'); if (i) { const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set; s.call(i,'rust'); i.dispatchEvent(new Event('input',{bubbles:true})) } })()`)
-await esperar(900)
-const resultados = await ev(`document.body.innerText.match(/Rust/g)?.length ?? 0`)
-comprobar('buscador: encuentra «rust» tras cargar su índice', resultados > 0, `${resultados} apariciones`)
+// La guía: sus bloques, el nivel que viaja en la dirección, y el test dentro.
+grupo('guía', async ({ ir, ev, comprobar }) => {
+  const nivel = () => ev(`document.querySelector('[aria-pressed="true"]')?.textContent.trim()`)
+  await ir('/start')
+  const bloques = await ev(`document.querySelectorAll('main ol > li').length`)
+  comprobar('pinta sus bloques', bloques === 10, `${bloques} bloques`)
+  const enlaces = await ev(`document.querySelectorAll('main ol a').length`)
+  comprobar('cada bloque manda a alguna parte', enlaces >= 10, `${enlaces} enlaces`)
+  comprobar('el nivel por defecto es el de en medio', await nivel() === 'He tocado algo', await nivel())
 
-// 7. La guía: sus bloques, el nivel que viaja en la dirección, y el test dentro
-await ir('/start')
-const bloques = await ev(`document.querySelectorAll('main ol > li').length`)
-comprobar('guía: pinta sus bloques', bloques === 10, `${bloques} bloques`)
-comprobar('guía: cada bloque manda a alguna parte', await ev(`document.querySelectorAll('main ol a').length >= 10`),
-  `${await ev(`document.querySelectorAll('main ol a').length`)} enlaces`)
-comprobar('guía: el nivel por defecto es el de en medio',
-  (await ev(`document.querySelector('[aria-pressed="true"]')?.textContent.trim()`)) === 'He tocado algo',
-  await ev(`document.querySelector('[aria-pressed="true"]')?.textContent.trim()`))
+  await ir('/start?nivel=cero')
+  comprobar('el nivel se lee de la dirección', await nivel() === 'No he programado nunca', await nivel())
+  comprobar('marca lo que te puedes saltar en vez de esconderlo', await ev(`document.body.innerText.includes('te lo puedes saltar')`))
+  // Dos glosarios: el de palabras básicas es solo del nivel cero, el de vocabulario de
+  // agentes sale en los tres, porque ese no lo sabe nadie por haber programado.
+  const glosarios = await ev(`document.querySelectorAll('main dl').length`)
+  comprobar('el nivel cero ve los dos glosarios', glosarios === 2, `${glosarios} glosarios`)
+  // El test vive dentro de la guía desde que dejó de colgar de la barra.
+  await ev(`[...document.querySelectorAll('main ol button')].find(b => /test/i.test(b.textContent))?.click()`)
+  await esperar(700)
+  comprobar('el test se abre desde dentro', await ev(`/Paso 1 de 3|Step 1 of 3/.test(document.body.innerText)`))
 
-await ir('/start?nivel=cero')
-comprobar('guía: el nivel se lee de la dirección',
-  (await ev(`document.querySelector('[aria-pressed="true"]')?.textContent.trim()`)) === 'No he programado nunca',
-  await ev(`document.querySelector('[aria-pressed="true"]')?.textContent.trim()`))
-comprobar('guía: marca lo que te puedes saltar en vez de esconderlo',
-  await ev(`document.body.innerText.includes('te lo puedes saltar')`))
-// Dos glosarios: el de palabras basicas es solo del nivel cero, el de vocabulario
-// de agentes sale en los tres, porque ese no lo sabe nadie por haber programado.
-const glosariosCero = await ev(`document.querySelectorAll('main dl').length`)
-comprobar('guía: el nivel cero ve los dos glosarios', glosariosCero === 2, `${glosariosCero} glosarios`)
+  // Los dos siguen en la página: el diseño MARCA lo que no es tuyo, no lo esconde, que es
+  // además lo que deja que el HTML cocinado diga lo mismo que la pantalla.
+  await ir('/start?nivel=pro')
+  const basicas = await ev(`(() => { const li = [...document.querySelectorAll('main ol > li')].find(l => l.querySelector('dl')); return li ? li.textContent.includes('te lo puedes saltar') : false })()`)
+  comprobar('al que ya programa, las palabras básicas le salen marcadas', basicas === true)
 
-await ir('/start?nivel=pro')
-// Los dos siguen en la pagina: el diseno MARCA lo que no es tuyo, no lo esconde,
-// que es ademas lo que deja que el HTML cocinado diga lo mismo que la pantalla.
-const basicasSaltables = await ev(`(() => { const li = [...document.querySelectorAll('main ol > li')].find(l => l.querySelector('dl')); return li ? li.textContent.includes('te lo puedes saltar') : false })()`)
-comprobar('guía: al que ya programa, las palabras básicas le salen marcadas', basicasSaltables === true)
-await ir('/start?nivel=cero')
+  await ir('/en/start')
+  comprobar('existe en inglés', await ev(`document.querySelector('main h1')?.textContent.trim()`) === 'Where to start', await ev(`document.querySelector('main h1')?.textContent.trim()`))
+})
 
-// El test vive dentro de la guía desde que dejó de colgar de la barra.
-await ev(`[...document.querySelectorAll('main ol button')].find(b => /test/i.test(b.textContent))?.click()`)
-await esperar(900)
-comprobar('guía: el test se abre desde dentro',
-  await ev(`/Paso 1 de 3|Step 1 of 3/.test(document.body.innerText)`))
+// Los encargos de la guía: un paso cada vez, con la dirección diciendo cuál, y lo escrito y
+// lo hecho guardado en el navegador de quien lo hace.
+for (const e of ENCARGOS) {
+  for (const lang of ['es', 'en']) {
+    grupo(`encargo ${e.key} (${lang})`, async ({ ir, ev, escribir, copiado, otroAparato, comprobar }) => {
+      const t = TEXTOS[lang]
+      const base = `${lang === 'en' ? '/en' : ''}/start/${e.key}`
+      const titulo = () => ev(`document.querySelector('main h2')?.textContent.trim()`)
+      const pulsar = (texto) => ev(`(() => { const b = [...document.querySelectorAll('main button')].find((x) => x.textContent.trim() === ${J(texto)}); b?.click(); return !!b })()`)
+      const total = e.pasos.length
 
-await ir('/en/start')
-comprobar('guía: existe en inglés', (await ev(`document.querySelector('main h1')?.textContent.trim()`)) === 'Where to start',
-  await ev(`document.querySelector('main h1')?.textContent.trim()`))
+      await ir(base)
+      comprobar('empieza por el primer paso', await titulo() === e.pasos[0][lang].titulo, await titulo())
+      comprobar('la regla lleva todos los pasos', await ev(`document.querySelectorAll('main nav[data-nav] a').length`) === total)
 
-// 8. Las fichas de análisis de React Bits (clase `referencia`): sin demo ni código,
-// con su análisis en lugar de la demo. Si alguien las trata como componentes con
-// demo, la ficha se queda vacía o se cae; si alguien les mete código, rompe la
-// licencia del origen (ver LICENSING.md).
-await ir('/components')
-const tarjetas = await ev(`document.querySelectorAll('main a[href*="/components/"]').length`)
-comprobar('componentes: se pagina (24 de entrada)', tarjetas === 24, `${tarjetas} tarjetas`)
-comprobar('componentes: el botón dice cuántas quedan', await ev(`/Ver \\d+ más/.test(document.body.innerText)`))
-await ir('/components?cat=micro')
-const micro = await ev(`document.querySelectorAll('main a[href*="/components/"]').length`)
-comprobar('componentes: el grupo nuevo trae sus 10 fichas', micro === 10, `${micro} fichas`)
-// La ficha de referencia que se comprueba es la primera que siga siéndolo: según se
-// van construyendo las piezas propias, las fichas de análisis dejan de ser tarjetas
-// aparte, y una clave escrita aquí se quedaría apuntando a una página que ya no existe.
-// Cuando se han construido todas, no queda ninguna y estas comprobaciones no tienen a qué
-// agarrarse: la ficha de análisis sigue existiendo, pero como apartado de cada pieza propia,
-// y eso lo comprueba el bucle de más abajo.
-const ref = COMPONENT_ITEMS.find((x) => x.clase === 'referencia')
-if (ref) {
-  await ir(`/components/${slugClave(ref.key)}`)
-  comprobar('ficha de referencia: h1', await ev(`document.querySelector('h1')?.textContent.trim()`) === ref.name)
-  comprobar('ficha de referencia: sin demo ni canvas', await ev(`document.querySelectorAll('main canvas, main [data-demo]').length === 0`))
-  comprobar('ficha de referencia: trae su análisis',
-    await ev(`['Cuándo sí', 'Ojo con', 'Accesibilidad', 'Ficha técnica'].every((x) => document.querySelector('main').textContent.includes(x))`))
-  comprobar('ficha de referencia: el comando es el de @react-bits',
-    await ev(`document.querySelector('main pre')?.textContent.includes(${JSON.stringify(ref.install)}) ?? false`),
-    await ev(`document.querySelector('main pre')?.textContent`))
-  comprobar('ficha de referencia: el prompt está', await ev(`document.querySelector('main').textContent.includes('Pídeselo a tu agente')`))
-  await ir(`/en/components/${slugClave(ref.key)}`)
-  comprobar('ficha de referencia: existe en inglés', await ev(`document.querySelector('main').textContent.includes('When to use it')`))
-}
-// Las piezas propias: la ficha de cada una tiene que pintar su demo, y se lee del
-// catálogo para que una pieza nueva entre en la prueba sin tocar este archivo. Lo que
-// se comprueba es que el escenario monte algo, no que se vea bien: eso se mira en
-// pantalla (pnpm auditar y los ojos).
-for (const c of COMPONENT_ITEMS.filter((x) => x.origin === 'propio' && x.clase === 'pieza')) {
-  await ir(`/components/${slugClave(c.key)}`)
-  await esperar(500)
-  const dentro = await ev(`(() => { const d = document.querySelector('main .bg-zinc-950'); return d ? d.querySelectorAll('*').length : 0 })()`)
-  // Una pieza de lienzo es marco, contenedor y canvas: tres elementos. Por debajo de eso
-  // la demo no se ha montado (se queda el marco vacío o el aviso de «cargando»).
-  comprobar(`pieza propia ${c.key}: su demo se pinta`, dentro >= 3, `${dentro} elementos`)
-  // Si imita a una pieza de React Bits, su ficha lleva el análisis del original al pie
-  // y su comando de instalación: es lo que sustituye a la tarjeta que ya no sale aparte.
-  if (c.original) {
-    const o = originalDe(c)
-    comprobar(`pieza propia ${c.key}: lleva el apartado del original`,
-      await ev(`document.querySelector('main').textContent.includes(${JSON.stringify(`Y el original de React Bits: ${o.name}`)}) && [...document.querySelectorAll('main pre')].some((p) => p.textContent.includes(${JSON.stringify(o.install)}))`))
+      const campo = e.campos[0]
+      await escribir('main textarea', campo[lang].ejemplo)
+      comprobar('hay botón de seguir', await pulsar(t.encargoSeguir(2)))
+      await esperar(500)
+      comprobar('pasa al segundo', await titulo() === e.pasos[1][lang].titulo, await titulo())
+      comprobar('y lo dice la dirección', await ev('location.search') === '?paso=2', await ev('location.search'))
+
+      await pulsar(e.pasos[1][lang].copiar)
+      await esperar(200)
+      const peticion = await copiado()
+      comprobar('la petición se copia con lo que se ha escrito', peticion.includes(campo[lang].ejemplo) && peticion.length > 300, `${peticion.length} letras`)
+
+      await ir(base)
+      comprobar('al volver abre por donde ibas', await titulo() === e.pasos[1][lang].titulo, await titulo())
+
+      const rotos = []
+      for (let n = 1; n <= total; n++) {
+        await ir(`${base}?paso=${n}`)
+        if (await titulo() !== e.pasos[n - 1][lang].titulo) rotos.push(n)
+      }
+      comprobar('cada paso tiene su dirección', rotos.length === 0, rotos.length ? `fallan ${rotos}` : `${total} pasos`)
+      await ir(`${base}?paso=fin`)
+      comprobar('y el final también', await titulo() === e[lang].fin.titulo, await titulo())
+
+      // «Pásalo al ordenador»: el enlace lleva dentro lo escrito, y en el otro aparato, que no
+      // ha guardado nada, se abre en el mismo paso, con ello puesto y sin dejarlo a la vista
+      // en la dirección.
+      const avance = { hechos: [e.pasos[0].id], campos: { [campo.id]: campo[lang].ejemplo }, falta: '', usuario: '' }
+      const otro = await otroAparato()
+      await otro.ir(`${base}?paso=2#sigue=${empaquetar(avance)}`)
+      comprobar('en otro aparato sigue donde estaba', await otro.ev(`document.querySelector('main h2')?.textContent.trim()`) === e.pasos[1][lang].titulo)
+      comprobar('con lo escrito', (await otro.ev(`localStorage.getItem('vibeset-encargo-${e.key}') ?? ''`)).includes(campo[lang].ejemplo))
+      comprobar('y sin dejarlo en la dirección', await otro.ev('location.hash') === '', await otro.ev('location.hash'))
+    })
   }
 }
 
-// 9. El idioma del navegador se sugiere y nunca se impone: cada dirección enseña su idioma. Google
-// rastrea con el navegador en inglés y ejecuta JavaScript, así que un salto automático le escondía
-// la portada española.
-const navegadorEn = async (acceptLanguage) => {
-  await en('Emulation.setUserAgentOverride', { userAgent: await ev('navigator.userAgent'), acceptLanguage }, sessionId)
-  await ev(`localStorage.removeItem('vibeset-lang')`)
+// La ficha de un concepto: la demo arranca, la petición se copia, lo comprobado se recuerda y,
+// en las que lo tienen, «míralo roto» estropea la pieza y la devuelve.
+enTrozos(CONCEPTOS, 6).forEach((trozo, i) => grupo(`conceptos ${i + 1}`, async ({ ir, ev, comprobar }) => {
+  for (const c of trozo) {
+    const slug = slugConcepto(c)
+    await ir(`/concepts/${slug}`)
+    const v = await ev(`({
+      h1: document.querySelector('h1')?.textContent.trim(),
+      demo: document.querySelector('main [data-demo]')?.querySelectorAll('*').length ?? 0,
+      casillas: document.querySelectorAll('main input.casilla').length,
+      peticion: document.querySelector('main [data-copiar]')?.textContent.trim() ?? '',
+    })`)
+    comprobar(`${slug}: demo, petición y comprobaciones`,
+      v.h1 === c.name && v.demo > 2 && v.casillas >= 2 && v.peticion === c.prompt.es, `demo de ${v.demo}, ${v.casillas} casillas`)
+    if (!FICHAS_CONCEPTO[slug].roto) continue
+    const roto = await ev(`(async () => {
+      const b = [...document.querySelectorAll('main button')].find((x) => x.textContent.trim() === ${J(TEXTOS.es.rotoVer)})
+      if (!b) return null
+      const estado = () => [b.getAttribute('aria-pressed'), b.nextElementSibling.textContent.trim().length > 0, b.textContent.trim()]
+      const espera = () => new Promise((ok) => setTimeout(ok, 250))
+      const sano = estado(); b.click(); await espera()
+      const mal = estado(); b.click(); await espera()
+      return { sano, mal, vuelta: estado() }
+    })()`)
+    comprobar(`${slug}: se estropea y vuelve`, !!roto && roto.mal[0] === 'true' && roto.mal[1] && J(roto.sano) === J(roto.vuelta), J(roto))
+  }
+}))
+for (const lang of ['es', 'en']) {
+  grupo(`ficha de concepto (${lang})`, async ({ ir, ev, copiado, comprobar }) => {
+    const c = CONCEPTOS.find((x) => slugConcepto(x) === 'responsive-mobile-first')
+    const ruta = `${lang === 'en' ? '/en' : ''}/concepts/${slugConcepto(c)}`
+    await ir(ruta)
+    await ev(`[...document.querySelectorAll('main button')].find((b) => b.textContent.trim() === ${J(TEXTOS[lang].agenteCopiar)})?.click()`)
+    await esperar(200)
+    comprobar('copia la petición tal como se lee', await copiado() === c.prompt[lang])
+    comprobar('y dice dónde pegarla', await ev(`document.querySelector('main').textContent.includes(${J(TEXTOS[lang].agenteDonde)})`))
+    await ev(`document.querySelector('main input.casilla').click()`)
+    await ir(ruta)
+    comprobar('lo comprobado sigue marcado al volver', await ev(`document.querySelector('main input.casilla').checked`))
+    // Lo que se queda sin marcar es lo que no sale: con eso se escribe el aviso al agente.
+    await ev(`[...document.querySelectorAll('main button')].find((b) => b.textContent.trim() === ${J(TEXTOS[lang].compruebaCopiar)})?.click()`)
+    await esperar(200)
+    const pasos = FICHAS_CONCEPTO[slugConcepto(c)].comprueba
+    const aviso = await copiado()
+    comprobar('el aviso lleva solo lo que falla', !aviso.includes(pasos[0][lang]) && aviso.includes(pasos[1][lang]), aviso.slice(0, 60))
+  })
 }
+
+// La demo de una ficha que aparece al filtrar por la dirección. Se quedaba sin montar para
+// siempre porque su observador miraba un nodo que React ya había soltado.
+grupo('concepto filtrado', async ({ ir, ev, comprobar }) => {
+  await ir('/concepts?q=marquee')
+  const hijos = await ev(`document.querySelector('[data-demo]')?.querySelectorAll('*').length ?? 0`)
+  comprobar('la demo arranca en la ficha que deja el filtro', hijos > 5, `${hijos} elementos dentro`)
+  comprobar('el prompt sale en la ficha', await ev(`document.body.innerText.includes('PÍDESELO A TU AGENTE') || document.body.innerText.includes('ASK YOUR AGENT')`))
+})
+
+grupo('componentes', async ({ ir, ev, comprobar }) => {
+  const tarjetas = () => ev(`document.querySelectorAll('main a[href*="/components/"]').length`)
+  await ir('/components')
+  comprobar('se pagina, 24 de entrada', await tarjetas() === 24, `${await tarjetas()} tarjetas`)
+  comprobar('el botón dice cuántas quedan', await ev(`/Ver \\d+ más/.test(document.body.innerText)`))
+  await ir('/components?cat=micro')
+  comprobar('el grupo de micro trae sus 10 fichas', await tarjetas() === 10, `${await tarjetas()} fichas`)
+})
+
+// Las fichas de análisis de React Bits (clase `referencia`): sin demo ni código, con su
+// análisis en lugar de la demo. Si alguien las trata como componentes con demo, la ficha se
+// queda vacía o se cae; si alguien les mete código, rompe la licencia del origen (ver
+// LICENSING.md). Se comprueba la primera que siga siéndolo: según se construyen las piezas
+// propias dejan de ser tarjetas aparte, y cuando no queda ninguna no hay nada que mirar aquí.
+const ref = COMPONENT_ITEMS.find((x) => x.clase === 'referencia')
+if (ref) {
+  grupo('ficha de referencia', async ({ ir, ev, comprobar }) => {
+    await ir(`/components/${slugClave(ref.key)}`)
+    comprobar('h1', await ev(`document.querySelector('h1')?.textContent.trim()`) === ref.name)
+    comprobar('sin demo ni canvas', await ev(`document.querySelectorAll('main canvas, main [data-demo]').length === 0`))
+    comprobar('trae su análisis', await ev(`['Cuándo sí', 'Ojo con', 'Accesibilidad', 'Ficha técnica'].every((x) => document.querySelector('main').textContent.includes(x))`))
+    comprobar('el comando es el de @react-bits', await ev(`document.querySelector('main pre')?.textContent.includes(${J(ref.install)}) ?? false`), await ev(`document.querySelector('main pre')?.textContent`))
+    comprobar('el prompt está', await ev(`document.querySelector('main').textContent.includes('Pídeselo a tu agente')`))
+    await ir(`/en/components/${slugClave(ref.key)}`)
+    comprobar('existe en inglés', await ev(`document.querySelector('main').textContent.includes('When to use it')`))
+  })
+}
+
+// Las piezas propias: la ficha de cada una tiene que pintar su demo, y se lee del catálogo para
+// que una pieza nueva entre en la prueba sin tocar este archivo. Lo que se comprueba es que el
+// escenario monte algo, no que se vea bien: eso se mira en pantalla (pnpm auditar y los ojos).
+enTrozos(COMPONENT_ITEMS.filter((x) => x.origin === 'propio' && x.clase === 'pieza'), 6).forEach((trozo, i) => grupo(`piezas propias ${i + 1}`, async ({ ir, ev, comprobar }) => {
+  for (const c of trozo) {
+    await ir(`/components/${slugClave(c.key)}`)
+    const dentro = await ev(`document.querySelector('main .bg-zinc-950')?.querySelectorAll('*').length ?? 0`)
+    // Una pieza de lienzo es marco, contenedor y canvas: tres elementos. Por debajo de eso la
+    // demo no se ha montado (se queda el marco vacío o el aviso de «cargando»).
+    comprobar(`${c.key}: su demo se pinta`, dentro >= 3, `${dentro} elementos`)
+    // Si imita a una pieza de React Bits, su ficha lleva el análisis del original al pie y su
+    // comando de instalación: es lo que sustituye a la tarjeta que ya no sale aparte.
+    if (!c.original) continue
+    const o = originalDe(c)
+    comprobar(`${c.key}: lleva el apartado del original`,
+      await ev(`document.querySelector('main').textContent.includes(${J(`Y el original de React Bits: ${o.name}`)}) && [...document.querySelectorAll('main pre')].some((p) => p.textContent.includes(${J(o.install)}))`))
+  }
+}))
+
+grupo('quién lo hace', async ({ ir, ev, comprobar }) => {
+  await ir('/')
+  await ev(`document.querySelector('footer a[href="/about"]')?.click()`)
+  await esperar(900)
+  comprobar('se llega desde el pie', await ev('location.pathname') === '/about', await ev('location.pathname'))
+  comprobar('cada promesa lleva a donde se comprueba', await ev(`[...document.querySelectorAll('main section')].filter((s) => s.querySelector('a[href]')).length`) === PROMESAS.length)
+  await ir('/en/about')
+  comprobar('existe en inglés', await ev(`document.querySelector('h1')?.textContent.trim()`) === TEXTOS.en.quienTitulo)
+})
+
+// El idioma del navegador se sugiere y nunca se impone: cada dirección enseña su idioma. Google
+// rastrea con el navegador en inglés y ejecuta JavaScript, así que un salto automático le
+// escondía la portada española.
 const AVISO = 'aside[data-aviso-idioma]'
-await ir('/')
-await navegadorEn('en-US')
-await ir('/languages?cat=web')
-comprobar('idioma: un navegador en inglés se queda en la dirección española', await ev('location.pathname') === '/languages', await ev('location.pathname'))
-comprobar('idioma: el canonical sigue siendo el español', await ev(`document.querySelector('link[rel="canonical"]').href`) === 'https://vibeset.dev/languages')
-comprobar('idioma: hreflang de ida y vuelta', await ev(`document.querySelector('link[hreflang="en"]').href === 'https://vibeset.dev/en/languages' && document.querySelector('link[hreflang="es"]').href === 'https://vibeset.dev/languages' && document.querySelector('link[hreflang="x-default"]').href === 'https://vibeset.dev/languages'`))
-comprobar('idioma: la página sigue en español', await ev('document.documentElement.lang') === 'es')
-comprobar('idioma: se sugiere el inglés', await ev(`!!document.querySelector('${AVISO}')`))
-comprobar('idioma: el aviso lleva a la misma página en inglés', await ev(`document.querySelector('${AVISO} a')?.getAttribute('href')`) === '/en/languages?cat=web', await ev(`document.querySelector('${AVISO} a')?.getAttribute('href') ?? 'sin enlace'`))
-await ev(`document.querySelector('${AVISO} button')?.click()`)
-await esperar(300)
-comprobar('idioma: el aviso se cierra', await ev(`!document.querySelector('${AVISO}')`))
-await ir('/languages')
-comprobar('idioma: cerrado no vuelve a salir', await ev(`!document.querySelector('${AVISO}')`))
-await ev(`localStorage.removeItem('vibeset-lang')`)
-await ir('/languages?cat=web')
-await ev(`document.querySelector('${AVISO} a')?.click()`)
-await esperar(1200)
-comprobar('idioma: aceptar lleva a la versión inglesa', await ev('location.pathname + location.search') === '/en/languages?cat=web', await ev('location.pathname + location.search'))
-await ir('/en')
-comprobar('idioma: en una dirección inglesa no hay aviso', await ev(`!document.querySelector('${AVISO}')`))
-await navegadorEn('es-ES')
-await ir('/')
-comprobar('idioma: un navegador en español no ve el aviso', await ev(`location.pathname === '/' && !document.querySelector('${AVISO}')`))
+grupo('idioma', async ({ ir, ev, enviar, comprobar }) => {
+  const navegadorEn = async (acceptLanguage) => {
+    await enviar('Emulation.setUserAgentOverride', { userAgent: await ev('navigator.userAgent'), acceptLanguage })
+    await ev(`localStorage.removeItem('vibeset-lang')`)
+  }
+  await ir('/')
+  await navegadorEn('en-US')
+  await ir('/languages?cat=web')
+  comprobar('un navegador en inglés se queda en la dirección española', await ev('location.pathname') === '/languages', await ev('location.pathname'))
+  comprobar('el canonical sigue siendo el español', await ev(`document.querySelector('link[rel="canonical"]').href`) === 'https://vibeset.dev/languages')
+  comprobar('hreflang de ida y vuelta', await ev(`document.querySelector('link[hreflang="en"]').href === 'https://vibeset.dev/en/languages' && document.querySelector('link[hreflang="es"]').href === 'https://vibeset.dev/languages' && document.querySelector('link[hreflang="x-default"]').href === 'https://vibeset.dev/languages'`))
+  comprobar('la página sigue en español', await ev('document.documentElement.lang') === 'es')
+  comprobar('se sugiere el inglés', await ev(`!!document.querySelector('${AVISO}')`))
+  const destino = await ev(`document.querySelector('${AVISO} a')?.getAttribute('href') ?? 'sin enlace'`)
+  comprobar('el aviso lleva a la misma página en inglés', destino === '/en/languages?cat=web', destino)
+  await ev(`document.querySelector('${AVISO} button')?.click()`)
+  await esperar(300)
+  comprobar('el aviso se cierra', await ev(`!document.querySelector('${AVISO}')`))
+  await ir('/languages')
+  comprobar('cerrado no vuelve a salir', await ev(`!document.querySelector('${AVISO}')`))
+  await ev(`localStorage.removeItem('vibeset-lang')`)
+  await ir('/languages?cat=web')
+  await ev(`document.querySelector('${AVISO} a')?.click()`)
+  await esperar(1200)
+  comprobar('aceptar lleva a la versión inglesa', await ev('location.pathname + location.search') === '/en/languages?cat=web', await ev('location.pathname + location.search'))
+  await ir('/en')
+  comprobar('en una dirección inglesa no hay aviso', await ev(`!document.querySelector('${AVISO}')`))
+  await navegadorEn('es-ES')
+  await ir('/')
+  comprobar('un navegador en español no ve el aviso', await ev(`location.pathname === '/' && !document.querySelector('${AVISO}')`))
+})
 
-// 10. El cambio de idioma desde el pie
-await ir('/languages')
-await ev(`[...document.querySelectorAll('footer button')].find(e=>/ES\\s*\\/\\s*EN|EN\\s*\\/\\s*ES/.test(e.textContent))?.click()`)
-await esperar(1200)
-comprobar('idioma: el pie lleva a /en/languages', await ev('location.pathname') === '/en/languages', await ev('location.pathname'))
+grupo('idioma desde el pie', async ({ ir, ev, comprobar }) => {
+  await ir('/languages')
+  await ev(`[...document.querySelectorAll('footer button')].find(e=>/ES\\s*\\/\\s*EN|EN\\s*\\/\\s*ES/.test(e.textContent))?.click()`)
+  await esperar(1200)
+  comprobar('lleva a /en/languages', await ev('location.pathname') === '/en/languages', await ev('location.pathname'))
+})
 
-// La demo de una ficha que aparece al filtrar por la URL. Se quedaba sin montar
-// para siempre porque su observador miraba un nodo que React ya había soltado.
-await ir('/concepts?q=marquee')
-const hijosDemo = await ev(`(() => { const d = document.querySelector('[data-demo]'); return d ? d.querySelectorAll('*').length : 0 })()`)
-comprobar('la demo arranca en la ficha que deja el filtro', hijosDemo > 5, `${hijosDemo} elementos dentro`)
-comprobar('el prompt sale en la ficha', await ev(`document.body.innerText.includes('PÍDESELO A TU AGENTE') || document.body.innerText.includes('ASK YOUR AGENT')`))
+// ---------------------------------------------------------------- el programa
 
-comprobar('cero excepciones en consola', errores.length === 0, errores.slice(0, 3).join(' | '))
+// En una prueba nadie usa el portapapeles de verdad: es uno para todo el ordenador y se
+// llevaría lo que tuviera copiado quien lanza esto.
+const SIN_PORTAPAPELES = `window.__copiado = ''; Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (x) => { window.__copiado = String(x) } } })`
 
+const pedido = process.argv.slice(2).filter((a) => !a.startsWith('-')).join(' ')
+const elegidos = GRUPOS.filter((g) => g.nombre.includes(pedido))
+const nav = await abrir()
+let fallos = 0
+try {
+  const lineas = await repartir(elegidos, Array(A_LA_VEZ).fill(null), async (_, { nombre, prueba }) => {
+    const salida = []
+    const comprobar = (que, ok, detalle = '') => {
+      salida.push(`  ${ok ? '✓' : '✗'} ${nombre}: ${que}${detalle && !ok ? `: ${detalle}` : ''}`)
+      if (!ok) fallos++
+    }
+    const abiertas = []
+    const nueva = async () => {
+      const p = await nav.pestana({ alto: 950 })
+      await p.enviar('Page.addScriptToEvaluateOnNewDocument', { source: SIN_PORTAPAPELES })
+      abiertas.push(p)
+      return p
+    }
+    try {
+      const p = await nueva()
+      const escribir = (sel, valor) => p.ev(`(() => { const i = document.querySelector(${J(sel)}); if (!i) return false; Object.getOwnPropertyDescriptor(Object.getPrototypeOf(i), 'value').set.call(i, ${J(valor)}); i.dispatchEvent(new Event('input', { bubbles: true })); return true })()`)
+      await prueba({ ...p, escribir, copiado: () => p.ev('window.__copiado'), otroAparato: nueva, comprobar })
+    } catch (e) {
+      comprobar('se ejecuta entera', false, e.message)
+    }
+    const errores = abiertas.flatMap((p) => p.errores)
+    if (errores.length) comprobar('sin excepciones en consola', false, errores.slice(0, 3).join(' | '))
+    await Promise.all(abiertas.map((p) => p.cerrar()))
+    return salida
+  })
+  console.log(lineas.flat().join('\n'))
+} finally {
+  await nav.cerrar()
+}
 console.log(fallos === 0 ? '\n  todo en pie' : `\n  ${fallos} fallo(s)`)
-ws.close(); proc.kill(); server.close()
-// En Windows el navegador sigue con sus archivos abiertos un momento después de morir: sin esperar
-// y reintentar, el borrado falla en silencio y cada ejecución deja su perfil (unos 47 MB) en Temp.
-// Se llegaron a juntar 173, unos 8 GB.
-await new Promise((ok) => { if (proc.exitCode !== null) return ok(); proc.once('exit', ok); setTimeout(ok, 3000) })
-await rm(perfil, { recursive: true, force: true, maxRetries: 15, retryDelay: 300 }).catch(() => {})
 process.exit(fallos ? 1 : 0)
