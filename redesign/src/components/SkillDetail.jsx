@@ -9,9 +9,11 @@ import Orden from './Orden'
 import Texto from './Texto'
 import FavButton from './FavButton'
 import CopiarEnlace from './CopiarEnlace'
-import { authorOf, hasOwnRepo, MERCADO, repoLabel, repoOf, skillFile, skillPath, skillPeticion, slugOf } from '../data/skills'
+import Vecinos from './Vecinos'
+import { authorOf, hasOwnRepo, MERCADO, repoLabel, repoOf, skillFile, skillPath, skillPeticion, SKILL_ITEMS, slugOf } from '../data/skills'
 import { EJEMPLOS_SKILL } from '../data/skillsEjemplo'
-import { rutaDe } from '../lib/rutas'
+import { rutaDe, slugClave } from '../lib/rutas'
+import { vecinasDe } from '../lib/vecinas'
 
 const DOCS = 'https://code.claude.com/docs/en/skills'
 
@@ -156,6 +158,13 @@ export default function SkillDetail({ t, lang, item, fav, onToggleFav }) {
           )}
         </div>
       </section>
+
+      <nav aria-label={t.cercaTitulo} className="mt-12 pt-3 border-t border-linea">
+        <Vecinos
+          titulo={t.cercaTitulo}
+          enlaces={vecinasDe(SKILL_ITEMS, item, 'group').map((x) => [rutaDe('skills', slugClave(x.key), lang), (x[lang] ?? x.es).label ?? x.name])}
+        />
+      </nav>
     </motion.section>
   )
 }

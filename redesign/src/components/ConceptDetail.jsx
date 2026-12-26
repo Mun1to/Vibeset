@@ -6,6 +6,7 @@ import ConceptDemo from './ConceptDemo'
 import CopiarAgente from './CopiarAgente'
 import Comprueba from './Comprueba'
 import CodeSample from './CodeSample'
+import Vecinos from './Vecinos'
 import CopiarEnlace from './CopiarEnlace'
 import FavButton from './FavButton'
 import MiraloRoto from './MiraloRoto'
@@ -126,19 +127,5 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
         />
       </nav>
     </motion.section>
-  )
-}
-
-function Vecinos({ titulo, enlaces }) {
-  if (!enlaces.length) return null
-  return (
-    <p className="flex flex-wrap items-baseline gap-x-5 text-sm">
-      <span className="text-tinta-suave">{titulo}</span>
-      {enlaces.map(([a, nombre]) => (
-        <Link key={a} to={a} className="inline-flex items-center min-h-11 font-semibold text-tinta hover:text-acento transition-colors">
-          {nombre}
-        </Link>
-      ))}
-    </p>
   )
 }

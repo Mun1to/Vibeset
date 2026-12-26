@@ -71,6 +71,8 @@ const DENTRO = {
       const n = (x) => (x === 0 ? 'a la primera' : x === 1 ? 'con una corrección' : `con ${x} correcciones`)
       return a === b ? `Con los dos modelos, ${n(a).replace('con ', 'tras ')}.` : `Haiku 5.5, ${n(a)}. Sonnet 5.6, ${n(b)}.`
     },
+    diezFicha: 'Al pedírselo a tu agente',
+    diezFichaQuien: (modelos, fecha) => `Lo contestaron ${modelos} el ${fecha}, y ejecutamos sus respuestas.`,
     diezResto: (n) => `Ver los otros ${n} lenguajes`,
     popularidad: 'Popularidad',
     ecosistema: 'Ecosistema',
@@ -300,6 +302,8 @@ const DENTRO = {
       const n = (x) => (x === 0 ? 'right first time' : x === 1 ? 'after one fix' : `after ${x} fixes`)
       return a === b ? `Both models, ${n(a)}.` : `Haiku 5.5, ${n(a)}. Sonnet 5.6, ${n(b)}.`
     },
+    diezFicha: 'When you ask your agent for it',
+    diezFichaQuien: (modelos, fecha) => `Answered by ${modelos} on ${fecha}. We ran every answer.`,
     diezResto: (n) => `Show the other ${n} languages`,
     popularidad: 'Popularity',
     ecosistema: 'Ecosystem',

@@ -3,9 +3,16 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowLeftRight, ExternalLink } from 'lucide-react'
 import FavButton from './FavButton'
 import CopiarEnlace from './CopiarEnlace'
+import CopiarAgente from './CopiarAgente'
+import CodigoMarcado from './CodigoMarcado'
+import Texto from './Texto'
+import Vecinos from './Vecinos'
 import { LANGUAGES, FAME_LABEL, wikiUrl } from '../data/languages'
 import { codeFor } from '../data/codeEn'
-import { rutaDe } from '../lib/rutas'
+import { DIEZ, PEDIDO, pedidoDe } from '../data/diezLenguajes'
+import { fechaLarga } from '../lib/fecha'
+import { vecinasDe } from '../lib/vecinas'
+import { rutaDe, slugLenguaje } from '../lib/rutas'
 
 // Cada lenguaje tiene su propia página, como cada componente y cada skill. Antes
 // era un panel al final de una rejilla de cien tarjetas: al pulsar una no pasaba
@@ -29,6 +36,7 @@ export default function LanguageDetail({ t, lang, nombre, fav, onToggleFav, enCo
   const d = l[lang]
   const wiki = wikiUrl(l, lang)
   const code = codeFor(l, lang)
+  const probado = DIEZ.find((x) => x.nombre === nombre)
 
   return (
     <motion.section
@@ -68,7 +76,7 @@ export default function LanguageDetail({ t, lang, nombre, fav, onToggleFav, enCo
 
       <button
         onClick={onToggleCompare}
-        className={`inline-flex items-center gap-1.5 mt-5 h-8 px-3 border text-xs font-semibold cursor-pointer transition-colors ${
+        className={`inline-flex items-center gap-1.5 mt-5 h-9 px-3.5 rounded-[10px] border text-xs font-semibold cursor-pointer transition-colors ${
           enComparacion
             ? 'border-blue-500 text-blue-600 dark:text-blue-400'
             : 'border-linea text-tinta-suave hover:border-linea-viva'
@@ -88,6 +96,21 @@ export default function LanguageDetail({ t, lang, nombre, fav, onToggleFav, enCo
         </div>
         <pre className="p-5 font-mono text-[13px] leading-relaxed text-zinc-200 overflow-x-auto">{code.example}</pre>
       </div>
+
+      {/* En los diez que más se ven, qué pasó al pedírselo a un agente y qué hay que mirarle. */}
+      {probado && (
+        <section className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-5">
+          <div>
+            <h2 className="text-2xl font-extrabold tracking-tight text-tinta">{t.diezFicha}</h2>
+            <p className="mt-3 text-base text-tinta text-pretty"><Texto texto={probado.revisa[lang]} /></p>
+            <p className="mt-2 mb-5 text-sm text-tinta-suave text-pretty">
+              {t.diezVeces(probado.veces[lang])} {t.diezFichaQuien(PEDIDO.modelos.join(t.y), fechaLarga(PEDIDO.fecha, lang))}
+            </p>
+            <CopiarAgente t={t} texto={pedidoDe(probado, lang)} clase="boton-1" />
+          </div>
+          <CodigoMarcado {...probado.codigo[lang]} />
+        </section>
+      )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 mt-12">
         <Dato titulo={t.creador}>{l.creator}</Dato>
@@ -146,6 +169,12 @@ export default function LanguageDetail({ t, lang, nombre, fav, onToggleFav, enCo
           </a>
         </div>
       )}
+      <nav aria-label={t.cercaTitulo} className="mt-6 pt-3 border-t border-linea">
+        <Vecinos
+          titulo={t.cercaTitulo}
+          enlaces={vecinasDe(LANGUAGES, l, 'categories').map((x) => [rutaDe('languages', slugLenguaje(x.name), lang), x.name])}
+        />
+      </nav>
     </motion.section>
   )
 }

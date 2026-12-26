@@ -369,3 +369,6 @@ fi` },
     },
   },
 ]
+
+// La petición tal como se hizo, para la ficha de cada uno.
+export const pedidoDe = (d, lang) => PEDIDO[lang][d.nombre] ?? PEDIDO[lang].todos.replace('{lenguaje}', d.nombre)

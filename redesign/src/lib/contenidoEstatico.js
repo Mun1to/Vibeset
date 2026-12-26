@@ -20,7 +20,7 @@
 
 import { LANGUAGES } from '../data/languages.js'
 import { PRIMERAS, RESOURCES } from '../data/resources.js'
-import { DIEZ, PEDIDO } from '../data/diezLenguajes.js'
+import { DIEZ, PEDIDO, pedidoDe } from '../data/diezLenguajes.js'
 import { CONCEPTS } from '../data/concepts.js'
 import { CONCEPT_EXAMPLES } from '../data/conceptExamples.js'
 import { CONCEPT_EXAMPLES_EN } from '../data/conceptExamplesEn.js'
@@ -38,6 +38,7 @@ import { REVISADOS, cuesta } from './dinero.js'
 import { fechaLarga } from './fecha.js'
 import { AUTOR, PROMESAS } from '../data/quien.js'
 import { gruposDelPie } from './pie.js'
+import { vecinasDe } from './vecinas.js'
 import { rutaDe, slugClave, slugConcepto, slugLenguaje } from './rutas.js'
 
 const SECCIONES = ['languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
@@ -116,8 +117,17 @@ const fichaLenguaje = (l, t, lang) => {
   ${bloque(t.ventajas, d.pros)}
   ${bloque(t.desventajas, d.cons)}
   ${l.eco?.length ? bloque(t.ecosistema, l.eco) : ''}
-  ${l.example ? `<h2>${esc(t.conceptExample)}</h2><pre><code>${esc(l.example)}</code></pre>` : ''}`
+  ${l.example ? `<h2>${esc(t.conceptExample)}</h2><pre><code>${esc(l.example)}</code></pre>` : ''}
+  ${alPedirlo(DIEZ.find((x) => x.nombre === l.name), t, lang)}
+  ${vecinas(vecinasDe(LANGUAGES, l, 'categories').map((x) => a(rutaDe('languages', slugLenguaje(x.name), lang), x.name)), t)}`
 }
+
+const vecinas = (enlaces, t) => (enlaces.length ? `<h2>${esc(t.cercaTitulo)}</h2>${ul(enlaces)}` : '')
+
+const alPedirlo = (d, t, lang) => (d ? `
+  <h2>${esc(t.diezFicha)}</h2><p>${marcadoHtml(d.revisa[lang])}</p>
+  ${p(`${t.diezVeces(d.veces[lang])} ${t.diezFichaQuien(PEDIDO.modelos.join(t.y), fechaLarga(PEDIDO.fecha, lang))}`)}
+  <blockquote>${esc(pedidoDe(d, lang))}</blockquote><pre><code>${esc(d.codigo[lang].texto)}</code></pre>` : '')
 
 const listaRecursos = (t, lang) => `
   <h1>${esc(t.resTitle)}</h1>
@@ -222,7 +232,12 @@ const fichaComponente = (c, t, lang) => `
   ].filter(Boolean))}
   ${c.clase === 'referencia' ? analisisReferencia(c, t, lang) : ''}
   ${c.install ? `<h2>${esc(t.compInstall)}</h2><pre><code>${esc(c.install)}</code></pre>` : ''}
-  ${sobreElOriginal(c, t, lang)}`
+  ${sobreElOriginal(c, t, lang)}
+  <h2>${esc(t.sigueTitulo)}</h2>${ul(vecinasDe(COMPONENT_ITEMS, c, 'group', 1).map((x) => a(rutaDe('components', slugClave(x.key), lang), nombreDe(x, lang))))}
+  ${tecnicas(CONCEPTS.flatMap((g) => g.items).filter((x) => FICHAS_CONCEPTO[slugConcepto(x)]?.piezas.includes(c.key)), t, lang)}`
+
+const tecnicas = (lista, t, lang) => (lista.length
+  ? `<h2>${esc(t.tecnicasTitulo)}</h2>${ul(lista.map((x) => a(rutaDe('concepts', slugConcepto(x), lang), nombreDe(x, lang))))}` : '')
 
 const listaSkills = (t, lang) => `
   <h1>${esc(t.skillsTitle)}</h1>
@@ -240,7 +255,8 @@ const fichaSkill = (s, t, lang) => {
   ${usoDeSkill(EJEMPLOS_SKILL[s.key], t, lang)}
   <h2>${esc(t.skillArchivo)}</h2>
   <p>${marcadoHtml(t.skillMano(skillPath(s, 'proyecto', lang), skillPath(s, 'personal', lang)))}</p>
-  <pre><code>${esc(skillFile(s, lang))}</code></pre>`
+  <pre><code>${esc(skillFile(s, lang))}</code></pre>
+  ${vecinas(vecinasDe(SKILL_ITEMS, s, 'group').map((x) => a(rutaDe('skills', slugClave(x.key), lang), (x[lang] ?? x.es).label ?? x.name)), t)}`
 }
 
 const usoDeSkill = (x, t, lang) => (x ? `
@@ -293,6 +309,7 @@ const encargo = (e, t, lang) => {
   const sinUsuario = e.pasos.find((x) => x.rellena === 'usuario')?.[lang].hueco ?? ''
   const poner = (x) => x.replaceAll('{usuario}', sinUsuario)
   return `
+  <p>${a(rutaDe('guia', null, lang), t.encargoVolver)}</p>
   <h1>${esc(d.nombre)}</h1>
   ${p(d.frase)}
   ${typeof d.necesitas === 'string' ? p(d.necesitas.replace('{fecha}', fechaLarga(e.revisado, lang))) : ul([...d.necesitas, [t.encargoComprobado, fechaLarga(e.revisado, lang)]].map(([que, dato]) => `<b>${esc(que)}</b>${nota(dato)}`))}
