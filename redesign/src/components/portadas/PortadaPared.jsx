@@ -107,17 +107,17 @@ export default function PortadaPared({ t, lang }) {
   // lo que va saliendo quede a la vista.
   const alEnfocar = () => {
     traerResultados()
-    if (v.w < 1024) setTimeout(() => fila.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 260)
+    if (!v.desde(1024)) setTimeout(() => fila.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 260)
   }
   const teclas = (e) => {
     if (e.key === 'Escape' && escrito) { e.preventDefault(); borrar() }
-    if (e.key === 'Enter' && v.w < 1024) campo.current.blur()
+    if (e.key === 'Enter' && !v.desde(1024)) campo.current.blur()
   }
 
   const ficha = (x, primera) => (
     <Pieza
       key={x.id}
-      x={colgada(x, lang, v.w >= 1280)}
+      x={colgada(x, lang, v.desde(1280))}
       p={p}
       lang={lang}
       estado={estado}
@@ -182,7 +182,7 @@ export default function PortadaPared({ t, lang }) {
           </div>
 
           <p role="status" className="p1-pista">
-            {busca ? cuenta || w.buscando : v.w < 1024 ? w.pistaMovil : w.pista}
+            {busca ? cuenta || w.buscando : v.desde(1024) ? w.pista : w.pistaMovil}
           </p>
 
           <div onPointerEnter={traerDemos}>

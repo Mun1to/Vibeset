@@ -21,12 +21,12 @@ function partes(texto) {
 // Un uso de verdad: lo que se escribe, lo que contesta y la página de la que habla.
 export default function EjemploSkill({ ejemplo, lang, t }) {
   const [cual, poner] = useState(null)
-  const { w } = useVentana()
+  const { w, letra, desde } = useVentana()
   const { escribes, contesta } = ejemplo[lang]
   // En el ordenador la página se ve entera; en un móvil, hasta donde se ven los dos fallos
   // gordos.
-  const movil = w < 640
-  const escala = movil ? (w - 2 * (w < 380 ? 16 : 24) - 52) / 390 : w < 1536 ? 0.86 : 1
+  const movil = !desde(640)
+  const escala = movil ? (w - letra * (2 * (w < 380 ? 16 : 24) + 52)) / 390 : w < 1536 ? 0.86 : 1
 
   let punto = -1
   return (

@@ -1,6 +1,6 @@
 /* La ficha de una skill: un uso de verdad arriba y cómo ponerla debajo. */
 
-.sk-ejemplo { display: grid; gap: 1.75rem; }
+.sk-ejemplo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
 .sk-ejemplo h2 { font-size: var(--text-sm); font-weight: 500; color: var(--v-tinta-suave); }
 .sk-escribes p { margin-top: .35rem; font-size: clamp(1.05rem, .5rem + 1.9vw, 2.1rem); line-height: 1.35; font-weight: 500; color: var(--v-tinta); overflow-wrap: anywhere; }
 .sk-escribes p > span { color: var(--v-tinta-suave); }
@@ -29,7 +29,7 @@
 .sk-marca-der > span { right: auto; left: calc(100% + var(--fuera) + 1.1rem); padding: 0 0 0 .25rem; }
 .sk-marca[data-activo] { outline-width: 2px; background: rgb(37 99 235 / .12); }
 
-@media (width >= 1024px) {
+@media (width >= 64rem) {
   .sk-ejemplo { grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 3rem; row-gap: 2.25rem; }
   .sk-pagina { grid-area: 1 / 2 / span 2; }
 }

@@ -37,7 +37,7 @@
 .rc-grupo { border-top: 1px solid var(--v-linea); }
 .rc-grupo > h2, .rc-grupo > summary { font-size: var(--text-lg); font-weight: 600; color: var(--v-tinta); }
 
-@media (width >= 640px) {
+@media (width >= 40rem) {
   .rc-cinco { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
   /* La primera ocupa el alto de las otras cuatro: su foto crece hasta llenarlo. */
   .rc-cinco > :first-child { grid-area: span 2 / span 2; grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
@@ -48,6 +48,6 @@
   .rc-lista-alta { grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); gap: 2.25rem 1.5rem; }
   .rc-grupo > h2 { padding-top: 1.25rem; }
 }
-@media (width >= 640px) and (width < 1024px) {
+@media (width >= 40rem) and (width < 64rem) {
   .rc-cinco { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

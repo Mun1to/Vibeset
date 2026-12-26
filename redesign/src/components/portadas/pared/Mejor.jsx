@@ -47,7 +47,7 @@ export default function Mejor({ x, p, lang, estado, acciones, traer }) {
 
   // Un componente se enseña como en su página, a su tamaño, y un concepto, ampliado. En el
   // teléfono van todos ajustados a su caja, menos el acordeón, que tiene que salir abierto.
-  const enSuTamano = x.seccion === 'components' && (v.w >= 640 || x.clave === 'acordeonFaq')
+  const enSuTamano = x.seccion === 'components' && (v.desde(640) || x.clave === 'acordeonFaq')
   const suya = enSuTamano ? { ...x, entera: true, ancho: null } : x
   const clase = x.tipo === 'web' ? 'mejor-web' : enSuTamano ? 'mejor-suya' : ''
 
@@ -72,7 +72,7 @@ export default function Mejor({ x, p, lang, estado, acciones, traer }) {
           <div className="mejor-comprueba">
             <p className="font-semibold text-tinta">{w.comprueba}</p>
             <ul>
-              {x.comprueba.slice(0, v.w < 1024 ? 1 : v.w < 1600 ? 2 : 3).map((c) => (
+              {x.comprueba.slice(0, v.desde(1600) ? 3 : v.desde(1024) ? 2 : 1).map((c) => (
                 <li key={c.texto}>{c.texto}{c.solo && <span className="text-tinta-fuerte"> ({w.solo})</span>}</li>
               ))}
             </ul>

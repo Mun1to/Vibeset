@@ -10,7 +10,7 @@
   background: var(--v-suelo);
   font-size: var(--text-base);
 }
-@media (width >= 1024px) { .lamina { width: calc(100% - 4rem); } }
+@media (width >= 64rem) { .lamina { width: calc(100% - 4rem); } }
 
 .titular {
   font-weight: 800;
@@ -20,16 +20,16 @@
   color: var(--v-tinta);
   font-size: 1.65rem;
 }
-@media (width >= 640px) { .titular { font-size: 2.1rem; } }
-@media (width >= 1024px) {
+@media (width >= 40rem) { .titular { font-size: 2.1rem; } }
+@media (width >= 64rem) {
   .titular { font-size: clamp(1.95rem, min(2.95vw, 6.4svh), 3.9rem); }
 }
 
 /* Debajo del titular: para quién es y qué es un agente. */
 .bajada { margin-top: .5rem; line-height: 1.375; color: var(--v-tinta-fuerte); text-wrap: pretty; }
 .bajada p + p { margin-top: .15rem; }
-@media (width < 1024px) { .bajada p { text-wrap: balance; } }
-@media (width >= 1024px) { .bajada { margin-top: .75rem; font-size: var(--text-lg); line-height: 1.5; } .bajada p + p { margin-top: 0; } }
+@media (width < 64rem) { .bajada p { text-wrap: balance; } }
+@media (width >= 64rem) { .bajada { margin-top: .75rem; font-size: var(--text-lg); line-height: 1.5; } .bajada p + p { margin-top: 0; } }
 
 /* ---- Portada 2: la petición, los tres fallos y el móvil ---- */
 .p2 {
@@ -37,7 +37,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
 }
-@media (width < 1024px) {
+@media (width < 64rem) {
   .p2 { padding: 1rem 0 2rem; }
   .p2-cabeza, .p2-pedido, .p2-frases { padding-inline: 1rem; }
   .p2-pedido { margin-block: .8rem .7rem; }
@@ -45,13 +45,13 @@
   .p2-movil { position: sticky; top: 56px; z-index: 3; margin-inline: calc(-1rem - 1px); background: var(--v-suelo); }
   .p2-frases { margin-top: .85rem; }
 }
-@media (width < 1024px) and (height < 640px) { .p2-movil { position: static; } }
-@media (640px <= width < 1024px) {
+@media (width < 64rem) and (height < 40rem) { .p2-movil { position: static; } }
+@media (40rem <= width < 64rem) {
   .p2 { --fuera: calc((100vw - 2rem - 408px) / 2); }
   .p2-movil { display: grid; justify-items: center; padding-top: .5rem; }
 }
 
-@media (width >= 1024px) {
+@media (width >= 64rem) {
   .p2 {
     --fuera: clamp(4rem, 11.5vw, 15rem);
     grid-template-columns: minmax(0, 1fr) auto;
@@ -67,14 +67,14 @@
   .p2-frases { grid-area: 3 / 1; margin-top: .8rem; }
   .p2-movil { grid-area: 1 / 2 / 4; margin-right: var(--fuera); }
 }
-@media (width >= 1280px) and (height >= 860px) {
+@media (width >= 80rem) and (height >= 53.75rem) {
   .p2-cabeza .titular { font-size: clamp(2.6rem, min(7.3cqi, 5.7svh), 4.6rem); }
 }
 
 .p2-intro { line-height: 1.5; color: var(--v-tinta-fuerte); text-wrap: pretty; }
 .p2-intro b { font-weight: 600; color: var(--v-tinta); }
 .p2-quedan { margin-top: .6rem; font-size: var(--text-xl); font-weight: 700; letter-spacing: -.015em; line-height: 1.25; color: var(--v-tinta); }
-@media (width >= 1024px) {
+@media (width >= 64rem) {
   .p2-quedan { margin-top: 1.1rem; font-size: clamp(1.5rem, 1.9vw, 2.1rem); }
 }
 .p2-dato { margin-top: .85rem; max-width: 62ch; font-size: var(--text-sm); line-height: 1.45; color: var(--v-tinta-fuerte); text-wrap: pretty; }
@@ -146,7 +146,7 @@
 .fuera > span { justify-self: start; max-width: 9.75rem; padding: .35rem .5rem; background: var(--v-suelo); font-size: var(--text-sm); line-height: 1.35; color: var(--v-tinta); text-wrap: balance; transition: opacity 120ms ease; }
 .fuera-no { scale: 0 1; opacity: 0; pointer-events: none; }
 .fuera-no > span { opacity: 0; }
-@media (640px <= width < 760px) or (1024px <= width < 1360px) { .fuera > span { display: none; } }
+@media (40rem <= width < 47.5rem) or (64rem <= width < 85rem) { .fuera > span { display: none; } }
 
 .zona { position: absolute; cursor: pointer; }
 .zona-dada { outline: 2px solid var(--color-blue-600); outline-offset: -2px; animation: asoma 420ms ease 160ms both; }
@@ -177,7 +177,7 @@
 .fila-mal { font-weight: 600; color: var(--v-tinta); }
 .fila-frase-suya { font-size: var(--text-sm); color: var(--v-tinta-fuerte); }
 [aria-checked="true"] .fila-frase-suya { color: var(--v-tinta); }
-@media (width >= 1024px) { .fila-frase { gap: 1rem; min-height: 3.6rem; } }
+@media (width >= 64rem) { .fila-frase { gap: 1rem; min-height: 3.6rem; } }
 
 .interruptor {
   position: relative;
@@ -203,7 +203,7 @@
 [aria-checked="true"] > .interruptor > span { translate: 1rem 0; }
 
 /* Ventanas bajas: menos aire arriba, para que los dos botones queden a la vista. */
-@media (width >= 1024px) and (height < 800px) {
+@media (width >= 64rem) and (height < 50rem) {
   .p2 { padding-top: 1.5rem; }
   .p2-cabeza .bajada { margin-top: .5rem; font-size: var(--text-base); line-height: 1.45; }
   .p2-pedido { margin-top: 1.4rem; }
@@ -214,7 +214,7 @@
 
 /* Pantallas altas: la petición y sus frases crecen y bajan hasta el pie del móvil, así la
    columna de la izquierda acaba donde acaba la de la derecha. */
-@media (width >= 1500px) and (height >= 1000px) {
+@media (width >= 93.75rem) and (height >= 62.5rem) {
   .p2 { grid-template-rows: auto 1fr auto; }
   .p2-cabeza .titular { font-size: min(8cqi, 5.9svh); }
   .p2-pedido { align-self: end; }

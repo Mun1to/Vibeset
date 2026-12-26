@@ -4,7 +4,7 @@
 .p1-empezar { margin-top: .35rem; }
 
 /* En el móvil, qué es un agente lo dice la pista de la pared, y los ejemplos se explican solos. */
-@media (width < 1024px) { .p1-dicho .bajada p + p, .p1-ejemplos > p { display: none; } }
+@media (width < 64rem) { .p1-dicho .bajada p + p, .p1-ejemplos > p { display: none; } }
 
 /* La pregunta es lo más grande que se puede tocar, y ocupa un renglón entero. */
 .p1-pregunta { margin-top: .9rem; scroll-margin-top: 4.25rem; }
@@ -32,7 +32,7 @@
 .p1-ejemplos li + li { border-top: 1px solid var(--v-linea); }
 .p1-pista { margin: .7rem 0 .8rem; color: var(--v-tinta-fuerte); line-height: 1.45; text-wrap: balance; }
 
-@media (width >= 1024px) {
+@media (width >= 64rem) {
   .p1 { padding: clamp(1.75rem, 4svh, 4.5rem) clamp(1.5rem, 2.6vw, 3rem) 4rem; }
   .p1-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: end; }
   .p1-dicho .titular { font-size: clamp(1.75rem, min(4.9cqi, 6svh), 3.6rem); }
@@ -111,7 +111,7 @@
 .pz-dicho { font-weight: 500; line-height: 1.4; text-align: left; text-wrap: pretty; }
 .pz-enlace { width: 100%; min-height: 3rem; align-items: center; justify-content: center; margin-top: .5rem; padding: .4rem .85rem; border: 1px solid var(--v-linea-viva); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; text-wrap: balance; color: var(--v-tinta); cursor: pointer; }
 
-@media (width < 640px) {
+@media (width < 40rem) {
   /* En el teléfono la que se toca ocupa todo el ancho y crece con lo que se copia. */
   .pareja .pz:not(.pz-tocada):not(.pz-delante) .pz-zona, .pz:not(.pz-tocada) .pz-llevar { display: none; }
   .pareja:not(.pareja-abierta) .pz-pie { padding-inline: .6rem; }
@@ -125,7 +125,7 @@
   .pz-cartel { padding: .4rem .85rem .85rem; font-size: var(--text-base); font-weight: 400; letter-spacing: 0; }
 }
 
-@media (width >= 640px) {
+@media (width >= 40rem) {
   .pared { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
   .pareja { display: contents; }
   .pz-delante { order: 0; }
@@ -148,7 +148,7 @@
   .pz-grande .pz-llevar { grid-area: 1 / 2 / 3; align-self: center; }
 }
 
-@media (width >= 1280px) {
+@media (width >= 80rem) {
   .pared { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   /* Las grandes miden lo que las dos de al lado: lo que sobra se lo lleva la pieza. */
   .pz-grande { grid-row: span 2; }
@@ -182,16 +182,16 @@
 .pregunta-titulo + p { margin-top: .3rem; }
 .pregunta-botones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 
-@media (width < 640px) { .mejor-boton, .pregunta-botones > * { width: 100%; } }
+@media (width < 40rem) { .mejor-boton, .pregunta-botones > * { width: 100%; } }
 
-@media (width >= 640px) {
+@media (width >= 40rem) {
   .resultados { gap: 1rem; }
   .pregunta { grid-column: span var(--c2); padding: 1.25rem; }
   .mejor-boton { width: max-content; }
   .mejor-pieza .pz-escena { aspect-ratio: 8 / 5; height: auto; }
 }
 
-@media (width >= 1024px) {
+@media (width >= 64rem) {
   /* La pieza guarda la forma de su foto, y en una pantalla baja se estrecha para caber entera. */
   .mejor { grid-template-columns: min(58%, calc(clamp(22.5rem, 52svh, 36rem) * 1.6)) minmax(0, 1fr); }
   .mejor-pieza { display: flex; flex-direction: column; }
@@ -207,7 +207,7 @@
   .mejor-texto .mejor-que { max-width: 60ch; font-size: var(--text-lg); }
 }
 
-@media (width >= 1280px) {
+@media (width >= 80rem) {
   .pregunta { grid-column: span var(--c4); }
   .pregunta-larga { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; }
 }
@@ -226,7 +226,7 @@
 .d1-cierre { display: grid; gap: 1rem; padding: 1.5rem 1rem 2.5rem; }
 .d1-logo { position: relative; height: 15rem; }
 
-@media (width >= 1024px) {
+@media (width >= 64rem) {
   .d1-titulo { padding: 2rem clamp(1.5rem, 2.6vw, 3rem) .5rem; }
   .d1-fila { grid-template-columns: minmax(0, 25fr) minmax(0, 75fr); gap: 2.5rem; padding: 2.25rem clamp(1.5rem, 2.6vw, 3rem) 2.5rem; }
   .d1-fotos, .d1 .tz-webs, .d1 .tz-notas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }

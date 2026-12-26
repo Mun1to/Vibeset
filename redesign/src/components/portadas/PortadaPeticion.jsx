@@ -93,8 +93,8 @@ export default function PortadaPeticion({ t, lang }) {
   const q = p.peticion
   const respuestas = useRespuestas(lang)
   const v = useVentana()
-  const ancho = v.w >= 1024
-  const suyo = v.w < 640
+  const ancho = v.desde(1024)
+  const suyo = !v.desde(640)
 
   const [puestas, setPuestas] = useState(recordadas)
   const [ultima, setUltima] = useState(null)

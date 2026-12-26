@@ -59,8 +59,8 @@ export default function ConceptsView({ t, lang, groups, onClear, favorites, onTo
                     className="relative bg-panel border border-linea p-4"
                   >
                     <Encuadre suave />
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <h3 className="font-bold text-sm text-tinta min-w-0 flex-1">
+                    <div className="flex max-[22rem]:flex-wrap items-center gap-2 mb-1.5">
+                      <h3 className="font-bold text-sm text-tinta min-w-0 flex-1 max-[22rem]:basis-full">
                         <Link
                           to={rutaDe('concepts', slugConcepto(c), lang)}
                           className="inline-flex items-center min-h-6 hover:text-acento transition-colors"

@@ -36,8 +36,8 @@ function useNearViewport(ref) {
 function Pie({ ruta, nombre, linea, fav, onToggleFav, t }) {
   return (
     <div className="flex items-center gap-2 mt-1.5 px-0.5">
-      <Link to={ruta} className="flex items-baseline gap-3 min-h-7 py-0.5 min-w-0 flex-1 group/nombre">
-        <h2 className="font-bold text-sm text-tinta group-hover/nombre:text-blue-600 dark:group-hover/nombre:text-blue-400 transition-colors shrink-0">
+      <Link to={ruta} className="flex max-[22rem]:flex-wrap items-baseline gap-x-3 min-h-7 py-0.5 min-w-0 flex-1 group/nombre">
+        <h2 className="font-bold text-sm text-tinta group-hover/nombre:text-blue-600 dark:group-hover/nombre:text-blue-400 transition-colors shrink-0 max-[22rem]:shrink">
           {nombre}
         </h2>
         <span className="font-mono text-[12px] text-tinta-suave truncate">{linea}</span>

@@ -10,7 +10,7 @@
 .tz-demo > div > div { zoom: 1.6; }
 
 .tz-nombre { display: grid; gap: .4rem 1.75rem; font-size: var(--text-sm); line-height: 1.55; }
-@media (width >= 640px) { .tz-nombre { grid-template-columns: 12.5rem minmax(0, 1fr); } }
+@media (width >= 40rem) { .tz-nombre { grid-template-columns: 12.5rem minmax(0, 1fr); } }
 
 .tz-skill { display: grid; gap: 1rem; font-size: var(--text-sm); line-height: 1.55; color: var(--v-tinta-fuerte); }
 .tz-skill ol { display: grid; gap: .8rem; }
@@ -46,7 +46,7 @@
 .d2-cierre { display: grid; gap: 1rem; padding: 1.5rem 1rem 2.5rem; }
 .d2-logo { position: relative; height: 15rem; }
 
-@media (width >= 1024px) {
+@media (width >= 64rem) {
   .d2-titulo { padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 0; }
   .d2-franja { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
   .d2-vuelta { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }

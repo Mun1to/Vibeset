@@ -246,7 +246,7 @@ export default function TopBar({
   // girando el teléfono a horizontal con el menú abierto, o arrastrando el borde
   // de la ventana. Encontrado probando el botón de GitHub, no reportado.
   useEffect(() => {
-    const escritorio = window.matchMedia('(min-width: 1280px)')
+    const escritorio = window.matchMedia('(min-width: 80rem)')
     const cerrar = (e) => { if (e.matches) setMenu(false) }
     escritorio.addEventListener('change', cerrar)
     return () => escritorio.removeEventListener('change', cerrar)
@@ -274,7 +274,7 @@ export default function TopBar({
             sobra, así que el buscador cae en el centro exacto de la ventana. Con un
             simple ml-auto quedaba 70px a la izquierda, porque el logo pesa mucho
             menos que el idioma y el botón del test juntos. */}
-        <div className={`flex items-center h-14 ${nuevo ? `gap-2 sm:gap-6 px-4 sm:px-6 ${sinCaja ? 'xl:gap-0' : ''}` : 'gap-6 px-6'}`}>
+        <div className={`barra flex items-center h-14 ${nuevo ? `gap-2 sm:gap-6 px-4 sm:px-6 ${sinCaja ? 'xl:gap-0' : ''}` : 'gap-6 px-6'}`}>
           <div className="shrink-0 lg:flex-1 lg:basis-0 min-w-0 flex items-center justify-between gap-6">
             <Link
               to={rutaDe('home', null, lang)}
@@ -292,7 +292,7 @@ export default function TopBar({
               >
                 <Logo size={28} wide />
               </span>
-              {nuevo && <span className="relative text-[1.05rem] sm:text-xl font-extrabold tracking-tight leading-none text-tinta">Vibeset</span>}
+              {nuevo && <span className="barra-nombre relative text-[1.05rem] sm:text-xl font-extrabold tracking-tight leading-none text-tinta">Vibeset</span>}
             </Link>
             <Enlaces t={t} lang={lang} claves={orden.slice(0, 3)} activeNav={activeNav} onAsomar={asomar} onCerrar={cerrarYa} />
           </div>

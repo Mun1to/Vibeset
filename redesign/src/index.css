@@ -482,3 +482,22 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
     transition-duration: 1ms;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Cuando no cabe: un teléfono muy estrecho o la letra del navegador muy grande. Se nota
+   igual en los dos casos, porque los `rem` de una consulta son los de quien lee: con la
+   letra al doble, un móvil de 390 mide 12rem. En la barra se queda el símbolo sin el
+   nombre, y lo que no cabe en un renglón baja al siguiente en vez de salirse.
+   --------------------------------------------------------------------------- */
+h1, h2, h3, h4 { overflow-wrap: break-word; }
+@media (width < 22rem) {
+  h1, h2, h3, h4 { overflow-wrap: anywhere; }
+  .barra-nombre { display: none; }
+  .barra .boton-barra { flex: 0 1 auto; padding-inline: .6rem; white-space: normal; line-height: 1.15; }
+  .barra button { flex: none; width: 44px; height: 44px; }
+}
+@media (width < 17rem) { h1, h2, h3, h4 { hyphens: auto; } }
+@media (width < 20rem) {
+  .boton-1, .boton-2 { padding-block: .5rem; white-space: normal; text-align: center; line-height: 1.25; }
+}
+@media (width < 11rem) { .barra .boton-barra { display: none; } }

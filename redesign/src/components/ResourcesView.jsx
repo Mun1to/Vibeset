@@ -33,11 +33,11 @@ function Web({ r, lang, t, fav, onFav, forma, para, prisa }) {
 
 export default function ResourcesView({ t, lang, groups, onClear, favorites, onToggleFav, entera }) {
   const total = groups.reduce((n, g) => n + g.items.length, 0)
-  const { w } = useVentana()
+  const ancha = useVentana().desde(640)
   const webs = groups.flatMap((g) => g.items)
   const comun = (r) => ({ r, t, lang, fav: favorites.has(r.name), onFav: () => onToggleFav(r.name) })
   // Con un grupo elegido sobra sitio, así que sus fotos se ven en grande.
-  const uno = groups.length === 1 && w >= 640
+  const uno = groups.length === 1 && ancha
 
   return (
     <section className="px-6 sm:px-10 py-12 max-w-[1800px] mx-auto">
@@ -58,7 +58,7 @@ export default function ResourcesView({ t, lang, groups, onClear, favorites, onT
                 key={p.web}
                 {...comun(webs.find((r) => r.name === p.web))}
                 para={p[lang]}
-                forma={i > 0 && w < 640 ? 'fila' : 'alta'}
+                forma={i > 0 && !ancha ? 'fila' : 'alta'}
                 prisa={i === 0}
               />
             ))}
@@ -73,7 +73,7 @@ export default function ResourcesView({ t, lang, groups, onClear, favorites, onT
           </div>
         )
         // En un móvil son quince grupos: se ven sus nombres y se abre el que haga falta.
-        return w < 640 && entera ? (
+        return !ancha && entera ? (
           <details key={g.key} className="rc-grupo plegado">
             <summary>{g.label[lang]}</summary>
             {lista}
