@@ -113,7 +113,7 @@ export const SINONIMOS = [
   },
   {
     dicen: ['fondo', 'fondo animado', 'fondo bonito', 'fondo que se mueve', 'background', 'animated background', 'hero background'],
-    lleva: ['components/curvasNivel', 'components/ondasPuntos', 'concepts/aurora-mesh-gradient', 'components/hazLaser', 'resources/Haikei'],
+    lleva: ['components/curvasNivel', 'components/ondasPuntos', 'concepts/aurora-mesh-gradient', 'components/hazLaser', 'resources/fffuel'],
   },
   {
     dicen: ['degradado', 'mezcla de colores', 'gradient', 'color blend'],
@@ -129,7 +129,7 @@ export const SINONIMOS = [
   },
   {
     dicen: ['sombra', 'relieve', 'sombras', 'shadow', 'shadows', 'soft shadow'],
-    lleva: ['resources/Smooth Shadows', 'concepts/neumorphism', 'components/emboss'],
+    lleva: ['resources/Shadow Palette', 'concepts/neumorphism', 'components/emboss'],
   },
   {
     dicen: ['3d', 'profundidad', 'efecto 3d', 'objeto 3d', 'tarjeta que se inclina', 'depth', '3d effect', '3d object'],
@@ -147,7 +147,7 @@ export const SINONIMOS = [
   },
   {
     dicen: ['pie de página', 'footer', 'página de precios', 'precios de los planes', 'pricing table', 'pricing page', 'testimonios', 'testimonials'],
-    lleva: ['resources/HyperUI', 'resources/Flowbite', 'resources/Tailwind Plus'],
+    lleva: ['resources/HyperUI', 'resources/Flowbite', 'resources/shadcn blocks'],
     falta: true,
   },
 
@@ -216,7 +216,7 @@ export const SINONIMOS = [
   },
   {
     dicen: ['plantilla', 'plantillas', 'secciones hechas', 'web ya hecha', 'template', 'templates', 'ready made sections', 'blocks'],
-    lleva: ['resources/HyperUI', 'resources/Flowbite', 'resources/Cruip', 'resources/Tailwind Plus'],
+    lleva: ['resources/HyperUI', 'resources/Flowbite', 'resources/Cruip', 'resources/shadcn blocks'],
   },
   {
     dicen: ['que no parezca hecha con ia', 'que no parezca de plantilla', 'parece genérica', 'se ve cutre', 'mejorar el diseño', 'does not look ai made', 'looks generic', 'make it look better', 'better design'],
@@ -315,11 +315,11 @@ export const SINONIMOS = [
   // Agentes
   {
     dicen: ['agente', 'qué es un agente', 'agente de ia', 'ia', 'inteligencia artificial', 'agent', 'what is an agent', 'ai agent', 'ai', 'artificial intelligence'],
-    lleva: ['guia/glossary#agent', 'guia/first-agent', 'resources/Claude Code', 'resources/Cursor'],
+    lleva: ['guia/glossary#agent', 'guia/first-agent', 'resources/Claude Code', 'resources/Grok Build'],
   },
   {
     dicen: ['con qué programo', 'qué programa uso', 'editor', 'editor de código', 'dónde escribo el código', 'vs code', 'ide', 'code editor', 'which tool should i use'],
-    lleva: ['guia/first-agent', 'resources/Cursor', 'resources/GitHub Copilot', 'resources/Claude Code'],
+    lleva: ['guia/first-agent', 'resources/Grok Build', 'resources/GitHub Copilot', 'resources/Claude Code'],
   },
   {
     dicen: ['cómo pedir', 'cómo le pido', 'escribir un buen prompt', 'mejorar el prompt', 'prompt', 'prompts', 'how to ask', 'write a good prompt', 'better prompts'],

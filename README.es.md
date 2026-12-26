@@ -6,7 +6,7 @@
 
 **Un sitio con todo lo que necesitas para construir en la web**
 
-100 lenguajes de programación, 83 herramientas de frontend, 41 técnicas de diseño,
+100 lenguajes de programación, 87 herramientas de frontend, 41 técnicas de diseño,
 43 componentes en vivo, 21 skills de agente y 39 consejos,
 más un servidor MCP para agentes. Gratis, bilingüe, sin registro y sin rastreo.
 
@@ -32,7 +32,7 @@ más un servidor MCP para agentes. Gratis, bilingüe, sin registro y sin rastreo
 |  |  |
 |---|---|
 | **100 lenguajes** | Año, creador, paradigma, popularidad, extensiones, ecosistema, ventajas, desventajas y un ejemplo de código que enseña de verdad qué pinta tiene. Busca por nombre, uso o extensión (`.py`, `.rs`), filtra por categoría, compara hasta tres a la vez, o haz un test corto que te recomienda uno según lo que quieras construir, tu nivel y lo que valoras. |
-| **83 recursos de frontend** | Las herramientas que merecen la tarde: generadores de interfaces con IA, bloques ya hechos, frameworks de CSS, librerías de componentes, animación, iconos, color, fondos, tipografía e inspiración. |
+| **87 recursos de frontend** | Las herramientas que merecen la tarde: generadores de interfaces con IA, bloques ya hechos, frameworks de CSS, librerías de componentes, animación, iconos, color, fondos, tipografía e inspiración. |
 | **41 conceptos de diseño web** | Parallax, smooth scroll, animaciones ligadas al scroll, tilt 3D, glassmorphism, View Transitions, container queries, Core Web Vitals y más. Cada uno con qué es, para qué sirve y un ejemplo copiable con lo mínimo que hay que escribir. |
 | **43 componentes en vivo** | Tela, despegado, ASCII, tramado, brillo cromático, relieve y más, cada uno corriendo a tamaño real con sus mandos a la vista. Mueve los controles y copia el código con tus valores ya puestos. Los escritos para Vibeset son MIT: el header de píldora deslizante, el acordeón de preguntas, la matrioska parallax y un gran conjunto de piezas escritas desde cero (texto, micro-interacciones, interfaz, Canvas 2D y shaders); el resto son efectos de terceros, cada uno con el crédito y el enlace de su autor. |
 | **Piezas que hacen lo que un componente de React Bits, escritas desde cero** | React Bits es MIT con Commons Clause, que prohíbe redistribuir sus componentes, así que nada de su código está aquí. Donde queríamos la misma idea escribimos una pieza propia, con su nombre y sus props, y al pie de la página de esa pieza va nuestro análisis del original: cuándo usarlo, qué cuesta, qué dice su código de la accesibilidad, el prompt para pedírselo a tu agente y el comando de instalación del original, por si prefieres usar ese. |
