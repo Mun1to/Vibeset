@@ -6,6 +6,8 @@ import { escalaDe } from './escala'
 // su propio scroll: ninguna toca el de la página.
 
 const FOTO = '/demo/paisaje-2.jpg'
+// Las de la galería de paneles, que pesan la quinta parte: aquí se ven cinco a la vez.
+const FOTOS = Object.values(import.meta.glob('../../assets/galeria/*.webp', { eager: true, query: '?url&no-inline', import: 'default' }))
 
 // Lee el scroll de la caja dentro de un rAF, que es lo que predica el concepto.
 // Se puede apagar: hay una demo que solo lo necesita si el navegador no trae
@@ -148,8 +150,8 @@ export function ScrollSnap({ lang }) {
     <div className="cd-box">
       <div ref={ref} className="cd-scroller-x cd-snap-x cd-arrastrable">
         <div className="cd-snap">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <img key={n} src={`/demo/paisaje-${n}.jpg`} alt="" draggable="false" className="h-[104px] w-0 object-cover" />
+          {FOTOS.map((foto) => (
+            <img key={foto} src={foto} alt="" draggable="false" loading="lazy" className="h-[104px] w-0 object-cover" />
           ))}
         </div>
       </div>
