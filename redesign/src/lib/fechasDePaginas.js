@@ -43,6 +43,7 @@ const FICHAS = {
     { archivo: 'src/data/conceptExamplesEn.js', inicio: /^ {2}'?(.+?)'?: (?:js|css|html|\[)/ },
     { archivo: 'src/data/conceptosFicha.js', inicio: /^ {2}'?([a-z0-9-]+)'?: \{$/ },
   ],
+  guia: [{ archivo: 'src/data/encargos.js', inicio: CLAVE_FICHA }],
 }
 
 // Las secciones que son una sola página, sin fichas propias.

@@ -26,6 +26,9 @@ import { TOTALES } from './lib/totales'
 // significa algo.
 const Catalogo = lazy(() => import('./Catalogo'))
 const Guia = lazy(() => import('./components/GuiaView'))
+// Los encargos de la guía traen sus pasos y sus ejemplos, así que viajan por su cuenta:
+// ni la portada ni la propia guía los necesitan para pintarse.
+const Encargo = lazy(() => import('./components/EncargoView'))
 
 export default function App() {
   // Ya no devuelve nada: el tema sigue al sistema en vivo y no hay interruptor
@@ -46,6 +49,7 @@ export default function App() {
   const activeNav = seccion ?? 'home'
   const rutaRota = seccion === null
   const enGuia = seccion === 'guia'
+  const enEncargo = enGuia && ficha !== null
   const enCatalogo = !rutaRota && !enGuia && activeNav !== 'home'
 
   // Cada cambio de página empieza arriba, como en cualquier sitio con enlaces.
@@ -63,9 +67,9 @@ export default function App() {
     () => metaDePagina({ vista: rutaRota ? '404' : enGuia ? 'guia' : 'home', ficha: null, lang, t }),
     [rutaRota, enGuia, lang, t],
   )
-  // Y se calla mientras hay catálogo delante: si escribiera siempre, machacaría
-  // el título que acaba de poner `Catalogo` en cuanto algo lo hiciera repintar.
-  useMeta({ ...meta, ruta: location.pathname, activo: !enCatalogo })
+  // Y se calla mientras hay catálogo o un encargo delante: si escribiera siempre,
+  // machacaría el título que acaban de poner ellos en cuanto algo lo hiciera repintar.
+  useMeta({ ...meta, ruta: location.pathname, activo: !enCatalogo && !enEncargo })
 
   // Cambiar de idioma es ir a la MISMA página en la otra dirección, no cambiar
   // un estado: si solo cambiara el estado, la barra de direcciones seguiría
@@ -120,6 +124,10 @@ export default function App() {
           // que aparece y desaparece se lee peor que un instante en blanco.
           <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
             <Catalogo lang={lang} />
+          </Suspense>
+        ) : enEncargo ? (
+          <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
+            <Encargo lang={lang} slug={ficha} />
           </Suspense>
         ) : (
           // En un 404 la columna del contenido se vuelve flex para que el aviso

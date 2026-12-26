@@ -97,6 +97,19 @@ export function Encuadre({ suave = false, tono = 'border-tinta' }) {
   )
 }
 
+// La cota: la línea con sus dos topes y la medida en medio, como en una lámina. Mide
+// lo que tiene debajo, así que va siempre al ancho de la pieza y con su número dentro.
+export function Cota({ children, className = '' }) {
+  const tramo = 'relative flex-1 h-2.5 border-tinta-suave before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-tinta-suave'
+  return (
+    <p className={`flex items-center gap-2.5 text-xs text-tinta-suave tabular-nums whitespace-nowrap ${className}`}>
+      <span aria-hidden="true" className={`${tramo} border-l`} />
+      <span>{children}</span>
+      <span aria-hidden="true" className={`${tramo} border-r`} />
+    </p>
+  )
+}
+
 // La rejilla del catálogo: cada ficha con su borde y su aire alrededor.
 //
 // **Lo que arregla es el hueco, y no es lo mismo que juntar las fichas.** Con

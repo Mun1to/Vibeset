@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { NIVELES, NIVEL_POR_DEFECTO, PASOS } from '../data/guia'
+import { ENCARGOS } from '../data/encargos'
 import { TEXTOS } from '../data/i18nDentro'
 import { trozosDe } from '../lib/marcado'
 import { rutaDe, slugLenguaje } from '../lib/rutas'
@@ -52,6 +53,19 @@ export default function GuiaView({ lang }) {
         <span className="font-mono text-xs text-tinta-suave shrink-0 ml-auto">{t.guiaMinutos}</span>
       </div>
       <p className="text-tinta-suave mb-8 max-w-2xl">{t.guiaSub}</p>
+
+      <section className="border-t border-linea pt-5 pb-10">
+        <h2 className="text-sm text-tinta-suave">{t.encargosTitulo}</h2>
+        {ENCARGOS.map((e) => (
+          <div key={e.key} className="mt-2 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+            <div>
+              <p className="text-xl font-extrabold tracking-tight text-balance">{e[lang].nombre}</p>
+              <p className="mt-1 text-sm text-tinta max-w-[52ch] text-pretty">{e[lang].frase}</p>
+            </div>
+            <Link to={rutaDe('guia', e.key, lang)} className="boton-1">{t.encargoEmpezar}</Link>
+          </div>
+        ))}
+      </section>
 
       {/* El selector de nivel es navegación, así que lleva su marca y va sin una
           gota de color: lo que separa las tres opciones es el peso y la línea de

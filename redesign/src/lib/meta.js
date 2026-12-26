@@ -86,6 +86,7 @@ export function metaDePagina({ vista, ficha, lang, t }) {
   }
 
   if (ficha) {
+    if (vista === 'guia') return { titulo: `${ficha[lang].metaTitulo} · ${marca}`, descripcion: ficha[lang].metaDesc }
     if (vista === 'languages') return { titulo: `${ficha.name} · ${marca}`, descripcion: entera(ficha[lang].fullDesc) }
     if (vista === 'components') return { titulo: `${nombreDe(ficha, lang)} · ${marca}`, descripcion: entera(ficha.desc[lang]) }
     if (vista === 'skills') return { titulo: `${ficha[lang].label} · ${marca}`, descripcion: entera(ficha[lang].what) }

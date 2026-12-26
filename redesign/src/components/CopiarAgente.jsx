@@ -7,7 +7,10 @@ import { useCopiar } from '../lib/copiar'
 // Al copiar aparece dónde se pega, que es lo que se pregunta quien lo hace por
 // primera vez. Y en un aparato que se toca, además, el enlace para seguir en el
 // ordenador: quien llega desde el móvil lee aquí y construye allí.
-export default function CopiarAgente({ t, texto, etiqueta, className = '' }) {
+//
+// `enlace` es la dirección que se lleva: la de la página, salvo en un encargo, donde
+// viaja además lo que se ha escrito.
+export default function CopiarAgente({ t, texto, etiqueta, enlace: destino, className = '' }) {
   const [estado, copiar] = useCopiar()
   const [enlace, copiarEnlace] = useCopiar()
   // Una vez copiado, la línea se queda: si se fuera a los dos segundos, el que lee
@@ -32,7 +35,7 @@ export default function CopiarAgente({ t, texto, etiqueta, className = '' }) {
       {copiado && (
         <button
           type="button"
-          onClick={() => copiarEnlace(window.location.href)}
+          onClick={() => copiarEnlace(destino?.() ?? window.location.href)}
           className="solo-tactil min-h-11 items-center text-sm text-left text-tinta underline decoration-linea-viva underline-offset-4 cursor-pointer"
         >
           {enlace === 'hecho' ? t.enlaceCopiado : t.ordenadorCopiar}

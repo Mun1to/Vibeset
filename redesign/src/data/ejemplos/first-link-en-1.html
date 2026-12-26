@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priya Nair | Computer Science Graduate</title>
+<meta name="description" content="Priya Nair, computer science graduate. Final-year project: a room booking site for a university library.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --text: #1a1a1f; --muted: #55555f;
+    --card: #f3f4f8; --accent: #1d4ed8; --on-accent: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121216; --text: #f0f0f4; --muted: #b4b4c0;
+      --card: #1e1e25; --accent: #9db8ff; --on-accent: #10131f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  main { max-width: 36rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { margin: 0; font-size: 2.25rem; line-height: 1.15; }
+  h2 { margin: 2rem 0 .75rem; font-size: 1.25rem; }
+  h3 { margin: 0 0 .5rem; font-size: 1.125rem; }
+  p { margin: 0 0 .75rem; }
+  .role { margin-top: .5rem; color: var(--muted); }
+  .button {
+    display: block;
+    margin-top: 1.25rem;
+    padding: .875rem 1rem;
+    border-radius: .5rem;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+  .button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .card { padding: 1.25rem; border-radius: .75rem; background: var(--card); }
+  .card p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Priya Nair</h1>
+    <p class="role">Computer science graduate, [university name], [graduation year]</p>
+    <a class="button" href="[LinkedIn URL]">Message me on LinkedIn</a>
+  </header>
+
+  <section>
+    <h2>My final-year project</h2>
+    <div class="card">
+      <h3>Library room booking site</h3>
+      <p>A site for booking rooms in my university library.</p>
+      <p><strong>What it does:</strong> [one sentence on what a user can do on it]</p>
+      <p><strong>Built with:</strong> [languages, frameworks, database]</p>
+      <p><strong>One problem I solved:</strong> [the problem and how you solved it, in two sentences]</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

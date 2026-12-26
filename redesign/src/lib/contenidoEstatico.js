@@ -29,6 +29,9 @@ import { SKILL_ITEMS } from '../data/skills.js'
 import { CONSEJOS, CONSEJO_GRUPOS } from '../data/consejos.js'
 import { trozosDe } from './marcado.js'
 import { NIVELES, PASOS } from '../data/guia.js'
+import { ENCARGOS } from '../data/encargos.js'
+import { mensajeFalta, peticionEntera } from './encargo.js'
+import { fechaLarga } from './fecha.js'
 import { rutaDe, slugClave, slugConcepto, slugLenguaje } from './rutas.js'
 
 const SECCIONES = ['languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
@@ -240,6 +243,8 @@ const listaConsejos = (t, lang) => `
 const guia = (t, lang) => `
   <h1>${esc(t.guiaTitle)}</h1>
   ${p(t.guiaSub)}
+  <h2>${esc(t.encargosTitulo)}</h2>
+  ${ul(ENCARGOS.map((e) => a(rutaDe('guia', e.key, lang), e[lang].nombre) + nota(e[lang].frase)))}
   <h2>${esc(t.guiaNivelRotulo)}</h2>
   ${ul(NIVELES.map((n) => `<b>${esc(n[lang].nombre)}</b>${nota(n[lang].pie)}`))}
   ${PASOS.map((paso) => {
@@ -257,6 +262,34 @@ const guia = (t, lang) => `
   }).join('')}
   ${p(t.guiaFinal)}`
 
+// Un encargo, con todos sus pasos seguidos. En pantalla van de uno en uno y aquí uno
+// detrás de otro, pero el texto es el mismo: el del paso, lo que se copia, lo que dice
+// el dibujo de al lado y lo que hay que comprobar.
+const encargo = (e, t, lang) => {
+  const d = e[lang]
+  const sinUsuario = e.pasos.find((x) => x.rellena === 'usuario')?.[lang].hueco ?? ''
+  const poner = (x) => x.replaceAll('{usuario}', sinUsuario)
+  return `
+  <h1>${esc(d.nombre)}</h1>
+  ${p(d.frase)}
+  ${ul([...d.necesitas, [t.encargoComprobado, fechaLarga(e.revisado, lang)]].map(([que, dato]) => `<b>${esc(que)}</b>${nota(dato)}`))}
+  ${e.pasos.map((x, i) => {
+    const s = x[lang]
+    const { muestra } = x
+    return `<h2>${esc(`${i + 1}. ${s.titulo}`)}</h2>${p(s.texto)}` +
+      (x.rellena === 'campos' ? ul(e.campos.map((c) => esc(c[lang].rotulo))) : '') +
+      (x.copia === 'peticion' ? `<pre><code>${esc(peticionEntera(e, {}, lang))}</code></pre>${ul(e.peticion.map((q) => `<b>${esc(q[lang].rotulo)}</b>${nota(q[lang].por)}`))}` : '') +
+      (x.copia === 'falta' ? `<pre><code>${esc(mensajeFalta(x, '', lang))}</code></pre>` : '') +
+      (x.abre ? ul(x.abre.map((b) => a(b.sin ?? b.url, b[lang]))) : '') +
+      (muestra.tipo === 'panel' ? ul(muestra.filas.map((f) => `<b>${esc([f.rotulo, poner(f.valor)].filter(Boolean).join(': '))}</b>${nota(f[lang])}`)) : '') +
+      p(s.aviso) + p(s.avisoMac) + p(s.pie) +
+      (x.comprueba ? `<h3>${esc(t.compruebaTitulo)}</h3>${comprobaciones(x.comprueba, t, lang)}` : '')
+  }).join('')}
+  <h2>${esc(d.fin.titulo)}</h2>${p(d.fin.texto)}
+  <h3>${esc(d.fin.entrevistaTitulo)}</h3>${p(d.fin.entrevista)}${p(d.fin.ejemplo)}
+  ${p(t.encargoFirma(fechaLarga(e.fecha, lang), e.probado))}`
+}
+
 const noHay = (t) => `<h1>${esc(t.noHayTitulo)}</h1>${p(t.noHayTexto)}`
 
 // ------------------------------------------------------------------- público
@@ -272,7 +305,7 @@ export function contenidoDePagina({ vista, ficha, lang, t }) {
     : vista === 'resources' ? listaRecursos(t, lang)
     : vista === 'concepts' ? (ficha ? fichaConcepto(ficha, t, lang) : listaConceptos(t, lang))
     : vista === 'consejos' ? listaConsejos(t, lang)
-    : vista === 'guia' ? guia(t, lang)
+    : vista === 'guia' ? (ficha ? encargo(ficha, t, lang) : guia(t, lang))
     : home(t, lang)
 
   return `${cabecera(t, vista, lang)}<main>${cuerpo}</main>${pie(t)}`
@@ -281,13 +314,15 @@ export function contenidoDePagina({ vista, ficha, lang, t }) {
 // El nombre a secas, para las migas: el título de la página lleva detrás lo que se
 // busca («qué es y cómo pedírselo a tu IA») y ahí sobra.
 const nombreDeFicha = (vista, ficha, lang) =>
-  vista === 'skills' ? ficha[lang].label : nombreDe(ficha, lang)
+  vista === 'skills' ? ficha[lang].label
+    : vista === 'guia' ? ficha[lang].nombre
+    : nombreDe(ficha, lang)
 
 // Los datos estructurados de una dirección, ya en JSON.
 //
 // Se queda corto a propósito: solo se declara lo que de verdad se ve en la
 // página. Marcar de más es motivo de penalización, y aquí no hay ni precios ni
-// valoraciones ni artículos que fingir.
+// valoraciones que fingir.
 export function jsonLdDePagina({ vista, ficha, lang, t, base, url, titulo, descripcion }) {
   const organizacion = {
     '@type': 'Organization',
@@ -323,6 +358,25 @@ export function jsonLdDePagina({ vista, ficha, lang, t, base, url, titulo, descr
   }
 
   const nodos = [organizacion, sitio, { '@type': 'BreadcrumbList', itemListElement: migas }]
+
+  // Un encargo sí es un artículo: lo firma alguien y tiene fecha, y las dos cosas se
+  // leen al pie de la página.
+  if (vista === 'guia' && ficha) {
+    nodos.push({
+      '@type': 'Article',
+      headline: ficha[lang].nombre,
+      description: descripcion,
+      url,
+      mainEntityOfPage: url,
+      inLanguage: lang === 'en' ? 'en' : 'es',
+      image: `${base}/brand/${lang === 'en' ? 'og-en' : 'og'}.png`,
+      author: { '@type': 'Person', name: 'Munir Torres', url: 'https://munito.dev' },
+      publisher: { '@id': `${base}/#organizacion` },
+      datePublished: ficha.fecha,
+      dateModified: ficha.revisado,
+      isPartOf: { '@id': `${base}/#sitio` },
+    })
+  }
 
   // En una sección sin fichas propias, la lista es la página entera: se declara
   // cuántas cosas hay, que es justo lo que se enseña.

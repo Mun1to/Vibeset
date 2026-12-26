@@ -268,11 +268,56 @@ body {
   .casilla:checked::before { transform: scale(1); }
   .casilla:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
 
+  /* Un mando que se arrastra: la línea de 1px de siempre y un tope recto encima. Los
+     44px de alto son para el dedo; lo que se ve es la mitad. */
+  .deslizador {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2.75rem;
+    background: linear-gradient(var(--v-tinta), var(--v-tinta)) center / 100% 1px no-repeat;
+    cursor: ew-resize;
+  }
+  .deslizador::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.75rem;
+    background: var(--v-tinta);
+  }
+  .deslizador::-moz-range-thumb {
+    width: 1.5rem;
+    height: 1.75rem;
+    border: 0;
+    border-radius: 0;
+    background: var(--v-tinta);
+  }
+  .deslizador:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
+
+  /* Donde se escribe. A 17px, que por debajo de 16 el móvil amplía la página al tocar. */
+  .campo {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: .625rem .875rem;
+    border: 1px solid var(--v-linea-viva);
+    background: var(--v-panel);
+    color: var(--v-tinta);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    resize: none;
+    overflow: hidden;
+  }
+  .campo::placeholder { color: var(--v-tinta-suave); opacity: 1; }
+  .campo:focus-visible { outline: 2px solid var(--v-acento); outline-offset: -1px; }
+
   /* Lo que solo tiene sentido con el aparato en la mano. */
   .solo-tactil { display: none; }
   @media (pointer: coarse) {
     .solo-tactil { display: inline-flex; }
     .boton-1, .boton-2 { min-height: 3rem; }
+    /* En un paso de ordenador, desde el móvil la acción es pasárselo a uno. Lo demás se
+       puede hacer igual, pero deja de ir en azul: dos botones azules son ninguno. */
+    .boton-1.cede { background: none; border: 1px solid var(--v-linea-viva); color: var(--v-tinta); }
   }
 
   /* Lo plegado crece poco a poco donde el navegador sabe hacerlo, y donde no, se

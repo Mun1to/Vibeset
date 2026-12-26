@@ -22,7 +22,11 @@ function leer(id, cuantos) {
 
 // Quien lo pinta le pone `key={id}`: así, al pasar de una ficha a otra, se leen las
 // casillas de la nueva y no se arrastran las de antes.
-export default function Comprueba({ t, lang, id, pasos, className = '' }) {
+//
+// `aviso` cambia el mensaje de lo que falla cuando no va para quien escribió el código:
+// en un paso que es de otra web, por ejemplo. `como` es el nivel del título, que en un
+// paso de /start va debajo del título del paso.
+export default function Comprueba({ t, lang, id, pasos, aviso: avisar = t.compruebaAviso, como: Titulo = 'h2', className = '' }) {
   const titulo = useId()
   const [hechos, setHechos] = useState(() => leer(id, pasos.length))
   const [estado, copiar] = useCopiar()
@@ -34,11 +38,11 @@ export default function Comprueba({ t, lang, id, pasos, className = '' }) {
   }
 
   const faltan = pasos.filter((_, i) => !hechos.includes(i))
-  const aviso = t.compruebaAviso(faltan.map((p) => `- ${p[lang]}`).join('\n'))
+  const aviso = avisar(faltan.map((p) => `- ${p[lang]}`).join('\n'))
 
   return (
     <section aria-labelledby={titulo} className={className}>
-      <h2 id={titulo} className="text-lg font-bold tracking-tight">{t.compruebaTitulo}</h2>
+      <Titulo id={titulo} className="text-lg font-bold tracking-tight">{t.compruebaTitulo}</Titulo>
 
       <ul className="mt-2 border-b border-linea">
         {pasos.map((p, i) => (
