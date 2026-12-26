@@ -24,6 +24,12 @@
 //      página ya no está. Un 401, un 403 o un 429 es la web diciendo que no le
 //      gustan los robots, que es otra cosa y no es problema nuestro.
 //
+// Y una tercera, desde el 2026-12-26: ¿qué dice la página? Un dominio caducado no da
+// error, contesta 200 con un anuncio del registrador, y `haikei.app` llevaba así sin que
+// este comprobador lo viera. Con direcciones detrás comprueba solo esas:
+//
+//   pnpm catalogo https://haikei.app
+//
 // Sale con código 1 solo si hay enlaces MUERTOS. Los bloqueados y los que
 // fallan por un rato malo se cuentan aparte y se enseñan, porque conviene
 // saber cuáles no se han podido comprobar de verdad.
@@ -39,7 +45,9 @@ const UA =
 // Cuántas peticiones a la vez. Con 77 enlaces, de una en una son minutos.
 const A_LA_VEZ = 8
 
-const enlaces = [
+const sueltas = process.argv.slice(2).filter((a) => a.startsWith('http'))
+
+const enlaces = sueltas.length > 0 ? sueltas.map((url) => ({ zona: 'suelta', nombre: url, url })) : [
   ...RESOURCES.flatMap((g) => g.items.map((i) => ({ zona: 'recursos', nombre: i.name, url: i.url }))),
   ...COMPONENT_ITEMS.map((i) => ({ zona: 'componentes', nombre: i.name, url: i.url })),
   ...CONCEPTS.flatMap((g) => g.items)
@@ -47,6 +55,12 @@ const enlaces = [
     .map((i) => ({ zona: 'visto en', nombre: i.name, url: i.vistoEn.url })),
   ...SKILL_ITEMS.filter((i) => i.repo).map((i) => ({ zona: 'skills', nombre: i.name, url: i.repo })),
 ].filter((e) => e.url)
+
+// Lo que escribe un registrador cuando el dominio ha caducado o está en venta.
+const APARCADO = /registration has expired|domain (?:name )?(?:has )?expired|domain (?:name )?is for sale|(?:buy|purchase) this domain|parkingpage|sedoparking|parkingcrew|compre este dominio/i
+// Y lo que enlaza una web abandonada cuando se la queda otro. Puede salir en una web sana
+// (una galería que enseñe la de una clínica), así que solo pide mirarla.
+const SECUESTRADO = /retatrutid|tirzepatid|semaglutid|\bviagra\b|\bcialis\b|online casino|sports ?betting/i
 
 const MUERTO = 'muerto'
 const VIVO = 'vivo'
@@ -81,6 +95,9 @@ async function revisar({ url }) {
     if (r.status === 404 || r.status === 410) return { estado: MUERTO, por: `la página devuelve ${r.status}` }
     if ([401, 403, 429].includes(r.status)) return { estado: BLOQUEADO, por: `bloquea robots (${r.status})` }
     if (r.status >= 500) return { estado: DUDOSO, por: `el servidor devuelve ${r.status}` }
+    const pagina = (r.headers.get('content-type') ?? '').includes('html') ? await r.text() : ''
+    if (APARCADO.test(pagina)) return { estado: MUERTO, por: 'el dominio ha caducado o está en venta' }
+    if (SECUESTRADO.test(pagina)) return { estado: DUDOSO, por: `enlaza publicidad que no pinta nada ahí («${pagina.match(SECUESTRADO)[0]}»)` }
     return { estado: VIVO, por: String(r.status) }
   } catch (e) {
     // Aquí caen los cortes de red y los servidores que cuelgan la llamada al
