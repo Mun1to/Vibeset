@@ -6,8 +6,8 @@ import './demos.css'
 // sitio, cuyo borde de arriba es la «superficie» donde aterriza. Con el puntero encima, el haz
 // se mueve hacia él; sin él, se balancea sobre la tarjeta.
 const TEXTO = {
-  es: { titulo: 'Todo en un sitio', linea: (n) => `${n.langs} lenguajes · ${n.res} recursos · ${n.concepts} conceptos` },
-  en: { titulo: 'All in one place', linea: (n) => `${n.langs} languages · ${n.res} resources · ${n.concepts} concepts` },
+  es: { titulo: 'Empieza por aquí', linea: (n) => `${n.langs} lenguajes · ${n.res} recursos · ${n.concepts} conceptos` },
+  en: { titulo: 'Start here', linea: (n) => `${n.langs} languages · ${n.res} resources · ${n.concepts} concepts` },
 }
 
 export default function DemoHazLaser({ values, compact, lang }) {

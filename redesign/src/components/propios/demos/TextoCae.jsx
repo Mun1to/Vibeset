@@ -1,11 +1,11 @@
 import TextoCae from '../TextoCae'
 import './demos.css'
 
-// La frase es el lema real del sitio. Una frase de relleno no enseña cómo se reparten
+// La frase es el titular real de la portada. Una frase de relleno no enseña cómo se reparten
 // palabras de longitud desigual al apilarse, que es donde se nota si la física va bien.
 const TEXTO = {
-  es: 'Un sitio con todo lo que necesitas para construir en la web, gratis, sin registro y sin rastreo',
-  en: 'One place with everything you need to build for the web, free, no sign-up and no tracking',
+  es: 'Aprende a construir con agentes de IA y a saber si lo que te dan está bien',
+  en: 'Learn to build with AI agents and tell if what they give you is any good',
 }
 
 export default function DemoTextoCae({ values, compact, lang }) {

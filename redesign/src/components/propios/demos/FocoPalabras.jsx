@@ -1,7 +1,7 @@
 import FocoPalabras from '../FocoPalabras'
 import './demos.css'
 
-// La frase es el titular de la portada de este sitio, entero: una frase con una
+// La frase sale del titular de la portada de este sitio: una frase con una
 // sola idea se enfoca palabra a palabra sin perder el hilo, y una de relleno no
 // deja ver si el marcador acierta con palabras cortas y largas mezcladas.
 const AVISO = {
@@ -17,7 +17,7 @@ export default function DemoFocoPalabras({ values, compact, lang, t }) {
           {...values}
           // A tamaño de tarjeta la letra mide la mitad y el mismo desenfoque la borra.
           desenfoque={compact ? Math.min(values.desenfoque, 2) : values.desenfoque}
-          frase={compact ? t.heroTitle1 : `${t.heroTitle1} ${t.heroTitle2}`}
+          frase={t.demoFrase}
           style={{
             fontSize: compact ? '1.15rem' : 'clamp(1.5rem, 3.6vw, 2.4rem)',
             fontWeight: 700,

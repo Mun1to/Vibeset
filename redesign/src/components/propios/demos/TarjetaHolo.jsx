@@ -7,13 +7,13 @@ import './demos.css'
 // que se enseña como código real.
 const TEXTO = {
   es: {
-    cargo: 'El kit del vibe coding',
+    cargo: 'Construye con agentes',
     estado: 'Abierto a aportaciones',
     accion: 'Aportar',
     nota: 'Mueve el puntero por la tarjeta: se inclina y el brillo te sigue.',
   },
   en: {
-    cargo: 'The vibe coding kit',
+    cargo: 'Build with agents',
     estado: 'Open to contributions',
     accion: 'Contribute',
     nota: 'Move the pointer over the card: it tilts and the sheen follows you.',

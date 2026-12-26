@@ -21,7 +21,7 @@ export default function DemoResplandorAscii({ values, compact, t }) {
       <ResplandorAscii {...values} celda={compact ? Math.max(values.celda - 3, 9) : values.celda}>
         <div style={PLACA}>
           <h3 style={{ margin: 0, fontSize: compact ? '1.1rem' : 'clamp(1.4rem, 3.4vw, 2.1rem)', fontWeight: 800, lineHeight: 1.15 }}>
-            {t.heroTitle1}
+            {t.demoFrase}
           </h3>
           {!compact && <p style={{ margin: '0.6rem 0 0', fontSize: '0.9rem', color: '#d7dbe0' }}>{t.demoLine(TOTALES)}</p>}
         </div>

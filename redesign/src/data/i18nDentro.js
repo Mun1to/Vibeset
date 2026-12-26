@@ -45,6 +45,8 @@ const DENTRO = {
     // Contenido de las demos de las tres piezas propias. Dice cosas ciertas de
     // este sitio a propósito: un «lorem ipsum» enseña la pieza pero no enseña
     // cómo queda con texto de verdad, que es lo que se va a copiar.
+    // La frase de muestra de las piezas de texto: el principio del titular de la portada.
+    demoFrase: 'Aprende a construir con agentes de IA',
     demoFaqTitulo: 'Preguntas frecuentes',
     demoFaq: [
       { q: '¿Hay que registrarse?', a: 'No. Ni cuenta, ni correo, ni cookies de rastreo. Lo que marcas como favorito se queda en tu navegador y no sale de ahí, así que en otro ordenador empiezas de cero.' },
@@ -258,6 +260,7 @@ const DENTRO = {
     demoLine: (n) => `${n.langs} languages · ${n.res} resources · ${n.concepts} concepts`,
     demoLineCorta: (n) => `${n.langs} · ${n.res}`,
     demoUnder: 'The catalog is underneath.',
+    demoFrase: 'Learn to build with AI agents',
     demoFaqTitulo: 'Frequently asked questions',
     demoFaq: [
       { q: 'Do I need an account?', a: 'No. No sign-up, no email, no tracking cookies. What you mark as a favorite stays in your browser and never leaves it, so on another computer you start from scratch.' },

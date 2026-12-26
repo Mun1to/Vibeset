@@ -32,7 +32,7 @@ export default function DemoTextoDestello({ values, compact, lang, t }) {
             maxWidth: '100%',
           }}
         >
-          {t.heroTitle1}
+          {t.demoFrase}
         </TextoDestello>
         {!compact && <p className="pd-nota">{t.demoLine(TOTALES)}</p>}
         {!compact && aviso && <p className="pd-nota">{aviso}</p>}
