@@ -142,18 +142,14 @@ function MenuMovil({ t, lang, activeNav, abierto, onCerrar, onQuizClick, onAbrir
                 key={key}
                 to={rutaDe(key, null, lang)}
                 onClick={onCerrar}
-                className="pulsable flex items-center gap-3.5 py-3.5 px-2 -mx-2 border-b border-linea/70 active:bg-zinc-100 dark:active:bg-zinc-900 group"
+                aria-current={activa ? 'page' : undefined}
+                className={`pulsable flex items-center gap-3.5 py-3.5 px-3 -mx-3 border-b border-linea/70 active:bg-zinc-100 dark:active:bg-zinc-900 ${
+                  activa ? 'shadow-[inset_3px_0_0_var(--v-tinta)]' : ''
+                }`}
               >
-                <Icono
-                  size={17}
-                  className={`shrink-0 ${activa ? 'text-blue-600 dark:text-blue-400' : 'text-tinta-suave'}`}
-                />
-                <span
-                  className={`text-2xl font-extrabold tracking-tight leading-none ${
-                    activa ? 'text-blue-600 dark:text-blue-400' : 'text-tinta'
-                  }`}
-                >
-                  {t.nav[key]}
+                <Icono size={17} className={`shrink-0 ${activa ? 'text-tinta' : 'text-tinta-suave'}`} />
+                <span className="text-2xl font-extrabold tracking-tight leading-none text-tinta">
+                  {nuevo && key === 'concepts' ? t.conceptos : t.nav[key]}
                 </span>
                 <span className="ml-auto font-mono text-xs text-tinta-suave">
                   {totales[CUENTA_SECCION[key]]}
@@ -201,7 +197,8 @@ export default function TopBar({
   // páginas la azul es la suya, así que aquí va con borde; y dentro de la guía, ninguno.
   const grandeALaVista = usePuertaALaVista()
   const enPortada = activeNav === 'home'
-  const puerta = nuevo && activeNav !== 'guia' && !(enPortada && grandeALaVista)
+  // Con el menú abierto el botón está dentro de él, y dos iguales a la vez sobran.
+  const puerta = nuevo && !menu && activeNav !== 'guia' && !(enPortada && grandeALaVista)
   // En un móvil, con el botón en la barra, del buscador solo cabe la lupa.
   const enCorto = puerta && enPortada
 
