@@ -13,7 +13,7 @@ import './AcordeonFaq.css'
 //   1. La respuesta SIEMPRE está en el DOM. En React es tentador no pintarla
 //      hasta que se abre (`{abierta && <p>…}`), y entonces un buscador no la lee
 //      nunca y la sección deja de servir para lo que sirve, que es capturar las
-//      búsquedas largas. Lo que cambia al abrir es el alto y la opacidad, no la
+//      búsquedas largas. Lo que cambia al abrir es el alto y que se vea, no la
 //      existencia.
 //   2. El alto se anima con una REJILLA de 0fr a 1fr, no con `max-height`. Con
 //      un máximo puesto a ojo, o se queda corto y recorta las respuestas largas,

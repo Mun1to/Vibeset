@@ -64,13 +64,15 @@
   display: grid;
   grid-template-rows: 0fr;
   opacity: 0;
-  transition-property: grid-template-rows, opacity, padding-bottom;
+  visibility: hidden;  /* cerrada, un lector de pantalla no la lee */
+  transition-property: grid-template-rows, opacity, padding-bottom, visibility;
   transition-timing-function: ease-in-out;
 }
 
 .af-cajon[data-abierta] {
   grid-template-rows: 1fr;
   opacity: 1;
+  visibility: visible;
   padding-bottom: 0.7rem;
 }
 
