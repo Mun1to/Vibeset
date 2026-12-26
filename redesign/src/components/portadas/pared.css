@@ -117,7 +117,7 @@
 }
 .pz-copiar { width: 100%; }
 .pz-copiar:focus-visible, .mejor-boton:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
-.pz-enlace { width: 100%; min-height: 3rem; align-items: center; justify-content: center; margin-top: .5rem; padding: .4rem .85rem; border: 1px solid var(--v-linea-viva); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; text-wrap: balance; color: var(--v-tinta); cursor: pointer; }
+.pz-enlace { scroll-margin-bottom: 1.4rem; width: 100%; min-height: 3rem; align-items: center; justify-content: center; margin-top: .5rem; padding: .4rem .85rem; border: 1px solid var(--v-linea-viva); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; text-wrap: balance; color: var(--v-tinta); cursor: pointer; }
 
 @media (width < 40rem) {
   /* En el teléfono la que se toca ocupa todo el ancho y crece con lo que se copia. */

@@ -6,11 +6,15 @@ import { Encuadre } from '../../Plano'
 import { useCopiar } from '../../../lib/copiar'
 import { seMueve } from './tocada'
 
-// El enlace de la ficha, para seguir en el ordenador. Solo en un aparato que se toca.
+// El enlace de la ficha, para seguir en el ordenador. Solo en un aparato que se toca. Sale
+// debajo del botón que se acaba de pulsar: si ahí ya no se ve, se acerca.
 export function AlOrdenador({ p, ruta }) {
   const [estado, copiar] = useCopiar()
+  const boton = useRef(null)
+  useEffect(() => { boton.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [])
   return (
     <button
+      ref={boton}
       type="button"
       className="solo-tactil pz-enlace"
       onClick={() => copiar(new URL(ruta, window.location.origin).href)}

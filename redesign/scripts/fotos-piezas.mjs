@@ -52,7 +52,7 @@ const sueltas = ['es', 'en'].flatMap((lang) => [
   })),
 ])
 
-// La que en la pared ocupa cuatro casillas lleva además otra foto, compuesta para ese sitio.
+// La que en la pared ocupa dos columnas lleva además otra foto, compuesta para ese sitio.
 const piezas = sueltas.flatMap((p) => {
   const ancho = escenaDe(p.clave)
   const { grande } = EN_LA_PARED.find((x) => x.clave === p.clave) ?? {}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { useCopiar } from '../lib/copiar'
 
@@ -19,6 +19,9 @@ export default function CopiarAgente({ t, texto, etiqueta, enlace: destino, clas
   // Una vez copiado, la línea se queda: si se fuera a los dos segundos, el que lee
   // despacio se quedaría sin saber qué hacer con lo que lleva en el portapapeles.
   const [copiado, setCopiado] = useState(false)
+  const donde = useRef(null)
+  // Sale debajo del botón: si ahí ya no se ve, se acerca.
+  useEffect(() => { if (copiado) donde.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }, [copiado])
 
   const pulsar = async () => { if (await copiar(texto)) setCopiado(true) }
 
@@ -30,7 +33,7 @@ export default function CopiarAgente({ t, texto, etiqueta, enlace: destino, clas
       </button>
       {children && <div className="max-sm:order-1 max-sm:w-full max-sm:mt-3">{children}</div>}
 
-      <div className="w-full">
+      <div ref={donde} className="w-full scroll-mb-4">
         <div role="status">
           {estado === 'fallo' && <p className="mt-2.5 text-sm text-tinta">{t.agenteManual}</p>}
           {copiado && estado !== 'fallo' && (
