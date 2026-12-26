@@ -136,21 +136,21 @@ export default function PortadaPeticion({ t, lang }) {
                 </>
               )}
             </div>
-            {fin && !dicho ? (
+            {fin && !dicho ? (<>
               <CopiarAgente t={p.copia} texto={texto} etiqueta={q.copiar} clase="c-negro" className="mt-5">
                 <button type="button" onClick={() => setPaso(0)} className="boton-2 c2-otra">
                   <RotateCcw size={16} />{q.otra}
                 </button>
-                <p className="c2-dato">{q.dato}</p>
               </CopiarAgente>
-            ) : (
+              <p className="c2-dato">{q.dato}</p>
+            </>) : (
               <button type="button" onClick={pedir} disabled={dicho || !respuestas} className={`c-negro mt-5 ${dicho ? 'c-espera' : ''}`}>
                 {ahora.pide}
               </button>
             )}
           </div>
         </section>
-        <Dentro t={t} lang={lang} forma="en-mitades" />
+        <Dentro t={t} lang={lang} />
       </div>
     </div>
   )

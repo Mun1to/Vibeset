@@ -64,7 +64,6 @@
   background: #101013;
 }
 [data-theme='dark'] .c2-bloque { background: #1b1b1f; }
-@media (width < 64rem) { .c2-bloque { margin-inline: calc(-1rem - 1px); } }
 .c2-pedido { flex: none; display: grid; place-items: center; text-wrap: balance; height: 54px; padding-inline: .5rem; font-weight: 600; line-height: 1.25; text-align: center; color: #f4f4f5; }
 .c2-juego { padding: 1.15rem 1.1rem 1.75rem; }
 .c2-cuenta { color: var(--v-tinta-fuerte); }
@@ -81,7 +80,7 @@
 @media (width >= 64rem) {
   .c2 {
     grid-template: 'cabeza bloque' 1fr 'juego bloque' auto / minmax(0, 1fr) minmax(0, 1fr);
-    height: clamp(36rem, 100svh - 57px, 66rem);
+    height: clamp(36rem, 100svh - 57px, 72rem);
   }
   .c2-cabeza { grid-area: cabeza; padding: clamp(2.75rem, 8.5svh, 6.5rem) 2.5rem 1.5rem; }
   .c2-bloque { grid-area: bloque; height: auto; }
@@ -93,5 +92,5 @@
 }
 
 .c2-otra { min-height: 3.25rem; }
-@media (width < 64rem) { .c2-otra { width: 100%; } }
+@media (width < 40rem) { .c2-otra { width: 100%; } }
 .c2-dato { margin-top: .9rem; font-size: var(--text-sm); line-height: 1.45; color: var(--v-tinta-fuerte); }

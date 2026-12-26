@@ -1,105 +1,81 @@
-/* ---- Portada 3: el plano de una web ----
-   La web de ejemplo en medio y, a los lados, el nombre de cada parte con su línea. */
+/* ---- Portada 3: una web entera, y lo que se señala en ella ---- */
+.c3 { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
 .c3-cabeza { padding: 1.6rem 1.1rem 1.35rem; }
 
-/* Los nombres y lo que sale de ellos. */
-.c3-suyo { display: grid; justify-items: start; gap: .7rem; margin-top: .5rem; line-height: 1.45; }
-.c3-suyo > p { color: var(--v-tinta-fuerte); text-wrap: pretty; }
-.c3-copiar { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .4rem 1rem; background: var(--v-tinta); color: var(--v-suelo); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
-.c3-copiar:hover { opacity: .88; }
-.c3-ficha { padding-block: .3rem; font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--v-linea-viva); }
+/* Lo que sale de la parte señalada. */
+.c3-suyo { position: relative; display: grid; justify-items: start; gap: .8rem; padding: 1.2rem 1.1rem 1.5rem; background: var(--v-suelo); line-height: 1.45; color: var(--v-tinta-fuerte); }
+.c3-suyo h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--v-tinta); }
+.c3-suyo > p { text-wrap: pretty; }
+.c3-suyo > div, .c3-suyo .c-negro { width: 100%; }
+.c3-cerrar { position: absolute; top: .4rem; right: .4rem; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--v-tinta); cursor: pointer; }
+.c3-cerrar ~ p { padding-right: 0; }
+.c3-suyo:has(.c3-cerrar) h2 { padding-right: 2.5rem; }
+.c3-ficha { display: inline-flex; align-items: center; min-height: 3.25rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--v-linea-viva); color: var(--v-tinta); }
 .c3-ficha:hover { color: var(--v-acento); }
-:is(.c3-copiar, .c3-ficha, .c3-nombre button, .c3-pie button):focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
+:is(.c3-ficha, .c3-cerrar):focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
 
 /* La web de ejemplo, que no es la nuestra: su verde y su letra. */
-.c3-web, .c3-parte { background: #0f2f29; color: #f6f1e7; }
+.c3-web { background: #0f2f29; color: #f6f1e7; }
+.c3-barra { padding: .55rem 1rem; background: #0a211c; font-size: var(--text-sm); font-weight: 600; text-align: center; text-wrap: balance; color: #f6f1e7; }
 .c3-parte { position: relative; cursor: pointer; }
-.p3-titulo { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -.015em; line-height: 1.1; }
+.c3-parte::after { content: ''; position: absolute; inset: -7px; border: 3px solid transparent; pointer-events: none; transition: border-color 160ms ease; }
+.c3-headerPildora::after { inset: 3px; }
+.c3-parte.c3-senalada::after { border-color: #fff; }
+.c3-parte:focus-visible { outline: none; }
+
+.p3-menu.hp-marco { background: none; }
+.p3-menu .hp-barra { padding: .35rem 1rem; border: 0; background: none; }
+.p3-menu .hp-pildora { background: rgb(246 241 231 / .2); }
+.p3-menu .hp-menu a { color: #f6f1e7; font-size: .95rem; }
+
+.c3-foto { position: relative; display: grid; justify-items: start; align-content: end; gap: 1.1rem; min-height: 17rem; padding: 1.4rem 1.4rem 1.6rem; background: linear-gradient(0deg, rgb(8 26 22 / .78), rgb(8 26 22 / .05) 75%), url('../../assets/galeria/valle-grande.webp') center / cover; }
+.p3-titulo { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.6rem, 7.6vw, 1.9rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.1; }
+.c3-tramo { padding: 1.4rem; }
+.c3-tramo + .c3-tramo { padding-top: 0; }
+.c3-galeriaPaneles { height: 11rem; }
 .p3-galeria.gp { height: 100%; gap: 6px; }
 .p3-galeria .gp-panel { border: 0; }
 .p3-galeria .gp-cuerpo { display: none; }
-.p3-carne.th { width: 100%; }
-.p3-carne .th-giro { border-color: #47705f; background: linear-gradient(150deg, #1f5447 0%, #0a211c 60%, #143d34 100%); }
-.p3-carne .th-avatar { border: 0; background: #f6f1e7; color: #0f2f29; }
-.p3-carne .th-usuario { font-family: inherit; font-size: .95rem; color: #d7dbe0; }
 .p3-acordeon.af-marco { background: none; overflow: visible; }
 .p3-acordeon .af-caja { max-width: none; padding: 0; }
 .p3-acordeon .af-item { border-color: rgb(246 241 231 / .26); }
 .p3-acordeon .af-item:last-child { border-bottom: 0; }
-.p3-acordeon .af-pregunta { color: #f6f1e7; }
-.p3-acordeon .af-flecha, .p3-acordeon .af-cajon p, .p3-cinta .ct-enlace { color: #cfdad3; }
-.c3-fila:not(.c3-senalada) .p3-cinta .ct-pista { animation-play-state: paused; }
+.p3-acordeon .af-pregunta { font-size: 1.05rem; color: #f6f1e7; }
+.p3-acordeon .af-flecha, .p3-acordeon .af-cajon p { color: #cfdad3; }
+.p3-acordeon .af-cajon p { font-size: var(--text-sm); }
 
-/* En el teléfono: la pieza, su nombre y, al tocarla, lo suyo. */
-.c3-pila { margin-inline: calc(-1rem - 1px); }
-.c3-fila > .c3-parte { display: grid; align-items: center; min-height: 14rem; padding: 1rem; }
-.c3-fila.c3-galeriaPaneles > .c3-parte { height: 15.5rem; }
-.c3-fila.c3-acordeonFaq > .c3-parte { align-items: start; }
-.c3-fila.c3-botonCristal > .c3-parte, .c3-fila.c3-cintaLogos > .c3-parte { justify-items: center; min-height: 9rem; }
-.c3-pie { padding: .35rem 2.1rem .9rem; background: var(--v-suelo); }
-.c3-pie > button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3.5rem; font-size: 1.4rem; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; text-align: left; color: var(--v-tinta); cursor: pointer; }
-.c3-como { flex: none; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; text-decoration: underline; text-underline-offset: .25em; }
-.c3-pie .c3-suyo { margin: 0; padding-bottom: .9rem; }
-.c3-pie .c3-suyo > div, .c3-pie .c3-copiar { width: 100%; }
+.p3-boton.bc { background-color: transparent; backdrop-filter: blur(9px); }
 
-/* En una tableta o un portátil pequeño, de dos en dos y la galería a lo ancho. */
-@media (48rem <= width < 80rem) {
-  .c3-pila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 0; border-top: 1px solid var(--v-linea); }
-  .c3-fila { display: grid; grid-template-rows: 1fr auto; }
-  .c3-fila:nth-child(even) { border-right: 1px solid var(--v-linea); }
-  .c3-fila.c3-galeriaPaneles { grid-column: 1 / -1; }
-  .c3-fila.c3-galeriaPaneles > .c3-parte { height: 22rem; }
-  .c3-fila > .c3-parte { padding: 1.75rem; }
-  .c3-pie { padding-inline: 1.75rem; }
+@media (48rem <= width < 64rem) {
+  .c3-foto { min-height: 24rem; padding: 2rem; }
+  .c3-tramo { padding: 2rem; }
+  .c3-galeriaPaneles { height: 18rem; }
+  .p3-titulo { font-size: 3rem; }
 }
 
-@media (width >= 80rem) {
-  .c3 { display: grid; grid-template-rows: auto minmax(0, 1fr); height: clamp(40rem, 100svh - 57px, 70rem); }
-  .c3-cabeza { display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-items: end; gap: 0 3rem; padding: clamp(1.75rem, 5svh, 3.5rem) 2.5rem clamp(1.5rem, 4svh, 2.75rem); }
-  .c3-cabeza h1 { grid-row: 1 / 3; font-size: clamp(2.5rem, min(3.9vw, 7svh), 4.6rem); }
-  .c3-cabeza .cartel-para { max-width: 24rem; margin: 0; font-size: 1.05rem; }
-  .c3-cabeza .cartel-puerta { margin-top: 1rem; }
+@media (width >= 64rem) {
+  .c3 {
+    grid-template: 'cabeza web' 1fr 'suyo web' auto / minmax(0, 11fr) minmax(0, 17fr);
+    min-height: clamp(42rem, 100svh - 57px, 72rem);
+  }
+  .c3-cabeza { grid-area: cabeza; padding: clamp(2rem, 5.5svh, 4.5rem) 2rem 1.5rem 2.5rem; }
+  .c3-cabeza h1 { font-size: clamp(2.3rem, min(3.5vw, 6.6svh), 4.4rem); line-height: 1.02; }
+  .c3-cabeza .cartel-para { margin-top: 1rem; font-size: 1.1rem; }
+  .c3-cabeza .cartel-puerta { margin-top: 1.35rem; gap: .5rem 1.25rem; }
+  .c3-suyo { grid-area: suyo; gap: .9rem; padding: 0 2rem clamp(1.5rem, 4svh, 2.75rem) 2.5rem; min-height: 14rem; align-content: start; background: none; }
+  .c3-suyo h2 { font-size: clamp(1.6rem, 2vw, 2.2rem); }
+  .c3-suyo > p { margin-top: .5rem; }
+  .c3-suyo .c-negro { width: auto; }
 
-  .c3-plano { position: relative; display: grid; justify-content: center; grid-template-columns: min(60%, 66rem); min-height: 0; overflow: clip; border-top: 1px solid var(--v-linea); }
-  .c3-web { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
-  .c3-barra { padding: .5rem 1rem; background: #0a211c; font-size: var(--text-sm); text-align: center; color: #cfdad3; }
-  .c3-dentro { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.25rem, 3.4svh, 2.25rem) 2rem; min-height: 0; padding: clamp(1.25rem, 3.6svh, 2.5rem) 2rem 0; }
-  .p3-titulo { font-size: clamp(1.8rem, min(2.8vw, 5.4svh), 3rem); }
-  .c3-saludo { display: grid; justify-items: start; align-content: center; gap: 1.1rem; }
-  .c3-galeriaPaneles { min-height: 0; }
-  .p3-acordeon .af-pregunta { font-size: 1.05rem; }
-  .p3-acordeon .af-cajon p { font-size: var(--text-sm); }
+  .c3-web { grid-area: web; display: grid; grid-template-rows: auto auto minmax(0, 1.55fr) minmax(0, 1fr) auto; min-height: 0; }
+  .c3-foto { min-height: 0; padding: 2rem; }
+  .p3-titulo { font-size: clamp(1.9rem, min(2.9vw, 5.2svh), 3.4rem); }
+  .c3-tramo { min-height: 0; padding: 1.5rem 2rem; }
+  .c3-galeriaPaneles { height: 100%; }
+  .p3-acordeon .af-pregunta { padding-block: .6rem; }
 
-  .c3-parte::after { content: ''; position: absolute; inset: -8px; border: 2px solid transparent; pointer-events: none; transition: border-color 160ms ease; }
-  .c3-galeriaPaneles::after { bottom: 0; }
-  .c3-senalada::after { border-color: #fff; }
-
-  /* El nombre se apoya en su línea, y la línea llega hasta la parte. */
-  .c3-nombre { position: absolute; width: calc(20% - 1px); }
-  .c3-al-izq { left: 0; padding-left: 2.5rem; }
-  .c3-al-der { right: 0; padding-left: 1.25rem; padding-right: 1rem; }
-  .c3-nombre > button { width: 100%; padding: 0 0 .35rem; translate: 0 -100%; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-align: left; text-wrap: balance; color: var(--v-tinta-suave); cursor: pointer; transition: color 160ms ease; }
-  .c3-nombre > button { position: absolute; left: 0; bottom: 100%; translate: none; padding-inline: inherit; }
-  .c3-nombre > button:hover, .c3-dicho > button { color: var(--v-tinta); }
-  .c3-nombre::before { content: ''; position: absolute; top: 0; height: 0; border-top: 1px solid var(--v-linea-viva); transition: border-color 160ms ease; }
-  .c3-al-izq::before { left: 2.5rem; right: calc(-1 * var(--entra) + 9px); }
-  .c3-al-der::before { right: 1rem; left: calc(-1 * var(--entra) + 9px); }
-  .c3-dicho::before { border-top: 2px solid var(--v-tinta); }
-  .c3-dicho { z-index: 2; }
-  .c3-suyo { font-size: var(--text-sm); }
-  .c3-suyo { gap: .45rem; }
-  .c3-copiar { white-space: nowrap; }
-  .c3-acordeonFaq { align-self: start; }
+  .c3-linea { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: asoma 240ms ease both; }
+  .c3-linea path { fill: none; stroke-width: 2; }
+  .c3-fuera { stroke: var(--v-tinta); }
+  .c3-encima { stroke: #fff; }
 }
-/* En un portátil la web se queda en 740 u 860: el vale, sin su recuadro, y menos aire. */
-@media (80rem <= width < 96rem) {
-  .c3-dentro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 1.5rem; padding-inline: 1.5rem; }
-  .c3-tarjetaHolo .th-avatar { display: none; }
-  .c3-tarjetaHolo .th-contenido { grid-template-columns: 1fr; }
-}
-@media (80rem <= width < 90rem) {
-  .c3-cabeza h1 { font-size: 2.6rem; }
-  .p3-titulo { font-size: 1.95rem; }
-}
-/* En una pantalla baja no cabe la frase: se copia igual, y está en su página. */
-@media (width >= 80rem) and (height < 50rem) { .c3-suyo > p { display: none; } }

@@ -37,16 +37,6 @@ export function Cerca({ children, className, margen = '300px' }) {
   return <div ref={observar} className={className}>{cerca && children}</div>
 }
 
-// El nombre de la sección, que es el enlace, y para qué sirve en una línea.
-export function Rotulo({ seccion, t, lang }) {
-  return (
-    <header className="rotulo">
-      <h3><Link to={rutaDe(seccion, null, lang)}>{seccion === 'concepts' ? t.conceptos : t.nav[seccion]}</Link></h3>
-      <p>{PORTADAS[lang].dentro[seccion]}</p>
-    </header>
-  )
-}
-
 export const Concepto = ({ lang }) => (
   <Cerca className="tz tz-demo"><ConceptDemo nombre={TROZOS[lang].concepto} lang={lang} suelta /></Cerca>
 )
@@ -59,10 +49,11 @@ export const Componente = ({ lang }) => (
 
 export function Skill({ lang }) {
   const x = TROZOS[lang].skill
+  const d = PORTADAS[lang].dentro
   return (
     <div className="tz tz-skill">
-      <p className="font-mono">{x.escribes}</p>
-      <p><Texto texto={x.encontro} /></p>
+      <p><b>{d.escribes}</b>{x.escribes}</p>
+      <p><b>{d.contesta}</b><Texto texto={x.encontro} /></p>
     </div>
   )
 }

@@ -1,15 +1,12 @@
-/* ---- Portada 1: la pared ----
-   Una rejilla separada por la línea del plano. La casilla grande es nuestra; las otras cuatro
-   son piezas, sin una letra encima hasta que se tocan. */
-.c1 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--v-linea); }
-.c1 > * { min-width: 0; background: var(--v-suelo); }
+/* ---- Portada 1: la caja, y debajo una sola pieza ---- */
+.c1 { display: grid; grid-template-columns: minmax(0, 1fr); }
 .c1-dicho { display: flex; flex-direction: column; padding: 1.6rem 1.1rem 1.35rem; }
 
 .c1-busca { position: relative; margin-top: 1.6rem; scroll-margin-top: 4.5rem; }
 .c1-busca input {
   width: 100%;
   height: 3.75rem;
-  padding: 0;
+  padding: 0 0 0 2.4rem;
   border: 0;
   border-bottom: 2px solid var(--v-tinta);
   border-radius: 0;
@@ -20,30 +17,34 @@
   letter-spacing: -.02em;
   color: var(--v-tinta);
 }
+.c1-busca > svg { position: absolute; left: 0; top: 50%; width: 1.6rem; height: 1.6rem; translate: 0 -50%; stroke-width: 2.4; color: var(--v-tinta); pointer-events: none; }
 .c1-busca input:not(:placeholder-shown) { padding-right: 3rem; }
+@media (width < 24rem) { .c1-busca input { font-size: 1.35rem; } }
+@media (width < 48rem) { .c1-busca input:not(:placeholder-shown) { font-size: 1.15rem; } }
 .c1-busca input::placeholder { color: var(--v-tinta-suave); opacity: 1; }
 .c1-busca input:focus { border-color: var(--v-acento); }
 .c1-borrar { position: absolute; right: 0; top: .4rem; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--v-tinta-fuerte); cursor: pointer; }
 .c1-borrar:hover { color: var(--v-tinta); }
 .c1-borrar:focus-visible { outline: 2px solid var(--v-acento); }
 
-.c1-bajo { min-height: 5rem; margin-top: .6rem; line-height: 1.45; color: var(--v-tinta-fuerte); }
-.c1-bajo ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.c1-bajo { min-height: 2.5rem; margin-top: .6rem; line-height: 1.45; color: var(--v-tinta-fuerte); }
+.c1-bajo ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
 .c1-bajo ul button { min-height: 2.5rem; text-align: left; cursor: pointer; }
 .c1-bajo ul button:hover { color: var(--v-acento); }
 .c1-bajo ul button:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
-.c1-bajo > p { padding-top: .5rem; }
+.c1-bajo > p:not(:empty) { padding-top: .5rem; }
 
-/* Una pieza. */
-.cs { position: relative; height: 15rem; overflow: hidden; }
-.cs[data-pieza] { background: #0e1011; }
-.cs[data-pieza^='concepts'] { background: #09090b; }
+/* La pieza, y al lado lo que hay que saber de ella. */
+.el { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--v-linea); }
+.el-pieza { position: relative; height: 15rem; overflow: hidden; background: #0e1011; }
+.el[data-pieza^='concepts'] .el-pieza { background: #09090b; }
 .pz-escena { position: absolute; inset: 0; outline: none; }
 .pz-escena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.cs-llena .pz-escena img { object-fit: cover; }
-:is([data-pieza='components-galeria-paneles'], [data-pieza='components-haz-laser']) img { object-position: bottom; }
-.cs-web .pz-escena { background: var(--v-panel); }
-.cs-web .pz-escena img { object-position: top; }
+.el-llena .pz-escena img { object-fit: cover; }
+.el .el-web { background: var(--v-panel); }
+.el-web .pz-escena { inset: 1.25rem 1.25rem 0; }
+.el-web .pz-escena img { object-position: top; }
+.el .el-texto, .el .el-pregunta { display: grid; align-content: center; height: auto; min-height: 11rem; padding: 1.75rem 1.1rem; background: var(--v-panel); font-size: 1.35rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.35; text-wrap: pretty; color: var(--v-tinta); }
 .pz-sin { position: absolute; inset: 0; display: grid; place-content: center; padding: 1.5rem; text-align: center; font-size: 1.15rem; font-weight: 600; line-height: 1.35; color: #f4f4f5; }
 .pz-tapa { position: absolute; inset: 0; cursor: pointer; }
 .pz-tapa:focus-visible { outline: 3px solid var(--color-blue-500); outline-offset: -5px; }
@@ -52,69 +53,35 @@
 .pz-viva { position: absolute; top: 0; left: 0; overflow: hidden; background: #09090b; opacity: 0; transition: opacity 200ms ease; }
 .pz-lista { opacity: 1; }
 .pz-viva > div:has(> [data-demo]), .pz-viva > div > [data-demo], .pz-viva .cd-box { height: 100%; }
-/* El rayo nace en la oscuridad y no en el corte de la caja. */
-[data-pieza='components-haz-laser'] .pz-escena :is(canvas, img) { mask-image: linear-gradient(transparent, #000 60%); }
 
-/* Lo que sale al tocarla: una banda por debajo de la pieza, que sube desde el borde. */
-.cs-banda {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .35rem 1rem;
-  padding: .55rem .6rem .55rem 1.1rem;
-  background: var(--v-suelo);
-  border-top: 1px solid var(--v-linea);
-  visibility: hidden;
-  translate: 0 100%;
-  transition: translate 220ms cubic-bezier(.2, .8, .2, 1), visibility 0s 220ms;
-}
-.cs-tocada .cs-banda, .cs-con-nombre .cs-banda { visibility: visible; translate: 0; transition-delay: 0s; }
-.cs-con-nombre:not(.cs-tocada) .cs-copiar { display: none; }
-.cs-banda p { flex: 1 1 8rem; min-width: 0; min-height: 2.75rem; display: grid; align-items: center; font-weight: 600; line-height: 1.3; color: var(--v-tinta); }
-.cs-nombre { padding-block: .3rem; }
-.cs-nombre:hover { color: var(--v-acento); }
-.cs-nombre:focus-visible, .cs-copiar:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
-.cs-copiar { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .4rem 1rem; background: var(--v-tinta); color: var(--v-suelo); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
-.cs-copiar:hover { opacity: .88; }
-.cs-enlace { width: 100%; min-height: 2.75rem; font-size: var(--text-sm); text-align: left; text-decoration: underline; text-underline-offset: .2em; color: var(--v-tinta); }
+.el-dice { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: 1.35rem 1.1rem 1.9rem; line-height: 1.45; color: var(--v-tinta-fuerte); }
+.el-dice h2 { margin: .1rem 0 .4rem; font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; color: var(--v-tinta); }
+.el-dice h2 a:hover { color: var(--v-acento); }
+.el-dice h2 a:focus-visible, .el-enlace:focus-visible, .el-otras button:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
+.el-dice .c-negro { width: 100%; }
+.el-donde:empty { display: none; }
+.el-enlace { min-height: 2.75rem; display: inline-flex; align-items: center; text-align: left; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--v-linea-viva); color: var(--v-tinta); cursor: pointer; }
+.el-otras { width: 100%; }
+.el-otras ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.el-otras button { min-height: 2.75rem; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--v-linea-viva); color: var(--v-tinta); cursor: pointer; }
+.el-otras button:hover, .el-enlace:hover { color: var(--v-acento); }
 
-/* Lo que se lee en vez de verse, y la pregunta para el agente. */
-.cs-texto, .cs-pregunta { display: flex; flex-direction: column; justify-content: center; gap: .35rem; height: auto; min-height: 11rem; padding: 1.5rem 1.1rem; }
-.cs-texto .cs-nombre, .cs-pregunta > p { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; color: var(--v-tinta); }
-.cs-texto .cs-nombre::after { content: ''; position: absolute; inset: 0; }
-.cs-texto .cs-nombre:hover { color: var(--v-acento); }
-.cs-texto p { color: var(--v-tinta-fuerte); }
-.cs-pregunta > div { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .7rem; }
-
-@media (width >= 40rem) {
-  .c1 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .c1-dicho, .cs-c, .cs-d, .cs-bd, .cs-abd { grid-column: 1 / -1; }
-}
 @media (width >= 64rem) {
-  .c1 {
-    grid-template-areas: 'texto texto a' 'texto texto b' 'c c d';
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    height: clamp(42rem, 100svh - 57px, 68rem);
-  }
-  .c1-dicho { grid-area: texto; padding: clamp(2.25rem, 7svh, 5.5rem) 2.5rem 1.5rem; }
-  .c1-dicho h1 { font-size: clamp(2.9rem, min(4.5vw, 8.4svh), 5.4rem); }
-  .c1-dicho .cartel-para { margin-top: 1.1rem; font-size: 1.15rem; text-wrap: pretty; }
-  .c1-busca { margin-top: auto; }
-  .c1-busca input { height: 4.5rem; font-size: clamp(1.9rem, 2.4vw, 2.5rem); }
+  .c1 { grid-template-rows: auto minmax(0, 1fr); min-height: clamp(42rem, 100svh - 57px, 72rem); }
+  .c1-dicho { padding: clamp(2.25rem, 6svh, 4.5rem) 2.5rem 1.1rem; }
+  /* En un solo renglón: así la pieza de debajo se queda con el sitio. */
+  .c1-dicho h1 { font-size: clamp(2.4rem, min(3.95vw, 8.4svh), 4.45rem); }
+  .c1-dicho .cartel-para { margin-top: 1rem; font-size: 1.15rem; }
+  .c1-dicho .cartel-para br { display: none; }
+  .c1-busca { margin-top: clamp(1.25rem, 3.4svh, 2.5rem); }
+  .c1-busca input { height: 4.5rem; padding-left: 3.25rem; font-size: clamp(1.9rem, 2.4vw, 2.5rem); }
+  .c1-busca > svg { width: 2.1rem; height: 2.1rem; }
   .c1-borrar { top: .75rem; }
-  .c1-bajo { min-height: 3.25rem; }
-  .cs { height: auto; min-height: 0; }
-  .cs-a { grid-area: a; }
-  .cs-b { grid-area: b; }
-  .cs-c { grid-area: c; }
-  .cs-d { grid-area: d; }
-  .cs-bd { grid-area: 2 / 3 / 4 / 4; }
-  .cs-abd { grid-area: 1 / 3 / 4 / 4; }
-  .cs-texto, .cs-pregunta { padding: 1.5rem 2rem; }
+  .el { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .el-pieza { height: auto; min-height: 19rem; }
+  .el .el-texto, .el .el-pregunta { min-height: 19rem; padding: 2.5rem; font-size: 1.9rem; }
+  .el-web .pz-escena { inset: 2rem 2.5rem 0; }
+  .el-dice { padding: 1.5rem 2.5rem; border-left: 1px solid var(--v-linea); }
+  .el-dice h2 { font-size: clamp(2rem, 2.7vw, 2.9rem); }
+  .el-dice .c-negro { width: auto; }
 }
-@media (80rem <= width < 90rem) { .c1-bajo ul { column-gap: 1rem; font-size: .94rem; } }

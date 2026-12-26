@@ -1,16 +1,29 @@
 /* «Qué hay dentro»: el nombre de cada sección, una línea y un trozo de verdad. La pieza llena
-   el sitio que le da cada portada. Las cajas oscuras lo son en los dos temas, como en el
-   catálogo: son la pieza, no una caja nuestra. */
+   el sitio que le dan. Las cajas oscuras lo son en los dos temas, como en el catálogo: son la
+   pieza, no una caja nuestra. */
 .dentro { border-top: 1px solid var(--v-linea); }
-
-.rotulo h3 { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--v-tinta); }
-.rotulo a { display: inline-block; padding-block: .2rem; }
-.rotulo a:hover { color: var(--v-acento); }
-.rotulo a:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
-.rotulo p { margin-top: .35rem; line-height: 1.45; color: var(--v-tinta-fuerte); text-wrap: balance; }
+.dentro > article { position: relative; display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: 1.1rem; padding: .9rem 1.1rem; }
+.dentro > article + article { border-top: 1px solid var(--v-linea); }
+.dentro header { order: 1; }
+.dentro h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.15; color: var(--v-tinta); }
+.dentro h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.dentro h3 a:focus-visible { outline: none; }
+.dentro h3 a:focus-visible::after { outline: 2px solid var(--v-acento); outline-offset: -4px; }
+.dentro header p { margin-top: .15rem; line-height: 1.4; color: var(--v-tinta-fuerte); text-wrap: balance; }
+/* La captura del teléfono es el mismo trozo, encogido. */
+@media (width < 64rem) {
+  .dn-trozo { width: 7rem; height: 5rem; overflow: hidden; }
+  .dn-trozo > .tz { width: 21rem; height: 15rem; zoom: .33334; }
+}
 @media (width >= 64rem) {
-  .rotulo h3 { font-size: clamp(2.4rem, 3.4vw, 3.6rem); }
-  .rotulo p { margin-top: .6rem; font-size: 1.2rem; }
+  .dentro { position: relative; display: grid; grid-template-columns: 5fr 6fr; }
+  .dentro > article { position: static; display: block; grid-column: 1; padding: 0; }
+  .dentro header { position: relative; padding: clamp(1.1rem, 2.6svh, 1.6rem) 2.5rem; }
+  .dentro h3 { font-size: 2.1rem; }
+  .dentro header p { font-size: 1.05rem; }
+  .dn-vista h3 { color: var(--v-acento); }
+  .dentro > article:not(.dn-vista) .dn-trozo { display: none; }
+  .dn-trozo { position: absolute; inset: 0 0 0 auto; width: calc(100% * 6 / 11); animation: asoma 240ms ease both; }
 }
 
 .tz { width: 100%; height: 100%; margin: 0; }
@@ -26,7 +39,7 @@
 
 .tz-skill { display: grid; align-content: center; gap: 1.1rem; padding: 2rem 1.5rem; background: #09090b; font-size: 1.35rem; font-weight: 500; line-height: 1.4; color: #e4e4e7; }
 .tz-skill > p { overflow-wrap: anywhere; }
-.tz-skill > p:first-child { font-size: 1.05rem; color: #93c5fd; }
+.tz-skill b { display: block; font-size: 1.05rem; font-weight: 500; color: #93c5fd; }
 
 /* Aquí el código se lee y no se copia: si no cabe, baja de renglón. */
 .tz-lenguaje { display: grid; align-content: center; background: #09090b; }
@@ -54,53 +67,5 @@
   .cierre-logo { width: 100%; height: 22rem; }
   .cierre > div:last-child { padding-inline: 2.5rem; }
   .cierre p { margin: 0; font-size: 2.1rem; }
-}
-
-/* ---- Portada 1: una rejilla, como la pared ---- */
-.en-rejilla { display: grid; grid-template-columns: minmax(0, 1fr); }
-.en-rejilla > article { display: grid; grid-template-rows: auto 15rem; }
-.en-rejilla .rotulo { padding: 1.9rem 1.1rem 1.25rem; }
-@media (width >= 40rem) {
-  .en-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .en-rejilla > article + article { border-left: 1px solid var(--v-linea); }
-}
-@media (40rem <= width < 64rem) { .en-rejilla > article:nth-child(odd) { border-left: 0; } }
-@media (width >= 64rem) {
-  .en-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .en-rejilla > article { grid-template-rows: auto clamp(16rem, 20vw, 22rem); }
-  .en-rejilla > article:nth-child(4) { border-left: 0; }
-  .en-rejilla .rotulo { padding: 3.25rem 2rem 1.75rem; }
-  .en-rejilla .rotulo h3 { font-size: 2.1rem; }
-  .en-rejilla .rotulo p { margin-top: .3rem; font-size: 1.05rem; }
-  .en-rejilla .tz-nota.cj-nota { padding: 2rem; font-size: 1.55rem; }
-  .en-rejilla .tz-skill { padding: 2rem; font-size: 1.35rem; }
-  .en-rejilla .tz-componente .af-caja { padding: .25rem 1.75rem; }
-  .en-rejilla .tz-componente .af-pregunta { padding-block: .35rem; font-size: 1.05rem; }
-}
-
-/* ---- Portada 2: mitad y mitad, como la de arriba ---- */
-.en-mitades > article { display: grid; grid-template: auto 16rem / minmax(0, 1fr); }
-.en-mitades > article + article { border-top: 1px solid var(--v-linea); }
-.en-mitades .rotulo { padding: 1.9rem 1.1rem 1.25rem; }
-@media (width >= 64rem) {
-  .en-mitades > article { grid-template: clamp(22rem, 29vw, 30rem) / repeat(2, minmax(0, 1fr)); }
-  .en-mitades .rotulo { align-self: center; padding: 2.5rem; }
-  .en-mitades > article:nth-child(odd) .rotulo { order: 1; }
-}
-
-/* ---- Portada 3: el índice, y al lado lo que se señala ---- */
-.en-indice > article { display: grid; grid-template: auto 16rem / minmax(0, 1fr); border-bottom: 1px solid var(--v-linea); }
-.en-indice .rotulo { padding: 1.9rem 1.1rem 1.25rem; }
-@media (width >= 64rem) {
-  .en-indice { position: relative; display: grid; grid-template-columns: 5fr 6fr; }
-  .en-indice > article { display: block; grid-column: 1; }
-  .en-indice > article:last-child { border-bottom: 0; }
-  .en-indice .rotulo { position: relative; padding: 1.4rem 2.5rem 1.5rem; }
-  .en-indice .rotulo a::after { content: ''; position: absolute; inset: 0; }
-  .en-indice .rotulo h3 { font-size: 2.5rem; }
-  .en-indice .rotulo p { margin-top: .2rem; font-size: 1.05rem; }
-  .en-indice > article:not(.en-vista) h3 { color: var(--v-tinta-suave); }
-  .en-indice > article:not(.en-vista) .tz { display: none; }
-  .en-indice > article > .tz { position: absolute; inset: 0 0 0 auto; width: calc(100% * 6 / 11); animation: asoma 260ms ease both; }
 }
 @keyframes asoma { from { opacity: 0; } }

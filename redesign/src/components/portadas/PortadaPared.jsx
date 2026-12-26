@@ -1,35 +1,23 @@
 import { Suspense, lazy, useCallback, useDeferredValue, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import { X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import Dentro from './Dentro'
-import Casilla from './pared/Casilla'
+import Elegida from './pared/Elegida'
 import { traerDemos, useTocada } from './pared/tocada'
 import { Nudos } from '../Plano'
 import { PORTADAS, entreComillas } from '../../data/portadas'
-import { altoDe } from '../../lib/escena'
-import { PARED } from '../../lib/pared'
+import { REPOSO } from '../../lib/pared'
 import { useVentana } from '../../lib/ventana'
 import './cara.css'
 import './pared.css'
 
-// Portada 1, «Escribe lo que quieres». La página es la pared: una rejilla de piezas del
-// catálogo, quietas hasta que se tocan, y en la casilla grande lo que se dice y la caja. Al
-// escribir, las casillas se quedan con lo que sirve.
+// Portada 1, «Escribe lo que quieres». La caja es lo grande, y debajo hay una sola pieza, con
+// su nombre y lo que se copia para el agente. Al escribir, esa pieza pasa a ser la que sirve.
 
 const FOTOS = import.meta.glob(
-  '../../assets/piezas/{es,en}/{components-galeria-paneles,components-nota-asoma,components-codigo-casillas,components-haz-laser,components-haz-laser-grande}.webp',
+  '../../assets/piezas/{es,en}/components-curvas-nivel-grande.webp',
   { eager: true, query: '?url&no-inline', import: 'default' },
 )
-
-// La ancha lleva su foto y su medida, que en el teléfono, con una sola columna, no hacen falta.
-const colgada = (x, lang, anchas) => {
-  const grande = x.grande && anchas
-  return {
-    ...x,
-    ...(grande && { ancho: x.grande, alto: altoDe(x.grande, true) }),
-    foto: FOTOS[`../../assets/piezas/${lang}/${x.id}${grande ? '-grande' : ''}.webp`],
-  }
-}
 
 const traerResultados = () => import('./pared/Resultados')
 const Resultados = lazy(traerResultados)
@@ -90,9 +78,9 @@ export default function PortadaPared({ t, lang }) {
   }
 
   const comun = { p, lang, estado, acciones }
-  const pared = PARED[lang].map((x, i) => (
-    <Casilla key={x.id} {...comun} x={colgada(x, lang, v.desde(640))} sitio={'cabd'[i]} prisa={i < 2} />
-  ))
+  const x = REPOSO[lang]
+  const foto = FOTOS[`../../assets/piezas/${lang}/${x.id}-grande.webp`]
+  const reposo = <Elegida {...comun} x={{ ...x, foto, clase: w.seLlama }} prisa />
 
   return (
     <div className="w-full papel-plano">
@@ -101,10 +89,11 @@ export default function PortadaPared({ t, lang }) {
         <section className="c1" onPointerEnter={() => { traerResultados(); traerDemos() }}>
           <div className="cartel c1-dicho">
             <h1>{p.titular}</h1>
-            <p className="cartel-para">{p.para}<br />{p.gratis}.</p>
+            <p className="cartel-para">{p.para} <br />{p.gratis}.</p>
 
             <div ref={caja} className="c1-busca">
               <label htmlFor="c1-campo" className="sr-only">{w.pregunta}</label>
+              <Search aria-hidden="true" />
               <input
                 ref={campo}
                 id="c1-campo"
@@ -132,12 +121,12 @@ export default function PortadaPared({ t, lang }) {
           </div>
 
           {busca ? (
-            <Suspense fallback={pared}>
-              <Resultados q={q} t={t} {...comun} enSeguida={deEjemplo} alContar={alContar} pared={pared} />
+            <Suspense fallback={reposo}>
+              <Resultados q={q} t={t} {...comun} enSeguida={deEjemplo} alContar={alContar} reposo={reposo} />
             </Suspense>
-          ) : pared}
+          ) : reposo}
         </section>
-        <Dentro t={t} lang={lang} forma="en-rejilla" />
+        <Dentro t={t} lang={lang} />
       </div>
     </div>
   )

@@ -1,18 +1,31 @@
-import { Cierre, Rotulo } from './Trozos'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Cierre } from './Trozos'
 import { TROZO } from './trozo'
 import { PORTADAS } from '../../data/portadas'
+import { rutaDe } from '../../lib/rutas'
 
-// «Qué hay dentro» de las portadas 1 y 2. En la 1 es una rejilla, como la pared; en la 2,
-// mitad y mitad.
-export default function Dentro({ t, lang, forma }) {
+// «Qué hay dentro», igual en las tres portadas: los seis nombres, uno por renglón, y al lado un
+// trozo de verdad del que se señala. En el teléfono cada uno lleva su captura pequeña delante.
+export default function Dentro({ t, lang }) {
+  const [vista, setVista] = useState('concepts')
+  const p = PORTADAS[lang]
   return (
     <>
-      <section className={`dentro ${forma}`}>
-        <h2 className="sr-only">{PORTADAS[lang].dentro.titulo}</h2>
+      <section className="dentro">
+        <h2 className="sr-only">{p.dentro.titulo}</h2>
         {Object.entries(TROZO).map(([seccion, Trozo]) => (
-          <article key={seccion}>
-            <Rotulo seccion={seccion} t={t} lang={lang} />
-            <Trozo lang={lang} />
+          <article
+            key={seccion}
+            className={vista === seccion ? 'dn-vista' : ''}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setVista(seccion)}
+            onFocus={() => setVista(seccion)}
+          >
+            <header>
+              <h3><Link to={rutaDe(seccion, null, lang)}>{seccion === 'concepts' ? t.conceptos : t.nav[seccion]}</Link></h3>
+              <p>{p.dentro[seccion]}</p>
+            </header>
+            <div data-demo className="dn-trozo"><Trozo lang={lang} /></div>
           </article>
         ))}
       </section>

@@ -14,11 +14,4 @@ const ANCHAS = {
 
 export const escenaDe = (clave) => ANCHAS[clave] ?? JUSTA
 
-// La de una pieza que se enseña como en su página, al buscarla en la portada. El menú de ramas
-// se abre hacia abajo y pide más alto.
-export const enSuPaginaDe = (clave) => (clave === 'menuRamas' ? 680 : 600)
-
-// Las grandes miden de alto lo que las de al lado, que son la mitad de anchas menos el hueco y
-// los bordes que las separan: así los títulos de una fila quedan todos a la misma altura.
-const SEPARA = 18
-export const altoDe = (ancho, grande = false) => (grande ? (ancho - SEPARA) / 2 : ancho) * (5 / 8)
+export const altoDe = (ancho) => ancho * (5 / 8)
