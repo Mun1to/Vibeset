@@ -35,6 +35,7 @@ const APARTE = {
   chromaGlow: { sinRaton: true },
   panelFichas: { espera: 3900 },
   textoCae: { sinRaton: true },
+  acordeonFaq: { sinRaton: true },
   'core-web-vitals': { clic: true },
 }
 
@@ -54,11 +55,10 @@ const sueltas = ['es', 'en'].flatMap((lang) => [
 // La que en la pared ocupa cuatro casillas lleva además otra foto, compuesta para ese sitio.
 const piezas = sueltas.flatMap((p) => {
   const ancho = escenaDe(p.clave)
-  const { grande, entera } = EN_LA_PARED.find((x) => x.clave === p.clave) ?? {}
-  const suya = entera ? { ruta: rutaDe(p.tipo, p.nombre, p.lang), demo: 'main [data-demo]' } : {}
+  const { grande } = EN_LA_PARED.find((x) => x.clave === p.clave) ?? {}
   return [
     { ...p, ancho, alto: altoDe(ancho), detalle: 720 / ancho },
-    ...(grande ? [{ ...p, ...suya, ancho: grande, alto: Math.round(altoDe(grande, true)), detalle: 1440 / grande, nombre: `${p.nombre}-grande` }] : []),
+    ...(grande ? [{ ...p, ancho: grande, alto: Math.round(altoDe(grande, true)), detalle: 1440 / grande, nombre: `${p.nombre}-grande` }] : []),
   ]
 }).map((p) => ({ ...p, archivo: join(CARPETA, p.lang, `${p.tipo}-${p.nombre}.webp`) }))
   .filter((p) => (palabras.length ? palabras.some((x) => p.archivo.includes(x)) : todas || !existsSync(p.archivo)))

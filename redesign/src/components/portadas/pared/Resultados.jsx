@@ -1,30 +1,42 @@
-import { useEffect, useMemo } from 'react'
-import Pieza, { Llevar } from './Pieza'
+import { useEffect, useMemo, useState } from 'react'
+import { Check, Copy } from 'lucide-react'
+import Mejor from './Mejor'
+import Pieza from './Pieza'
 import { buscar, construirIndice } from '../../../data/buscador'
 import { SKILL_ITEMS, skillPeticion } from '../../../data/skills'
+import { useCopiar } from '../../../lib/copiar'
+import { noDiceNada } from '../../../lib/palabras'
 import { piezaDe } from '../../../lib/piezas'
 import { slugNombre } from '../../../lib/rutas'
-import { useVentana } from '../../../lib/ventana'
-import { PORTADAS } from '../../../data/portadas'
 
 // La pared cuando se ha escrito algo: se queda con lo que sirve, y lo que mejor responde va
-// en grande y ya en marcha. Se carga aparte, porque para buscar en todo hay que traer todo.
+// a todo lo ancho y ya en marcha. Se carga aparte, porque para buscar en todo hay que traer
+// todo.
 const FOTOS = import.meta.glob('../../../assets/piezas/{es,en}/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const WEBS = import.meta.glob('../../../assets/recursos/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 
 const FALTA = 'https://github.com/Mun1to/Vibeset/issues/new?template=falta.yml&que='
-const TOPE = 8
 
-function fichaDe(r, lang) {
+// La mejor y dos renglones más. Y de lo que se parece a la mejor menos de la mitad, nada: al
+// lado de lo que se ha pedido, eso no acompaña, estorba.
+const TOPE = 9
+const CORTE = 0.5
+
+function fichaDe(r, lang, w) {
   if (r.seccion === 'components' || r.seccion === 'concepts') {
     const x = piezaDe(r.seccion, r.clave, lang)
     return { ...x, foto: FOTOS[`../../../assets/piezas/${lang}/${x.id}.webp`] }
   }
   const x = { id: `${r.seccion}-${r.clave}`, seccion: r.seccion, tipo: 'texto', nombre: r.titulo, que: r.sub, ruta: r.ruta, url: r.url }
-  if (r.seccion === 'resources') return { ...x, tipo: 'web', foto: WEBS[`../../../assets/recursos/${slugNombre(r.clave)}.webp`] }
-  if (r.seccion === 'skills') return { ...x, peticion: skillPeticion(SKILL_ITEMS.find((s) => s.key === r.clave), lang) }
-  if (r.seccion === 'consejos') return { ...x, nombre: PORTADAS[lang].pared.consejo, que: r.titulo }
-  return x
+  if (r.seccion === 'resources') {
+    const foto = WEBS[`../../../assets/recursos/${slugNombre(r.clave)}.webp`]
+    return { ...x, clase: w.tipos.resources, ...(foto && { tipo: 'web', foto }) }
+  }
+  if (r.seccion === 'skills') {
+    return { ...x, clase: w.tipos.skills, peticion: skillPeticion(SKILL_ITEMS.find((s) => s.key === r.clave), lang) }
+  }
+  if (r.seccion === 'consejos') return { ...x, nombre: w.tipos.consejos, que: r.titulo, clase: r.sub }
+  return { ...x, clase: r.clave.includes('#') ? w.tipos.palabra : w.tipos[r.seccion] }
 }
 
 // El sitio grande es para algo que se ve: si lo mejor es un texto y una de las dos que le
@@ -34,76 +46,86 @@ function conLaQueSeVeDelante(fichas) {
   return i > 0 ? [fichas[i], ...fichas.filter((x) => x !== fichas[i])] : fichas
 }
 
-// Cuánto ocupa la última casilla para que la pared acabe siempre en línea recta, en cuatro
-// columnas y en dos. La primera se lleva cuatro sitios si se ve y dos si es texto, y cuando
-// son dos y se ven, la segunda sale igual de grande.
-function huecos(n, seVe, dosGrandes) {
-  const c2 = n % 2 || !n ? 2 : 1
-  if (!n || dosGrandes) return { c4: 4, f4: 1, c2 }
-  if (seVe && n < 3) return { c4: 2, f4: n === 1 ? 2 : 1, c2 }
-  return { c4: seVe && n < 5 ? 5 - n : 4 - (((seVe ? 4 : 2) + n - 1) % 4), f4: 1, c2 }
+// Lo que ocupa la última casilla para que el último renglón acabe en línea recta.
+const hueco = (n, columnas) => columnas - (n % columnas)
+
+// Lo que se ha escrito, convertido en una pregunta para el agente. Cierra los resultados por
+// si no es ninguno, y cuando de eso no hay nada es la respuesta, así que va delante. Ocupa las
+// casillas que sobran, así que con ella no queda ningún hueco.
+function Preguntar({ q, t, p, titulo, primera, n }) {
+  const w = p.pared
+  const [estado, copiar] = useCopiar()
+  const [copiado, setCopiado] = useState(false)
+  useEffect(() => setCopiado(false), [q])
+
+  return (
+    <aside
+      className={`pregunta ${hueco(n, 4) > 2 ? 'pregunta-larga' : ''}`}
+      style={{ '--c4': hueco(n, 4), '--c2': hueco(n, 2) }}
+    >
+      <div>
+        <p className="pregunta-titulo">{titulo}</p>
+        <p role="status">
+          {estado === 'fallo' ? t.buscarNoCopia : copiado ? `${p.copia.agenteCopiado}. ${p.copia.agenteDonde}` : w.preguntarSub}
+        </p>
+      </div>
+      <div className="pregunta-botones">
+        <button
+          type="button"
+          className={primera ? 'mejor-boton' : 'boton-2'}
+          onClick={async () => { if (await copiar(t.buscarPeticion(q))) setCopiado(true) }}
+        >
+          {copiado ? <Check key={estado} size={18} className="shrink-0 brinca" /> : <Copy size={18} className="shrink-0" />}
+          {copiado ? p.copia.agenteCopiado : w.preguntarBoton}
+        </button>
+        {primera && <a href={FALTA + encodeURIComponent(q)} target="_blank" rel="noopener" className="boton-2">{t.buscarFalta}</a>}
+      </div>
+    </aside>
+  )
 }
 
 export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida, alContar, children }) {
   const w = p.pared
-  const v = useVentana()
   const indice = useMemo(() => construirIndice(lang), [lang])
-  const { fichas, aviso } = useMemo(() => {
-    const { lista, cerca, corregida } = buscar(indice, q, { tope: TOPE })
-    return {
-      fichas: conLaQueSeVeDelante(lista.map((r) => fichaDe(r, lang))),
-      aviso: !lista.length ? t.buscarNada
-        : cerca ? t.buscarCerca(corregida)
-          : corregida ? t.buscarCorregida(corregida) : t.buscarCuantos(lista.length),
+  const { fichas, falta, aviso } = useMemo(() => {
+    const { lista, cerca, suelto, corregida } = buscar(indice, q, { tope: TOPE, corte: CORTE })
+    if (!lista.length || cerca) {
+      // «Eso que hace»: todavía no ha dicho qué busca.
+      if (noDiceNada(q)) return { fichas: [], falta: false, aviso: w.masPalabras }
+      const algo = !suelto && lista.length > 0
+      return { fichas: algo ? lista.map((r) => fichaDe(r, lang, w)) : [], falta: true, aviso: algo ? w.parecido : w.nada }
     }
-  }, [indice, q, lang, t])
+    return {
+      fichas: conLaQueSeVeDelante(lista.map((r) => fichaDe(r, lang, w))),
+      falta: false,
+      aviso: corregida ? t.buscarCorregida(corregida) : t.buscarCuantos(lista.length),
+    }
+  }, [indice, q, lang, t, w])
 
-  const [mejor, ...otras] = fichas
-  const seVe = mejor?.tipo === 'demo'
-  const n = fichas.length
+  const mejor = falta ? null : fichas[0]
+  const otras = falta ? fichas : fichas.slice(1)
+  const comun = { p, lang, estado, acciones }
 
   useEffect(() => { alContar(aviso) }, [aviso, alContar])
 
   // La mejor se pone en marcha sola: con un ejemplo, en seguida; escribiendo, cuando se para.
   useEffect(() => {
-    if (mejor?.tipo === 'demo') acciones.tocar(mejor.id, !mejor.rueda, enSeguida ? 120 : 500)
-  }, [mejor?.id, mejor?.tipo, mejor?.rueda, acciones, enSeguida])
-
-  const dosGrandes = seVe && n === 2 && otras[0].tipo !== 'texto'
-  const { c4, f4, c2 } = huecos(n, seVe, dosGrandes)
-  const comun = { p, lang, estado, acciones, etiqueta: w.copiar, conFrase: true }
-  // En grande, un componente se enseña como en su ficha y a su tamaño. En un móvil no cabe.
-  const entera = v.w >= 640 && mejor?.seccion === 'components'
+    if (mejor?.tipo === 'demo') acciones.tocar(mejor.id, true, enSeguida ? 60 : 220)
+  }, [mejor?.id, mejor?.tipo, acciones, enSeguida])
 
   return (
     <>
-      <div className="pared pared-suya">
-        {mejor && (
-          <Pieza
-            {...comun}
-            x={entera ? { ...mejor, entera: true, ancho: null } : mejor}
-            foto={mejor.foto}
-            amplia
-            traer={enSeguida}
-            className={seVe ? 'pz-grande pz-primera' : 'pz-ancha pz-primera'}
-          />
-        )}
-        {otras.map((x) => (
-          <Pieza key={x.id} {...comun} x={x} foto={x.foto} className={`pz-fila ${dosGrandes ? 'pz-grande' : seVe && n === 2 ? 'pz-ancha' : ''}`} />
-        ))}
-        <aside
-          className={`pz-otra ${c4 > 1 && f4 === 1 ? 'pz-otra-larga' : ''}`}
-          style={{ '--c4': c4, '--f4': f4, '--c2': c2 }}
-        >
-          <div>
-            <p className="pz-otra-titulo">{n ? w.noEsEsto : w.preguntar}</p>
-            <p className="pz-que">{w.preguntarSub}</p>
+      {(mejor || falta) && (
+        <div className="resultados">
+          {mejor && <Mejor key={mejor.id} x={mejor} {...comun} traer={enSeguida} />}
+          <div className="pared">
+            {falta && <Preguntar q={q} t={t} p={p} titulo={w.preguntar} n={otras.length} primera />}
+            {otras.map((x) => <Pieza key={x.id} {...comun} x={x} className="pz-fila" />)}
+            {mejor && <Preguntar q={q} t={t} p={p} titulo={w.noEsEsto} n={otras.length} />}
           </div>
-          <Llevar p={p} etiqueta={w.preguntarBoton} texto={t.buscarPeticion(q)} />
-          {!n && <a href={FALTA + encodeURIComponent(q)} target="_blank" rel="noopener" className="boton-2">{t.buscarFalta}</a>}
-        </aside>
-      </div>
-      {!n && children}
+        </div>
+      )}
+      {!fichas.length && children}
     </>
   )
 }

@@ -1,15 +1,14 @@
 import { Suspense, lazy, useCallback, useDeferredValue, useEffect, useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
 import DentroFilas from './DentroFilas'
 import Dicho from './Dicho'
 import Empezar from './Empezar'
 import Pieza from './pared/Pieza'
 import { traerDemos, useTocada } from './pared/tocada'
-import { LogoVivo } from './Trozos'
 import { Nudos } from '../Plano'
 import { PORTADAS, entreComillas } from '../../data/portadas'
 import { PARED } from '../../lib/pared'
-import { useEsOscuro } from '../../lib/tema'
 import { useVentana } from '../../lib/ventana'
 import './portadas.css'
 import './pared.css'
@@ -18,13 +17,33 @@ import './pared.css'
 // quietas hasta que se tocan, y al escribir la pared se queda con lo que sirve.
 
 const FOTOS = import.meta.glob(
-  '../../assets/piezas/{es,en}/{components-curvas-nivel-grande,components-nota-asoma,concepts-neumorphism,components-acordeon-faq,components-color-depth,components-tarjeta-holo-grande,components-linea-pensando,components-desliza-confirma}.webp',
+  '../../assets/piezas/{es,en}/{components-galeria-paneles,components-galeria-paneles-grande,components-acordeon-faq,components-nota-asoma,concepts-glassmorphism,components-desliza-confirma,components-codigo-casillas,concepts-neumorphism,components-haz-laser,components-haz-laser-grande,components-color-depth,components-linea-pensando}.webp',
   { eager: true, query: '?url&no-inline', import: 'default' },
 )
-const fotoDe = (x, lang) => FOTOS[`../../assets/piezas/${lang}/${x.id}${x.grande ? '-grande' : ''}.webp`]
+
+// Las grandes llevan su foto y su medida para las cuatro casillas. Donde la pared va a dos
+// columnas o a una no las hay, y se componen como las demás.
+const colgada = (x, lang, enCuatro) => {
+  const grande = x.grande && enCuatro
+  return {
+    ...x,
+    ancho: grande ? x.grande : x.ancho,
+    foto: FOTOS[`../../assets/piezas/${lang}/${x.id}${grande ? '-grande' : ''}.webp`],
+  }
+}
 
 const traerResultados = () => import('./pared/Resultados')
 const Resultados = lazy(traerResultados)
+
+// Lo que se busca va en la dirección: así, al volver de una ficha, la búsqueda sigue ahí. Se
+// escribe por debajo del router, que si no repintaría la página entera con cada palabra.
+const enLaDireccion = () => new URLSearchParams(window.location.search).get('q') ?? ''
+function apuntar(texto) {
+  const url = new URL(window.location.href)
+  if (texto) url.searchParams.set('q', texto)
+  else url.searchParams.delete('q')
+  if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+}
 
 // Las de casilla sencilla van de dos en dos para que en el móvil compartan renglón. Al tocar
 // una, la pareja se abre: esa arriba y a todo lo ancho, y la otra debajo.
@@ -32,7 +51,7 @@ function enParejas(piezas) {
   const sale = []
   for (const x of piezas) {
     const ultima = sale.at(-1)
-    if (x.grande || x.logo) sale.push(x)
+    if (x.grande) sale.push(x)
     else if (Array.isArray(ultima) && ultima.length === 1) ultima.push(x)
     else sale.push([x])
   }
@@ -48,11 +67,11 @@ function Pareja({ piezas, tocada, children }) {
 export default function PortadaPared({ t, lang }) {
   const p = PORTADAS[lang]
   const w = p.pared
-  const oscuro = useEsOscuro()
   const v = useVentana()
+  const { key } = useLocation()
   const [estado, acciones] = useTocada()
 
-  const [escrito, setEscrito] = useState('')
+  const [escrito, setEscrito] = useState(enLaDireccion)
   const [deEjemplo, setDeEjemplo] = useState(false)
   const [cuenta, setCuenta] = useState('')
   const campo = useRef(null)
@@ -62,6 +81,19 @@ export default function PortadaPared({ t, lang }) {
 
   const alContar = useCallback((texto) => setCuenta(texto), [])
   useEffect(() => { if (!busca) setCuenta('') }, [busca])
+
+  // Al pulsar el logo de la barra estando aquí se vuelve a empezar.
+  const entrada = useRef(key)
+  useEffect(() => {
+    if (entrada.current === key) return
+    entrada.current = key
+    setEscrito(enLaDireccion())
+  }, [key])
+
+  useEffect(() => {
+    const reloj = setTimeout(() => apuntar(busca ? q : ''), deEjemplo ? 0 : 400)
+    return () => clearTimeout(reloj)
+  }, [q, busca, deEjemplo])
 
   const poner = (texto, ejemplo = false) => {
     setDeEjemplo(ejemplo)
@@ -85,18 +117,13 @@ export default function PortadaPared({ t, lang }) {
   const ficha = (x, primera) => (
     <Pieza
       key={x.id}
-      x={x}
+      x={colgada(x, lang, v.w >= 1280)}
       p={p}
       lang={lang}
-      etiqueta={w.copiar}
-      foto={fotoDe(x, lang)}
       estado={estado}
       acciones={acciones}
-      conFrase
-      amplia={x.grande}
       prisa={x === PARED[lang][0]}
-      dentro={x.logo && <LogoVivo t={t} color={oscuro ? '#fafafa' : '#18181b'} className="pz-logo" />}
-      className={`pz-${x.clave} ${x.grande ? 'pz-grande' : x.logo ? 'pz-alta' : ''} ${primera ? 'pz-delante' : ''}`}
+      className={`${x.grande ? 'pz-grande' : ''} ${primera ? 'pz-delante' : ''}`}
     />
   )
 
@@ -154,7 +181,9 @@ export default function PortadaPared({ t, lang }) {
             )}
           </div>
 
-          <p role="status" className="p1-pista">{busca ? cuenta || w.buscando : w.pista}</p>
+          <p role="status" className="p1-pista">
+            {busca ? cuenta || w.buscando : v.w < 1024 ? w.pistaMovil : w.pista}
+          </p>
 
           <div onPointerEnter={traerDemos}>
             {busca ? (

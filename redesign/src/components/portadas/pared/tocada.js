@@ -10,7 +10,9 @@ export const traerDemos = () => import('./DemoPieza')
 const AL_ENTRAR = 140
 const AL_SALIR = 400
 
-const NINGUNA = { id: null, viva: false }
+// `pulsada` es que se ha pulsado de verdad, no solo pasado por encima: hasta entonces las que
+// llevan su propio scroll se ven en marcha, pero la rueda sigue moviendo la página.
+const NINGUNA = { id: null, viva: false, pulsada: false }
 
 // Dónde está el ratón. Con la rueda, la página pasa por debajo de un ratón quieto y el
 // navegador avisa igual que si se moviera: si no se mira que haya cambiado de sitio, las
@@ -35,9 +37,9 @@ export function useTocada() {
       espera.current = { clave, reloj: setTimeout(() => { espera.current = {}; que() }, ms) }
     }
     return {
-      tocar: (id, viva, ms = AL_ENTRAR) => luego(`toca ${id}`, ms, () => setEstado((e) => (e.id === id && (e.viva || !viva) ? e : { id, viva }))),
+      tocar: (id, viva, ms = AL_ENTRAR) => luego(`toca ${id}`, ms, () => setEstado((e) => (e.id === id && (e.viva || !viva) ? e : { id, viva, pulsada: false }))),
       soltar: (id) => luego(`suelta ${id}`, AL_SALIR, () => setEstado((e) => (e.id === id ? NINGUNA : e))),
-      pulsar: (id) => { clearTimeout(espera.current.reloj); espera.current = {}; setEstado({ id, viva: true }) },
+      pulsar: (id) => { clearTimeout(espera.current.reloj); espera.current = {}; setEstado({ id, viva: true, pulsada: true }) },
     }
   })
   return [estado, acciones]

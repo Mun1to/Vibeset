@@ -1,31 +1,68 @@
 // Lo que cuelga de la pared de la portada antes de buscar nada, en el orden en que se lee.
 //
+// `titulo` dice qué es con palabras de cualquiera, y `que`, cómo se llama y para qué sirve:
+// quien llega todavía no conoce los nombres, y es justo lo que se lleva. En un móvil van dos
+// por renglón y solo con el título, así que tiene que entenderse solo.
+//
 // `grande` son dos columnas por dos filas, y el número es el ancho en píxeles para el que se
-// compone la pieza ahí. Con `entera` va como en su ficha, y si no, como en la tarjeta de su
-// sección. Se mezclan las que cualquiera reconoce de una web (unas preguntas, unas estrellas)
-// con las que no se esperan, y todas responden al ratón y al dedo.
-//
-// La del logo es la única que se mueve sola, y no es una foto: es el componente «ASCII
-// Object» del catálogo con nuestro logo dentro.
-//
-// `es` y `en` dicen qué es con palabras de cualquiera, para quien no conoce el nombre. En un
-// móvil van dos por renglón: que quepan en 30 letras. Sin ellas se pone la frase de su ficha.
+// compone la pieza ahí. Todas se entienden de un vistazo y responden al dedo.
 export const EN_LA_PARED = [
-  { seccion: 'components', clave: 'curvasNivel', grande: 800, entera: true },
-  { seccion: 'components', clave: 'notaAsoma', es: 'Estrellas para puntuar', en: 'Stars to rate something' },
-  { seccion: 'concepts', clave: 'neumorphism', es: 'Botones en relieve', en: 'Buttons that look molded' },
-  { seccion: 'components', clave: 'asciiObject', logo: true, es: 'Nuestro logo, hecho con letras', en: 'Our logo, made of letters' },
-  { seccion: 'components', clave: 'acordeonFaq', es: 'Preguntas que se despliegan', en: 'Questions that unfold' },
-  { seccion: 'components', clave: 'colorDepth', es: 'Un botón en diez materiales', en: 'One button, ten materials' },
-  { seccion: 'components', clave: 'tarjetaHolo', grande: 480 },
-  { seccion: 'components', clave: 'lineaPensando', es: 'Un agente, mientras trabaja', en: 'An agent while it works' },
-  { seccion: 'components', clave: 'deslizaConfirma', es: 'Arrastra para confirmar', en: 'Drag to confirm' },
+  {
+    seccion: 'components', clave: 'galeriaPaneles', grande: 640,
+    es: { titulo: 'Fotos que se abren al tocarlas', que: 'Se llama galería de paneles. Va bien para enseñar tus proyectos.' },
+    en: { titulo: 'Photos that open when you touch them', que: 'It is called a panel gallery. Good for showing your projects.' },
+  },
+  {
+    seccion: 'components', clave: 'acordeonFaq',
+    es: { titulo: 'Preguntas que se despliegan', que: 'Se llama acordeón. Pulsas una y sale su respuesta.' },
+    en: { titulo: 'Questions that unfold', que: 'It is called an accordion. Press one and its answer comes out.' },
+  },
+  {
+    seccion: 'components', clave: 'notaAsoma',
+    es: { titulo: 'Estrellas para poner nota', que: 'Se llama valoración. Te dice con una palabra lo que vas a poner.' },
+    en: { titulo: 'Stars to rate something', que: 'It is called a star rating. One word says what you are about to give.' },
+  },
+  {
+    seccion: 'concepts', clave: 'glassmorphism',
+    es: { titulo: 'Una caja de cristal', que: 'Se llama glassmorphism. Se ve borroso lo que tiene detrás.' },
+    en: { titulo: 'A box made of glass', que: 'It is called glassmorphism. What is behind it looks blurred.' },
+  },
+  {
+    seccion: 'components', clave: 'deslizaConfirma',
+    es: { titulo: 'Arrastra para confirmar', que: 'Se llama slide to confirm. Nadie borra nada sin querer.' },
+    en: { titulo: 'Drag to confirm', que: 'It is called slide to confirm. Nobody deletes anything by accident.' },
+  },
+  {
+    seccion: 'components', clave: 'codigoCasillas',
+    es: { titulo: 'El código que llega por SMS', que: 'Se llama código OTP. Se pega entero de una vez.' },
+    en: { titulo: 'The code you get by text', que: 'It is called an OTP input. You paste the whole code at once.' },
+  },
+  {
+    seccion: 'concepts', clave: 'neumorphism',
+    es: { titulo: 'Un botón en relieve', que: 'Se llama neumorfismo. Lo pulsas y se hunde.' },
+    en: { titulo: 'A button that sticks out', que: 'It is called neumorphism. Press it and it sinks.' },
+  },
+  {
+    seccion: 'components', clave: 'hazLaser', grande: 640,
+    es: { titulo: 'Un rayo de luz sobre tu botón', que: 'Se llama haz de luz. Lleva la vista a lo que quieres que se pulse.' },
+    en: { titulo: 'A beam of light on your button', que: 'It is called a light beam. It takes the eye to what you want pressed.' },
+  },
+  {
+    seccion: 'components', clave: 'colorDepth',
+    es: { titulo: 'Botones con volumen', que: 'De cristal, de metal o de cojín: lo eliges en su página.' },
+    en: { titulo: 'Buttons with depth', que: 'Glass, metal or cushion: you pick it on its page.' },
+  },
+  {
+    seccion: 'components', clave: 'lineaPensando',
+    es: { titulo: 'Un agente, mientras trabaja', que: 'Se llama indicador de progreso. Dice qué hace y cuánto lleva.' },
+    en: { titulo: 'An agent while it works', que: 'It is called a progress indicator. It says what it does and for how long.' },
+  },
 ]
 
 // Lo que asoma de Conceptos y de Componentes en «Qué hay dentro».
 export const ASOMAN = {
-  concepts: ['parallax', 'glassmorphism', 'aurora-mesh-gradient', 'cursor-blend'],
-  components: ['hazLaser', 'cartaMetal', 'menuRamas', 'chromaGlow'],
+  concepts: ['parallax', 'clip-path-and-masks', 'aurora-mesh-gradient', 'cursor-blend'],
+  components: ['tarjetaHolo', 'cartaMetal', 'menuRamas', 'chromaGlow'],
 }
 
 // Estas solo se ven con una función experimental del navegador o al pasarles el ratón: en

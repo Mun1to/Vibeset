@@ -1,6 +1,6 @@
 // Lo que mide de ancho, en píxeles, la caja para la que se compone una pieza en la pared de
-// la portada (el alto son cinco octavos, y cinco séptimos en las dos grandes, que es lo que
-// dan de sí sus cuatro casillas). La usan la pared y el script que hace las fotos: con la
+// la portada (el alto son cinco octavos, y algo más en las dos grandes, que es lo que dan de
+// sí sus cuatro casillas). La usan la pared y el script que hace las fotos: con la
 // misma medida en los dos sitios, la pieza viva cae exactamente encima de su foto.
 //
 // 320 es la caja más pequeña en la que cabe casi cualquiera. Como en la pantalla se ve a ese
@@ -14,4 +14,4 @@ const ANCHAS = {
 }
 
 export const escenaDe = (clave) => ANCHAS[clave] ?? JUSTA
-export const altoDe = (ancho, grande = false) => ancho * 5 / (grande ? 7 : 8)
+export const altoDe = (ancho, grande = false) => ancho * (grande ? 25 / 32 : 5 / 8)
