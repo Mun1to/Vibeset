@@ -21,7 +21,7 @@ import { rutaDe } from '../lib/rutas'
 const NADA = { grupos: [], cerca: false, corregida: '' }
 const FALTA = 'https://github.com/Mun1to/Vibeset/issues/new?template=falta.yml&que='
 
-export default function Buscador({ t, lang, onAbrir, className = '' }) {
+export default function Buscador({ t, lang, onAbrir, corto = false, className = '' }) {
   const [consulta, setConsulta] = useState('')
   const [abierto, setAbierto] = useState(false)
   const [activo, setActivo] = useState(0)
@@ -174,10 +174,10 @@ export default function Buscador({ t, lang, onAbrir, className = '' }) {
         // sink midiendo el fondo REAL del control en vez del de la página, que
         // es lo que se le escapaba a las auditorías anteriores. Con el borde
         // basta para que se lea como campo, y además es el lenguaje de la casa.
-        className={`group/b flex items-center gap-2.5 w-full h-9 px-3 bg-panel border border-linea hover:border-linea-viva text-left cursor-pointer transition-colors ${className}`}
+        className={`group/b flex items-center gap-2.5 w-full h-9 px-3 bg-panel border border-linea hover:border-linea-viva text-left cursor-pointer transition-colors ${corto ? 'max-sm:w-11 max-sm:h-11 max-sm:justify-center max-sm:p-0 max-sm:border-0 max-sm:bg-transparent' : ''} ${className}`}
       >
-        <Search size={15} className="shrink-0 text-tinta-suave" />
-        <span className="flex-1 min-w-0 truncate text-sm text-tinta-suave">{t.buscarTodoPh}</span>
+        <Search size={corto ? 20 : 15} className={`shrink-0 text-tinta-suave ${corto ? 'sm:w-[15px]' : ''}`} />
+        <span className={`flex-1 min-w-0 truncate text-sm text-tinta-suave ${corto ? 'max-sm:hidden' : ''}`}>{t.buscarTodoPh}</span>
         <span className="hidden sm:block font-mono text-[12px] text-tinta-suave select-none">
           {atajoBuscar(mac)}
         </span>

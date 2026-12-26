@@ -7,6 +7,7 @@ import Logo from './Logo'
 import Buscador from './Buscador'
 import BotonGitHub from './BotonGitHub'
 import { rutaDe } from '../lib/rutas'
+import { usePuertaALaVista } from '../lib/puerta'
 
 // El panel que se asoma al pasar por una sección cuenta cuántas fichas tiene
 // cada grupo, así que su módulo (`lib/vistazo.js`) importa el catálogo entero.
@@ -27,8 +28,9 @@ const VistazoMenu = lazy(() => import('./VistazoMenu'))
 // iguales y la caja cae en el centro exacto de la ventana con cualquier orden
 // (medido: desviación 0 px, y los dos grupos de enlaces a 16 px de la caja).
 const ORDEN_MENU = ['languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
-const IZQUIERDA = ORDEN_MENU.slice(0, 3)
-const DERECHA = ORDEN_MENU.slice(3)
+// PROVISIONAL: el orden que llevan las portadas nuevas. Primero lo que se copia para un
+// agente y al final los lenguajes, que son para consultar. Ver `lib/opcion.js`.
+const ORDEN_NUEVO = ['concepts', 'components', 'skills', 'resources', 'consejos', 'languages']
 
 // La escala de la barra, en un sitio y no repartida por doce clases sueltas.
 //
@@ -105,7 +107,7 @@ const CUENTA_SECCION = {
 // buscador. El panel se lee como el índice de una revista: cada sección con su
 // icono y cuántas fichas tiene dentro, que es el dato que de verdad ayuda a
 // decidir por dónde entrar.
-function MenuMovil({ t, lang, activeNav, abierto, onCerrar, onQuizClick, onAbrirResultado, totales }) {
+function MenuMovil({ t, lang, activeNav, abierto, onCerrar, onQuizClick, onAbrirResultado, totales, orden, nuevo }) {
   // Con el panel abierto no se scrollea la página de detrás.
   useEffect(() => {
     if (!abierto) return
@@ -132,7 +134,7 @@ function MenuMovil({ t, lang, activeNav, abierto, onCerrar, onQuizClick, onAbrir
         <Buscador t={t} lang={lang} onAbrir={(r) => { onCerrar(); onAbrirResultado(r) }} />
 
         <nav className="flex flex-col mt-5">
-          {ORDEN_MENU.map((key) => {
+          {orden.map((key) => {
             const Icono = ICONO_SECCION[key]
             const activa = activeNav === key
             return (
@@ -161,13 +163,15 @@ function MenuMovil({ t, lang, activeNav, abierto, onCerrar, onQuizClick, onAbrir
           })}
         </nav>
 
-        <button
+        {nuevo ? (
+          <Link to={rutaDe('guia', 'first-link', lang)} onClick={onCerrar} className="boton-1 mt-6 w-full">{t.empezar}</Link>
+        ) : <button
           onClick={() => { onCerrar(); onQuizClick() }}
           className="grupo-cta pulsable inline-flex items-center gap-2 mt-5 font-bold text-[15px] text-blue-600 dark:text-blue-400 cursor-pointer"
         >
           {t.testBtn}
           <ArrowRight size={15} className="flecha-desliza" />
-        </button>
+        </button>}
 
         {/* En la barra este botón está oculto por debajo de xl, así que sin esta
             fila el repositorio no se alcanzaba desde el móvil salvo bajando
@@ -186,9 +190,20 @@ function MenuMovil({ t, lang, activeNav, abierto, onCerrar, onQuizClick, onAbrir
 }
 
 export default function TopBar({
-  t, lang, activeNav, onLogoClick, onQuizClick, onAbrirResultado, totales,
+  t: textos, lang, activeNav, onLogoClick, onQuizClick, onAbrirResultado, totales, nuevo,
 }) {
   const [menu, setMenu] = useState(false)
+  const orden = nuevo ? ORDEN_NUEVO : ORDEN_MENU
+  const t = nuevo ? { ...textos, nav: { ...textos.nav, concepts: textos.conceptos } } : textos
+
+  // Una sola acción azul por pantalla. En la portada, la barra lleva el botón solo mientras
+  // el grande no se ve (en el móvil, siempre: allí el grande no existe). En las demás
+  // páginas la azul es la suya, así que aquí va con borde; y dentro de la guía, ninguno.
+  const grandeALaVista = usePuertaALaVista()
+  const enPortada = activeNav === 'home'
+  const puerta = nuevo && activeNav !== 'guia' && !(enPortada && grandeALaVista)
+  // En un móvil, con el botón en la barra, del buscador solo cabe la lupa.
+  const enCorto = puerta && enPortada
 
   // Qué sección se está asomando, con retardo a los dos lados.
   //
@@ -259,14 +274,14 @@ export default function TopBar({
             sobra, así que el buscador cae en el centro exacto de la ventana. Con un
             simple ml-auto quedaba 70px a la izquierda, porque el logo pesa mucho
             menos que el idioma y el botón del test juntos. */}
-        <div className="flex items-center gap-6 px-6 h-14">
+        <div className={`flex items-center h-14 ${nuevo ? 'gap-2 sm:gap-6 px-4 sm:px-6' : 'gap-6 px-6'}`}>
           <div className="shrink-0 lg:flex-1 lg:basis-0 min-w-0 flex items-center justify-between gap-6">
             <Link
               to={rutaDe('home', null, lang)}
               onClick={() => { setMenu(false); onLogoClick() }}
               aria-label="Vibeset"
               title="Vibeset"
-              className={`group relative grid place-items-center shrink-0 w-14 ${ALTO}`}
+              className={`group relative grid place-items-center shrink-0 ${nuevo ? 'w-10 sm:w-14' : 'w-14'} ${ALTO}`}
             >
               <span
                 aria-hidden="true"
@@ -278,7 +293,7 @@ export default function TopBar({
                 <Logo size={28} wide />
               </span>
             </Link>
-            <Enlaces t={t} lang={lang} claves={IZQUIERDA} activeNav={activeNav} onAsomar={asomar} onCerrar={cerrarYa} />
+            <Enlaces t={t} lang={lang} claves={orden.slice(0, 3)} activeNav={activeNav} onAsomar={asomar} onCerrar={cerrarYa} />
           </div>
 
           {/* Con el panel abierto el buscador está dentro de él, a lo ancho:
@@ -287,16 +302,26 @@ export default function TopBar({
           {/* El ancho bajó de 34rem a 30rem al entrar el botón de GitHub: con el
               anterior, a 1600px la barra desbordaba y el botón del test se salía
               por la derecha. Medido, no supuesto. */}
-          <div className="flex-1 xl:flex-none xl:w-[clamp(18rem,22vw,30rem)] min-w-0 flex justify-center">
-            {!menu && <Buscador t={t} lang={lang} onAbrir={onAbrirResultado} />}
+          <div className={`xl:flex-none min-w-0 flex justify-center ${nuevo ? 'xl:w-[clamp(15rem,40vw-18rem,30rem)]' : 'xl:w-[clamp(18rem,22vw,30rem)]'} ${enCorto ? 'max-sm:order-2 sm:flex-1' : 'flex-1'}`}>
+            {!menu && <Buscador t={t} lang={lang} onAbrir={onAbrirResultado} corto={enCorto} />}
           </div>
 
           {/* Entre 1280 y 1360 se aprieta el aire, no los controles: en español los seis
               enlaces, el buscador y los dos botones miden 30px más de lo que hay. */}
-          <div className="shrink-0 lg:flex-1 lg:basis-0 min-w-0 flex items-center justify-between gap-6 xl:max-[1360px]:gap-3">
-            <Enlaces t={t} lang={lang} claves={DERECHA} activeNav={activeNav} onAsomar={asomar} onCerrar={cerrarYa} />
-            <div className="flex items-center gap-2 shrink-0 ml-auto">
-              <BotonGitHub t={t} />
+          <div className={`shrink-0 lg:flex-1 lg:basis-0 min-w-0 flex items-center justify-between gap-6 xl:max-[1360px]:gap-3 ${enCorto ? 'max-sm:contents' : ''}`}>
+            <Enlaces t={t} lang={lang} claves={orden.slice(3)} activeNav={activeNav} onAsomar={asomar} onCerrar={cerrarYa} />
+            <div className={`flex items-center gap-2 shrink-0 ml-auto ${enCorto ? 'max-sm:contents' : ''}`}>
+              {/* El botón de empezar y el de GitHub juntos no caben por debajo de 1640. */}
+              <div className={puerta ? 'hidden min-[1640px]:block' : ''}><BotonGitHub t={t} /></div>
+              {puerta && (
+                <Link
+                  to={rutaDe('guia', 'first-link', lang)}
+                  onClick={() => setMenu(false)}
+                  className={`${enPortada ? 'boton-1 max-sm:order-1 max-sm:ml-auto' : 'boton-2 max-xl:hidden'} boton-barra asoma`}
+                >
+                  {t.empezar}
+                </Link>
+              )}
               {/* Entra en `xl` (1280) desde el 2026-08-23. Estuvo en 1620 por una
                   razón que dejó de ser cierta: entonces el buscador medía 34rem y
                   el botón, a 1536, dejaba 6px hasta el borde en vez de los 24 del
@@ -307,19 +332,21 @@ export default function TopBar({
                   este botón dejó de abrir un test y pasó a ser la puerta de la
                   guía. Medido a 1280: el borde derecho cae a 24px del de la barra,
                   que es exactamente el relleno. */}
-              <button
-                onClick={onQuizClick}
-                className={`pulsable hidden xl:inline-flex items-center ${ALTO} px-4 bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-semibold whitespace-nowrap cursor-pointer`}
-              >
-                {t.ctaQuiz}
-              </button>
+              {!nuevo && (
+                <button
+                  onClick={onQuizClick}
+                  className={`pulsable hidden xl:inline-flex items-center ${ALTO} px-4 bg-blue-600 hover:bg-blue-500 text-white text-[13px] font-semibold whitespace-nowrap cursor-pointer`}
+                >
+                  {t.ctaQuiz}
+                </button>
+              )}
               <button
                 onClick={() => setMenu((v) => !v)}
                 aria-label={menu ? t.menuCerrar : t.menuAbrir}
                 aria-expanded={menu}
-                className={`pulsable xl:hidden grid ${CONTROL}`}
+                className={`pulsable xl:hidden grid ${CONTROL} ${nuevo ? 'pointer-coarse:w-11 pointer-coarse:h-11 max-sm:-mr-2.5' : ''} ${enCorto ? 'max-sm:order-3 max-sm:-ml-2' : ''}`}
               >
-                {menu ? <X size={18} /> : <Menu size={18} />}
+                {menu ? <X size={nuevo ? 22 : 18} /> : <Menu size={nuevo ? 22 : 18} />}
               </button>
             </div>
           </div>
@@ -341,7 +368,7 @@ export default function TopBar({
       </header>
 
       <MenuMovil
-        t={t} lang={lang} activeNav={activeNav} abierto={menu} totales={totales}
+        t={t} lang={lang} activeNav={activeNav} abierto={menu} totales={totales} orden={orden} nuevo={nuevo}
         onAbrirResultado={onAbrirResultado}
         onCerrar={() => setMenu(false)}
         onQuizClick={onQuizClick}

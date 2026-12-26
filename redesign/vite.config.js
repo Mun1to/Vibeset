@@ -181,25 +181,24 @@ function totalesEnBuild() {
   }
 }
 
-// Los cuatro lenguajes de la ventana de código de la portada, resueltos en el
-// build. Misma idea que `totalesEnBuild` y por el mismo motivo: `CodeWindow`
-// enseña cuatro pestañas y para llenarlas buscaba dentro de los cien lenguajes,
-// así que la portada arrastraba el catálogo entero. Aquí se hace la búsqueda una
-// vez, al compilar, y lo que viaja al navegador son los cuatro.
+// Lo que la portada enseña del catálogo, resuelto en el build. Misma idea que
+// `totalesEnBuild` y por el mismo motivo: para enseñar cuatro lenguajes o un trozo de
+// cada sección hay que buscarlos dentro del catálogo, y la portada lo arrastraba
+// entero. Aquí se busca una vez, al compilar, y al navegador solo viaja lo encontrado.
 function datosDePortadaEnBuild() {
-  const ES_PORTADA = /[\\/]src[\\/]lib[\\/]portada\.js$/
+  const DE_PORTADA = /[\\/]src[\\/]lib[\\/](portada|trozos)\.js$/
   return {
     name: 'vibeset-portada-en-build',
     apply: 'build',
     async load(id) {
-      if (!ES_PORTADA.test(id.split('?')[0])) return null
-      const { EJEMPLOS_PORTADA, PESTANAS } = await import('./src/lib/portada.js')
+      const cual = id.split('?')[0].match(DE_PORTADA)?.[1]
+      if (!cual) return null
+      const datos = cual === 'portada' ? await import('./src/lib/portada.js') : await import('./src/lib/trozos.js')
       return [
         '// Generado en el build desde el catálogo. No se edita: ver',
         '// datosDePortadaEnBuild() en vite.config.js y el módulo de verdad en',
-        '// src/lib/portada.js.',
-        `export const PESTANAS = ${JSON.stringify(PESTANAS)}`,
-        `export const EJEMPLOS_PORTADA = ${JSON.stringify(EJEMPLOS_PORTADA)}`,
+        `// src/lib/${cual}.js.`,
+        ...Object.entries(datos).map(([nombre, valor]) => `export const ${nombre} = ${JSON.stringify(valor)}`),
         '',
       ].join('\n')
     },

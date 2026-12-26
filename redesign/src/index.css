@@ -277,6 +277,8 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   .boton-1:hover { background: var(--color-blue-700); }
   .boton-2 { border: 1px solid var(--v-linea-viva); color: var(--v-tinta); }
   .boton-2:hover { border-color: var(--v-tinta); }
+  /* El mismo botón, en la barra: a la altura de los demás controles. */
+  .boton-barra { min-height: 2.25rem; padding-inline: .8rem; font-size: .84rem; }
   .boton-1:active,
   .boton-2:active { transform: scale(.98); }
   .boton-1:focus-visible,
@@ -383,6 +385,7 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   @media (pointer: coarse) {
     .solo-tactil { display: inline-flex; }
     .boton-1, .boton-2 { min-height: 3rem; }
+    .boton-barra { min-height: 2.75rem; }
     /* En un paso de ordenador, desde el móvil la acción es pasárselo a uno. Lo demás se
        puede hacer igual, pero deja de ir en azul: dos botones azules son ninguno. */
     .boton-1.cede { background: none; border: 1px solid var(--v-linea-viva); color: var(--v-tinta); }

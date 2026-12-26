@@ -1,0 +1,62 @@
+/* Los trozos de cada sección que enseña la portada. Las cajas oscuras lo son en los dos
+   temas, como en el catálogo: son la pieza, no una caja nuestra. */
+
+.rotulo { text-decoration: underline; text-decoration-color: var(--v-linea-viva); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.rotulo:hover { text-decoration-color: var(--v-acento); color: var(--v-acento); }
+
+/* La demo se enseña del tamaño de una foto y con su letra ampliada, como en su ficha. */
+.tz-demo { min-height: 15rem; }
+.tz-demo > div { height: 100%; }
+.tz-demo > div > div { zoom: 1.6; }
+
+.tz-nombre { display: grid; gap: .4rem 1.75rem; font-size: var(--text-sm); line-height: 1.55; }
+@media (width >= 640px) { .tz-nombre { grid-template-columns: 12.5rem minmax(0, 1fr); } }
+
+.tz-skill { display: grid; gap: 1rem; font-size: var(--text-sm); line-height: 1.55; color: var(--v-tinta-fuerte); }
+.tz-skill ol { display: grid; gap: .8rem; }
+.tz-skill li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); }
+
+.tz-componente { min-height: 17rem; background: #0f172a; }
+.tz-componente .af-caja { display: flex; flex-direction: column; height: 100%; max-width: none; padding: .5rem 1.25rem; }
+.tz-componente .af-item { flex: 1 1 auto; display: grid; align-content: center; }
+.tz-componente .af-pregunta { padding-block: 1rem; font-size: var(--text-base); }
+.tz-componente .af-cajon p { font-size: var(--text-sm); }
+.tz-componente .af-item:last-child { border-bottom: 0; }
+
+.tz-lenguaje { display: grid; gap: 1rem; }
+/* Aquí el código se lee y no se copia: si no cabe, baja de renglón. */
+.tz-lenguaje .lg-codigo code { width: auto; }
+.tz-lenguaje .lg-linea { grid-template-columns: 3rem minmax(0, 1fr); white-space: pre-wrap; }
+
+.tz-webs a { display: block; }
+.tz-webs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--v-linea); transition: border-color 160ms ease; }
+.tz-webs a:hover img { border-color: var(--v-linea-viva); }
+
+.tz-notas .cj-nota { margin: 0; min-height: 0; justify-content: center; font-size: var(--text-lg); line-height: 1.4; text-wrap: pretty; font-weight: 500; color: var(--v-tinta); }
+
+/* ---- «Qué hay dentro» de la portada 2: franjas de dos con la línea cambiando de lado ---- */
+.d2 { border-top: 1px solid var(--v-linea); }
+.d2-titulo { padding: 1.5rem 1rem .25rem; font-size: var(--text-lg); font-weight: 600; color: var(--v-tinta); }
+.d2-franja { border-bottom: 1px solid var(--v-linea); }
+.d2-lado { display: grid; gap: 1.25rem; align-content: start; min-width: 0; padding: 1.5rem 1rem 1.75rem; }
+.d2-lado + .d2-lado { border-top: 1px solid var(--v-linea); }
+.d2 .tz-concepto { display: grid; gap: 1rem; }
+.d2 .tz-webs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .8rem; }
+.d2 .tz-notas { display: grid; gap: .8rem; }
+.d2-cierre { display: grid; gap: 1rem; padding: 1.5rem 1rem 2.5rem; }
+.d2-logo { position: relative; height: 15rem; }
+
+@media (width >= 1024px) {
+  .d2-titulo { padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 0; }
+  .d2-franja { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+  .d2-vuelta { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  .d2-lado { gap: 1.75rem; padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 2.75rem; }
+  .d2-lado + .d2-lado { border-top: 0; border-left: 1px solid var(--v-linea); }
+  .d2 .tz-concepto { grid-template-rows: minmax(16rem, 1fr) auto; }
+  .d2-concepts, .d2-components { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+  /* Las notas llenan la altura que marcan las fotos de al lado. */
+  .d2-consejos { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
+  .d2 .tz-notas { grid-auto-rows: 1fr; }
+  .d2-cierre { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); align-items: center; padding: 1rem clamp(1.5rem, 2.6vw, 3rem) 2rem; }
+  .d2-logo { height: 24rem; }
+}

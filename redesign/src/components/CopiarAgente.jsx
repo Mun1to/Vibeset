@@ -10,7 +10,10 @@ import { useCopiar } from '../lib/copiar'
 //
 // `enlace` es la dirección que se lleva: la de la página, salvo en un encargo, donde
 // viaja además lo que se ha escrito.
-export default function CopiarAgente({ t, texto, etiqueta, enlace: destino, className = '' }) {
+//
+// `children` es otro botón que va a su lado. En el móvil, donde uno cae debajo del otro,
+// lo que dice dónde se pega se queda pegado al que se ha pulsado.
+export default function CopiarAgente({ t, texto, etiqueta, enlace: destino, clase = 'boton-1 w-full', className = '', children }) {
   const [estado, copiar] = useCopiar()
   const [enlace, copiarEnlace] = useCopiar()
   // Una vez copiado, la línea se queda: si se fuera a los dos segundos, el que lee
@@ -20,27 +23,30 @@ export default function CopiarAgente({ t, texto, etiqueta, enlace: destino, clas
   const pulsar = async () => { if (await copiar(texto)) setCopiado(true) }
 
   return (
-    <div className={className}>
-      <button type="button" onClick={pulsar} className="boton-1 w-full">
+    <div className={`flex flex-wrap gap-x-3 ${className}`}>
+      <button type="button" onClick={pulsar} className={clase}>
         {estado === 'hecho' ? <Check size={17} className="brinca" /> : <Copy size={17} />}
         {estado === 'hecho' ? t.agenteCopiado : (etiqueta ?? t.agenteCopiar)}
       </button>
+      {children && <div className="max-sm:order-1 max-sm:w-full max-sm:mt-3">{children}</div>}
 
-      <div role="status">
-        {estado === 'fallo' && <p className="mt-2.5 text-sm text-tinta">{t.agenteManual}</p>}
-        {copiado && estado !== 'fallo' && (
-          <p className="mt-2.5 text-sm text-tinta">{t.agenteDonde}</p>
+      <div className="w-full">
+        <div role="status">
+          {estado === 'fallo' && <p className="mt-2.5 text-sm text-tinta">{t.agenteManual}</p>}
+          {copiado && estado !== 'fallo' && (
+            <p className="mt-2.5 text-sm text-tinta">{t.agenteDonde}</p>
+          )}
+        </div>
+        {copiado && (
+          <button
+            type="button"
+            onClick={() => copiarEnlace(destino?.() ?? window.location.href)}
+            className="solo-tactil min-h-11 items-center text-sm text-left text-tinta underline decoration-linea-viva underline-offset-4 cursor-pointer"
+          >
+            {enlace === 'hecho' ? t.enlaceCopiado : t.ordenadorCopiar}
+          </button>
         )}
       </div>
-      {copiado && (
-        <button
-          type="button"
-          onClick={() => copiarEnlace(destino?.() ?? window.location.href)}
-          className="solo-tactil min-h-11 items-center text-sm text-left text-tinta underline decoration-linea-viva underline-offset-4 cursor-pointer"
-        >
-          {enlace === 'hecho' ? t.enlaceCopiado : t.ordenadorCopiar}
-        </button>
-      )}
     </div>
   )
 }

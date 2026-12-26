@@ -12,6 +12,8 @@ import { useTema } from './lib/tema'
 import { metaDePagina, useMeta } from './lib/meta'
 import { I18N } from './data/i18n'
 import { TOTALES } from './lib/totales'
+import { useOpcion } from './lib/opcion'
+import Cambiador from './components/portadas/Cambiador'
 
 // El catálogo entero, con sus seis secciones y sus datos, en su propio trozo.
 //
@@ -31,6 +33,10 @@ const Guia = lazy(() => import('./components/GuiaView'))
 const Encargo = lazy(() => import('./components/EncargoView'))
 const Glosario = lazy(() => import('./components/GlosarioView'))
 const Quien = lazy(() => import('./components/QuienView'))
+// PROVISIONAL: las tres portadas entre las que se elige. Ver `lib/opcion.js`.
+const PORTADAS_NUEVAS = {
+  2: lazy(() => import('./components/portadas/PortadaPeticion')),
+}
 
 export default function App() {
   // Ya no devuelve nada: el tema sigue al sistema en vivo y no hay interruptor
@@ -53,6 +59,8 @@ export default function App() {
   const enGuia = seccion === 'guia'
   const enPaginaDeGuia = enGuia && ficha !== null
   const enQuien = seccion === 'about'
+  const opcion = useOpcion()
+  const Portada = PORTADAS_NUEVAS[opcion]
   const enCatalogo = !rutaRota && !enGuia && !enQuien && activeNav !== 'home'
 
   // Cada cambio de página empieza arriba, como en cualquier sitio con enlaces.
@@ -104,6 +112,7 @@ export default function App() {
         onLogoClick={irAlInicio}
         onAbrirResultado={abrirResultado}
         onQuizClick={irALaGuia}
+        nuevo={opcion > 0}
       />
       <AvisoIdioma lang={lang} />
       <div className="flex flex-1">
@@ -139,7 +148,9 @@ export default function App() {
                   ? <NoEncontrado t={t} lang={lang} />
                   : enGuia
                     ? <Suspense fallback={null}><Guia lang={lang} /></Suspense>
-                    : <LandingView t={t} lang={lang} totals={TOTALES} onQuiz={irALaGuia} />}
+                    : Portada
+                      ? <Suspense fallback={null}><Portada t={t} lang={lang} totals={TOTALES} /></Suspense>
+                      : <LandingView t={t} lang={lang} totals={TOTALES} onQuiz={irALaGuia} />}
               </motion.div>
             </AnimatePresence>
           </main>
@@ -152,7 +163,9 @@ export default function App() {
           nadie toca ocupando sitio de primera fila. Pero tiene que seguir estando
           en algún lado, porque es la forma de cambiar de idioma cuando ya no hay
           aviso que lo ofrezca. */}
-      <Pie t={t} totals={TOTALES} lang={lang} onToggleLang={cambiarIdioma} />
+      <Pie t={t} lang={lang} onToggleLang={cambiarIdioma} />
+
+      {opcion !== null && <Cambiador opcion={opcion} />}
 
     </div>
   )

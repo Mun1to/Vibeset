@@ -1,0 +1,170 @@
+/* La lámina de la portada: más ancha que el canal de las demás páginas porque lo que enseña
+   es una pieza, no un texto. A 1920 se queda en 1560 y las dos verticales siguen llegando
+   de arriba abajo. */
+.lamina {
+  position: relative;
+  margin-inline: auto;
+  width: calc(100% - 2rem);
+  max-width: 1680px;
+  border-inline: 1px solid var(--v-linea);
+  background: var(--v-suelo);
+}
+@media (width >= 1024px) { .lamina { width: calc(100% - 4rem); } }
+
+.titular {
+  font-weight: 800;
+  letter-spacing: -.028em;
+  line-height: 1.09;
+  text-wrap: balance;
+  color: var(--v-tinta);
+  font-size: 1.65rem;
+}
+@media (width >= 640px) { .titular { font-size: 2.1rem; } }
+@media (width >= 1024px) {
+  .titular { font-size: clamp(1.95rem, min(2.95vw, 6.4svh), 3.9rem); }
+  /* El tamaño sale del ancho de su columna, para que quepa siempre en dos renglones. */
+  .p2-cabeza { container-type: inline-size; }
+  .p2-cabeza .titular { font-size: clamp(1.75rem, min(5.35cqi, 6.6svh), 3.9rem); }
+}
+
+/* Lo que entra por primera vez (la tabla que se sale del móvil) aparece y ya. */
+.asoma { animation: asoma 380ms cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes asoma { from { opacity: 0; } }
+
+/* ---- Portada 2: la petición, el móvil y los cables ---- */
+.p2 {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.25rem 0 2rem;
+}
+@media (width < 1024px) {
+  .p2 { gap: .75rem; padding-top: 1rem; }
+  .p2-cabeza, .p2-pedido, .p2-frases { padding-inline: 1rem; }
+  .p2-movil { justify-self: center; }
+}
+@media (width >= 1024px) {
+  /* Llena la ventana y deja ver solo el borde de lo que viene debajo. */
+  .p2-alto { display: grid; align-content: center; min-height: min(100svh - 84px, 70rem); }
+  .p2 {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(3.5rem, 7vw, 8rem);
+    padding: clamp(2.4rem, 5.6svh, 5rem) clamp(1.5rem, 2.6vw, 3rem) clamp(1.25rem, 3svh, 3rem);
+  }
+  .p2-cabeza { grid-area: 1 / 1; margin-bottom: clamp(1.1rem, 3.4svh, 3rem); }
+  .p2-pedido { grid-area: 2 / 1; margin-bottom: .65rem; }
+  .p2-frases { grid-area: 3 / 1; }
+  /* A la derecha del móvil cabe lo que se sale de él, a la misma escala. */
+  .p2-movil { grid-area: 1 / 2 / 4; margin-right: calc(var(--s) * 250px + 1rem); }
+}
+.p2-dato {
+  width: 0;
+  min-width: calc(100% + var(--s) * 250px);
+  margin-top: .75rem;
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--v-tinta-fuerte);
+  text-wrap: pretty;
+}
+
+/* El móvil: el contorno, la ranura de arriba y la raya de abajo. */
+.movil {
+  position: relative;
+  width: max-content;
+  padding: 22px 8px;
+  border: 1px solid var(--v-tinta);
+  background: var(--v-panel);
+}
+.movil::before,
+.movil::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  width: 46px;
+  height: 0;
+  border-top: 2px solid var(--v-tinta);
+}
+.movil::before { top: 10px; }
+.movil::after { bottom: 10px; width: 92px; }
+
+/* El que se corta por abajo: la línea de rotura de un plano, que dice «aquí sigue». */
+.movil-roto { padding: 15px 8px 0; border-bottom: 0; }
+.movil-roto::before { top: 7px; }
+.movil-roto::after { content: none; }
+.rotura { position: absolute; left: -1px; bottom: -8px; fill: none; stroke: var(--v-tinta); }
+
+/* El sitio del que habla cada frase: a trazos mientras falla, en azul cuando se arregla. */
+.zona {
+  position: absolute;
+  pointer-events: none;
+  outline: 1px dashed var(--color-zinc-500);
+  outline-offset: -1px;
+}
+.zona-dada { outline: 2px solid var(--color-blue-600); outline-offset: -2px; animation: asoma 420ms ease 160ms both; }
+
+.cables {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cable { fill: none; stroke: var(--v-linea-viva); stroke-width: 1; }
+.cable-vivo { stroke: var(--v-acento); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.cable-vivo.dado { stroke-dashoffset: 0; }
+.cable-vivo.dado.corre { animation: corre 460ms cubic-bezier(.35, 0, .2, 1) both; }
+@keyframes corre { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Cada frase es un interruptor de punta a punta: se pulsa la fila, no el botoncito. */
+.fila-frase {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: .45rem 0;
+  border-bottom: 1px solid var(--v-linea);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.fila-frase:hover { background: color-mix(in oklab, var(--v-tinta) 4%, transparent); }
+.fila-frase:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
+
+.interruptor {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--color-zinc-400);
+  transition: background-color 180ms ease;
+}
+[data-theme="dark"] .interruptor { background: var(--color-zinc-600); }
+.interruptor > span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  background: #fff;
+  transition: translate 200ms cubic-bezier(.3, 1.4, .5, 1);
+}
+[aria-checked="true"] > .interruptor { background: var(--color-blue-600); }
+[aria-checked="true"] > .interruptor > span { translate: 1rem 0; }
+
+/* Pantallas altas: la petición y sus frases crecen y bajan hasta el pie del móvil, así la
+   columna de la izquierda acaba donde acaba la de la derecha. */
+@media (width >= 1500px) and (height >= 900px) {
+  .p2 { grid-template-rows: auto 1fr auto; }
+  .p2-pedido { align-self: end; margin-bottom: 1.1rem; }
+  .p2-pedido > :first-child { font-size: 1.7rem; }
+  .p2-pedido > :last-child, .fila-frase .text-sm { font-size: 1rem; }
+  .fila-frase { padding-block: 1.05rem; font-size: 1.12rem; }
+}
