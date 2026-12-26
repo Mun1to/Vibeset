@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Cota } from '../Plano'
+import { conAncho } from '../../lib/marco'
 import './skill.css'
 
 const PAGINAS = import.meta.glob('../../data/respuestas/planes-*-0.html', { query: '?raw', import: 'default' })
@@ -43,13 +44,10 @@ export default function Revisada({ ejemplo, lang, escala: s, tope = Infinity, cu
             tabIndex={-1}
             scrolling="no"
             style={{ width: ANCHO, height: geo.alto || 900, transform: `scale(${s})` }}
-            onLoad={(e) => {
-              const doc = e.currentTarget.contentDocument
-              setGeo({
-                alto: Math.ceil(doc.body.getBoundingClientRect().bottom),
-                cajas: senala.map((x) => SENALA[x](doc)),
-              })
-            }}
+            onLoad={(e) => conAncho(e.currentTarget, ANCHO, (doc) => setGeo({
+              alto: Math.ceil(doc.body.getBoundingClientRect().bottom),
+              cajas: senala.map((x) => SENALA[x](doc)),
+            }))}
           />
         </div>
         {geo.cajas.map((c, i) => {

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Cota } from '../Plano'
+import { conAncho } from '../../lib/marco'
 
 // El ancho de un móvil de los de ahora, en píxeles de CSS. La respuesta del agente se
 // pinta a ese ancho de verdad y luego se escala, para que falle igual que en la mano.
@@ -43,12 +44,12 @@ function Hoja({ html, titulo, alCargar, visible, primera, desdeDe, minimo }) {
       sandbox="allow-same-origin"
       tabIndex={-1}
       scrolling="no"
-      onLoad={(e) => {
-        const geo = medir(e.currentTarget.contentDocument)
+      onLoad={(e) => conAncho(e.currentTarget, ANCHO, (doc) => {
+        const geo = medir(doc)
         setAlto(geo.alto)
         setDesde(desdeDe(geo))
         alCargar(geo)
-      }}
+      })}
       style={{
         width: ANCHO, height: Math.max(alto, minimo + desde),
         transform: `translateY(${-desde}px)`,

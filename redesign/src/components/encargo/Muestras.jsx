@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { animate } from 'framer-motion'
 import { Cota } from '../Plano'
 import { huecosDe, rellenar, trozosDePlantilla } from '../../lib/encargo'
+import { conAncho } from '../../lib/marco'
 
 // Lo que tiene que salir en cada paso de un encargo, al lado de lo que hay que hacer.
 //
@@ -36,15 +37,13 @@ function useAncho() {
 // Una página a su ancho de verdad, reducida para que quepa. Sin guiones y sin poder
 // pulsarse: sus enlaces llevan a perfiles que no existen.
 function Pagina({ html, titulo, ancho, alto, escala, onCarga }) {
-  const marco = useRef(null)
   return (
     <iframe
-      ref={marco}
       srcDoc={html}
       title={titulo}
       tabIndex={-1}
       sandbox="allow-same-origin"
-      onLoad={() => onCarga?.(marco.current.contentDocument)}
+      onLoad={(e) => onCarga && conAncho(e.currentTarget, ancho, onCarga)}
       style={{ width: ancho, height: alto, transform: `scale(${escala})` }}
       className="absolute top-0 left-0 max-w-none border-0 bg-white origin-top-left pointer-events-none"
     />
