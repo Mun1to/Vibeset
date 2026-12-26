@@ -23,9 +23,12 @@ import { GLOSARIO, PALABRAS } from '../src/data/glosario.js'
 import { I18N } from '../src/data/i18n.js'
 import { TEXTOS } from '../src/data/i18nDentro.js'
 import { LANGUAGES } from '../src/data/languages.js'
+import { PORTADAS } from '../src/data/portadas.js'
 import { PROMESAS } from '../src/data/quien.js'
 import { empaquetar } from '../src/lib/encargo.js'
+import { nombreDe } from '../src/lib/nombreDe.js'
 import { slugClave, slugConcepto } from '../src/lib/rutas.js'
+import { SENALADAS } from '../src/lib/senaladas.js'
 
 const GRUPOS = []
 const grupo = (nombre, prueba) => GRUPOS.push({ nombre, prueba })
@@ -43,6 +46,97 @@ grupo('portada', async ({ ir, ev, comprobar }) => {
 })
 
 // El logo se dibuja en una caja que puede quedarse sin ancho sin que nada falle: se mide.
+grupo('portada 1', async ({ ir, ev, escribir, copiado, comprobar }) => {
+  for (const lang of ['es', 'en']) {
+    const w = PORTADAS[lang].pared
+    await ir(`${lang === 'en' ? '/en' : '/'}?opcion=1`)
+    comprobar(`${lang}: cuatro piezas en la pared`, await ev(`document.querySelectorAll('.c1 [data-pieza]').length`) === 4)
+    await ev(`document.querySelector('.c1-bajo li button').click()`)
+    const salen = () => ev(`[...document.querySelectorAll('.c1 .cs-con-nombre .cs-nombre, .c1 .cs-texto .cs-nombre')].map((x) => x.textContent)`)
+    const hasta = async (listo) => { let x; for (let i = 0; i < 50 && !listo(x = await salen()); i++) await esperar(100); return x }
+    const ejemplo = await hasta((x) => x.length > 0)
+    comprobar(`${lang}: un ejemplo da resultados`, ejemplo.length > 0, J(ejemplo))
+    comprobar(`${lang}: y queda en la dirección`, await ev(`new URLSearchParams(location.search).get('q')`) === w.ejemplos[0])
+    await escribir('#c1-campo', w.ejemplos[1])
+    const faq = nombreDe(COMPONENT_ITEMS.find((x) => x.key === 'acordeonFaq'), lang)
+    comprobar(`${lang}: «${w.ejemplos[1]}» da el acordeón`, (await hasta((x) => x[0]?.includes(faq)))[0]?.includes(faq), J(await salen()))
+    await ev(`document.querySelector('.c1 [data-pieza] .cs-copiar').click()`)
+    await esperar(200)
+    comprobar(`${lang}: se copia para el agente`, (await copiado()).includes(faq), (await copiado()).slice(0, 80))
+    await escribir('#c1-campo', 'xilofono')
+    for (let i = 0; i < 40 && !(await ev(`!!document.querySelector('.cs-pregunta.cs-c')`)); i++) await esperar(100)
+    await ev(`document.querySelector('.cs-pregunta .cs-copiar').click()`)
+    await esperar(200)
+    comprobar(`${lang}: sin nada, se lleva la pregunta`, await copiado() === I18N[lang].buscarPeticion('xilofono'), await copiado())
+    await ev(`document.querySelector('.c1-borrar').click()`)
+    await esperar(600)
+    comprobar(`${lang}: al borrar vuelve la pared`, await ev(`document.querySelectorAll('.c1 [data-pieza]').length === 4 && !new URLSearchParams(location.search).has('q')`))
+  }
+})
+grupo('portada 2', async ({ ir, ev, enviar, copiado, comprobar }) => {
+  const dice = () => ev(`document.querySelector('.c2-dice').textContent.trim()`)
+  for (const [lang, movil] of [['es', false], ['en', true]]) {
+    const q = PORTADAS[lang].peticion
+    if (movil) await enviar('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+    await ir(`${lang === 'en' ? '/en' : '/'}?opcion=2`)
+    const listo = async (sel) => { for (let i = 0; i < 60; i++) { if (await ev(`!!document.querySelector(${J(sel)})`)) return true; await esperar(100) } return false }
+    for (const f of q.frases) {
+      comprobar(`${lang}: marca el fallo ${f.clave}`, await listo(`.c2-cerco-${f.clave}`) && await dice() === f.mal, await dice())
+      const dentro = await ev(`(() => { const c = document.querySelector('.c2-cerco').getBoundingClientRect(); const b = document.querySelector('.c2-bloque').getBoundingClientRect(); return c.width > 40 && c.height > 20 && c.left >= b.left && c.right <= b.right && c.top >= b.top })()`)
+      comprobar(`${lang}: y el cerco cae dentro del móvil`, dentro)
+      await ev(`document.querySelector('.c2-juego .c-negro').click()`)
+      await esperar(300)
+      comprobar(`${lang}: al pedirlo dice que ya está`, await dice() === f.bien, await dice())
+      await esperar(2700)
+    }
+    comprobar(`${lang}: al final, los tres arreglados`, await dice() === q.fin, await dice())
+    await ev(`document.querySelector('.c2-juego .c-negro').click()`)
+    await esperar(200)
+    const x = await copiado()
+    comprobar(`${lang}: la petición lleva las tres frases`, q.frases.every((f) => x.includes(f.frase)), x)
+    await ev(`document.querySelector('.c2-otra').click()`)
+    await esperar(200)
+    comprobar(`${lang}: «${q.otra}» empieza de nuevo`, await dice() === q.frases[0].mal, await dice())
+  }
+})
+grupo('portada 3', async ({ ir, ev, enviar, copiado, comprobar }) => {
+  const nombres = { es: SENALADAS.es, en: SENALADAS.en }
+  await ir('/?opcion=3')
+  for (const id of ['botonCristal', 'galeriaPaneles', 'tarjetaHolo', 'acordeonFaq']) {
+    const { nombre, ruta, peticion } = nombres.es[id]
+    await ev(`[...document.querySelectorAll('.c3-nombre > button')].find((b) => b.textContent === ${J(nombre)}).click()`)
+    await esperar(250)
+    comprobar(`señala ${nombre}`, await ev(`document.querySelector('.c3-parte.c3-senalada')?.dataset.parte === ${J(id)} && document.querySelector('.c3-ficha').getAttribute('href') === ${J(ruta)}`))
+    await ev(`document.querySelector('.c3-suyo button').click()`)
+    await esperar(200)
+    comprobar(`y copia su petición`, await copiado() === peticion, (await copiado()).slice(0, 80))
+    const suelto = await ev(`(() => {
+      const n = document.querySelector('.c3-dicho').getBoundingClientRect()
+      const otros = [...document.querySelectorAll('.c3-nombre:not(.c3-dicho)')].map((x) => x.getBoundingClientRect())
+      return otros.every((r) => r.left >= n.right || r.right <= n.left || r.top >= n.bottom || r.bottom <= n.top)
+    })()`)
+    comprobar(`${nombre} no pisa a otro nombre`, suelto)
+  }
+  await enviar('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+  await ir('/en?opcion=3')
+  comprobar('en el móvil son cinco', await ev(`document.querySelectorAll('.c3-fila').length`) === 5)
+  await ev(`document.querySelector('.c3-pie button').click()`)
+  await esperar(500)
+  comprobar('y al tocar sale cómo se pide', (await ev(`document.querySelector('.c3-suyo').innerText`)).includes(PORTADAS.en.senala.pide.galeriaPaneles))
+})
+grupo('portadas: el botón que manda', async ({ ir, ev, enviar, comprobar }) => {
+  for (const [ancho, alto] of [[1440, 900], [390, 844]]) {
+    await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: 1, mobile: ancho < 500 })
+    for (const n of [1, 2, 3]) {
+      await ir(`/?opcion=${n}`)
+      const cuantos = await ev(`[...document.querySelectorAll('a.boton-1')].filter((a) => {
+        const r = a.getBoundingClientRect()
+        return a.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && r.width > 0 && r.top < innerHeight && a.getAttribute('href') === '/start/first-link'
+      }).length`)
+      comprobar(`a ${ancho}, la ${n} enseña uno y solo uno`, cuantos === 1, String(cuantos))
+    }
+  }
+})
 grupo('logo de la portada', async ({ ir, ev, comprobar }) => {
   for (const ruta of ['/', '/?opcion=1', '/?opcion=2', '/?opcion=3']) {
     await ir(ruta)
