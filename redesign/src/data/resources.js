@@ -329,7 +329,7 @@ export const RESOURCES = [
     "en": "Web graphics & 3D"
    },
    {
-    "name": "EZGIF vídeo a JPG",
+    "name": "Ezgif",
     "url": "https://ezgif.com/video-to-jpg",
     "es": "Parte un vídeo en fotogramas para animarlo con el scroll",
     "en": "Splits a video into frames to scrub it with scroll"
