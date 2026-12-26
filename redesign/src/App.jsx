@@ -6,7 +6,7 @@ import AvisoIdioma from './components/AvisoIdioma'
 import LandingView from './components/LandingView'
 import NoEncontrado from './components/NoEncontrado'
 import Pie from './components/Pie'
-import { leerRuta, rutaDe, slugClave, slugLenguaje, traducirRuta } from './lib/rutas'
+import { leerRuta, rutaDe, traducirRuta } from './lib/rutas'
 import { guardarIdioma } from './lib/idioma'
 import { useTema } from './lib/tema'
 import { metaDePagina, useMeta } from './lib/meta'
@@ -88,24 +88,10 @@ export default function App() {
 
   const irAlInicio = () => irA(rutaDe('home', null, lang))
   const irALaGuia = () => irA(rutaDe('guia', null, lang))
-  const abrirLenguaje = (name) => irA(rutaDe('languages', slugLenguaje(name), lang))
 
-  // Un resultado del buscador deja la cosa abierta, no solo la sección: la ficha
-  // del lenguaje, la del componente o la de la skill. Los recursos son enlaces a
-  // sitios de fuera, así que se abren igual que en su propia sección.
-  //
-  // Los consejos no tienen ficha propia, así que el término viaja en la dirección
-  // (`?q=`) y el catálogo lo recoge al montarse. Antes esto llamaba a un setter de
-  // dentro del catálogo, y ese hilo se cortó al separarlo; por la URL es además
-  // mejor, porque ese resultado se puede compartir.
-  const abrirResultado = (r) => {
-    if (r.seccion === 'languages') return abrirLenguaje(r.clave)
-    if (r.seccion === 'resources') return window.open(r.url, '_blank', 'noopener')
-    if (r.seccion === 'components') return irA(rutaDe('components', slugClave(r.clave), lang))
-    if (r.seccion === 'skills') return irA(rutaDe('skills', slugClave(r.clave), lang))
-    if (r.seccion === 'concepts') return irA(rutaDe('concepts', r.clave, lang))
-    if (r.seccion === 'consejos') return irA(`${rutaDe('consejos', null, lang)}?q=${encodeURIComponent(r.texto ?? r.clave)}`)
-  }
+  // Un resultado del buscador trae puesta su dirección. Los recursos son sitios de
+  // fuera, así que se abren en otra pestaña, igual que en su propia sección.
+  const abrirResultado = (r) => (r.url ? window.open(r.url, '_blank', 'noopener') : irA(r.ruta))
 
   return (
     // Columna con el contenido a `flex-1`: en una página más corta que la ventana

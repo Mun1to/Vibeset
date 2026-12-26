@@ -1,0 +1,25 @@
+name: Algo que buscaste y no estaba / Something you searched for and it was missing
+description: Lo que esperabas encontrar en Vibeset. / What you expected to find on Vibeset.
+title: "Falta: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dilo como te salga. Si supieras cómo se llama, seguramente ya lo habrías encontrado.
+
+        Say it however it comes out. If you knew what it was called, you would probably have found it already.
+  - type: textarea
+    id: que
+    attributes:
+      label: Qué buscabas / What you were looking for
+      placeholder: "Eso que sale cuando pasas el ratón por encima / That thing that shows up when you hover"
+    validations:
+      required: true
+  - type: textarea
+    id: para
+    attributes:
+      label: Para qué lo querías / What you wanted it for
+      description: Opcional, y es lo que más ayuda a saber qué poner. / Optional, and it is what helps the most to know what to add.
+      placeholder: "Estoy haciendo la web de mi grupo de música / I am building a site for my band"
+    validations:
+      required: false

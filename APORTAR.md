@@ -16,6 +16,7 @@ Se rellena en el navegador y sale un issue con los campos ya separados:
 | Un consejo | [Un consejo para el muro](https://github.com/Mun1to/Vibeset/issues/new?template=consejo.yml) |
 | Un recurso | [Un recurso para el catálogo](https://github.com/Mun1to/Vibeset/issues/new?template=recurso.yml) |
 | Una web donde se usa una técnica | [Visto en](https://github.com/Mun1to/Vibeset/issues/new?template=visto-en.yml) |
+| Algo que buscaste y no estaba | [Algo que falta](https://github.com/Mun1to/Vibeset/issues/new?template=falta.yml) |
 
 El de «visto en» es el que más falta hace: cada concepto puede nombrar una web
 real donde esa técnica está corriendo, y hace falta el **marcador** que lo

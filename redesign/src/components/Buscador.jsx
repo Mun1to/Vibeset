@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Search, ArrowUpRight, CornerDownLeft } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, CornerDownLeft, Search, X } from 'lucide-react'
 import { atajoBuscar, esMac } from '../lib/atajos'
+import { useCopiar } from '../lib/copiar'
+import { rutaDe } from '../lib/rutas'
 
-// Buscador: mira en los cinco catálogos a la vez, no solo en la sección abierta.
+// Buscador: mira en todo el sitio a la vez, no solo en la sección abierta.
 // Se maneja entero con el teclado y se abre con ⌘K / Ctrl+K.
 //
 // Desde el 2026-08-20 se abre como una paleta en el centro de la pantalla, con
@@ -16,16 +18,20 @@ import { atajoBuscar, esMac } from '../lib/atajos'
 // Lo que hay en la barra pasa a ser un DISPARADOR, no un campo: mide lo mismo y
 // se ve igual, pero es un botón. Un input que al enfocarse abre otro input
 // distinto es una trampa para los lectores de pantalla y para el teclado.
+const NADA = { grupos: [], cerca: false, corregida: '' }
+const FALTA = 'https://github.com/Mun1to/Vibeset/issues/new?template=falta.yml&que='
 
 export default function Buscador({ t, lang, onAbrir, className = '' }) {
   const [consulta, setConsulta] = useState('')
   const [abierto, setAbierto] = useState(false)
   const [activo, setActivo] = useState(0)
   const [mac, setMac] = useState(false)
-  const panelRef = useRef(null)
+  const [copia, copiar] = useCopiar(6000)
   const campoRef = useRef(null)
+  const cerrarRef = useRef(null)
   const listaRef = useRef(null)
   const disparadorRef = useRef(null)
+  const id = useId()
 
   useEffect(() => { setMac(esMac()) }, [])
 
@@ -33,14 +39,10 @@ export default function Buscador({ t, lang, onAbrir, className = '' }) {
   // página, y ese detalle vale casi la mitad del peso de la portada.
   //
   // El motivo: para poder buscar en todo hay que tener todo, así que
-  // `data/buscador.js` importa los cien lenguajes, las dieciocho skills y el
-  // resto del catálogo. Con un import normal, ese peso viajaba con la barra, o
-  // sea en TODAS las páginas y también en la portada, que no enseña ni una
-  // ficha. Ahora llega con el primer ⌘K y se queda cacheado para el resto.
-  //
-  // Mientras no ha llegado, el panel enseña su mensaje de «nada por aquí», que
-  // es lo mismo que ve quien busca algo que no existe. Dura lo que tarda una
-  // petición ya cacheada y solo se nota la primerísima vez.
+  // `data/buscador.js` importa los cien lenguajes, las skills y el resto del
+  // catálogo. Con un import normal, ese peso viajaba con la barra, o sea en TODAS
+  // las páginas y también en la portada, que no enseña ni una ficha. Ahora llega
+  // con el primer ⌘K y se queda cacheado para el resto.
   const [motor, setMotor] = useState(null)
   useEffect(() => {
     if (!abierto || motor) return
@@ -49,12 +51,24 @@ export default function Buscador({ t, lang, onAbrir, className = '' }) {
     return () => { vivo = false }
   }, [abierto, motor])
 
-  // El índice se arma una vez por idioma, no en cada tecla.
+  // El índice se arma una vez por idioma. Y se busca con lo escrito en cuanto hay un
+  // hueco, no antes de pintar la letra: en un móvil lento, escribir va primero.
   const indice = useMemo(() => (motor ? motor.construirIndice(lang) : []), [motor, lang])
-  const grupos = useMemo(() => (motor ? motor.buscar(indice, consulta) : []), [motor, indice, consulta])
-  const planos = useMemo(() => grupos.flatMap((g) => g.items), [grupos])
+  const buscada = useDeferredValue(consulta).trim()
+  const { grupos, cerca, corregida } = useMemo(
+    () => (motor && buscada ? motor.buscar(indice, buscada) : NADA), [motor, indice, buscada],
+  )
 
-  useEffect(() => { setActivo(0) }, [consulta])
+  // Cuando no hay nada, tres sitios adonde seguir. Con una o dos letras todavía se está
+  // escribiendo, así que no se dice nada.
+  const sinNada = motor !== null && buscada.length > 2 && !grupos.length
+  const opciones = useMemo(() => (!sinNada ? grupos.flatMap((g) => g.items) : [
+    { clave: 'pedir', titulo: t.buscarPedir, sub: t.buscarPedirSub, copia: t.buscarPeticion(buscada) },
+    { clave: 'empezar', titulo: t.buscarEmpezar, sub: t.buscarEmpezarSub, ruta: rutaDe('guia', null, lang) },
+    { clave: 'falta', titulo: t.buscarFalta, sub: t.buscarFaltaSub, url: FALTA + encodeURIComponent(buscada) },
+  ]), [sinNada, grupos, t, buscada, lang])
+
+  useEffect(() => { setActivo(0) }, [buscada])
 
   // ⌘K / Ctrl+K desde cualquier sitio de la página.
   useEffect(() => {
@@ -105,27 +119,44 @@ export default function Buscador({ t, lang, onAbrir, className = '' }) {
   useEffect(() => {
     listaRef.current?.querySelector('[data-activo="true"]')
       ?.scrollIntoView({ block: 'nearest' })
-  }, [activo, grupos])
+  }, [activo, opciones])
 
   const cerrar = () => { setAbierto(false); setConsulta('') }
 
-  const elegir = (entrada) => {
-    if (!entrada) return
+  const elegir = (opcion) => {
+    if (!opcion) return
+    if (opcion.copia) { copiar(opcion.copia); return }
     cerrar()
-    onAbrir(entrada)
+    onAbrir(opcion)
   }
 
-  // Escape no está aquí a propósito: vive en la ventana, arriba, para que
+  // Las flechas y Enter son del campo. Escape vive en la ventana, arriba, para que
   // funcione aunque el foco se haya escapado del panel.
   const teclas = (e) => {
-    if (!planos.length) return
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActivo((i) => (i + 1) % planos.length) }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); setActivo((i) => (i - 1 + planos.length) % planos.length) }
-    else if (e.key === 'Enter') { e.preventDefault(); elegir(planos[activo]) }
+    if (!opciones.length) return
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActivo((i) => (i + 1) % opciones.length) }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActivo((i) => (i - 1 + opciones.length) % opciones.length) }
+    else if (e.key === 'Enter') { e.preventDefault(); elegir(opciones[activo]) }
   }
 
-  const hayConsulta = consulta.trim().length >= 2
-  let indiceGlobal = -1
+  // El tabulador da vueltas entre lo que se puede tocar: el campo y la equis. Los
+  // resultados se recorren con las flechas, y la página de detrás no está disponible.
+  const encerrar = (e) => {
+    if (e.key !== 'Tab') return
+    e.preventDefault()
+    const otro = document.activeElement === campoRef.current ? cerrarRef : campoRef
+    otro.current.focus()
+  }
+
+  const aviso = sinNada ? t.buscarNada : cerca ? t.buscarCerca(corregida) : corregida ? t.buscarCorregida(corregida) : ''
+
+  const fila = (o, i) => (
+    <Opcion
+      key={`${o.seccion}/${o.clave}`} id={`${id}-${i}`} o={o} señalada={i === activo}
+      copiada={Boolean(o.copia) && copia === 'hecho'} fallo={Boolean(o.copia) && copia === 'fallo'} t={t}
+      alSeñalar={() => setActivo(i)} alElegir={() => elegir(o)}
+    />
+  )
 
   return (
     <>
@@ -163,106 +194,111 @@ export default function Buscador({ t, lang, onAbrir, className = '' }) {
           al body dejando la paleta abierta con el scroll bloqueado. */}
       {abierto && createPortal(
         <div
-          className="fixed inset-0 z-[60] bg-zinc-900/30 dark:bg-black/50 backdrop-blur-md px-4 pt-[10vh] sm:pt-[14vh]"
+          className="fixed inset-0 z-[60] bg-zinc-900/30 dark:bg-black/50 backdrop-blur-md px-3 pt-3 sm:px-4 sm:pt-[12vh]"
           // El velo cierra al pulsarlo, pero solo si el clic empieza Y acaba en
           // él: sin esta comprobación, arrastrar para seleccionar texto dentro
           // del panel y soltar fuera cerraba la paleta y borraba la búsqueda.
           onMouseDown={(e) => { if (e.target === e.currentTarget) cerrar() }}
         >
           <div
-            ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-label={t.ariaSearch}
-            onKeyDown={teclas}
+            onKeyDown={encerrar}
             className="mx-auto w-full max-w-[640px] border border-linea bg-white dark:bg-zinc-950 shadow-2xl shadow-zinc-900/20 dark:shadow-black/60"
           >
-            <div className="flex items-center gap-3 px-4 border-b border-linea">
+            <div className="flex items-center gap-3 pl-4">
               <Search size={17} className="shrink-0 text-tinta-suave" />
               <input
                 ref={campoRef}
                 type="text"
                 role="combobox"
-                aria-expanded={hayConsulta}
-                aria-controls="buscadorLista"
-                aria-activedescendant={hayConsulta && planos[activo] ? `res-${activo}` : undefined}
+                aria-expanded={opciones.length > 0}
+                aria-controls={`${id}-lista`}
+                aria-activedescendant={opciones.length ? `${id}-${activo}` : undefined}
                 aria-label={t.ariaSearch}
                 autoComplete="off"
                 spellCheck="false"
+                maxLength={120}
                 value={consulta}
                 onChange={(e) => setConsulta(e.target.value)}
-                placeholder={t.buscarTodoPh}
+                onKeyDown={teclas}
+                placeholder={t.buscarPalabras}
                 className="flex-1 min-w-0 h-14 bg-transparent text-base text-tinta placeholder:text-tinta-suave outline-none"
               />
-              <span className="font-mono text-[12px] text-tinta-suave select-none">esc</span>
-            </div>
-
-            {hayConsulta && (
-              <div
-                ref={listaRef}
-                id="buscadorLista"
-                role="listbox"
-                aria-label={t.ariaSearch}
-                className="max-h-[52vh] overflow-y-auto py-2"
+              <button
+                ref={cerrarRef} type="button" onClick={cerrar} aria-label={t.buscarCerrar}
+                className="grid place-items-center shrink-0 w-12 h-14 text-tinta-suave hover:text-tinta cursor-pointer transition-colors"
               >
-                {planos.length === 0 ? (
-                  <div className="px-4 py-8 text-center text-sm text-tinta-suave">
-                    {t.buscarNada}
-                  </div>
-                ) : (
-                  grupos.map((g) => (
-                    <div key={g.seccion}>
-                      <div className="px-4 pt-2 pb-1 font-mono text-[12px] uppercase tracking-wider text-tinta-suave">
-                        {t.nav[g.seccion]}
-                      </div>
-                      {g.items.map((item) => {
-                        indiceGlobal++
-                        const i = indiceGlobal
-                        const señalado = i === activo
-                        return (
-                          <button
-                            key={`${g.seccion}-${item.clave}`}
-                            id={`res-${i}`}
-                            role="option"
-                            aria-selected={señalado}
-                            data-activo={señalado}
-                            onMouseEnter={() => setActivo(i)}
-                            onClick={() => elegir(item)}
-                            className={`w-full flex items-center gap-3 px-4 py-2 text-left cursor-pointer transition-colors ${
-                              señalado ? 'bg-zinc-100 dark:bg-zinc-900' : ''
-                            }`}
-                          >
-                            {/* El mismo distintivo que en la rejilla: una barra con el color
-                                del lenguaje. El emoji quedaba de otra web, y además cada
-                                sistema operativo dibuja el suyo. */}
-                            {item.color && <span className="w-1 h-4 shrink-0" style={{ background: item.color }} />}
-                            <span className="min-w-0 flex-1">
-                              <span className="block text-sm font-semibold text-tinta truncate">
-                                {item.titulo}
-                              </span>
-                              {item.sub && (
-                                <span className="block text-xs text-tinta-suave truncate">{item.sub}</span>
-                              )}
-                            </span>
-                            {item.url
-                              ? <ArrowUpRight size={14} className="shrink-0 text-tinta-suave" />
-                              : señalado && <CornerDownLeft size={13} className="shrink-0 text-tinta-suave" />}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  ))
-                )}
-              </div>
-            )}
-
-            <div className="px-4 py-2.5 border-t border-linea font-mono text-[12px] text-tinta-suave">
-              {t.buscarAyuda}
+                <X size={18} />
+              </button>
             </div>
+
+            <p
+              role="status"
+              className={aviso ? 'px-4 py-3 border-t border-linea text-sm text-tinta' : 'sr-only'}
+            >
+              {aviso || (opciones.length ? t.buscarCuantos(opciones.length) : '')}
+            </p>
+
+            <div
+              ref={listaRef}
+              id={`${id}-lista`}
+              role="listbox"
+              aria-label={t.ariaSearch}
+              className={opciones.length ? `max-h-[54dvh] overflow-y-auto pb-2 ${aviso ? '' : 'border-t border-linea'}` : ''}
+            >
+              {sinNada ? opciones.map(fila) : grupos.map((g, n) => {
+                const desde = grupos.slice(0, n).reduce((suma, otro) => suma + otro.items.length, 0)
+                return (
+                  <div key={g.seccion} role="group" aria-labelledby={`${id}-${g.seccion}`}>
+                    <div id={`${id}-${g.seccion}`} className="px-4 pt-3 pb-1 text-sm text-tinta-suave">{t.nav[g.seccion]}</div>
+                    {g.items.map((o, i) => fila(o, desde + i))}
+                  </div>
+                )
+              })}
+            </div>
+
+            <p aria-hidden="true" className="pointer-coarse:hidden flex gap-5 px-4 py-2.5 border-t border-linea text-xs text-tinta-suave">
+              {t.buscarTeclas.map(([tecla, que]) => (
+                <span key={tecla}><kbd className="mr-1.5 font-mono text-tinta">{tecla}</kbd>{que}</span>
+              ))}
+            </p>
           </div>
         </div>,
         document.body
       )}
     </>
+  )
+}
+
+function Opcion({ id, o, señalada, copiada, fallo, t, alSeñalar, alElegir }) {
+  const Icono = copiada ? Check : o.copia ? Copy : o.url ? ArrowUpRight : señalada ? CornerDownLeft : null
+  return (
+    <button
+      type="button"
+      id={id}
+      role="option"
+      tabIndex={-1}
+      aria-selected={señalada}
+      data-activo={señalada}
+      // Con el movimiento y no al entrar: si la lista se desliza bajo un ratón quieto,
+      // la fila señalada sigue siendo la de las flechas.
+      onPointerMove={señalada ? undefined : alSeñalar}
+      // El foco se queda en el campo, que es quien escucha las flechas.
+      onMouseDown={(e) => e.preventDefault()}
+      onClick={alElegir}
+      className={`w-full flex items-center gap-3 px-4 py-2.5 text-left cursor-pointer ${señalada ? 'bg-zinc-100 dark:bg-zinc-900' : ''}`}
+    >
+      <span className="min-w-0 flex-1">
+        <span className="text-base font-semibold leading-snug text-tinta line-clamp-2">{copiada ? t.buscarCopiada : o.titulo}</span>
+        {o.sub && (
+          <span className="mt-0.5 text-sm leading-snug text-tinta-fuerte line-clamp-2">
+            {copiada ? t.buscarPegar : fallo ? t.buscarNoCopia : o.sub}
+          </span>
+        )}
+      </span>
+      {Icono && <Icono size={15} className="shrink-0 text-tinta-suave" />}
+    </button>
   )
 }
