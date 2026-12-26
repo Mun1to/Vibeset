@@ -2,6 +2,7 @@ import { lazy, Suspense, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { NIVELES, NIVEL_POR_DEFECTO, PASOS } from '../data/guia'
+import { TEXTOS } from '../data/i18nDentro'
 import { trozosDe } from '../lib/marcado'
 import { rutaDe, slugLenguaje } from '../lib/rutas'
 import { Encuadre } from './Plano'
@@ -22,7 +23,8 @@ function Texto({ texto }) {
   )
 }
 
-export default function GuiaView({ t, lang }) {
+export default function GuiaView({ lang }) {
+  const t = TEXTOS[lang]
   const [params, setParams] = useSearchParams()
   const irA = useNavigate()
   const [quizOpen, setQuizOpen] = useState(false)

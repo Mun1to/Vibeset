@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import { useTema } from '../lib/tema'
-import { I18N } from '../data/i18n'
+import { TEXTOS } from '../data/i18nDentro'
 import { CATEGORIES } from '../data/languages'
 import Buscador from '../components/Buscador'
 import BotonGitHub from '../components/BotonGitHub'
@@ -371,7 +371,7 @@ function Medidas({ zona }) {
 
 export default function KitchenSink() {
   useTema()
-  const t = I18N.es
+  const t = TEXTOS.es
   const zonaPiezas = useRef(null)
   const [cat, setCat] = useState('all')
   const [filtro, setFiltro] = useState('')

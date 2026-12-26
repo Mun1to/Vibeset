@@ -245,7 +245,7 @@ function prerenderMeta() {
     apply: 'build',
     configResolved(config) { outDir = config.build.outDir },
     async closeBundle() {
-      const { I18N } = await import('./src/data/i18n.js')
+      const { TEXTOS } = await import('./src/data/i18nDentro.js')
       const { metaDePagina } = await import('./src/lib/meta.js')
       const { contenidoDePagina, jsonLdDePagina } = await import('./src/lib/contenidoEstatico.js')
 
@@ -286,7 +286,7 @@ function prerenderMeta() {
       let escritas = 0
 
       for (const { ruta, vista, ficha, lang, hermanas } of rutas) {
-        const t = I18N[lang]
+        const t = TEXTOS[lang]
         const { titulo, descripcion } = metaDePagina({ vista, ficha, lang, t })
         const url = BASE + ruta
         const imagen = imagenDe(lang)

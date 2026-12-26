@@ -26,6 +26,7 @@ import { CONCEPTS } from './data/concepts'
 import { COMPONENT_GROUPS, COMPONENT_ITEMS } from './data/components'
 import { SKILL_GROUPS, SKILL_ITEMS } from './data/skills'
 import { CONSEJO_GRUPOS, CONSEJOS } from './data/consejos'
+import { TEXTOS } from './data/i18nDentro'
 
 // Las seis secciones del catálogo, con su estado de filtros y sus datos.
 //
@@ -41,7 +42,8 @@ import { CONSEJO_GRUPOS, CONSEJOS } from './data/consejos'
 // Efecto secundario que conviene saber: al volver a la portada este componente
 // se DESMONTA, así que los filtros de texto se limpian solos. La categoría no,
 // porque esa vive en la dirección (`?cat=`), que es donde tiene que estar.
-export default function Catalogo({ t, lang }) {
+export default function Catalogo({ lang }) {
+  const t = TEXTOS[lang]
   const location = useLocation()
   const irA = useNavigate()
   const { seccion, ficha } = leerRuta(location.pathname)

@@ -119,7 +119,7 @@ export default function App() {
           // parpadeo desde la caché del navegador, y una pantalla de «cargando»
           // que aparece y desaparece se lee peor que un instante en blanco.
           <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
-            <Catalogo t={t} lang={lang} />
+            <Catalogo lang={lang} />
           </Suspense>
         ) : (
           // En un 404 la columna del contenido se vuelve flex para que el aviso
@@ -137,7 +137,7 @@ export default function App() {
                 {rutaRota
                   ? <NoEncontrado t={t} onHome={irAlInicio} />
                   : enGuia
-                    ? <Suspense fallback={null}><Guia t={t} lang={lang} /></Suspense>
+                    ? <Suspense fallback={null}><Guia lang={lang} /></Suspense>
                     : <LandingView t={t} lang={lang} totals={TOTALES} onQuiz={irALaGuia} />}
               </motion.div>
             </AnimatePresence>
