@@ -8,8 +8,8 @@ import { LogoVivo } from '../Trozos'
 
 // Las partes de la web de ejemplo: los componentes del catálogo, tal cual, con los textos y
 // los colores de una web que no es la nuestra. Es lo que haría quien se los lleva.
-const FOTOS = import.meta.glob('../../../assets/senala/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
-const RUTAS = ['acantilado', 'cascada', 'prados', 'mirador'].map((n) => FOTOS[`../../../assets/senala/${n}.webp`])
+const FOTOS = import.meta.glob('../../../assets/galeria/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
+const RUTAS = ['valle', 'cascada', 'prado', 'fiordo'].map((n) => FOTOS[`../../../assets/galeria/${n}.webp`])
 
 export function Menu({ w }) {
   return <HeaderPildora items={w.menu} className="p3-menu" />
