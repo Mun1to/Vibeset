@@ -26,7 +26,7 @@ export function useTocada() {
   useEffect(() => {
     const apuntar = (e) => { raton.x = e.clientX; raton.y = e.clientY }
     window.addEventListener('pointermove', apuntar, { passive: true })
-    return () => { window.removeEventListener('pointermove', apuntar); clearTimeout(espera.current.reloj) }
+    return () => { window.removeEventListener('pointermove', apuntar); clearTimeout(espera.current.reloj); espera.current = {} }
   }, [])
 
   const [acciones] = useState(() => {

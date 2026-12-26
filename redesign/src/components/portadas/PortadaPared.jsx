@@ -8,6 +8,7 @@ import Pieza from './pared/Pieza'
 import { traerDemos, useTocada } from './pared/tocada'
 import { Nudos } from '../Plano'
 import { PORTADAS, entreComillas } from '../../data/portadas'
+import { altoDe } from '../../lib/escena'
 import { PARED } from '../../lib/pared'
 import { useVentana } from '../../lib/ventana'
 import './portadas.css'
@@ -21,13 +22,12 @@ const FOTOS = import.meta.glob(
   { eager: true, query: '?url&no-inline', import: 'default' },
 )
 
-// Las grandes llevan su foto y su medida para las cuatro casillas. Donde la pared va a dos
-// columnas o a una no las hay, y se componen como las demás.
-const colgada = (x, lang, enCuatro) => {
-  const grande = x.grande && enCuatro
+// Las grandes llevan su foto y su medida, que en el teléfono, con una sola columna, no hacen falta.
+const colgada = (x, lang, anchas) => {
+  const grande = x.grande && anchas
   return {
     ...x,
-    ancho: grande ? x.grande : x.ancho,
+    ...(grande && { ancho: x.grande, alto: altoDe(x.grande, true) }),
     foto: FOTOS[`../../assets/piezas/${lang}/${x.id}${grande ? '-grande' : ''}.webp`],
   }
 }
@@ -45,13 +45,13 @@ function apuntar(texto) {
   if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
 }
 
-// Las de casilla sencilla van de dos en dos para que en el móvil compartan renglón. Al tocar
-// una, la pareja se abre: esa arriba y a todo lo ancho, y la otra debajo.
+// Las que no son `grande` ni van `sola` se juntan de dos en dos, y en el móvil comparten
+// renglón. Al tocar una, la pareja se abre: esa arriba y a todo lo ancho, y la otra debajo.
 function enParejas(piezas) {
   const sale = []
   for (const x of piezas) {
     const ultima = sale.at(-1)
-    if (x.grande) sale.push(x)
+    if (x.grande || x.sola) sale.push(x)
     else if (Array.isArray(ultima) && ultima.length === 1) ultima.push(x)
     else sale.push([x])
   }
@@ -125,12 +125,12 @@ export default function PortadaPared({ t, lang }) {
   const ficha = (x, primera) => (
     <Pieza
       key={x.id}
-      x={colgada(x, lang, v.desde(1280))}
+      x={colgada(x, lang, v.desde(640))}
       p={p}
       lang={lang}
       estado={estado}
       acciones={acciones}
-      prisa={x === PARED[lang][0]}
+      prisa={PARED[lang].indexOf(x) < 3}
       className={`${x.grande ? 'pz-grande' : ''} ${primera ? 'pz-delante' : ''}`}
     />
   )
@@ -177,21 +177,19 @@ export default function PortadaPared({ t, lang }) {
                 <button type="button" onClick={borrar} aria-label={w.borrar} className="p1-borrar"><X size={24} /></button>
               )}
             </div>
-            {!escrito && (
-              <div className="p1-ejemplos">
-                <p>{w.porEjemplo}</p>
-                <ul>
+            <div className="p1-bajo">
+              {!escrito && (
+                <ul aria-label={w.porEjemplo} className="p1-ejemplos">
                   {w.ejemplos.map((e) => (
                     <li key={e}><button type="button" onClick={() => poner(e, true)}>{entreComillas(e, lang)}</button></li>
                   ))}
                 </ul>
-              </div>
-            )}
+              )}
+              <p role="status" className="p1-pista">
+                {busca ? cuenta || w.buscando : v.desde(1024) ? w.pista : w.pistaMovil}
+              </p>
+            </div>
           </div>
-
-          <p role="status" className="p1-pista">
-            {busca ? cuenta || w.buscando : v.desde(1024) ? w.pista : w.pistaMovil}
-          </p>
 
           <div onPointerEnter={traerDemos}>
             {busca ? (

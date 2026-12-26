@@ -19,14 +19,14 @@ function Viva({ x, lang, roto, tapada }) {
     const medir = () => {
       const { clientWidth: w, clientHeight: h } = sitio
       if (!w || !h) return
-      const zoom = Math.max(Math.min(w / x.ancho, h / altoDe(x.ancho)), x.entera ? 1 : 0)
+      const zoom = Math.max(Math.min(w / x.ancho, h / (x.alto ?? altoDe(x.ancho))), x.entera ? 1 : 0)
       setMedida({ zoom, width: w / zoom, height: h / zoom })
     }
     medir()
     const mira = new ResizeObserver(medir)
     mira.observe(sitio)
     return () => mira.disconnect()
-  }, [x.ancho, x.entera])
+  }, [x.ancho, x.alto, x.entera])
 
   useEffect(() => {
     const el = caja.current

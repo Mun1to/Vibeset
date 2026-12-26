@@ -18,7 +18,8 @@ function Fotos({ seccion, lang }) {
       {ASOMA[lang][seccion].map((x) => (
         <Link key={x.id} to={x.ruta}>
           <img src={FOTOS[`../../assets/piezas/${lang}/${x.id}.webp`]} alt="" width="720" height="450" loading="lazy" decoding="async" />
-          <span>{x.nombre}</span>
+          <span className="font-semibold text-tinta">{x.titulo}</span>
+          <span className="text-tinta-fuerte">{x.nombre}</span>
         </Link>
       ))}
     </div>

@@ -10,10 +10,10 @@ const ficha = (seccion, clave, lang) => {
   return x
 }
 
-const deUnIdioma = (lang) => EN_LA_PARED.map(({ seccion, clave, grande, [lang]: suyo }) => {
+const deUnIdioma = (lang) => EN_LA_PARED.map(({ seccion, clave, grande, sola, [lang]: suyo }) => {
   // Lo de los resultados se queda aquí: en la portada no se usa y pesaría.
-  const { comprueba: _comprueba, roto: _roto, ...x } = ficha(seccion, clave, lang)
-  return { ...x, grande, ...suyo }
+  const { comprueba: _comprueba, roto: _roto, luego: _luego, que: _que, ...x } = ficha(seccion, clave, lang)
+  return { ...x, grande, sola, ...suyo }
 })
 
 export const PARED = { es: deUnIdioma('es'), en: deUnIdioma('en') }
@@ -22,9 +22,9 @@ export const ASOMA = Object.fromEntries(['es', 'en'].map((lang) => [
   lang,
   Object.fromEntries(Object.entries(ASOMAN).map(([seccion, claves]) => [
     seccion,
-    claves.map((clave) => {
-      const { id, ruta, nombre, que } = ficha(seccion, clave, lang)
-      return { id, ruta, nombre, que }
+    claves.map(({ clave, [lang]: titulo }) => {
+      const { id, ruta, nombre } = ficha(seccion, clave, lang)
+      return { id, ruta, nombre, titulo }
     }),
   ])),
 ]))
