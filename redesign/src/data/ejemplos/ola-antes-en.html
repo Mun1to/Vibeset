@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoop & Swirl | Small-Batch Ice Cream</title>
+<meta name="description" content="Small-batch ice cream, churned fresh every morning.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M8 14l8 17 8-17z' fill='%23d9984a'/><circle cx='16' cy='11' r='10' fill='%23ff6f91'/></svg>">
+<style>
+  :root{
+    --cream:#fff8f0; --ink:#2b1b2f; --muted:#6f5d72; --pink:#ff6f91; --deep:#c92f5c;
+    --mint:#c9f0e1; --butter:#ffe8a3; --lilac:#e3d7ff; --peach:#ffd5c2;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--sans);background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+  .wrap{width:min(1120px,92%);margin:auto}
+  h1,h2,h3{font-family:var(--serif);line-height:1.1}
+  h2{font-size:clamp(2rem,4.5vw,3.2rem);margin-bottom:.6rem}
+  section{padding:96px 0}
+  .lead{color:var(--muted);max-width:52ch;font-size:1.1rem}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(255,248,240,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(43,27,47,.08)}
+  nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+  .logo{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--ink);text-decoration:none}
+  .logo span{color:var(--pink)}
+  nav ul{display:flex;gap:2rem;list-style:none}
+  nav ul a{color:var(--ink);text-decoration:none;font-weight:500}
+  nav ul a:hover{color:var(--deep)}
+  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--ink);cursor:pointer}
+
+  .btn{display:inline-block;padding:.9rem 1.7rem;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--ink);transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(43,27,47,.2)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+
+  .hero{position:relative;padding:70px 0 110px}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.7;z-index:-1}
+  .b1{width:420px;height:420px;background:var(--peach);top:-80px;right:-60px}
+  .b2{width:340px;height:340px;background:var(--lilac);bottom:-40px;left:-100px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+  .tag{display:inline-block;background:var(--mint);padding:.35rem 1rem;border-radius:99px;font-size:.85rem;font-weight:600;margin-bottom:1.4rem}
+  h1{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.02em;margin-bottom:1.4rem}
+  h1 em{color:var(--deep)}
+  .actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+  .cone{width:min(380px,100%);display:block;margin:auto;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 30px 30px rgba(120,50,70,.2))}
+  @keyframes float{50%{transform:translateY(-18px) rotate(2deg)}}
+
+  .marquee{background:var(--ink);color:var(--butter);overflow:hidden;white-space:nowrap;padding:1rem 0;font-family:var(--serif);font-size:1.3rem}
+  .marquee div{display:inline-block;animation:slide 25s linear infinite}
+  .marquee span{padding:0 1.5rem}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  .filters{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0}
+  .filters button{font:inherit;font-weight:600;padding:.55rem 1.2rem;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem}
+  .card{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 8px 30px rgba(43,27,47,.07);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(43,27,47,.14)}
+  .art{height:180px;display:grid;place-items:center;background:var(--bg)}
+  .ball{width:112px;height:112px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),transparent 28%),var(--c);box-shadow:inset -12px -14px 24px rgba(0,0,0,.12),0 14px 20px rgba(0,0,0,.12);border-bottom:8px dotted var(--c)}
+  .info{padding:1.3rem 1.4rem 1.6rem}
+  .info h3{font-size:1.35rem;margin-bottom:.3rem}
+  .info p{color:var(--muted);font-size:.95rem}
+
+  .story{background:var(--ink);color:var(--cream)}
+  .story .lead{color:#d8cbdc}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+  .step{border:1px solid rgba(255,255,255,.15);border-radius:28px;padding:2rem}
+  .step b{font-family:var(--serif);font-size:3rem;color:var(--pink);display:block}
+  .step p{color:#d8cbdc}
+
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem}
+  .price{border-radius:28px;padding:2.2rem;text-align:center}
+  .price strong{display:block;font-family:var(--serif);font-size:3.2rem}
+
+  .visit{display:grid;grid-template-columns:1fr 1fr;gap:2rem;background:linear-gradient(135deg,var(--peach),var(--lilac));border-radius:40px;padding:clamp(2rem,5vw,4rem)}
+  .status{display:inline-block;background:#fff;border-radius:99px;padding:.4rem 1rem;font-weight:600;margin:1.2rem 0}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:24px;overflow:hidden;align-self:center}
+  td{padding:1.1rem 1.5rem;border-bottom:1px solid #eee}
+  td+td{text-align:right;font-weight:600}
+
+  footer{text-align:center;padding:3rem 0;color:var(--muted)}
+
+  @media(max-width:780px){
+    section{padding:70px 0}
+    .hero-grid,.steps,.prices,.visit{grid-template-columns:1fr}
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:1rem;background:var(--cream);padding:1.5rem 4%;border-bottom:1px solid #eadfd6}
+    nav ul.open{display:flex}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="logo">Scoop<span>&</span>Swirl</a>
+    <button class="menu-btn" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    <ul>
+      <li><a href="#flavors">Flavors</a></li>
+      <li><a href="#craft">Our craft</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="blob b1"></div><div class="blob b2"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">🍓 Churned fresh every morning</span>
+        <h1>Happiness, <em>one scoop</em> at a time.</h1>
+        <p class="lead">Small-batch ice cream made with real cream, ripe fruit and a little bit of stubbornness. No shortcuts, no artificial colors.</p>
+        <div class="actions">
+          <a class="btn" href="#flavors">Explore flavors</a>
+          <a class="btn ghost" href="#visit">Find us</a>
+        </div>
+      </div>
+      <svg class="cone" viewBox="0 0 300 440" role="img" aria-label="Ice cream cone with three scoops">
+        <defs>
+          <pattern id="waffle" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="22" height="22" fill="#e8a95b"/>
+            <path d="M0 0H22M0 0V22" stroke="#b97830" stroke-width="5"/>
+          </pattern>
+        </defs>
+        <path d="M70 250L150 430L230 250Z" fill="url(#waffle)"/>
+        <path d="M58 235c0-55 40-85 92-85s92 30 92 85c0 22-18 18-28 28s-22 20-34 4-24 6-36 6-20-22-34-8-52 0-52-30z" fill="#ff8fab"/>
+        <path d="M72 162c0-50 35-78 78-78s78 28 78 78c0 20-20 14-30 22s-20 2-32-2-22 16-36 6-18-6-32-4-26-2-26-22z" fill="#a8e6cf"/>
+        <path d="M90 94c0-38 27-62 60-62s60 24 60 62c0 17-18 9-28 17s-18-4-30-2-20 14-32 2-30 0-30-17z" fill="#ffe08a"/>
+        <circle cx="160" cy="30" r="19" fill="#d62849"/>
+        <path d="M162 14q8-16 26-12" fill="none" stroke="#4a7c3a" stroke-width="4" stroke-linecap="round"/>
+        <g stroke-width="6" stroke-linecap="round">
+          <path d="M110 70l10 5M180 66l6-9M105 140l4-10M188 132l11 4M92 215l10-6M200 205l8 8" stroke="#fff"/>
+          <path d="M145 62l2 11M140 122l11 3M150 200l3-11" stroke="#7b4ea3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>Real cream ✦ Seasonal fruit ✦ Handmade cones ✦ Vegan options ✦ Made in small batches ✦</span><span>Real cream ✦ Seasonal fruit ✦ Handmade cones ✦ Vegan options ✦ Made in small batches ✦</span>
+    </div>
+  </div>
+
+  <section id="flavors">
+    <div class="wrap">
+      <h2>Today's flavors</h2>
+      <p class="lead">Classics we would never dare remove, plus a few things we're a little obsessed with.</p>
+      <div class="filters" role="group" aria-label="Filter flavors">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="classic" aria-pressed="false">Classics</button>
+        <button data-f="fruity" aria-pressed="false">Fruity</button>
+        <button data-f="vegan" aria-pressed="false">Vegan</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="story" id="craft">
+    <div class="wrap">
+      <h2>Slow made, quickly eaten</h2>
+      <p class="lead">Every tub starts from scratch in our kitchen at the back of the shop.</p>
+      <div class="steps">
+        <div class="step"><b>01</b><h3>Source</h3><p>Milk and cream from nearby dairies, fruit picked when it actually tastes of something.</p></div>
+        <div class="step"><b>02</b><h3>Steep</h3><p>Vanilla pods, coffee beans and herbs rest overnight so the flavor runs deep.</p></div>
+        <div class="step"><b>03</b><h3>Churn</h3><p>Small batches with less air, for a dense, silky scoop.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <h2>Pick your size</h2>
+      <p class="lead">Cup or handmade waffle cone, same price.</p>
+      <div class="prices">
+        <div class="price" style="background:var(--mint)"><h3>Single</h3><strong>$4.50</strong><p>One generous scoop</p></div>
+        <div class="price" style="background:var(--butter)"><h3>Double</h3><strong>$6.50</strong><p>Two flavors, zero regrets</p></div>
+        <div class="price" style="background:var(--peach)"><h3>Take-home pint</h3><strong>$11</strong><p>Packed to order</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit">
+      <div>
+        <h2>Come say hi</h2>
+        <p>12 Example Street, Your City<br>(555) 010-0123<br>hello@example.com</p>
+        <div class="status" id="status">Open daily</div><br>
+        <a class="btn" href="mailto:hello@example.com?subject=Catering%20enquiry">Ask about catering</a>
+      </div>
+      <table aria-label="Opening hours">
+        <tr><td>Monday – Thursday</td><td>12:00 – 21:00</td></tr>
+        <tr><td>Friday – Saturday</td><td>12:00 – 23:00</td></tr>
+        <tr><td>Sunday</td><td>11:00 – 21:00</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="logo">Scoop<span>&</span>Swirl</p>
+  <p>© <span id="year"></span> Scoop & Swirl. Life is short, get the double.</p>
+</footer>
+
+<script>
+  const flavors = [
+    ["Madagascar Vanilla","Slow-steeped whole pods.","classic","#ffe9b0","#fff5da"],
+    ["Dark Chocolate","70% cacao, deep and fudgy.","classic","#6b3a2a","#f1ded4"],
+    ["Salted Caramel","Burnt sugar and sea salt.","classic","#d99441","#ffe8c9"],
+    ["Strawberry Fields","Roasted berries and cream.","fruity","#ff7a93","#ffe0e6"],
+    ["Mango Sorbet","Ripe mango with a squeeze of lime.","fruity vegan","#ffb22e","#fff0c7"],
+    ["Raspberry Rose","Tart, floral and very pink.","fruity vegan","#d9366f","#fbdbe8"],
+    ["Pistachio","Toasted nuts, ground in house.","classic","#a9c46c","#eaf3d5"],
+    ["Coconut Lavender","Creamy, calm and dairy-free.","vegan","#b9a2e8","#ede6ff"]
+  ];
+  const grid = document.getElementById("grid");
+  grid.innerHTML = flavors.map(([name, text, tags, color, bg]) => `
+    <article class="card" data-tags="${tags}">
+      <div class="art" style="--bg:${bg}"><div class="ball" style="--c:${color}"></div></div>
+      <div class="info"><h3>${name}</h3><p>${text}</p></div>
+    </article>`).join("");
+
+  const buttons = document.querySelectorAll(".filters button");
+  buttons.forEach(btn => btn.addEventListener("click", () => {
+    buttons.forEach(b => b.setAttribute("aria-pressed", b === btn));
+    const f = btn.dataset.f;
+    grid.querySelectorAll(".card").forEach(card => {
+      card.hidden = f !== "all" && !card.dataset.tags.split(" ").includes(f);
+    });
+  }));
+
+  const menuBtn = document.querySelector(".menu-btn");
+  const menu = document.querySelector("nav ul");
+  menuBtn.addEventListener("click", () => {
+    menuBtn.setAttribute("aria-expanded", menu.classList.toggle("open"));
+  });
+  menu.addEventListener("click", e => {
+    if (e.target.tagName === "A") {
+      menu.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const now = new Date();
+  const day = now.getDay();
+  const open = day === 0 ? 11 : 12;
+  const close = day === 5 || day === 6 ? 23 : 21;
+  const hour = now.getHours();
+  document.getElementById("status").textContent =
+    hour >= open && hour < close ? `🟢 Open now until ${close}:00`
+    : hour < open ? `🔴 Closed, opens today at ${open}:00`
+    : `🔴 Closed, opens tomorrow at ${day === 6 ? 11 : 12}:00`;
+  document.getElementById("year").textContent = now.getFullYear();
+</script>
+</body>
+</html>

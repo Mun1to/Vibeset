@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nube de Nata · Heladería artesanal</title>
+<style>
+  :root{
+    --crema:#fff8f0; --fresa:#ff5c8a; --pistacho:#9ccc65; --mango:#ffb627;
+    --choco:#4a2c2a; --menta:#7fd8be; --lila:#b79ced;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--crema);color:var(--choco);line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15}
+  .wrap{width:min(1100px,92%);margin:auto}
+  section{scroll-margin-top:80px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(255,248,240,.85);backdrop-filter:blur(10px)}
+  nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding:1rem 0}
+  .logo{font:700 1.5rem Georgia,serif}
+  .logo span{color:var(--fresa)}
+  nav ul{display:flex;gap:1.5rem;list-style:none;font-weight:600}
+  nav ul a:hover{color:var(--fresa)}
+
+  .hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2rem;padding:4rem 0}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.6rem)}
+  .hero h1 em{color:var(--fresa)}
+  .hero p{font-size:1.15rem;margin:1.2rem 0 2rem;max-width:32rem}
+  .btn{display:inline-block;background:var(--fresa);color:#fff;padding:.85rem 1.8rem;border-radius:50px;font-weight:700;box-shadow:0 8px 20px #ff5c8a55;transition:transform .2s}
+  .btn:hover{transform:translateY(-3px)}
+  .hero svg{width:100%;max-height:440px;animation:flota 4s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-14px)}}
+
+  h2{font-size:clamp(2rem,4vw,2.8rem);text-align:center;margin-bottom:.5rem}
+  .sub{text-align:center;margin-bottom:2rem}
+  .bloque{padding:4rem 0}
+
+  .filtros{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-bottom:2rem}
+  .filtros button{font:inherit;font-weight:600;color:var(--choco);background:#fff;border:2px solid #f3e1d3;border-radius:50px;padding:.45rem 1.2rem;cursor:pointer}
+  .filtros button.activo{background:var(--choco);border-color:var(--choco);color:#fff}
+  .sabores{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem}
+  .card{background:#fff;border-radius:28px;padding:2rem 1.5rem;text-align:center;box-shadow:0 10px 30px #4a2c2a12;transition:transform .25s}
+  .card:hover{transform:translateY(-8px) rotate(-1deg)}
+  .card[hidden]{display:none}
+  .bola{width:110px;height:110px;margin:0 auto 1.2rem;border-radius:50% 50% 42% 42%;background:radial-gradient(circle at 32% 28%,#fff9 0 8%,transparent 35%),var(--c);box-shadow:inset -10px -12px 20px #0002}
+
+  .nosotros{background:var(--choco);color:var(--crema)}
+  .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;text-align:center;margin-top:2rem}
+  .datos strong{display:block;font:700 3rem Georgia,serif;color:var(--mango)}
+
+  .precios{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+  .precio{border-radius:28px;padding:2rem;text-align:center;background:var(--c)}
+  .precio b{display:block;font:700 2.6rem Georgia,serif}
+
+  .visita{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+  .caja{background:#fff;border-radius:28px;padding:2rem;box-shadow:0 10px 30px #4a2c2a12}
+  .caja h3{margin-bottom:1rem;font-size:1.5rem}
+  .fila{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed #e6cdbb;padding:.5rem 0}
+
+  footer{text-align:center;padding:2rem;margin-top:3rem;background:#ffe3ec}
+
+  @media(max-width:750px){
+    .hero{grid-template-columns:1fr;text-align:center;padding:2rem 0}
+    .hero p{margin-inline:auto}
+    nav{justify-content:center}
+    nav ul{gap:1rem;font-size:.95rem}
+    header{position:static}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .hero svg{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- El nombre, los precios, los horarios y la dirección son de ejemplo: cámbialos por los reales -->
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo">Nube de <span>Nata</span></a>
+    <ul>
+      <li><a href="#sabores">Sabores</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#precios">Precios</a></li>
+      <li><a href="#visita">Visítanos</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>La felicidad se sirve <em>en bolas</em></h1>
+      <p>Helado artesanal hecho cada mañana con leche fresca, fruta de temporada y mucho cariño.</p>
+      <a href="#sabores" class="btn">Descubre los sabores</a>
+    </div>
+    <svg viewBox="0 0 300 420" role="img" aria-label="Cucurucho con tres bolas de helado">
+      <path d="M80 230 L150 405 L220 230 Z" fill="#e8a552"/>
+      <path d="M95 265 L180 328 M115 317 L198 283 M205 265 L120 328 M185 317 L102 283" stroke="#b9772f" stroke-width="5"/>
+      <circle cx="150" cy="205" r="78" fill="#9ccc65"/>
+      <circle cx="150" cy="135" r="68" fill="#fff0c9"/>
+      <circle cx="150" cy="78" r="55" fill="#ff7fa3"/>
+      <circle cx="162" cy="22" r="16" fill="#d7263d"/>
+      <path d="M162 12 Q170 0 188 4" stroke="#4a2c2a" stroke-width="4" fill="none"/>
+      <g fill="#fff" opacity=".55">
+        <ellipse cx="125" cy="55" rx="15" ry="9"/>
+        <ellipse cx="108" cy="120" rx="13" ry="8"/>
+        <ellipse cx="102" cy="182" rx="14" ry="9"/>
+      </g>
+    </svg>
+  </div>
+
+  <section id="sabores" class="bloque wrap">
+    <h2>Nuestros sabores</h2>
+    <p class="sub">Elige tu favorito (o varios, no juzgamos).</p>
+    <div class="filtros">
+      <button class="activo" data-f="todos">Todos</button>
+      <button data-f="cremoso">Cremosos</button>
+      <button data-f="fruta">De fruta</button>
+    </div>
+    <div class="sabores">
+      <article class="card" data-t="cremoso"><div class="bola" style="--c:#fff0c9"></div><h3>Vainilla de la casa</h3><p>Suave, clásica y con vaina natural.</p></article>
+      <article class="card" data-t="cremoso"><div class="bola" style="--c:#7b4a3a"></div><h3>Chocolate intenso</h3><p>Cacao puro para los muy chocolateros.</p></article>
+      <article class="card" data-t="cremoso"><div class="bola" style="--c:#9ccc65"></div><h3>Pistacho</h3><p>Tostado, cremoso y con trocitos.</p></article>
+      <article class="card" data-t="fruta"><div class="bola" style="--c:#ff5c8a"></div><h3>Fresa fresca</h3><p>Fruta de verdad en cada cucharada.</p></article>
+      <article class="card" data-t="fruta"><div class="bola" style="--c:#ffb627"></div><h3>Mango</h3><p>Sorbete tropical, sin lácteos.</p></article>
+      <article class="card" data-t="fruta"><div class="bola" style="--c:#b79ced"></div><h3>Frutos del bosque</h3><p>Sorbete dulce con un punto ácido.</p></article>
+    </div>
+  </section>
+
+  <section id="nosotros" class="bloque nosotros">
+    <div class="wrap">
+      <h2>Hecho sin prisas</h2>
+      <p class="sub">Recetas propias, ingredientes sencillos y producción diaria en nuestro obrador.</p>
+      <div class="datos">
+        <div><strong>24</strong>sabores en vitrina</div>
+        <div><strong>100 %</strong>artesanal</div>
+        <div><strong>0</strong>colorantes artificiales</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="precios" class="bloque wrap">
+    <h2>Precios</h2>
+    <p class="sub">En cucurucho o en tarrina, como prefieras.</p>
+    <div class="precios">
+      <div class="precio" style="--c:#ffe3ec"><h3>Pequeño</h3><b>2,50 €</b>1 bola</div>
+      <div class="precio" style="--c:#fff0c9"><h3>Mediano</h3><b>3,80 €</b>2 bolas</div>
+      <div class="precio" style="--c:#dcf5ec"><h3>Grande</h3><b>4,90 €</b>3 bolas</div>
+    </div>
+  </section>
+
+  <section id="visita" class="bloque wrap">
+    <h2>Ven a vernos</h2>
+    <p class="sub">Te esperamos con la cuchara lista.</p>
+    <div class="visita">
+      <div class="caja">
+        <h3>Horario</h3>
+        <div class="fila"><span>Lunes a jueves</span><span>12:00 – 21:00</span></div>
+        <div class="fila"><span>Viernes y sábado</span><span>12:00 – 23:00</span></div>
+        <div class="fila"><span>Domingo</span><span>11:00 – 22:00</span></div>
+      </div>
+      <div class="caja">
+        <h3>Dónde estamos</h3>
+        <p>Calle del Ejemplo, 12<br>28000 Madrid</p>
+        <p style="margin:1rem 0 1.5rem">Teléfono: 900 000 000</p>
+        <a class="btn" href="tel:900000000">Llámanos</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="anio">2026</span> Nube de Nata · Hecho con mucho helado 🍦</footer>
+
+<script>
+  const botones = document.querySelectorAll('.filtros button');
+  const cards = document.querySelectorAll('.card');
+  botones.forEach(b => b.addEventListener('click', () => {
+    botones.forEach(x => x.classList.toggle('activo', x === b));
+    cards.forEach(c => c.hidden = b.dataset.f !== 'todos' && c.dataset.t !== b.dataset.f);
+  }));
+  document.getElementById('anio').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

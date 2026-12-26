@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoy hay pistacho</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body { background: #ff8fb8; color: #4a1f1a; }
+
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 56px;
+    padding-left: 6vw;
+  }
+
+  h1 { width: 100%; max-width: 560px; }
+  h1 svg { display: block; width: 100%; height: auto; overflow: visible; }
+  h1 text {
+    fill: #4a1f1a;
+    font-family: "Arial Black", "Arial Rounded MT Bold", system-ui, sans-serif;
+    font-weight: 900;
+    font-size: 118px;
+  }
+
+  button {
+    width: 220px;
+    height: 220px;
+    border: 0;
+    border-radius: 50%;
+    padding: 20px;
+    background: #4a1f1a;
+    color: #fff3dc;
+    font: 900 27px/1.15 "Arial Black", "Arial Rounded MT Bold", system-ui, sans-serif;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  button:hover { transform: scale(1.06) rotate(-4deg); }
+  button:active { transform: scale(.96); }
+  button:focus-visible { outline: 6px solid #fff3dc; outline-offset: 6px; }
+
+  .cucurucho { display: block; width: 100%; height: 100%; min-height: 0; }
+
+  @media (max-width: 700px) {
+    main {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto minmax(0, 1fr);
+      row-gap: 16px;
+    }
+    .texto { align-items: center; gap: 18px; padding: 28px 24px 0; }
+    button { width: 148px; height: 148px; padding: 12px; font-size: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="texto">
+    <h1 aria-label="Hoy hay pistacho">
+      <svg viewBox="0 0 560 260" aria-hidden="true">
+        <text x="0" y="100" textLength="510" lengthAdjust="spacingAndGlyphs">Hoy hay</text>
+        <text x="0" y="225" textLength="560" lengthAdjust="spacingAndGlyphs">pistacho</text>
+      </svg>
+    </h1>
+    <button type="button">Guárdame dos bolas</button>
+  </section>
+
+  <svg class="cucurucho" viewBox="0 0 640 800" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Cucurucho con bolas de pistacho, vainilla y frambuesa">
+    <defs>
+      <clipPath id="cono">
+        <path d="M155 490 L485 490 L345 722 Q320 758 295 722 Z"/>
+      </clipPath>
+    </defs>
+
+    <g transform="translate(320 30) scale(1.18) translate(-320 -45)" stroke="#4a1f1a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+
+      <path fill="#f2ad50" d="M155 490 L485 490 L345 722 Q320 758 295 722 Z"/>
+      <g clip-path="url(#cono)" fill="none" stroke="#b9702c" stroke-width="10">
+        <path d="M80 490 L380 790 M150 490 L450 790 M220 490 L520 790 M290 490 L590 790 M360 490 L660 790 M10 490 L310 790"/>
+        <path d="M560 490 L260 790 M490 490 L190 790 M420 490 L120 790 M350 490 L50 790 M280 490 L-20 790 M630 490 L330 790"/>
+      </g>
+      <path fill="none" d="M155 490 L485 490 L345 722 Q320 758 295 722 Z"/>
+
+      <!-- Frambuesa -->
+      <path fill="#d9245f" d="M130 480 C110 380 200 310 320 310 C440 310 530 380 510 480 C535 505 515 540 485 532 C468 527 450 515 448 545 L448 585 C448 622 398 622 398 585 L398 545 C392 515 362 518 350 537 C335 562 297 558 285 535 C274 516 248 520 246 545 L246 625 C246 668 190 668 190 625 L190 545 C188 520 170 540 148 533 C115 525 112 498 130 480 Z"/>
+
+      <!-- Vainilla -->
+      <path fill="#ffe7a3" d="M150 345 C130 250 210 180 320 180 C430 180 510 250 490 345 C515 372 495 405 462 396 C445 390 428 385 426 410 L426 440 C426 474 378 474 378 440 L378 410 C372 385 342 385 326 402 C306 424 272 420 260 398 C250 382 226 384 215 402 C195 425 152 415 146 388 C132 373 136 356 150 345 Z"/>
+
+      <!-- Pistacho -->
+      <path fill="#a9d65c" d="M175 215 C155 120 230 45 320 45 C410 45 485 120 465 215 C490 240 472 272 440 262 C423 256 410 250 404 270 C395 294 364 292 354 272 C345 255 322 254 320 280 L320 325 C320 362 270 362 270 325 L270 280 C267 250 242 250 232 267 C216 290 180 282 177 257 C158 248 158 228 175 215 Z"/>
+
+      <g fill="none" stroke="#fff8e8" stroke-width="17">
+        <path d="M212 148 Q228 100 275 82"/>
+        <path d="M172 312 Q180 280 202 260"/>
+        <path d="M152 450 Q154 422 168 402"/>
+        <path d="M208 570 L208 615"/>
+      </g>
+
+      <g fill="#5f8f2e" stroke="none">
+        <ellipse cx="350" cy="105" rx="13" ry="8" transform="rotate(25 350 105)"/>
+        <ellipse cx="410" cy="165" rx="12" ry="8" transform="rotate(-35 410 165)"/>
+        <ellipse cx="300" cy="160" rx="11" ry="7" transform="rotate(-15 300 160)"/>
+        <ellipse cx="245" cy="210" rx="12" ry="8" transform="rotate(40 245 210)"/>
+        <ellipse cx="375" cy="225" rx="13" ry="8" transform="rotate(10 375 225)"/>
+      </g>
+    </g>
+  </svg>
+</main>
+</body>
+</html>

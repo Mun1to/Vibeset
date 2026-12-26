@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useElegirOpcion } from '../../lib/opcion'
 
 // PROVISIONAL, ver `lib/opcion.js`. Las teclas 0 a 3 hacen lo mismo que los botones.
-const NOMBRES = ['La de hoy', 'Escribe lo que quieres', 'Monta la petición', 'Señala y te digo cómo se llama']
+const NOMBRES = ['La de hoy', 'Juguetes', 'La ola', 'El amigo']
 
 export default function Cambiador({ opcion }) {
   const elegir = useElegirOpcion()

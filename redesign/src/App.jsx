@@ -34,9 +34,9 @@ const Quien = lazy(() => import('./components/QuienView'))
 // PROVISIONAL: la portada de hoy y las tres entre las que se elige. Ver `lib/opcion.js`.
 const LandingView = lazy(() => import('./components/LandingView'))
 const PORTADAS_NUEVAS = {
-  1: lazy(() => import('./components/portadas/PortadaPared')),
-  2: lazy(() => import('./components/portadas/PortadaPeticion')),
-  3: lazy(() => import('./components/portadas/PortadaSenala')),
+  1: lazy(() => import('./components/caras/Juguetes')),
+  2: lazy(() => import('./components/caras/Ola')),
+  3: lazy(() => import('./components/caras/Amigo')),
 }
 
 // Lo que ocupa el contenido mientras llega: la ventana entera. Si no, el pie se asoma un
@@ -113,16 +113,15 @@ export default function App() {
     // (el 404, una búsqueda sin resultados) el pie baja al final en vez de
     // quedarse a media pantalla con el vacío debajo.
     <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-tinta">
-      <TopBar
+      {/* PROVISIONAL: las caras nuevas traen su propia barra. */}
+      {!(Portada && activeNav === 'home' && !rutaRota) && <TopBar
         t={t} lang={lang} onToggleLang={cambiarIdioma} activeNav={activeNav}
         totales={TOTALES}
         onLogoClick={irAlInicio}
         onAbrirResultado={abrirResultado}
         onQuizClick={irALaGuia}
         nuevo={opcion > 0}
-        // PROVISIONAL: la portada 1 ya es una caja grande donde escribir.
-        sinCaja={opcion === 1 && activeNav === 'home'}
-      />
+      />}
       <AvisoIdioma lang={lang} />
       <div className="flex flex-1">
         {enCatalogo ? (

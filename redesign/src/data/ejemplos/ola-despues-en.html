@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pistachio is in</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: #ff8fb8; }
+
+  main { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
+
+  .words {
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    width: 44%;
+    transform: translateY(-50%);
+  }
+
+  h1 svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  h1 text {
+    font-family: "Arial Black", "Segoe UI Black", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 900;
+    font-size: 122px;
+    fill: #4a1f1a;
+    stroke: #4a1f1a;
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+
+  button {
+    margin-top: 40px;
+    padding: 25px 44px;
+    border: 0;
+    border-radius: 999px;
+    background: #4a1f1a;
+    color: #ff8fb8;
+    font: 900 25px/1 "Arial Black", "Segoe UI Black", Arial, sans-serif;
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  button:hover { transform: scale(1.05) rotate(-1deg); }
+  button:active { transform: scale(.97); }
+  button:focus-visible { outline: 5px solid #4a1f1a; outline-offset: 5px; }
+
+  .cone {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 50%;
+    height: 100%;
+  }
+
+  @media (max-width: 700px) {
+    main { display: flex; flex-direction: column; }
+    .words {
+      position: static;
+      transform: none;
+      width: 100%;
+      padding: 28px 22px 16px;
+      text-align: center;
+    }
+    button { margin-top: 20px; padding: 18px 28px; font-size: 18px; }
+    .cone { position: static; flex: 1; width: 100%; min-height: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="words">
+    <h1 aria-label="Pistachio is in">
+      <svg viewBox="0 0 560 270" aria-hidden="true">
+        <text x="4" y="112" textLength="550" lengthAdjust="spacingAndGlyphs">Pistachio</text>
+        <text x="4" y="242">is in</text>
+      </svg>
+    </h1>
+    <button type="button">Save me two scoops</button>
+  </div>
+
+  <svg class="cone" viewBox="0 0 640 800" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cone with pistachio, vanilla and raspberry scoops">
+    <defs>
+      <clipPath id="waffle">
+        <path d="M120 510 H520 L348 874 Q320 920 292 874 Z"/>
+      </clipPath>
+    </defs>
+
+    <g transform="translate(-35 -10) scale(1.11)" stroke="#4a1f1a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Cone -->
+      <path fill="#f2a94e" d="M120 510 H520 L348 874 Q320 920 292 874 Z"/>
+      <g clip-path="url(#waffle)" fill="none" stroke="#b96a2c" stroke-width="12">
+        <path d="M80 500 L440 860 M160 500 L500 840 M250 500 L550 800 M340 500 L580 740 M430 500 L600 670 M0 500 L360 860"/>
+        <path d="M560 500 L200 860 M480 500 L140 840 M390 500 L90 800 M300 500 L60 740 M210 500 L40 670 M640 500 L280 860"/>
+      </g>
+      <path fill="none" d="M120 510 H520 L348 874 Q320 920 292 874 Z"/>
+
+      <!-- Raspberry -->
+      <path fill="#e0245e" d="M92 530 C62 515 70 475 100 465 C105 390 195 335 320 335 C445 335 535 390 540 465 C572 478 575 525 545 540 C528 552 508 538 496 546 C486 552 488 570 488 590 C488 624 440 624 440 590 V564 C438 542 410 542 395 556 C375 575 345 572 330 558 C315 544 292 548 292 574 V640 C292 681 232 681 232 640 V578 C232 552 205 545 185 555 C160 567 145 540 125 544 C110 548 100 540 92 530 Z"/>
+
+      <!-- Vanilla -->
+      <path fill="#fff0b8" d="M120 375 C95 362 100 325 128 315 C130 235 210 185 320 185 C430 185 510 235 512 315 C540 328 542 370 515 383 C498 395 478 382 465 390 C453 396 455 412 455 440 C455 473 407 473 407 440 V408 C405 387 380 386 365 399 C340 418 305 414 285 398 C270 386 248 390 248 412 C248 440 206 440 206 412 C206 392 190 385 170 391 C150 397 132 388 120 375 Z"/>
+
+      <!-- Pistachio -->
+      <path fill="#a9d65c" d="M150 222 C128 210 132 180 156 170 C156 90 225 36 320 36 C415 36 484 90 484 170 C508 182 512 215 486 230 C470 240 452 228 438 230 C422 232 420 244 420 260 V278 C420 310 374 310 374 278 V258 C374 234 355 230 340 242 C320 258 295 256 278 242 C265 231 246 236 246 258 V298 C246 337 194 337 194 298 V252 C194 232 170 236 150 222 Z"/>
+
+      <!-- Shine -->
+      <g fill="none" stroke="#fff" stroke-width="16">
+        <path d="M200 135 Q222 90 272 73"/>
+        <path d="M157 308 Q169 272 200 250"/>
+        <path d="M130 458 Q147 420 185 397"/>
+        <path d="M218 610 V638" stroke="none"/>
+        <path d="M250 590 V635" stroke-width="10"/>
+      </g>
+
+      <!-- Bits -->
+      <g stroke="none" fill="#5f8f2f">
+        <ellipse cx="340" cy="100" rx="13" ry="8" transform="rotate(25 340 100)"/>
+        <ellipse cx="412" cy="148" rx="12" ry="8" transform="rotate(-35 412 148)"/>
+        <ellipse cx="285" cy="155" rx="11" ry="7" transform="rotate(-15 285 155)"/>
+        <ellipse cx="365" cy="190" rx="13" ry="8" transform="rotate(40 365 190)"/>
+        <ellipse cx="222" cy="190" rx="10" ry="7" transform="rotate(20 222 190)"/>
+      </g>
+      <g stroke="none" fill="#4a1f1a">
+        <circle cx="300" cy="330" r="5"/>
+        <circle cx="392" cy="306" r="4"/>
+        <circle cx="240" cy="348" r="4"/>
+        <circle cx="444" cy="357" r="5"/>
+      </g>
+      <g stroke="none" fill="#a80f45">
+        <circle cx="238" cy="488" r="11"/>
+        <circle cx="360" cy="502" r="9"/>
+        <circle cx="460" cy="472" r="12"/>
+        <circle cx="158" cy="508" r="8"/>
+        <circle cx="412" cy="520" r="7"/>
+      </g>
+    </g>
+  </svg>
+</main>
+</body>
+</html>
