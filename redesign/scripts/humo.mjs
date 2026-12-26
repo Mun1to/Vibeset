@@ -138,6 +138,49 @@ grupo('portada 3', async ({ ir, ev, enviar, copiado, comprobar }) => {
     }
   }
 })
+// Lo que rompió quien las probó a fondo: el foco que se pierde, lo elegido que no vuelve con
+// «atrás» y el botón que quedaba bajo el borde en un portátil bajo.
+grupo('portadas: teclado, atrás y portátil bajo', async ({ ir, ev, enviar, comprobar }) => {
+  const intro = async (sel) => {
+    await ev(`document.querySelector(${J(sel)}).focus()`)
+    for (const type of ['keyDown', 'keyUp']) await enviar('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, text: type === 'keyDown' ? '\r' : undefined })
+    await esperar(500)
+  }
+  const foco = () => ev(`document.activeElement.className || document.activeElement.id || document.activeElement.tagName`)
+  const volver = async (sel) => {
+    await ev(`document.querySelector(${J(sel)}).click()`)
+    await esperar(900)
+    await ev(`history.back()`)
+    await esperar(1500)
+  }
+  await enviar('Emulation.setDeviceMetricsOverride', { width: 1280, height: 620, deviceScaleFactor: 1, mobile: false })
+
+  await ir('/?opcion=1')
+  await intro('.c1-ejemplos button')
+  comprobar('1: tras un ejemplo, el foco va a la caja', await foco() === 'c1-campo', await foco())
+  await ir('/?opcion=1&q=menu')
+  await esperar(900)
+  await intro('.el-otras button')
+  comprobar('1: tras elegir otra, el foco va a ella', (await foco()).startsWith('el'), await foco())
+  const otra = await ev(`document.querySelector('.el h2').textContent`)
+  await volver('.el h2 a')
+  comprobar('1: y al volver de su ficha sigue siendo esa', await ev(`document.querySelector('.el h2')?.textContent`) === otra, otra)
+
+  await ir('/?opcion=2')
+  await esperar(900)
+  await intro('.c2-juego .c-negro')
+  await ev(`document.querySelector('header nav a').focus()`)
+  await esperar(2200)
+  comprobar('2: no roba el foco a quien ya está en otro sitio', await ev(`!!document.activeElement.closest('header')`), await foco())
+
+  await ir('/?opcion=3')
+  await intro('[data-parte=botonCristal] button')
+  comprobar('3: con Intro, el foco va a la respuesta', (await foco()).startsWith('c3-suyo'), await foco())
+  const bajo = await ev(`document.querySelector('.c3-suyo .c-negro').getBoundingClientRect().bottom - innerHeight`)
+  comprobar('3: el botón de copiar cabe a 1280x620', bajo <= 0, bajo)
+  await volver('.c3-ficha')
+  comprobar('3: al volver de su ficha sigue señalada', await ev(`!!document.querySelector('.c3-botonCristal.c3-senalada')`))
+})
 grupo('portadas: el botón que manda', async ({ ir, ev, enviar, comprobar }) => {
   for (const [ancho, alto] of [[1440, 900], [390, 844]]) {
     await enviar('Emulation.setDeviceMetricsOverride', { width: ancho, height: alto, deviceScaleFactor: 1, mobile: ancho < 500 })

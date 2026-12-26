@@ -83,12 +83,12 @@ export default function PortadaPeticion({ t, lang }) {
     const id = setTimeout(() => setDicho(false), LEER)
     return () => clearTimeout(id)
   }, [dicho, paso])
-  // El botón pulsado se va mientras se lee lo que ha cambiado: el foco pasa al que viene.
+  // Cuando lo pulsado se va, el foco pasa al botón que viene, salvo que ya esté en otro sitio.
   useEffect(() => {
     if (dicho || !conFoco.current) return
     conFoco.current = false
-    siguiente.current?.querySelector('button')?.focus({ preventScroll: true })
-  }, [dicho])
+    if (document.activeElement === document.body) siguiente.current.querySelector('button').focus({ preventScroll: true })
+  }, [dicho, paso])
 
   // En ordenador el móvil dibujado se ve entero, con aire debajo; en el teléfono llega hasta el
   // borde del bloque y sigue por detrás.
@@ -103,7 +103,13 @@ export default function PortadaPeticion({ t, lang }) {
   const texto = [`${q.base} ${q.archivo}`, '', ...q.frases.map((f) => `- ${f.frase}`)].join('\n')
   const zona = geo && !dicho && !fin && s > 0 && sitios(geo, hastaDonde(geo, desde + alto / s))[ahora.clave]
 
-  const pedir = () => { conFoco.current = true; setPaso(paso + 1); setDicho(true) }
+  const pedir = () => {
+    if (dicho) return
+    conFoco.current = true
+    setPaso(paso + 1)
+    setDicho(true)
+  }
+  const otraVez = () => { conFoco.current = true; setPaso(0) }
 
   return (
     <div className="w-full papel-plano">
@@ -128,26 +134,28 @@ export default function PortadaPeticion({ t, lang }) {
           </div>
 
           <div ref={siguiente} className="c2-juego">
-            <div role="status" key={`${paso}${dicho}`} className="entra">
-              {fin && !dicho ? <p className="c2-dice">{q.fin}</p> : (
-                <>
-                  <p className="c2-cuenta">{q.cuenta(dicho ? paso : paso + 1, total)}</p>
-                  <p className="c2-dice">
-                    {dicho && <Check aria-hidden="true" strokeWidth={3} className="brinca" />}
-                    {dicho ? ahora.bien : ahora.mal}
-                  </p>
-                </>
-              )}
+            <div role="status">
+              <div key={`${paso}${dicho}`} className="entra">
+                {fin && !dicho ? <p className="c2-dice">{q.fin}</p> : (
+                  <>
+                    <p className="c2-cuenta">{q.cuenta(dicho ? paso : paso + 1, total)}</p>
+                    <p className="c2-dice">
+                      {dicho && <Check aria-hidden="true" strokeWidth={3} className="brinca" />}
+                      {dicho ? ahora.bien : ahora.mal}
+                    </p>
+                  </>
+                )}
+              </div>
             </div>
             {fin && !dicho ? (<>
               <CopiarAgente t={p.copia} texto={texto} etiqueta={q.copiar} clase="c-negro" className="mt-5">
-                <button type="button" onClick={() => setPaso(0)} className="boton-2 c2-otra">
+                <button type="button" onClick={otraVez} className="boton-2 c2-otra">
                   <RotateCcw size={16} />{q.otra}
                 </button>
               </CopiarAgente>
               <p className="c2-dato">{q.dato}</p>
             </>) : (
-              <button type="button" onClick={pedir} disabled={dicho || !respuestas} className={`c-negro mt-5 ${dicho ? 'c-espera' : ''}`}>
+              <button type="button" onClick={pedir} disabled={!respuestas} aria-disabled={dicho} className={`c-negro mt-5 ${dicho ? 'c-espera' : ''}`}>
                 {ahora.pide}
               </button>
             )}

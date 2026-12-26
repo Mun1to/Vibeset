@@ -10,7 +10,7 @@ export default function Suyo({ ref, t, p, lang, clave, cerrar }) {
   const w = p.senala
   const { nombre, ruta, peticion, luego, conRaton } = SENALADAS[lang][clave]
   return (
-    <div ref={ref} className="c3-suyo entra">
+    <div ref={ref} tabIndex={-1} className="c3-suyo entra">
       <h2>{nombre}</h2>
       {cerrar && <button type="button" onClick={cerrar} aria-label={w.cerrar} className="c3-cerrar"><X size={24} /></button>}
       <p>{entreComillas(w.pide[clave], lang)}</p>

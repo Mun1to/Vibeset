@@ -7,8 +7,8 @@ const TOPE = 1.7
 
 // La demo, montada en la caja para la que está compuesta y ampliada hasta llenar el sitio:
 // manda el lado que llega antes, y el otro se lo queda la demo. Con un tope, para que en una
-// pantalla ancha su letra no sea más grande que el titular. Se enseña cuando ya ha pintado: hasta entonces se ve la foto,
-// que es ella misma quieta.
+// pantalla ancha su letra no sea más grande que el titular. Se enseña cuando ya ha pintado:
+// hasta entonces se ve la foto, que es ella misma quieta.
 function Viva({ x, lang, roto, tapada }) {
   const caja = useRef(null)
   const [medida, setMedida] = useState(null)

@@ -12,10 +12,10 @@ const Nombre = ({ x }) => {
 }
 
 // Lo único que enseña la portada 1 debajo de la caja: una pieza en grande y, al lado, cómo se
-// llama, qué es, qué se comprueba y lo que se copia para el agente. Lo que no se ve (una skill, un lenguaje, la
-// pregunta para el agente) lleva en el sitio de la pieza lo que dice. `children` son las otras
-// que también servirían.
-export default function Elegida({ x, p, lang, estado, acciones, children }) {
+// llama, qué es, qué se comprueba y lo que se copia para el agente. Lo que no se ve (una skill,
+// un lenguaje, la pregunta para el agente) lleva en el sitio de la pieza lo que dice. `children`
+// son las otras que también servirían.
+export default function Elegida({ ref, x, p, lang, estado, acciones, children }) {
   const w = p.pared
   const [salio, copiar] = useCopiar()
   const [copiado, setCopiado] = useState(false)
@@ -24,7 +24,7 @@ export default function Elegida({ x, p, lang, estado, acciones, children }) {
   const seVe = x.tipo === 'demo' || x.tipo === 'web'
   const llena = LLENAN.includes(x.clave)
   return (
-    <article className="el" data-pieza={x.id}>
+    <article ref={ref} tabIndex={-1} className="el" data-pieza={x.id}>
       <div
         className={`el-pieza el-${x.tipo} ${llena ? 'el-llena' : ''}`}
         onPointerMove={(e) => { if (seMueve(e)) acciones.tocar(x.id, true) }}

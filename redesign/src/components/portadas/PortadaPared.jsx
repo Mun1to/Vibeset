@@ -81,7 +81,7 @@ export default function PortadaPared({ t, lang }) {
     <ul aria-label={w.porEjemplo} className="c1-ejemplos">
       {w.ejemplos.map((e, i) => (
         <li key={e}>
-          <button type="button" onClick={() => poner(e, true)}>
+          <button type="button" onClick={(ev) => { poner(e, true); if (!ev.detail) campo.current.focus() }}>
             <img src={FOTOS[`../../assets/piezas/${lang}/${DE_LOS_EJEMPLOS[i]}.webp`]} alt="" width="720" height="450" decoding="async" />
             {entreComillas(e, lang)}
           </button>

@@ -40,6 +40,7 @@
 .c1-ejemplos img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; transition: opacity 200ms ease; }
 .c1-ejemplos button:hover { color: var(--v-acento); }
 .c1-ejemplos button:hover img { opacity: .86; }
+.el:focus { outline: none; }
 .c1-ejemplos button:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 5px; }
 
 /* La pieza, y al lado lo que hay que saber de ella. */

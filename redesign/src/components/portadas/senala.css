@@ -24,7 +24,8 @@
 .c3-parte::after { content: ''; position: absolute; inset: -7px; border: 3px solid transparent; pointer-events: none; transition: border-color 160ms ease; }
 .c3-headerPildora::after { inset: 3px; }
 .c3-parte.c3-senalada::after { border-color: #fff; }
-.c3-parte:focus-visible { outline: none; }
+.c3-parte:focus-visible, .c3-suyo:focus { outline: none; }
+.c3-parte:focus-visible::after { border-color: #fff; }
 
 .p3-menu.hp-marco { background: none; }
 .p3-menu .hp-barra { padding: .35rem 1rem; border: 0; background: none; }
@@ -44,6 +45,14 @@
   .c3-tramo { padding: 2rem; }
   .c3-galeriaPaneles { height: 18rem; }
   .p3-titulo { font-size: 3rem; }
+}
+
+/* Con el teléfono de lado, la hoja se queda en una franja. */
+@media (width < 64rem) and (height < 30rem) {
+  .c3-suyo { grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; row-gap: .35rem; padding: .8rem 1.1rem; }
+  .c3-suyo > :is(h2, p) { grid-column: 1; }
+  .c3-suyo h2 { font-size: 1.3rem; }
+  .c3-suyo > div { grid-area: 1 / 2 / 4 / 3; width: auto; padding-right: 3rem; }
 }
 
 @media (width >= 64rem) {
@@ -67,4 +76,12 @@
   .p3-titulo { font-size: clamp(1.9rem, min(2.9vw, 5.2svh), 3.4rem); }
   .c3-tramo { min-height: 0; padding: 1.5rem 2rem; }
   .c3-galeriaPaneles { height: 100%; }
+}
+
+/* En un portátil bajo, la respuesta cabe entera sin bajar. */
+@media (width >= 64rem) and (height < 45rem) {
+  .c3 { min-height: max(30rem, 100svh - 57px); }
+  .c3-dicho { grid-template-rows: minmax(0, 1fr) 17.5rem; }
+  .c3-dicho .cartel-para { display: none; }
+  .c3-suyo { gap: .6rem; padding-bottom: 1rem; }
 }

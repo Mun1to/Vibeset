@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Elegida from './Elegida'
 import { buscar, construirIndice } from '../../../data/buscador'
 import { SKILL_ITEMS, skillPeticion } from '../../../data/skills'
 import { noDiceNada } from '../../../lib/palabras'
 import { piezaDe } from '../../../lib/piezas'
+import { recordado, recordar } from '../../../lib/recuerdo'
 import { slugNombre } from '../../../lib/rutas'
 
 // Lo que sale al escribir: una sola cosa cada vez, la que mejor responde y ya en marcha. Las
@@ -60,8 +61,18 @@ export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida,
     }
   }, [indice, q, lang, t, w])
 
-  const [cual, setCual] = useState(null)
-  useEffect(() => setCual(null), [q])
+  const [cual, setCual] = useState(() => recordado('pieza'))
+  const antes = useRef(q)
+  useEffect(() => {
+    if (antes.current === q) return
+    antes.current = q
+    setCual(null)
+  }, [q])
+  useEffect(() => recordar('pieza', cual), [cual])
+
+  // Con teclado, el botón pulsado se va con la pieza que cambia: el foco pasa a la que sale.
+  const lugar = useRef(null)
+  const elegir = (id, ev) => { setCual(id); if (!ev.detail) lugar.current.focus({ preventScroll: true }) }
   const x = fichas.find((f) => f.id === cual) ?? fichas[0]
   useEffect(() => { alContar(aviso) }, [aviso, alContar])
 
@@ -73,12 +84,12 @@ export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida,
   if (!x) return reposo
   const otras = fichas.filter((f) => f !== x)
   return (
-    <Elegida x={x} p={p} lang={lang} estado={estado} acciones={acciones}>
+    <Elegida ref={lugar} x={x} p={p} lang={lang} estado={estado} acciones={acciones}>
       {falta && x.id === 'pregunta' && <a href={FALTA + encodeURIComponent(q)} target="_blank" rel="noopener" className="boton-2">{t.buscarFalta}</a>}
       {otras.length > 0 && (
         <div className="el-otras">
           <p>{falta ? w.cerca : w.noEsEsto}</p>
-          <ul>{otras.map((f) => <li key={f.id}><button type="button" className="boton-2" onClick={() => setCual(f.id)}>{f.nombre}</button></li>)}</ul>
+          <ul>{otras.map((f) => <li key={f.id}><button type="button" className="boton-2" onClick={(ev) => elegir(f.id, ev)}>{f.nombre}</button></li>)}</ul>
         </div>
       )}
     </Elegida>
