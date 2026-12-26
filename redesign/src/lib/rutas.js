@@ -74,6 +74,10 @@ export const slugConcepto = (c) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 
+// El nombre de una web de fuera, para su archivo de foto: «Claude Code» es `claude-code`.
+export const slugNombre = (nombre) =>
+  nombre.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 // Las claves internas de componentes y skills vienen en camelCase (asciiObject);
 // en la URL se leen mejor separadas (ascii-object).
 export const slugClave = (clave) =>

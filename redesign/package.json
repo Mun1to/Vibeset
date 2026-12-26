@@ -16,6 +16,7 @@
     "mcp": "node scripts/comprobar-mcp.mjs",
     "auditar": "node scripts/auditar.mjs",
     "humo": "node scripts/humo.mjs",
+    "fotos": "node scripts/fotos-recursos.mjs",
     "buscador": "node scripts/probar-buscador.mjs"
   },
   "dependencies": {

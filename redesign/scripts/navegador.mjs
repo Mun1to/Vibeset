@@ -132,16 +132,17 @@ async function conectar(url) {
   return { enviar, oyentes, cerrar: () => ws.close() }
 }
 
-export async function abrir() {
-  if (!existsSync(join(DIST, 'index.html'))) {
+// Con `web: false` solo se abre el navegador: es para mirar páginas de fuera.
+export async function abrir({ web = true } = {}) {
+  if (web && !existsSync(join(DIST, 'index.html'))) {
     console.error('  No hay dist. Lanza `pnpm build` antes.')
     process.exit(2)
   }
   const perfil = await mkdtemp(join(tmpdir(), 'vibeset-prueba-'))
-  const server = await servir()
+  const server = web ? await servir() : null
   const { proc, ws } = await lanzar(perfil)
   const cdp = await conectar(ws)
-  const base = `http://127.0.0.1:${server.address().port}`
+  const base = server ? `http://127.0.0.1:${server.address().port}` : ''
 
   // Cada pestaña es un visitante distinto: su propia ventana y su propio almacenamiento,
   // para que lo que marca una prueba no lo encuentre la de al lado.
@@ -220,8 +221,8 @@ export async function abrir() {
   async function cerrar() {
     cdp.cerrar()
     proc.kill()
-    server.close()
-    server.closeAllConnections()
+    server?.close()
+    server?.closeAllConnections()
     // En Windows el navegador sigue con sus archivos abiertos un momento después de morir:
     // sin esperar y reintentar, el borrado falla en silencio y cada ejecución deja su perfil
     // (unos 47 MB) en Temp. Se llegaron a juntar 173, unos 8 GB.
