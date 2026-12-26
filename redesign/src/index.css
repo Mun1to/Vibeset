@@ -397,7 +397,8 @@ body {
     cursor: pointer;
   }
   .plegado > summary::-webkit-details-marker { display: none; }
-  .plegado > summary::after {
+  .plegado > summary::after,
+  .cruz-abrir {
     content: '';
     flex: none;
     width: .875rem;
@@ -407,7 +408,8 @@ body {
       linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
     transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
   }
-  .plegado[open] > summary::after { transform: rotate(45deg); }
+  .plegado[open] > summary::after,
+  .cruz-abrir.abierta { transform: rotate(45deg); }
   .plegado > summary:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
   .plegado::details-content {
     block-size: 0;

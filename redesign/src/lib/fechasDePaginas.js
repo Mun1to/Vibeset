@@ -43,10 +43,13 @@ const FICHAS = {
     { archivo: 'src/data/conceptExamplesEn.js', inicio: /^ {2}'?(.+?)'?: (?:js|css|html|\[)/ },
     { archivo: 'src/data/conceptosFicha.js', inicio: /^ {2}'?([a-z0-9-]+)'?: \{$/ },
   ],
-  guia: [{ archivo: 'src/data/encargos.js', inicio: CLAVE_FICHA }],
+  guia: [
+    { archivo: 'src/data/encargos.js', inicio: CLAVE_FICHA },
+    { archivo: 'src/data/glosario.js', inicio: /^ {2}key: '(.+)',$/ },
+  ],
 }
 
-// Las secciones que son una sola página, sin fichas propias.
+// Los archivos de una sección que no son fichas suyas.
 const SECCIONES = {
   resources: ['src/data/resources.js'],
   consejos: ['src/data/consejos.js'],
@@ -173,7 +176,7 @@ export function fechasDeRutas(rutas, raiz) {
   const seccion = Object.fromEntries([
     ...Object.entries(SECCIONES).map(([vista, archivos]) => [vista, deArchivos(archivos)]),
     ...Object.entries(FICHAS).map(([vista, fuentes]) => [vista, mayor(
-      deArchivos(fuentes.map((f) => f.archivo)),
+      deArchivos([...fuentes.map((f) => f.archivo), ...(SECCIONES[vista] ?? [])]),
       ...rutas.filter((r) => r.ficha && r.vista === vista).map(deFicha),
     )]),
   ])

@@ -171,7 +171,7 @@ export default function GuiaView({ lang }) {
                     {d.enlaces.map((e) => (
                       <li key={e.texto}>
                         <Link
-                          to={rutaDe(e.seccion, null, lang) + (e.cat ? `?cat=${e.cat}` : '')}
+                          to={rutaDe(e.seccion, e.ficha ?? null, lang) + (e.cat ? `?cat=${e.cat}` : '')}
                           className="pulsable group inline-flex items-baseline gap-1.5 text-sm font-semibold text-tinta-fuerte border-b border-linea-viva hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 pb-0.5"
                         >
                           {e.texto}

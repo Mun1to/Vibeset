@@ -30,6 +30,7 @@ import { CONSEJOS, CONSEJO_GRUPOS } from '../data/consejos.js'
 import { trozosDe } from './marcado.js'
 import { NIVELES, PASOS } from '../data/guia.js'
 import { ENCARGOS } from '../data/encargos.js'
+import { GLOSARIO } from '../data/glosario.js'
 import { mensajeFalta, peticionEntera } from './encargo.js'
 import { fechaLarga } from './fecha.js'
 import { AUTOR, PROMESAS } from '../data/quien.js'
@@ -256,7 +257,7 @@ const guia = (t, lang) => `
       : ''
     const lista = d.lista ? ul(d.lista.map((x) => marcadoHtml(x))) : ''
     const enlaces = d.enlaces?.length
-      ? ul(d.enlaces.map((e) => a(rutaDe(e.seccion, null, lang) + (e.cat ? `?cat=${e.cat}` : ''), e.texto)))
+      ? ul(d.enlaces.map((e) => a(rutaDe(e.seccion, e.ficha ?? null, lang) + (e.cat ? `?cat=${e.cat}` : ''), e.texto)))
       : ''
     return `<h2>${esc(d.titulo)}</h2><p>${marcadoHtml(d.texto)}</p>` +
       (d.texto2 ? `<p>${marcadoHtml(d.texto2)}</p>` : '') +
@@ -292,6 +293,14 @@ const encargo = (e, t, lang) => {
   ${p(t.encargoFirma(fechaLarga(e.fecha, lang), e.probado))}`
 }
 
+const glosario = (t, lang) => `
+  <h1>${esc(GLOSARIO[lang].nombre)}</h1>
+  ${p(GLOSARIO[lang].frase)}
+  ${ul([a(rutaDe('guia', 'first-link', lang), t.quienEmpezar)])}
+  ${GLOSARIO.grupos.map((g) => `<h2>${esc(g[lang])}</h2>${g.palabras.map(({ key, va, [lang]: d }) =>
+    `<h3 id="${key}">${esc(d.palabra)}</h3><p><b>${esc(d.corto)}</b> ${esc(d.def)}</p>${p(d.donde)}<pre><code>${esc(d.asi)}</code></pre>` +
+    (va ? `<p>${a(rutaDe(va.seccion, va.ficha ?? null, lang) + (va.cat ? `?cat=${va.cat}` : ''), va[lang])}</p>` : '')).join('')}`).join('')}`
+
 const quien = (t, lang) => `
   <h1>${esc(t.quienTitulo)}</h1>
   ${ul([a(rutaDe('guia', 'first-link', lang), t.quienEmpezar)])}
@@ -313,7 +322,7 @@ export function contenidoDePagina({ vista, ficha, lang, t }) {
     : vista === 'resources' ? listaRecursos(t, lang)
     : vista === 'concepts' ? (ficha ? fichaConcepto(ficha, t, lang) : listaConceptos(t, lang))
     : vista === 'consejos' ? listaConsejos(t, lang)
-    : vista === 'guia' ? (ficha ? encargo(ficha, t, lang) : guia(t, lang))
+    : vista === 'guia' ? (!ficha ? guia(t, lang) : ficha === GLOSARIO ? glosario(t, lang) : encargo(ficha, t, lang))
     : vista === 'about' ? quien(t, lang)
     : home(t, lang)
 
@@ -370,7 +379,7 @@ export function jsonLdDePagina({ vista, ficha, lang, t, base, url, titulo, descr
 
   // Un encargo sí es un artículo: lo firma alguien y tiene fecha, y las dos cosas se
   // leen al pie de la página.
-  if (vista === 'guia' && ficha) {
+  if (ficha?.fecha) {
     nodos.push({
       '@type': 'Article',
       headline: ficha[lang].nombre,

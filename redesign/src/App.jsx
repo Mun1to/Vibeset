@@ -29,6 +29,7 @@ const Guia = lazy(() => import('./components/GuiaView'))
 // Los encargos de la guía traen sus pasos y sus ejemplos, así que viajan por su cuenta:
 // ni la portada ni la propia guía los necesitan para pintarse.
 const Encargo = lazy(() => import('./components/EncargoView'))
+const Glosario = lazy(() => import('./components/GlosarioView'))
 const Quien = lazy(() => import('./components/QuienView'))
 
 export default function App() {
@@ -50,7 +51,7 @@ export default function App() {
   const activeNav = seccion ?? 'home'
   const rutaRota = seccion === null
   const enGuia = seccion === 'guia'
-  const enEncargo = enGuia && ficha !== null
+  const enPaginaDeGuia = enGuia && ficha !== null
   const enQuien = seccion === 'about'
   const enCatalogo = !rutaRota && !enGuia && !enQuien && activeNav !== 'home'
 
@@ -71,7 +72,7 @@ export default function App() {
   )
   // Y se calla mientras delante hay una pantalla que se titula sola: si escribiera
   // siempre, machacaría su título en cuanto algo lo hiciera repintar.
-  useMeta({ ...meta, ruta: location.pathname, activo: !enCatalogo && !enEncargo && !enQuien })
+  useMeta({ ...meta, ruta: location.pathname, activo: !enCatalogo && !enPaginaDeGuia && !enQuien })
 
   // Cambiar de idioma es ir a la MISMA página en la otra dirección, no cambiar
   // un estado: si solo cambiara el estado, la barra de direcciones seguiría
@@ -127,9 +128,9 @@ export default function App() {
           <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
             <Catalogo lang={lang} />
           </Suspense>
-        ) : enEncargo ? (
+        ) : enPaginaDeGuia ? (
           <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
-            <Encargo lang={lang} slug={ficha} />
+            {ficha === 'glossary' ? <Glosario lang={lang} /> : <Encargo lang={lang} slug={ficha} />}
           </Suspense>
         ) : enQuien ? (
           <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>

@@ -16,6 +16,7 @@ async function rutasDelSitio() {
   const { SKILL_ITEMS } = await import('./src/data/skills.js')
   const { CONCEPTS } = await import('./src/data/concepts.js')
   const { ENCARGOS } = await import('./src/data/encargos.js')
+  const { GLOSARIO } = await import('./src/data/glosario.js')
   const { IDIOMAS, rutaDe, slugClave, slugConcepto, slugLenguaje } = await import('./src/lib/rutas.js')
 
   // Cada página existe en los dos idiomas y cada una es una dirección de verdad,
@@ -28,7 +29,7 @@ async function rutasDelSitio() {
     // La guia va detras de la portada y por delante del catalogo: es la puerta
     // de entrada de quien llega sin saber que es esto.
     { ruta: rutaDe('guia', null, lang), prioridad: '0.9', vista: 'guia', ficha: null, lang },
-    ...ENCARGOS.map((e) => ({
+    ...[...ENCARGOS, GLOSARIO].map((e) => ({
       ruta: rutaDe('guia', e.key, lang), prioridad: '0.8', vista: 'guia', ficha: e, lang,
     })),
     { ruta: rutaDe('about', null, lang), prioridad: '0.5', vista: 'about', ficha: null, lang },
