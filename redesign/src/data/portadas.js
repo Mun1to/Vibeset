@@ -96,7 +96,7 @@ export const PORTADAS = {
         },
         {
           clave: 'c',
-          mal: 'Los precios son inventados.',
+          mal: 'Precios inventados: solo lo avisa en letra pequeña.',
           bien: 'Ahora deja [corchetes] para tus datos.',
           frase: 'Nada inventado: pon [corchetes] en los precios y los datos que no te he dado.',
         },
@@ -105,9 +105,7 @@ export const PORTADAS = {
       abrir: 'Ver la respuesta entera',
       movil: 'Lo que contestó el agente, visto en un móvil',
       fuera: 'Los otros dos planes, fuera de la pantalla',
-      sin: 'Respuestas de verdad de Claude Haiku 5.5, 26 de diciembre de 2026. Lo pedimos 26 veces y en el móvil nunca cupieron los tres planes.',
-      avisa: 'Que los precios son de ejemplo lo dice en pequeño, al pie de la tabla.',
-      con: 'Respuestas de verdad de Claude Haiku 5.5, 26 de diciembre de 2026. Con las tres frases lo pedimos 24 veces y salió bien las 24.',
+      dato: 'Son respuestas de verdad de Claude Haiku 5.5, del 26 de diciembre de 2026.',
     },
     senala: {
       pista: 'Señala cualquier parte de abajo y te digo cómo se llama.',
@@ -269,7 +267,7 @@ export const PORTADAS = {
         },
         {
           clave: 'c',
-          mal: 'The prices are made up.',
+          mal: 'Made-up prices: only the small print says so.',
           bien: 'Now it leaves [brackets] for your details.',
           frase: 'Nothing made up: put [brackets] for any price or fact I have not given you.',
         },
@@ -278,9 +276,7 @@ export const PORTADAS = {
       abrir: 'See the whole answer',
       movil: 'What the agent answered, seen on a phone',
       fuera: 'The other two plans, off the screen',
-      sin: 'Real answers from Claude Haiku 5.5, 26 December 2026. We asked 26 times and the three plans never fit on a phone.',
-      avisa: 'It says the prices are examples in small print, under the table.',
-      con: 'Real answers from Claude Haiku 5.5, 26 December 2026. With all three sentences we asked 24 times and it got it right every time.',
+      dato: 'These are real answers from Claude Haiku 5.5, 26 December 2026.',
     },
     senala: {
       pista: 'Point at any part below and I will name it.',

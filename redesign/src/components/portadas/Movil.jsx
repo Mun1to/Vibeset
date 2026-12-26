@@ -37,8 +37,8 @@ function Hoja({ html, titulo, alCargar, visible, primera, desdeDe, minimo }) {
 //
 // `escala` es a cuánto se ve, `alto` cuánto se enseña y `desdeDe` dice, de cada respuesta,
 // cuánto se salta por arriba. Si no se enseña entero (`roto`), abajo lleva la línea con la que
-// un plano corta una pieza larga. `suyo` es en el teléfono: la pantalla dibujada es la de
-// quien mira, de lado a lado. `alMedir` avisa de dónde ha quedado cada cosa cuando cambia la
+// un plano corta una pieza larga. `suyo` es en el teléfono: ocupa casi toda la pantalla de
+// quien mira. `alMedir` avisa de dónde ha quedado cada cosa cuando cambia la
 // respuesta; los hijos se pintan encima de la pantalla y `alrededor`, por fuera de ella.
 export default function Movil({ html, escala: s, alto, desdeDe, roto, suyo, titulo, alMedir, pantalla, alrededor, children }) {
   const [capas, setCapas] = useState([])
@@ -72,7 +72,7 @@ export default function Movil({ html, escala: s, alto, desdeDe, roto, suyo, titu
 
   return (
     <div className={`movil ${roto ? 'movil-roto' : ''} ${suyo ? 'movil-suyo' : ''}`}>
-      <div ref={pantalla} className="relative" style={{ width: suyo ? '100%' : Math.round(ANCHO * s), height: alto }}>
+      <div ref={pantalla} className="relative" style={{ width: Math.round(ANCHO * s), height: alto }}>
         <div className="absolute inset-0 overflow-hidden bg-white">
           <div style={{ transformOrigin: '0 0', transform: `scale(${s})` }}>
             {capas.map((c) => (

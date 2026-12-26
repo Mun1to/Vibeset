@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { SquareArrowOutUpRight } from 'lucide-react'
+import { Check, SquareArrowOutUpRight } from 'lucide-react'
 import Movil from './Movil'
 import Dicho from './Dicho'
 import Empezar from './Empezar'
@@ -13,7 +13,7 @@ import './portadas.css'
 
 // Portada 2, «Monta la petición». Una respuesta de verdad con tres fallos, marcados con su
 // número como en un plano, y las tres frases que los arreglan. Al encender una, un trazo
-// sale de la frase y rodea lo que ha cambiado.
+// corre de la frase a lo que ha cambiado, lo rodea y se va; el cerco se queda.
 
 const RESPUESTAS = {
   es: () => import('../../data/respuestas/es'),
@@ -31,6 +31,9 @@ function useRespuestas(lang) {
 }
 
 const entre = (min, v, max) => Math.max(min, Math.min(v, max))
+
+// Lo que se llevan en un teléfono el contorno del móvil dibujado y el aire de sus lados.
+const BORDES = 30
 
 // Al volver atrás o recargar, las frases siguen como se dejaron. Dura lo que la pestaña.
 const CLAVE = 'vibeset-peticion'
@@ -54,16 +57,23 @@ function sitios({ tabla, precio, columnas, corte }, hasta) {
 }
 
 // Sale del interruptor, sube por el hueco que queda antes del móvil y, sin levantar la mano,
-// rodea lo que ha cambiado.
-function trazo({ fila, pantalla: p, zona: z }) {
+// rodea lo suyo.
+function Trazo({ fila, pantalla: p, zona: z, dado }) {
   const [izq, der, arr, aba] = [z.left, z.left + z.width, z.top, z.top + z.height].map((v, i) => medio((i < 2 ? p.x : p.y) + v))
   const y = medio(p.y + z.top + z.height / 2)
-  return `M${medio(fila.der)} ${medio(fila.y)}H${medio(p.x - 36)}V${y}H${izq}V${arr}H${der}V${aba}H${izq}V${y}`
+  return (
+    <g className={dado ? 'trazo trazo-dado' : 'trazo'}>
+      <path className="cable" pathLength="1" d={`M${medio(fila.der)} ${medio(fila.y)}H${medio(p.x - 36)}V${y}H${izq}`} />
+      <path className="cerco" pathLength="1" d={`M${izq} ${y}V${arr}H${der}V${aba}H${izq}V${y}`} />
+    </g>
+  )
 }
 
-// El número con el que se casan el fallo y su frase. Arreglado, se queda en el contorno.
-const Marca = ({ n, hecha, style }) => (
-  <span aria-hidden="true" className={`marca ${hecha ? 'marca-hecha' : ''}`} style={style}>{n}</span>
+// El número con el que se casan el fallo y su frase. Arreglado, lo dice.
+const Marca = ({ n, hecha, ...resto }) => (
+  <span aria-hidden="true" className={`marca ${hecha ? 'marca-hecha' : ''}`} {...resto}>
+    {hecha ? <Check size={20} strokeWidth={2.75} className="brinca" /> : n}
+  </span>
 )
 
 // Cada fila dice el fallo y la frase que lo arregla. En el teléfono la frase sale al tocarlo;
@@ -107,7 +117,7 @@ export default function PortadaPeticion({ t, lang }) {
   // A tamaño real o casi, para que la letra de la respuesta se lea como en la mano. Lo que no
   // quepa de alto se corta; en el teléfono se enseña la tabla, que es donde están los fallos.
   const libre = v.h - 56 - (v.h < 800 ? 84 : 118)
-  const s = ancho ? entre(0.94, libre / 800, 1.1) : suyo ? v.w / ANCHO : 1
+  const s = ancho ? entre(0.94, libre / 800, 1.1) : suyo ? (v.w - BORDES) / ANCHO : 1
   const alto = Math.round(ancho ? Math.min(libre, 844 * s) : entre(196, v.h * 0.28, 330))
   const roto = alto / s < 740
 
@@ -151,7 +161,10 @@ export default function PortadaPeticion({ t, lang }) {
 
   const pulsar = (k) => {
     setUltima(k)
+    setSenalada(null)
     setPuestas((x) => (x.includes(k) ? x.filter((y) => y !== k) : [...x, k]))
+    // Si el móvil dibujado ha quedado por encima de lo que se ve, se acerca.
+    if (!ancho) pantalla.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
 
   // Los sitios, ya en píxeles del móvil dibujado.
@@ -176,8 +189,8 @@ export default function PortadaPeticion({ t, lang }) {
     return { top: c.top - lado - 2, [k === 'a' ? 'right' : 'left']: Math.max(0, Math.round(c.left)) }
   }
 
-  const activa = senalada ?? ultima
-  const zonaActiva = cajaDe(activa)
+  // Lo último que se ha arreglado y lo que se está señalando con el ratón.
+  const trazos = ancho && sitio ? [puestas.includes(ultima) && ultima, senalada].filter((k, i, x) => k && x.indexOf(k) === i && sitio.filas[k] && cajaDe(k)) : []
   const encendidas = q.frases.filter((f) => puestas.includes(f.clave)).map((f) => `- ${f.frase}`)
   const texto = [`${q.base} ${q.archivo}`, ...(encendidas.length ? ['', ...encendidas] : [])].join('\n')
   const todas = puestas.length === q.frases.length
@@ -193,14 +206,12 @@ export default function PortadaPeticion({ t, lang }) {
       <div className="lamina">
         <Nudos />
         <section ref={tablero} className="p2" style={{ '--s': s }}>
-          {ancho && sitio?.filas[activa] && zonaActiva && (
+          {trazos.length > 0 && (
             <svg aria-hidden="true" className="trazos">
-              <path
-                key={`${activa}${puestas.includes(activa)}${clave}`}
-                d={trazo({ fila: sitio.filas[activa], pantalla: sitio.pantalla, zona: zonaActiva })}
-                pathLength="1"
-                className={`trazo ${puestas.includes(activa) ? 'trazo-dado' : ''}`}
-              />
+              {trazos.map((k) => {
+                const dado = k === ultima && k !== senalada
+                return <Trazo key={dado ? `${k}${clave}` : `${k}-senalada`} fila={sitio.filas[k]} pantalla={sitio.pantalla} zona={cajaDe(k)} dado={dado} />
+              })}
             </svg>
           )}
 
@@ -241,7 +252,15 @@ export default function PortadaPeticion({ t, lang }) {
                     </span>
                   )}
                   {zonas.filter(({ k }) => enElBorde || !puestas.includes(k)).map(({ k }) => (
-                    <Marca key={k} n={numero(k)} hecha={puestas.includes(k)} style={marcaDe(k)} />
+                    <Marca
+                      key={k}
+                      n={numero(k)}
+                      hecha={puestas.includes(k)}
+                      style={marcaDe(k)}
+                      onClick={() => pulsar(k)}
+                      onPointerEnter={(e) => e.pointerType === 'mouse' && setSenalada(k)}
+                      onPointerLeave={() => setSenalada(null)}
+                    />
                   ))}
                 </>
               )}
@@ -285,8 +304,7 @@ export default function PortadaPeticion({ t, lang }) {
                 {q.abrir}
               </button>
             </CopiarAgente>
-            <p className="p2-dato">{todas ? q.con : q.sin}</p>
-            {!puestas.includes('c') && <p className="p2-dato">{q.avisa}</p>}
+            <p className="p2-dato">{q.dato}</p>
           </div>
         </section>
         <DentroFranjas t={t} lang={lang} />
