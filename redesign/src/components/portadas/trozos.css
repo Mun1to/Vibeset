@@ -1,7 +1,7 @@
 /* Los trozos de cada sección que enseña la portada. Las cajas oscuras lo son en los dos
    temas, como en el catálogo: son la pieza, no una caja nuestra. */
 
-.rotulo { text-decoration: underline; text-decoration-color: var(--v-linea-viva); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.rotulo { display: inline-block; padding-block: 3px; margin-block: -3px; text-decoration: underline; text-decoration-color: var(--v-linea-viva); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 .rotulo:hover { text-decoration-color: var(--v-acento); color: var(--v-acento); }
 
 /* La demo se enseña del tamaño de una foto y con su letra ampliada, como en su ficha. */
