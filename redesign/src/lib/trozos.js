@@ -16,7 +16,7 @@ const uno = (lista, casa, que) => {
   return x
 }
 
-const CONCEPTO = 'Glassmorphism'
+const CONCEPTO = 'Responsive / mobile-first'
 const SKILL = 'revisar-responsive'
 const FRASE = 'no-le-creas-el-arreglado'
 const LENGUAJE = 'SQL'

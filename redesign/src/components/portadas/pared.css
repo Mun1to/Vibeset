@@ -38,12 +38,12 @@
 .el { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--v-linea); }
 .el-pieza { position: relative; height: 15rem; overflow: hidden; background: #0e1011; }
 .el[data-pieza^='concepts'] .el-pieza { background: #09090b; }
+.el[data-pieza='components-acordeon-faq'] .el-pieza { background: #0f172a; }
 .pz-escena { position: absolute; inset: 0; outline: none; }
 .pz-escena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .el-llena .pz-escena img { object-fit: cover; }
 .el .el-web { background: var(--v-panel); }
-.el-web .pz-escena { inset: 1.25rem 1.25rem 0; }
-.el-web .pz-escena img { object-position: top; }
+.el-web .pz-escena img { object-fit: cover; object-position: top; }
 .el .el-texto, .el .el-pregunta { display: grid; align-content: center; height: auto; min-height: 11rem; padding: 1.75rem 1.1rem; background: var(--v-panel); font-size: 1.35rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.35; text-wrap: pretty; color: var(--v-tinta); }
 .pz-sin { position: absolute; inset: 0; display: grid; place-content: center; padding: 1.5rem; text-align: center; font-size: 1.15rem; font-weight: 600; line-height: 1.35; color: #f4f4f5; }
 .pz-tapa { position: absolute; inset: 0; cursor: pointer; }
@@ -55,23 +55,33 @@
 .pz-viva > div:has(> [data-demo]), .pz-viva > div > [data-demo], .pz-viva .cd-box { height: 100%; }
 
 .el-dice { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: 1.35rem 1.1rem 1.9rem; line-height: 1.45; color: var(--v-tinta-fuerte); }
+.el-dice > div:first-child > p { text-wrap: balance; }
 .el-dice h2 { margin: .1rem 0 .4rem; font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; color: var(--v-tinta); }
 .el-dice h2 a:hover { color: var(--v-acento); }
-.el-dice h2 a:focus-visible, .el-enlace:focus-visible, .el-otras button:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
-.el-dice .c-negro { width: 100%; }
+.el-dice h2 a:focus-visible, .el-enlace:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
 .el-donde:empty { display: none; }
+.el-luego b { font-weight: 600; color: var(--v-tinta); }
+.el-ordenador { min-height: 2.75rem; align-items: center; text-align: left; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--v-linea-viva); color: var(--v-tinta); }
 .el-enlace { min-height: 2.75rem; display: inline-flex; align-items: center; text-align: left; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--v-linea-viva); color: var(--v-tinta); cursor: pointer; }
-.el-otras { width: 100%; }
-.el-otras ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.el-otras button { min-height: 2.75rem; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--v-linea-viva); color: var(--v-tinta); cursor: pointer; }
-.el-otras button:hover, .el-enlace:hover { color: var(--v-acento); }
+.el-otras { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.el-otras ul { display: flex; flex-wrap: wrap; gap: .6rem; }
+.el-enlace:hover { color: var(--v-acento); }
+
+/* En el teléfono, primero cómo se llama y debajo la pieza. */
+@media (width < 64rem) {
+  .el-dice { display: contents; }
+  .el-dice > * { order: 2; width: auto; margin: 1rem 1.1rem 0; }
+  .el-dice > :first-child { order: 0; margin-block: 1.35rem 1.1rem; }
+  .el-pieza { order: 1; }
+  .el { padding-bottom: 1.9rem; line-height: 1.45; color: var(--v-tinta-fuerte); }
+}
 
 @media (width >= 64rem) {
   .c1 { grid-template-rows: auto minmax(0, 1fr); min-height: clamp(42rem, 100svh - 57px, 72rem); }
   .c1-dicho { padding: clamp(2.25rem, 6svh, 4.5rem) 2.5rem 1.1rem; }
   /* En un solo renglón: así la pieza de debajo se queda con el sitio. */
   .c1-dicho h1 { font-size: clamp(2.4rem, min(3.95vw, 8.4svh), 4.45rem); }
-  .c1-dicho .cartel-para { margin-top: 1rem; font-size: 1.15rem; }
+  .c1-dicho .cartel-para { margin-top: 1rem; font-size: clamp(1.15rem, 1.2vw, 1.4rem); }
   .c1-dicho .cartel-para br { display: none; }
   .c1-busca { margin-top: clamp(1.25rem, 3.4svh, 2.5rem); }
   .c1-busca input { height: 4.5rem; padding-left: 3.25rem; font-size: clamp(1.9rem, 2.4vw, 2.5rem); }
@@ -80,8 +90,6 @@
   .el { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .el-pieza { height: auto; min-height: 19rem; }
   .el .el-texto, .el .el-pregunta { min-height: 19rem; padding: 2.5rem; font-size: 1.9rem; }
-  .el-web .pz-escena { inset: 2rem 2.5rem 0; }
-  .el-dice { padding: 1.5rem 2.5rem; border-left: 1px solid var(--v-linea); }
+  .el-dice { gap: .85rem; padding: 1.5rem 2.5rem; border-left: 1px solid var(--v-linea); }
   .el-dice h2 { font-size: clamp(2rem, 2.7vw, 2.9rem); }
-  .el-dice .c-negro { width: auto; }
 }

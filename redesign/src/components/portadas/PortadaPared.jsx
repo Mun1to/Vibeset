@@ -12,12 +12,24 @@ import './cara.css'
 import './pared.css'
 
 // Portada 1, «Escribe lo que quieres». La caja es lo grande, y debajo hay una sola pieza, con
-// su nombre y lo que se copia para el agente. Al escribir, esa pieza pasa a ser la que sirve.
+// su nombre y lo que se copia para el agente: de entrada, uno de los ejemplos ya contestado. Al
+// escribir, esa pieza pasa a ser la que sirve.
 
-const FOTOS = import.meta.glob(
-  '../../assets/piezas/{es,en}/components-curvas-nivel-grande.webp',
-  { eager: true, query: '?url&no-inline', import: 'default' },
-)
+// La que se ve al entrar está en marcha desde el principio: es una lista de preguntas, que no
+// hace nada hasta que se pulsa una. Se monta cuando el navegador se queda libre.
+const EN_MARCHA = { id: REPOSO.es.id, viva: true, pulsada: true }
+const NADA = { tocar() {}, soltar() {}, pulsar() {} }
+const PARADA = { id: null }
+
+function useLibre() {
+  const [libre, setLibre] = useState(false)
+  useEffect(() => {
+    const [pedir, dejar] = window.requestIdleCallback ? [requestIdleCallback, cancelIdleCallback] : [(f) => setTimeout(f, 400), clearTimeout]
+    const id = pedir(() => setLibre(true), { timeout: 1500 })
+    return () => dejar(id)
+  }, [])
+  return libre
+}
 
 const traerResultados = () => import('./pared/Resultados')
 const Resultados = lazy(traerResultados)
@@ -38,6 +50,7 @@ export default function PortadaPared({ t, lang }) {
   const v = useVentana()
   const { key } = useLocation()
   const [estado, acciones] = useTocada()
+  const libre = useLibre()
 
   const [escrito, setEscrito] = useState(enLaDireccion)
   const [deEjemplo, setDeEjemplo] = useState(false)
@@ -77,10 +90,8 @@ export default function PortadaPared({ t, lang }) {
     if (e.key === 'Enter' && !v.desde(1024)) campo.current.blur()
   }
 
-  const comun = { p, lang, estado, acciones }
   const x = REPOSO[lang]
-  const foto = FOTOS[`../../assets/piezas/${lang}/${x.id}-grande.webp`]
-  const reposo = <Elegida {...comun} x={{ ...x, foto, clase: w.seLlama }} prisa />
+  const reposo = <Elegida p={p} lang={lang} estado={libre ? EN_MARCHA : PARADA} acciones={NADA} x={{ ...x, clase: w.ejemploSeLlama(w.ejemplos[x.ejemplo]) }} />
 
   return (
     <div className="w-full papel-plano">
@@ -122,7 +133,7 @@ export default function PortadaPared({ t, lang }) {
 
           {busca ? (
             <Suspense fallback={reposo}>
-              <Resultados q={q} t={t} {...comun} enSeguida={deEjemplo} alContar={alContar} reposo={reposo} />
+              <Resultados q={q} t={t} p={p} lang={lang} estado={estado} acciones={acciones} enSeguida={deEjemplo} alContar={alContar} reposo={reposo} />
             </Suspense>
           ) : reposo}
         </section>

@@ -7,9 +7,8 @@ import { piezaDe } from './piezas.js'
 const enReposo = (lang) => {
   const x = piezaDe(EN_REPOSO.seccion, EN_REPOSO.clave, lang)
   if (!x) throw new Error(`la portada enseña ${EN_REPOSO.clave} y ya no está en el catálogo`)
-  const { id, clave, tipo, seccion, ruta, nombre, que, peticion, valores } = x
-  const [ancho, alto] = EN_REPOSO.grande
-  return { id, clave, tipo, seccion, ruta, nombre, que, peticion, valores, ancho, alto }
+  const { id, clave, tipo, seccion, ruta, nombre, que, luego, peticion, valores, ancho } = x
+  return { id, clave, tipo, seccion, ruta, nombre, que, luego, peticion, valores, ancho, ejemplo: EN_REPOSO.ejemplo }
 }
 
 export const REPOSO = { es: enReposo('es'), en: enReposo('en') }

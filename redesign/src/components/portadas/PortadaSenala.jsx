@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Cartel from './Cartel'
 import Dentro from './Dentro'
 import Parte from './senala/piezas'
@@ -12,54 +12,27 @@ import './cara.css'
 import './senala.css'
 
 // Portada 3, «Señala y te digo cómo se llama». Una web de ejemplo entera, hecha con piezas del
-// catálogo y sin un rótulo encima. Se señala una parte y sale su nombre, cómo se pide y su
-// ficha: en ordenador al lado, con la línea que va de una cosa a la otra; en el teléfono,
-// justo debajo de lo que se ha tocado.
-
-// La línea del plano: sale de debajo del nombre, sube por el borde de la web y entra hasta la
-// parte señalada. Se mide, porque las dos puntas se mueven con la ventana y con los textos.
-function useLinea(seccion, activa, plano) {
-  const [linea, setLinea] = useState(null)
-  useLayoutEffect(() => {
-    if (!plano) { setLinea(null); return undefined }
-    const medir = () => {
-      const s = seccion.current.getBoundingClientRect()
-      const web = seccion.current.querySelector('.c3-web').getBoundingClientRect()
-      const parte = seccion.current.querySelector(`[data-parte="${activa}"]`).getBoundingClientRect()
-      const nombre = seccion.current.querySelector('.c3-suyo h2').getBoundingClientRect()
-      setLinea({
-        x0: nombre.left - s.left, y0: nombre.bottom - s.top + 5, xb: web.left - s.left,
-        y1: (parte.top + parte.bottom) / 2 - s.top, x1: parte.left - s.left - 6,
-      })
-    }
-    medir()
-    const ro = new ResizeObserver(medir)
-    ro.observe(seccion.current)
-    ro.observe(seccion.current.querySelector('.c3-suyo'))
-    document.fonts?.ready.then(medir)
-    return () => ro.disconnect()
-  }, [seccion, activa, plano])
-  return linea
-}
+// catálogo y sin un rótulo encima. Se señala una parte, se enmarca y sale su nombre, cómo se
+// pide y su ficha: en ordenador, al lado; en el teléfono, en una hoja al pie de la pantalla que
+// se va al acabarse la web.
 
 export default function PortadaSenala({ t, lang }) {
   const p = PORTADAS[lang]
   const w = p.senala
   const plano = useVentana().desde(1024)
-  const [tocada, setTocada] = useState(null)
-  // En ordenador siempre hay una señalada: se ve de entrada qué pasa.
-  const activa = tocada ?? (plano ? 'galeriaPaneles' : null)
+  const [activa, setActiva] = useState(null)
   const seccion = useRef(null)
   const cajon = useRef(null)
-  const linea = useLinea(seccion, activa, plano)
-  const senalar = useCallback((id) => setTocada(id), [])
+  const senalar = useCallback((id) => setActiva(id), [])
   const { mover, entrar, salir, fijar } = useSenalar(senalar, cajon)
 
-  // En el teléfono lo que sale puede quedar por debajo de la pantalla: se acerca.
+  // En el teléfono la hoja puede tapar lo que se ha tocado: se sube hasta que se vea.
   useEffect(() => {
     if (plano || !activa) return undefined
-    const reloj = setTimeout(() => cajon.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260)
-    return () => clearTimeout(reloj)
+    const parte = seccion.current.querySelector(`[data-parte="${activa}"]`).getBoundingClientRect()
+    const tapado = parte.bottom + 14 - cajon.current.getBoundingClientRect().top
+    if (tapado > 0) window.scrollBy({ top: tapado, behavior: 'smooth' })
+    return undefined
   }, [activa, plano])
 
   const zona = (id) => (
@@ -79,8 +52,6 @@ export default function PortadaSenala({ t, lang }) {
       <Parte id={id} w={w.web} />
     </div>
   )
-  const suyo = activa && <Suyo key={activa} ref={cajon} t={t} p={p} lang={lang} clave={activa} cerrar={plano ? null : () => setTocada(null)} />
-  const debajoDe = (...ids) => !plano && ids.includes(activa) && suyo
 
   return (
     <div className="w-full papel-plano">
@@ -88,28 +59,19 @@ export default function PortadaSenala({ t, lang }) {
         <Nudos />
         <section ref={seccion} className="c3">
           <Cartel p={p} t={t} lang={lang} className="c3-cabeza" />
-          <div className="c3-web" role="group" aria-label={plano ? w.ejemplo : w.ejemploTocar}>
-            <p className="c3-barra">{plano ? w.ejemplo : w.ejemploTocar}</p>
+          <div className="c3-web" role="group" aria-label={w.ejemplo}>
+            {!plano && <p className="c3-barra">{w.ejemploTocar}</p>}
             <div data-demo>{zona('headerPildora')}</div>
-            {debajoDe('headerPildora')}
             <div data-demo className="c3-foto">
               {zona('textoDestello')}
               {zona('botonCristal')}
             </div>
-            {debajoDe('textoDestello', 'botonCristal')}
-            <div data-demo className="c3-tramo c3-crece">{zona('galeriaPaneles')}</div>
-            {debajoDe('galeriaPaneles')}
-            <div data-demo className="c3-tramo">{zona('acordeonFaq')}</div>
-            {debajoDe('acordeonFaq')}
+            <div data-demo className="c3-tramo">{zona('galeriaPaneles')}</div>
           </div>
-          {plano && suyo}
-          <p role="status" className="sr-only">{tocada && SENALADAS[lang][tocada].nombre}</p>
-          {linea && (
-            <svg key={`linea-${activa}`} aria-hidden="true" className="c3-linea">
-              <path className="c3-fuera" d={`M${linea.x0} ${linea.y0}H${linea.xb - 1}V${linea.y1}`} />
-              <path className="c3-encima" d={`M${linea.xb} ${linea.y1}H${linea.x1}`} />
-            </svg>
-          )}
+          {activa
+            ? <Suyo key={activa} ref={cajon} t={t} p={p} lang={lang} clave={activa} cerrar={plano ? null : () => setActiva(null)} />
+            : plano && <p className="c3-invita">{w.invita}</p>}
+          <p role="status" className="sr-only">{activa && SENALADAS[lang][activa].nombre}</p>
         </section>
         <Dentro t={t} lang={lang} />
       </div>

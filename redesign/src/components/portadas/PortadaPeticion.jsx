@@ -39,6 +39,9 @@ const recordado = (tope) => {
   try { return entre(0, Number(sessionStorage.getItem(CLAVE)) || 0, tope) } catch { return 0 }
 }
 
+// De la respuesta se enseña la tabla: lo que lleva encima se salta.
+const desdeDe = (geo) => Math.max(0, geo.tabla.y - 16)
+
 // Dónde está cada fallo, en píxeles de la página del agente: la tabla, que no cabe; la primera
 // casilla, que no se lee; y la fila de los precios.
 function sitios({ tabla, precio, columnas, corte }, hasta) {
@@ -87,11 +90,11 @@ export default function PortadaPeticion({ t, lang }) {
     siguiente.current?.querySelector('button')?.focus({ preventScroll: true })
   }, [dicho])
 
-  // El móvil dibujado llega hasta el borde de abajo del bloque y sigue por detrás.
+  // En ordenador el móvil dibujado se ve entero, con aire debajo; en el teléfono llega hasta el
+  // borde del bloque y sigue por detrás.
   const arriba = ancho ? 92 : 54
   const s = caja.w ? entre(0.5, (caja.w - (ancho ? 170 : 40)) / ANCHO, 1.28) : 0
-  const alto = Math.max(caja.h - arriba - 22, 120)
-  const desdeDe = (g) => Math.max(0, ancho ? g.encima[0].y - 30 : g.tabla.y - 16)
+  const alto = Math.max(caja.h - arriba - (ancho ? 44 + 36 : 22), 120)
   const desde = geo ? desdeDe(geo) : 0
 
   const fin = paso === total

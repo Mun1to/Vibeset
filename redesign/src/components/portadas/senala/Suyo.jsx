@@ -4,16 +4,17 @@ import CopiarAgente from '../../CopiarAgente'
 import { entreComillas } from '../../../data/portadas'
 import { SENALADAS } from '../../../lib/senaladas'
 
-// Lo que sale al señalar una parte: cómo se llama, cómo se pide, el botón que se lleva la
-// petición entera y su ficha. `cerrar`, en el teléfono, donde se abre en medio de la web.
+// Lo que sale al señalar una parte: cómo se llama, cómo se pide, qué se comprueba, el botón que
+// se lleva la petición entera y su ficha. `cerrar`, en el teléfono, donde tapa parte de la web.
 export default function Suyo({ ref, t, p, lang, clave, cerrar }) {
   const w = p.senala
-  const { nombre, ruta, peticion } = SENALADAS[lang][clave]
+  const { nombre, ruta, peticion, luego } = SENALADAS[lang][clave]
   return (
     <div ref={ref} className="c3-suyo entra">
       <h2>{nombre}</h2>
       {cerrar && <button type="button" onClick={cerrar} aria-label={w.cerrar} className="c3-cerrar"><X size={24} /></button>}
       <p>{entreComillas(w.pide[clave], lang)}</p>
+      <p><b>{p.copia.compruebalo}</b> {luego}</p>
       <CopiarAgente
         t={{ ...t, ...p.copia }}
         texto={peticion}

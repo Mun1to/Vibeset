@@ -1,4 +1,3 @@
-import AcordeonFaq from '../../propios/AcordeonFaq'
 import BotonCristal from '../../propios/BotonCristal'
 import GaleriaPaneles from '../../propios/GaleriaPaneles'
 import HeaderPildora from '../../propios/HeaderPildora'
@@ -19,7 +18,7 @@ function Titulo({ w }) {
 }
 
 function Boton({ w }) {
-  return <BotonCristal tono="rgb(255 255 255 / .16)" brillo={0.7} className="p3-boton">{w.boton}</BotonCristal>
+  return <BotonCristal tono="#b4430e" brillo={0.7} tamano="lg">{w.boton}</BotonCristal>
 }
 
 function Menu({ w }) {
@@ -37,14 +36,9 @@ function Galeria({ w }) {
   )
 }
 
-function Preguntas({ w }) {
-  return <AcordeonFaq items={w.preguntas} className="p3-acordeon" />
-}
-
 // Cada parte, con el nombre de la pieza del catálogo que es.
 const PARTES = {
   galeriaPaneles: Galeria,
-  acordeonFaq: Preguntas,
   headerPildora: Menu,
   botonCristal: Boton,
   textoDestello: Titulo,

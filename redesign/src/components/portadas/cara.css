@@ -30,6 +30,7 @@
   font-size: var(--text-base);
 }
 @media (width >= 64rem) { .lamina { width: calc(100% - 4rem); } }
+@media (width >= 110rem) { .lamina { font-size: 1.25rem; } }
 
 /* El botón de lo que se prueba: negro, que el azul es de «empieza». */
 .c-negro {

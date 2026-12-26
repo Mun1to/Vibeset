@@ -1,6 +1,6 @@
-// La pieza que enseña la portada 1 antes de buscar nada, y los píxeles para los que se compone
-// ahí: es más ancha y más baja que en el catálogo.
-export const EN_REPOSO = { seccion: 'components', clave: 'curvasNivel', grande: [720, 380] }
+// Lo que enseña la portada 1 antes de buscar nada: uno de sus ejemplos, ya contestado. `ejemplo`
+// es cuál de los tres.
+export const EN_REPOSO = { seccion: 'components', clave: 'acordeonFaq', ejemplo: 1 }
 
 // Las que llenan su foto de lado a lado: en una casilla de otra forma se recortan en vez de
 // dejar una franja a cada lado. Las demás van sobre su propio fondo, que es liso.

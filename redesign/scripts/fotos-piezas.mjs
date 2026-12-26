@@ -16,7 +16,7 @@ import { join } from 'node:path'
 import { RAIZ, abrir, esperar, repartir, A_LA_VEZ } from './navegador.mjs'
 import { COMPONENT_ITEMS } from '../src/data/components.js'
 import { CONCEPTS } from '../src/data/concepts.js'
-import { EN_REPOSO, SIN_FOTO } from '../src/data/pared.js'
+import { SIN_FOTO } from '../src/data/pared.js'
 import { altoDe, escenaDe } from '../src/lib/escena.js'
 import { nombreDe } from '../src/lib/nombreDe.js'
 import { rutaDe, slugClave, slugConcepto } from '../src/lib/rutas.js'
@@ -54,14 +54,9 @@ const sueltas = ['es', 'en'].flatMap((lang) => [
   })),
 ])
 
-// La que abre la portada 1 lleva además otra foto, compuesta para ese sitio.
-const piezas = sueltas.flatMap((p) => {
+const piezas = sueltas.map((p) => {
   const ancho = escenaDe(p.clave)
-  const grande = p.clave === EN_REPOSO.clave && EN_REPOSO.grande
-  return [
-    { ...p, ancho, alto: altoDe(ancho), detalle: 720 / ancho },
-    ...(grande ? [{ ...p, ancho: grande[0], alto: grande[1], detalle: 2, nombre: `${p.nombre}-grande` }] : []),
-  ]
+  return { ...p, ancho, alto: altoDe(ancho), detalle: 720 / ancho }
 }).map((p) => ({ ...p, archivo: join(CARPETA, p.lang, `${p.tipo}-${p.nombre}.webp`) }))
   .filter((p) => (palabras.length ? palabras.some((x) => p.archivo.includes(x)) : todas || !existsSync(p.archivo)))
 

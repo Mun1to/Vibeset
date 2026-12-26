@@ -53,7 +53,7 @@ function Viva({ x, lang, roto, tapada }) {
 // su propio scroll siguen tapadas hasta que se pulsan, para no quedarse con la rueda de quien
 // va bajando por la página. `alPulsar` avisa a la ficha que la lleva, que puede haber crecido
 // y tener que hacerse sitio.
-export default function Escena({ x, p, lang, estado, acciones, roto, prisa, alPulsar, className = '' }) {
+export default function Escena({ x, p, lang, estado, acciones, roto, alPulsar, className = '' }) {
   const sitio = useRef(null)
   const esDemo = x.tipo === 'demo'
   const viva = esDemo && estado.id === x.id && estado.viva
@@ -68,7 +68,7 @@ export default function Escena({ x, p, lang, estado, acciones, roto, prisa, alPu
 
   return (
     <div ref={sitio} tabIndex={-1} className={`pz-escena ${className}`}>
-      {x.foto && <img src={x.foto} alt="" width="720" height="450" loading={prisa ? 'eager' : 'lazy'} decoding="async" />}
+      {x.foto && <img src={x.foto} alt="" width="720" height="450" loading="lazy" decoding="async" />}
       {x.sinFoto && <p data-demo className="pz-sin">{x.que}</p>}
       {viva && <Viva x={x} lang={lang} roto={roto} tapada={tapada} />}
       {tapada && <button type="button" className="pz-tapa" aria-label={p.pared.probar(x.titulo ?? x.nombre)} onClick={pulsar} />}

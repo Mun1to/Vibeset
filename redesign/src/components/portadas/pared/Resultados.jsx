@@ -78,7 +78,7 @@ export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida,
       {otras.length > 0 && (
         <div className="el-otras">
           <p>{falta ? w.cerca : w.noEsEsto}</p>
-          <ul>{otras.map((f) => <li key={f.id}><button type="button" onClick={() => setCual(f.id)}>{f.nombre}</button></li>)}</ul>
+          <ul>{otras.map((f) => <li key={f.id}><button type="button" className="boton-2" onClick={() => setCual(f.id)}>{f.nombre}</button></li>)}</ul>
         </div>
       )}
     </Elegida>
