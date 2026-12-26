@@ -281,17 +281,18 @@ export default function TopBar({
               onClick={() => { setMenu(false); onLogoClick() }}
               aria-label="Vibeset"
               title="Vibeset"
-              className={`group relative grid place-items-center shrink-0 ${nuevo ? 'w-10 sm:w-14' : 'w-14'} ${ALTO}`}
+              className={`group relative shrink-0 ${ALTO} ${nuevo ? 'flex items-center gap-1.5 sm:gap-2.5' : 'grid place-items-center w-14'}`}
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute w-14 h-8 rounded-full bg-zinc-900/8 dark:bg-white/20 blur-xl opacity-90 group-hover:opacity-100 transition-opacity duration-300"
+                className={`pointer-events-none absolute w-14 h-8 rounded-full bg-zinc-900/8 dark:bg-white/20 blur-xl opacity-90 group-hover:opacity-100 transition-opacity duration-300 ${nuevo ? '-left-2' : ''}`}
               />
               <span
                 className="relative text-zinc-900 dark:text-white transition-transform duration-300 group-hover:scale-110 [filter:drop-shadow(0_0_6px_rgba(24,24,27,0.20))] dark:[filter:drop-shadow(0_0_5px_rgba(255,255,255,0.55))_drop-shadow(0_0_16px_rgba(255,255,255,0.30))]"
               >
                 <Logo size={28} wide />
               </span>
+              {nuevo && <span className="relative text-[1.05rem] sm:text-xl font-extrabold tracking-tight leading-none text-tinta">Vibeset</span>}
             </Link>
             <Enlaces t={t} lang={lang} claves={orden.slice(0, 3)} activeNav={activeNav} onAsomar={asomar} onCerrar={cerrarYa} />
           </div>
@@ -311,8 +312,8 @@ export default function TopBar({
           <div className={`shrink-0 lg:flex-1 lg:basis-0 min-w-0 flex items-center justify-between gap-6 xl:max-[1360px]:gap-3 ${enCorto ? 'max-sm:contents' : ''}`}>
             <Enlaces t={t} lang={lang} claves={orden.slice(3)} activeNav={activeNav} onAsomar={asomar} onCerrar={cerrarYa} />
             <div className={`flex items-center gap-2 shrink-0 ml-auto ${enCorto ? 'max-sm:contents' : ''}`}>
-              {/* El botón de empezar y el de GitHub juntos no caben por debajo de 1640. */}
-              <div className={puerta ? 'hidden min-[1640px]:block' : ''}><BotonGitHub t={t} /></div>
+              {/* El botón de empezar y el de GitHub juntos no caben por debajo de 1520. */}
+              <div className={puerta ? 'hidden min-[1520px]:block' : ''}><BotonGitHub t={t} /></div>
               {puerta && (
                 <Link
                   to={rutaDe('guia', 'first-link', lang)}

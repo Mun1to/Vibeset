@@ -42,9 +42,9 @@ export default function BotonGitHub({ t, conTexto = false }) {
   const cuenta = (
     <span className="flex items-center gap-1 text-[13px] font-semibold leading-none">
       <Star size={12} className="shrink-0" aria-hidden="true" />
-      {/* Mientras no se sabe el número no se enseña un cero, que sería mentira:
-          se enseña un guion, que es «todavía no lo sé». */}
-      <span className="font-mono">{estrellas === null ? '-' : estrellas}</span>
+      {/* Mientras no se sabe el número se le guarda el sitio vacío: un cero sería mentira y
+          un guion parece una avería. */}
+      <span className="font-mono min-w-[1ch]">{estrellas}</span>
     </span>
   )
 
