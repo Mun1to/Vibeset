@@ -186,14 +186,18 @@ function totalesEnBuild() {
 // cada sección hay que buscarlos dentro del catálogo, y la portada lo arrastraba
 // entero. Aquí se busca una vez, al compilar, y al navegador solo viaja lo encontrado.
 function datosDePortadaEnBuild() {
-  const DE_PORTADA = /[\\/]src[\\/]lib[\\/](portada|trozos)\.js$/
+  const DE_PORTADA = /[\\/]src[\\/]lib[\\/](portada|trozos|pared)\.js$/
   return {
     name: 'vibeset-portada-en-build',
     apply: 'build',
     async load(id) {
       const cual = id.split('?')[0].match(DE_PORTADA)?.[1]
       if (!cual) return null
-      const datos = cual === 'portada' ? await import('./src/lib/portada.js') : await import('./src/lib/trozos.js')
+      const datos = await {
+        portada: () => import('./src/lib/portada.js'),
+        trozos: () => import('./src/lib/trozos.js'),
+        pared: () => import('./src/lib/pared.js'),
+      }[cual]()
       return [
         '// Generado en el build desde el catálogo. No se edita: ver',
         '// datosDePortadaEnBuild() en vite.config.js y el módulo de verdad en',

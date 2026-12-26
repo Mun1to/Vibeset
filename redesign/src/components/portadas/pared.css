@@ -1,0 +1,213 @@
+/* ---- Portada 1: la pregunta y la pared de piezas ---- */
+.p1 { padding: 1rem 1rem 2.5rem; }
+.p1-dicho { container-type: inline-size; }
+.p1-empezar { margin-top: .35rem; }
+
+/* La pregunta es lo más grande que se puede tocar, y ocupa un renglón entero. */
+.p1-pregunta { margin-top: .9rem; scroll-margin-top: 4.25rem; }
+.p1-caja { position: relative; display: flex; align-items: center; min-width: 0; border-bottom: 2px solid var(--v-tinta); transition: border-color 160ms ease; }
+.p1-caja:focus-within { border-color: var(--v-acento); }
+.p1-lupa { flex: none; width: 1.6rem; height: 1.6rem; color: var(--v-tinta); stroke-width: 2.2; }
+.p1-caja input {
+  flex: 1;
+  min-width: 0;
+  height: 3.4rem;
+  padding: 0 .75rem;
+  background: none;
+  outline: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--v-tinta);
+}
+.p1-caja input::placeholder { color: var(--v-tinta); opacity: 1; }
+.p1-caja:focus-within input::placeholder { color: var(--v-tinta-suave); }
+.p1-caja input:not(:placeholder-shown) { font-size: 1.1rem; }
+.p1-borrar { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--v-tinta); cursor: pointer; }
+.p1-ejemplos button {
+  width: 100%;
+  min-height: 2.75rem;
+  text-align: left;
+  color: var(--v-tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--v-linea-viva);
+  text-underline-offset: .25em;
+  cursor: pointer;
+}
+.p1-ejemplos button:hover { color: var(--v-acento); text-decoration-color: currentColor; }
+.p1-ejemplos li + li { border-top: 1px solid var(--v-linea); }
+.p1-pista { margin: .7rem 0 .8rem; color: var(--v-tinta-fuerte); font-size: var(--text-sm); text-wrap: balance; }
+
+/* ---- La pared ---- */
+.pared { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+.pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.pareja-abierta { grid-template-columns: minmax(0, 1fr); }
+.pz-delante { order: -1; }
+
+.pz {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--v-panel);
+  border: 1px solid var(--v-linea);
+  scroll-margin: 4.5rem 0 1rem;
+  transition: border-color 160ms ease;
+}
+.pz-tocada { z-index: 3; border-color: var(--v-linea-viva); }
+.pz-escena { position: relative; flex: none; aspect-ratio: 8 / 5; overflow: hidden; background: #09090b; outline: none; }
+.pz-escena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pz-web .pz-escena { background: var(--v-panel); border-bottom: 1px solid var(--v-linea); }
+.pz-web .pz-escena img { object-position: top; }
+.pz-sin { position: absolute; inset: 0; display: grid; place-content: center; padding: 1.5rem; text-align: center; font-size: 1.1rem; line-height: 1.45; color: #e4e4e7; text-wrap: balance; }
+/* Lo que no se ve (una skill, un consejo) enseña lo que dice. */
+.pz-cartel { display: flex; align-items: flex-end; flex: none; aspect-ratio: 8 / 5; padding: .85rem; border-bottom: 1px solid var(--v-linea); font-size: 1.15rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; color: var(--v-tinta); text-wrap: pretty; }
+.pz-tapa { position: absolute; inset: 0; cursor: pointer; }
+.pz-tapa:focus-visible { outline: 2px solid var(--color-blue-500); outline-offset: -4px; }
+
+/* La demo de verdad encima de su foto. */
+.pz-viva { position: absolute; top: 0; left: 0; overflow: hidden; background: #09090b; opacity: 0; transition: opacity 200ms ease; }
+.pz-lista { opacity: 1; }
+.pz-viva > div:has(> [data-demo]), .pz-viva > div > [data-demo], .pz-viva .cd-box { height: 100%; }
+
+.pz-pie { display: flex; flex-direction: column; justify-content: center; flex: 1; padding: 0 .85rem; }
+.pz-nombre { display: flex; align-items: center; gap: .4rem; min-height: 3rem; font-weight: 600; line-height: 1.25; color: var(--v-tinta); }
+.pz-nombre:hover { text-decoration: underline; text-decoration-color: var(--v-acento); text-underline-offset: .22em; }
+.pz-que { font-size: var(--text-sm); line-height: 1.5; color: var(--v-tinta-fuerte); text-wrap: pretty; }
+.pz-nombre + .pz-que { margin-top: -.45rem; padding-bottom: .8rem; }
+
+/* «Copiar para tu agente»: sale en la que se toca, en tinta, que el azul es solo del primer
+   encargo. En las amplias, en su pie; en las demás, debajo, y en ordenador se monta sobre lo
+   que haya sin mover nada. */
+.pz-llevar { overflow: hidden; }
+.pz-copiar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: .5rem .85rem;
+  background: var(--v-tinta);
+  color: var(--v-suelo);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+  cursor: pointer;
+}
+.pz-copiar:focus-visible { outline: 2px solid var(--v-acento); outline-offset: -4px; }
+.pz-enlace { width: 100%; min-height: 3rem; align-items: center; justify-content: center; padding: .4rem .85rem; background: var(--v-panel); border: 1px solid var(--v-tinta); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; text-wrap: balance; color: var(--v-tinta); cursor: pointer; }
+.pz .pz-llevar { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 200ms cubic-bezier(.2, .8, .2, 1), visibility 0s 200ms; }
+.pz .pz-llevar > * { min-height: 0; padding-block: 0; }
+.pz-tocada .pz-llevar { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 200ms cubic-bezier(.2, .8, .2, 1); }
+.pz-tocada .pz-llevar > .pz-copiar, .pz-primera .pz-llevar > .pz-copiar { min-height: 3rem; padding-block: .5rem; }
+.pz-amplia .pz-llevar { margin: 0 -.85rem; }
+
+/* El logo no va en una caja: es el que se mueve solo. */
+.pz-alta { background: none; border-color: transparent; }
+.pz-alta .pz-escena { background: none; aspect-ratio: auto; height: 15rem; }
+.pz-logo { position: absolute; inset: 0; }
+.pz-alta .pz-pie { flex: none; align-items: center; }
+
+/* ---- Lo que sale al escribir ---- */
+.pared-suya { animation: asoma 260ms ease both; }
+.pared-suya + .pared { margin-top: 1rem; }
+.pz-primera .pz-nombre { min-height: 0; font-size: var(--text-xl); letter-spacing: -.015em; padding-top: .9rem; }
+.pz-primera .pz-que { margin: .3rem 0 0; padding-bottom: .9rem; font-size: var(--text-base); }
+.pz-primera .pz-llevar { grid-template-rows: 1fr; visibility: visible; margin: 0 0 .85rem; }
+
+.pz-otra { display: grid; align-content: center; gap: 1rem; padding: 1.25rem; border: 1px dashed var(--v-linea-viva); }
+.pz-otra-titulo { font-size: var(--text-xl); font-weight: 700; letter-spacing: -.015em; color: var(--v-tinta); }
+.pz-otra .pz-que { margin-top: .3rem; }
+.pz-otra .pz-llevar, .pz-otra .boton-2 { justify-self: start; }
+
+@media (width < 640px) {
+  /* En el teléfono, todas menos la primera van en renglones: la foto y lo que es. */
+  .pz-fila:not(.pz-tocada):not(.pz-texto) { display: grid; grid-template-columns: min(8.5rem, 32%) minmax(0, 1fr); align-items: start; column-gap: .85rem; padding: .75rem; }
+  .pz-fila:not(.pz-tocada):not(.pz-texto) .pz-pie { padding: 0; }
+  .pz-fila:not(.pz-tocada):not(.pz-texto) .pz-nombre { min-height: 0; }
+  .pz-fila:not(.pz-tocada):not(.pz-texto) .pz-que { margin: .2rem 0 0; padding: 0; }
+  .pz-cartel { display: none; }
+  .pz-otra .pz-llevar { justify-self: stretch; }
+}
+
+/* En los teléfonos más estrechos, la frase de un ejemplo cabe entera si la lupa le deja sitio. */
+@media (width < 380px) {
+  .p1-caja:has(input:not(:placeholder-shown)) .p1-lupa { display: none; }
+  .p1-caja input:not(:placeholder-shown) { padding-left: 0; }
+}
+
+@media (width >= 640px) {
+  .pared { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .pareja { display: contents; }
+  .pz-delante { order: 0; }
+  .pz-grande, .pz-ancha, .pz-alta { grid-column: span 2; }
+  .pz-fila { grid-column: auto; }
+  .pz-otra { grid-column: span var(--c2); }
+  .pz-texto.pz-fila .pz-que { display: none; }
+  .pz > .pz-llevar { position: absolute; top: 100%; left: -1px; right: -1px; }
+  /* Las amplias guardan el sitio del botón al lado del nombre, así que al salir no mueve nada. */
+  .pz-amplia .pz-pie { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; }
+  .pz-amplia .pz-pie > * { grid-column: 1; }
+  .pz-amplia .pz-llevar { grid-area: 1 / 2 / 3; align-self: center; width: 15rem; margin: 0 0 0 1.25rem; grid-template-rows: 1fr; }
+}
+
+@media (width >= 1024px) {
+  .p1 { padding: clamp(1.75rem, 4svh, 4.5rem) clamp(1.5rem, 2.6vw, 3rem) 4rem; }
+  .p1-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: end; }
+  .p1-dicho .titular { font-size: clamp(1.75rem, min(4.9cqi, 6svh), 3.6rem); }
+  .p1-empezar { flex-direction: column; align-items: flex-start; }
+  .p1-pregunta { margin-top: clamp(1.1rem, 2.6svh, 2.25rem); }
+  .p1-caja input { height: 4.25rem; padding-inline: 1rem; font-size: 2.15rem; }
+  .p1-caja input:not(:placeholder-shown) { font-size: 2.15rem; }
+  .p1-lupa { width: 2.1rem; height: 2.1rem; }
+  .p1-ejemplos { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+  .p1-ejemplos li + li { border-top: 0; }
+  .p1-pista { margin: .85rem 0 1rem; }
+}
+
+@media (width >= 1280px) {
+  .pared { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pz-grande { grid-row: span 2; }
+  .pz-alta { grid-column: 3; grid-row: 1 / span 2; }
+  .pz-alta .pz-escena { flex: 1; height: auto; }
+  .pz-curvasNivel.pz-grande { grid-area: 1 / 1 / 3 / 3; }
+  .pz-notaAsoma { grid-area: 1 / 4; }
+  .pz-neumorphism { grid-area: 2 / 4; }
+  .pz-tarjetaHolo.pz-grande { grid-area: 3 / 3 / 5 / 5; }
+  .pared-suya .pz { grid-area: auto; }
+  .pared-suya .pz-grande { grid-area: span 2 / span 2; }
+  .pared-suya .pz-ancha { grid-area: auto / span 2; }
+  .pz-ancha .pz-cartel { flex: 1; aspect-ratio: auto; font-size: var(--text-xl); }
+  .pz-otra { grid-column: span var(--c4); grid-row: span var(--f4); }
+  .pz-otra-larga { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2rem; }
+}
+@media (width >= 1400px) {
+  .p1-pregunta { display: flex; align-items: stretch; }
+  .p1-caja { flex: 1; }
+  .p1-ejemplos { flex: none; flex-wrap: nowrap; align-items: center; padding-left: 1.75rem; border-bottom: 2px solid var(--v-tinta); }
+}
+
+/* ---- «Qué hay dentro» de la portada 1: un renglón por sección ---- */
+.d1 { border-top: 1px solid var(--v-linea); }
+.d1-titulo { padding: 1.5rem 1rem .25rem; font-size: var(--text-lg); font-weight: 600; color: var(--v-tinta); }
+.d1-fila { display: grid; gap: 1.25rem; padding: 1.5rem 1rem 1.75rem; border-bottom: 1px solid var(--v-linea); }
+.d1-fila > * { min-width: 0; }
+.d1-fotos, .d1 .tz-webs, .d1 .tz-notas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .8rem; }
+.d1-fotos a { display: block; font-size: var(--text-sm); color: var(--v-tinta); }
+.d1-fotos img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border: 1px solid var(--v-linea); transition: border-color 160ms ease; }
+.d1-fotos a:hover img { border-color: var(--v-tinta); }
+.d1-fotos span { display: block; margin-top: .5rem; font-weight: 600; }
+.d1 .tz-notas .cj-nota { font-size: var(--text-base); }
+.d1-cierre { display: grid; gap: 1.25rem; justify-items: start; padding: 2rem 1rem 2.5rem; }
+
+@media (width >= 1024px) {
+  .d1-titulo { padding: 2rem clamp(1.5rem, 2.6vw, 3rem) .5rem; }
+  .d1-fila { grid-template-columns: minmax(0, 25fr) minmax(0, 75fr); gap: 2.5rem; padding: 2.25rem clamp(1.5rem, 2.6vw, 3rem) 2.5rem; }
+  .d1-fotos, .d1 .tz-webs, .d1 .tz-notas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .d1 .tz-skill ol { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 2rem; }
+  .d1 .tz-lenguaje { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: 2.5rem; }
+  .d1 .tz-lenguaje .lg-codigo { grid-area: 1 / 2 / 3; }
+  .d1-cierre { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 2.5rem clamp(1.5rem, 2.6vw, 3rem) 3rem; }
+}

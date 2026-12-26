@@ -35,16 +35,17 @@ const Glosario = lazy(() => import('./components/GlosarioView'))
 const Quien = lazy(() => import('./components/QuienView'))
 // PROVISIONAL: las tres portadas entre las que se elige. Ver `lib/opcion.js`.
 const PORTADAS_NUEVAS = {
+  1: lazy(() => import('./components/portadas/PortadaPared')),
   2: lazy(() => import('./components/portadas/PortadaPeticion')),
 }
 
-export default function App() {
 // Lo que ocupa el contenido mientras llega: la ventana entera. Si no, el pie se asoma un
 // instante y baja de golpe, que es el salto de página que mide Google (llegó a 0,32, y lo
 // bueno acaba en 0,1).
 const ESPERANDO = <main id="principal" className="flex-1 min-w-0 min-h-screen" />
 const HUECO = <div className="min-h-screen" />
 
+export default function App() {
   // Ya no devuelve nada: el tema sigue al sistema en vivo y no hay interruptor
   // que necesite su estado. Ver `lib/tema.js`.
   useTema()
@@ -119,6 +120,8 @@ const HUECO = <div className="min-h-screen" />
         onAbrirResultado={abrirResultado}
         onQuizClick={irALaGuia}
         nuevo={opcion > 0}
+        // PROVISIONAL: la portada 1 ya es una caja grande donde escribir.
+        sinCaja={opcion === 1 && activeNav === 'home'}
       />
       <AvisoIdioma lang={lang} />
       <div className="flex flex-1">

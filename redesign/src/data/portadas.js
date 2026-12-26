@@ -34,7 +34,22 @@ export const PORTADAS = {
     ],
     cierre: {
       frase: 'Esta web se hace igual: con agentes, y comprobando lo que dan.',
-      boton: 'Quién lo hace y cómo se comprueba',
+      boton: 'Ver quién la hace y cómo',
+    },
+
+    pared: {
+      pregunta: '¿Qué quieres hacer?',
+      ejemplos: ['que se vea bien en el móvil', 'una pregunta que se abre', 'que no parezca de plantilla'],
+      pista: 'Toca una pieza: cobra vida y te la puedes llevar.',
+      copiar: 'Copiar para tu agente',
+      borrar: 'Borrar lo escrito',
+      buscando: 'Buscando…',
+      probar: (n) => `Probar ${n}`,
+      noEsEsto: '¿No es esto?',
+      preguntar: 'Pregúntaselo a tu agente',
+      preguntarSub: 'Copia lo que has escrito convertido en una pregunta. Te dirá cómo se llama y qué opciones tienes.',
+      preguntarBoton: 'Copiar la pregunta',
+      consejo: 'Consejo',
     },
 
     peticion: {
@@ -99,7 +114,22 @@ export const PORTADAS = {
     ],
     cierre: {
       frase: 'This site is made the same way: with agents, checking what they hand back.',
-      boton: 'Who makes it and how to check',
+      boton: 'See who makes it and how',
+    },
+
+    pared: {
+      pregunta: 'What do you want to do?',
+      ejemplos: ['look good on a phone', 'a question that opens', 'not look like a template'],
+      pista: 'Touch a piece: it comes alive and you can take it with you.',
+      copiar: 'Copy for your agent',
+      borrar: 'Clear what you typed',
+      buscando: 'Searching…',
+      probar: (n) => `Try ${n}`,
+      noEsEsto: 'Not this?',
+      preguntar: 'Ask your agent',
+      preguntarSub: 'Copy what you typed, turned into a question. It will tell you what it is called and what your options are.',
+      preguntarBoton: 'Copy the question',
+      consejo: 'Tip',
     },
 
     peticion: {

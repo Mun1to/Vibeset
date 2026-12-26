@@ -190,7 +190,7 @@ function MenuMovil({ t, lang, activeNav, abierto, onCerrar, onQuizClick, onAbrir
 }
 
 export default function TopBar({
-  t: textos, lang, activeNav, onLogoClick, onQuizClick, onAbrirResultado, totales, nuevo,
+  t: textos, lang, activeNav, onLogoClick, onQuizClick, onAbrirResultado, totales, nuevo, sinCaja,
 }) {
   const [menu, setMenu] = useState(false)
   const orden = nuevo ? ORDEN_NUEVO : ORDEN_MENU
@@ -305,8 +305,8 @@ export default function TopBar({
           {/* El ancho bajó de 34rem a 30rem al entrar el botón de GitHub: con el
               anterior, a 1600px la barra desbordaba y el botón del test se salía
               por la derecha. Medido, no supuesto. */}
-          <div className={`xl:flex-none min-w-0 flex justify-center ${nuevo ? 'xl:w-[clamp(15rem,40vw-18rem,30rem)]' : 'xl:w-[clamp(18rem,22vw,30rem)]'} ${enCorto ? 'max-sm:order-2 sm:flex-1' : 'flex-1'}`}>
-            {!menu && <Buscador t={t} lang={lang} onAbrir={onAbrirResultado} corto={enCorto} />}
+          <div className={`xl:flex-none min-w-0 flex justify-center ${sinCaja ? 'xl:hidden' : nuevo ? 'xl:w-[clamp(15rem,40vw-18rem,30rem)]' : 'xl:w-[clamp(18rem,22vw,30rem)]'} ${enCorto ? 'max-sm:order-2 sm:flex-1' : 'flex-1'}`}>
+            {!menu && <Buscador t={t} lang={lang} onAbrir={onAbrirResultado} corto={enCorto} className={sinCaja ? 'hidden' : ''} />}
           </div>
 
           {/* Entre 1280 y 1360 se aprieta el aire, no los controles: en español los seis
