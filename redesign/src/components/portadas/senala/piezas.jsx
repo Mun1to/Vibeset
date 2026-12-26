@@ -17,15 +17,14 @@ export function Menu({ w }) {
 
 export function Titulo({ w }) {
   return (
-    <TextoDestello disparo="hover" color="#f6f1e7" destello="#f59e0b" velocidad={1.6} className="p3-titulo">
+    <TextoDestello disparo="hover" color="#f6f1e7" destello="#f59e0b" ancho={0.2} velocidad={1.6} className="p3-titulo">
       {w.titulo[0]}<br />{w.titulo[1]}
     </TextoDestello>
   )
 }
 
-// De cristal de verdad: sin color propio, con el mapa pasando por detrás.
 export function Boton({ w }) {
-  return <BotonCristal tono="rgb(255 255 255 / .1)" brillo={0.9} className="p3-boton">{w.boton}</BotonCristal>
+  return <BotonCristal className="p3-boton">{w.boton}</BotonCristal>
 }
 
 export function Logo({ t }) {

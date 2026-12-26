@@ -53,7 +53,15 @@
 .p3-menu .hp-pildora { background: #2b3a32; }
 /* La página en la que estás lleva la píldora hasta que señalas otra. */
 .p3-menu .hp-menu:not(.senalado) a:first-of-type { background: #2b3a32; color: #f6f1e7; }
-.p3-boton.bc { background-color: transparent; backdrop-filter: blur(3px); }
+/* El destello espera a medio cruzar, para que se vea lo que es antes de señalarlo. */
+.p3-titulo.td { background-position: 40% 0; }
+/* De cristal sin color: el mapa se ve a través, y la luz sigue al ratón como en la pieza. */
+.p3-boton.bc {
+  border-color: rgb(255 255 255 / .5);
+  background:
+    radial-gradient(circle at var(--bc-x) var(--bc-y), rgb(255 255 255 / .3), transparent 55%),
+    linear-gradient(180deg, rgb(255 255 255 / .2), rgb(255 255 255 / .05) 50%, rgb(255 255 255 / .14));
+}
 .p3-galeria.gp { height: 100%; }
 /* Con tan poca altura el detalle cae donde la foto ya no está oscurecida. */
 .p3-galeria .gp-cabecera { background: linear-gradient(to top, rgb(14 15 17 / .92), rgb(14 15 17 / .55) 55%, transparent 92%); }
