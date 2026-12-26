@@ -69,9 +69,8 @@ function trocear(texto, inicio) {
 }
 
 export function fechasDeRutas(rutas, raiz) {
-  const git = (...args) => execFileSync('git', args, {
-    cwd: raiz, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
-  })
+  const enGit = { cwd: raiz, maxBuffer: 512 * 1024 * 1024 }
+  const git = (...args) => execFileSync('git', args, { ...enGit, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 
   // Se vuelve a preguntar después del fetch porque sin remoto termina con éxito y
   // sin traer nada: el código de salida no dice si el historial ha llegado.
@@ -84,9 +83,25 @@ export function fechasDeRutas(rutas, raiz) {
     return new Map()
   }
 
-  const versionDe = (hash, archivo) => {
-    // Un commit que borró el archivo también sale en el log, y ahí no hay nada que leer.
-    try { return git('show', `${hash}:./${archivo}`) } catch { return '' }
+  // Todas las versiones de un archivo en UNA llamada. Con un `git show` por commit se
+  // arrancaba un proceso por versión, y eso eran catorce de los diecinueve segundos
+  // que tardaba el build.
+  //
+  // La salida es una cabecera (`<id> blob <bytes>`), los bytes y un salto de línea.
+  // Un commit que borró el archivo también sale en el log: ahí contesta `missing`.
+  const versionesDe = (archivo, hashes) => {
+    const todo = execFileSync('git', ['cat-file', '--batch'], {
+      ...enGit, input: hashes.map((h) => `${h}:./${archivo}\n`).join(''),
+    })
+    let desde = 0
+    return hashes.map(() => {
+      const fin = todo.indexOf(10, desde)
+      const [, tipo, bytes] = todo.toString('utf8', desde, fin).split(' ')
+      if (tipo !== 'blob') { desde = fin + 1; return '' }
+      const hasta = fin + 1 + Number(bytes)
+      desde = hasta + 1
+      return todo.toString('utf8', fin + 1, hasta)
+    })
   }
 
   // Del commit más nuevo al más viejo: la primera versión en la que el trozo es
@@ -96,10 +111,12 @@ export function fechasDeRutas(rutas, raiz) {
     const hoy = trocear(readFileSync(join(raiz, archivo), 'utf8'), inicio)
     const fechas = new Map()
     const pendientes = new Set(hoy.keys())
+    const commits = git('log', '--format=%H %cs', '--', archivo).trim().split('\n')
+      .filter(Boolean).map((linea) => linea.split(' '))
+    const versiones = commits.length ? versionesDe(archivo, commits.map(([hash]) => hash)) : []
     let posterior = null
-    for (const linea of git('log', '--format=%H %cs', '--', archivo).trim().split('\n')) {
-      const [hash, fecha] = linea.split(' ')
-      const version = trocear(versionDe(hash, archivo), inicio)
+    for (const [i, [, fecha]] of commits.entries()) {
+      const version = trocear(versiones[i], inicio)
       for (const clave of pendientes) {
         if (version.get(clave) === hoy.get(clave)) continue
         fechas.set(clave, posterior)
