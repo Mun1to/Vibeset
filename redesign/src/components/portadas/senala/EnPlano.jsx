@@ -80,14 +80,13 @@ export default function EnPlano({ lang, cabeza, children }) {
     )
   }
 
-  // Entre las dos mitades de la web hay un hueco, como en cualquier otra. Ahí sale la respuesta:
-  // pegada a las partes de arriba y a las de abajo, sin tapar ni mover nada.
+  // Entre las dos mitades de la web hay una franja nuestra. Dice qué se hace y, al señalar una
+  // parte, lo que era la respuesta: pegada a las de arriba y a las de abajo, sin mover nada.
   return (
     <div className="p3-plano papel-plano">
       <div className="lamina">
         <Nudos />
         {cabeza}
-        <p className="p3-pista">{w.pista}</p>
       </div>
 
       <section ref={web} className="p3-web" aria-label={w.ejemplo}>
@@ -101,7 +100,9 @@ export default function EnPlano({ lang, cabeza, children }) {
             </div>
           </div>
           {zona('tarjetaHolo')}
-          {activa && <Franja ref={respuesta} p={p} lang={lang} clave={activa} cerrar={cerrar} onKeyDown={tabular} />}
+          {activa
+            ? <Franja ref={respuesta} p={p} lang={lang} clave={activa} cerrar={cerrar} onKeyDown={tabular} />
+            : <p className="p3-franja p3-pista">{w.pista}</p>}
           {zona('galeriaPaneles')}
           {zona('acordeonFaq', { abierta })}
         </div>

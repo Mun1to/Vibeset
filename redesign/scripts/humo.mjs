@@ -42,6 +42,23 @@ grupo('portada', async ({ ir, ev, comprobar }) => {
   comprobar('título', (await ev('document.title')).includes('Vibeset'), await ev('document.title'))
 })
 
+// El logo se dibuja en una caja que puede quedarse sin ancho sin que nada falle: se mide.
+grupo('logo de la portada', async ({ ir, ev, comprobar }) => {
+  for (const ruta of ['/', '/?opcion=1', '/?opcion=2', '/?opcion=3']) {
+    await ir(ruta)
+    const caja = await ev(`new Promise((ok) => {
+      scrollTo(0, 1e6)
+      const mira = (quedan) => {
+        const r = document.querySelector('main .logo-caja, .logo-caja')?.getBoundingClientRect()
+        if (r || !quedan) ok(r ? [Math.round(r.width), Math.round(r.height)] : [0, 0])
+        else setTimeout(mira, 100, quedan - 1)
+      }
+      mira(40)
+    })`)
+    comprobar(`${ruta} tiene su logo`, caja[0] > 150 && caja[1] > 150, caja.join('x'))
+  }
+})
+
 grupo('lenguajes', async ({ ir, ev, comprobar }) => {
   await ir('/languages')
   const diez = await ev(`document.querySelectorAll('.lg-uno pre').length`)
