@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { Languages } from 'lucide-react'
 import { gruposDelPie } from '../lib/pie'
 import { rutaDe } from '../lib/rutas'
-import Logo from './Logo'
 import './pie.css'
 
 const OndasPuntos = lazy(() => import('./propios/OndasPuntos'))
@@ -60,7 +59,7 @@ export default function Pie({ t, lang, onToggleLang }) {
         <div ref={puntos} className="pie-puntos" aria-hidden="true" data-demo>
           {cerca && <Suspense fallback={null}><OndasPuntos texto="VIBESET" color="#7db2ff" paso={11} /></Suspense>}
         </div>
-        <div className="pie-logo" aria-hidden="true"><Logo size={120} wide /></div>
+        <div className="pie-logo" aria-hidden="true">VIBESET</div>
       </div>
     </footer>
   )

@@ -21,10 +21,10 @@
 .pie-logo { display: none; }
 @media (max-width: 60rem) { .pie-arriba { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 40rem) {
-  .pie-grupos { grid-template-columns: repeat(2, auto); justify-content: start; gap: 2rem 2.5rem; }
+  .pie-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .pie-grupos nav:nth-child(2) { grid-row: span 2; }
   .pie-botones > * { width: 100%; }
   .pie-puntos { display: none; }
-  .pie-logo { display: grid; place-items: center; padding: 2.5rem 0 3rem; }
-  .pie-logo svg { width: 70%; height: auto; }
+  .pie-logo { display: block; padding: 2.2rem 0 2.6rem; font-size: 24vw; font-weight: 900; line-height: 1; letter-spacing: -.05em; text-align: center; color: #7db2ff; mask: radial-gradient(circle, #000 1.7px, transparent 2px) 0 0 / 5px 5px; }
 }
 @media (max-width: 21rem) { .pie-grupos { grid-template-columns: minmax(0, 1fr); } }

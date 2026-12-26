@@ -128,6 +128,8 @@
 .po-otros { margin-top: 1.7rem; min-height: 3.25rem; }
 .po-papel:last-child { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
 .po-dudas { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.po-dudas > :first-child { position: sticky; top: 7rem; }
+@media (max-width: 60rem) { .po-dudas > :first-child { position: static; } }
 .po-dudas .af-marco { background: none; }
 .po-dudas .af-caja { max-width: none; padding: 0; }
 .po-dudas .af-item { border-color: var(--color-linea-viva); }
@@ -146,7 +148,13 @@
 }
 @media (max-width: 64rem) { .po-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) {
-  .po-rejilla { grid-template-columns: minmax(0, 1fr); }
+  .po-rejilla { gap: .7rem; }
+  .po-tarjeta { padding: 1rem; border-radius: 16px; }
+  .po-tarjeta > p, .po-flecha, .po-rotulo > svg:first-child { display: none; }
+  .po-rotulo { justify-content: space-between; } .po-rotulo h3 { font-size: 1.0625rem; } .po-rotulo span { font-size: .9375rem; }
+  .po-muestra { height: 7.2rem; margin-top: .8rem; }
+  .po-muestra :is(.po-orden, pre) { padding: .8rem; font-size: .75rem; }
+  .po-muestra blockquote { padding: .8rem; font-size: 1.0625rem; }
   .po-prueba { padding: 1rem .75rem; }
   .po-calcula { height: 440px; } .po-calcula iframe { width: 360px; margin-inline: calc(50% - 180px); }
   .po-botones > *, .po-pie :is(.boton-1, .boton-2), .po-blanco { width: 100%; }

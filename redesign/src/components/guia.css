@@ -16,7 +16,12 @@
 .gu-encargo h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
 .gu-encargo > div > p { margin-top: .6rem; max-width: 42ch; font-size: 1rem; line-height: 1.5; color: var(--color-tinta-fuerte); text-wrap: pretty; }
 .gu-pie { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.2rem; font-size: .9375rem; color: var(--color-tinta-fuerte); }
-.gu-vista { position: relative; height: 220px; border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; }
+.gu-vista { position: relative; height: 300px; border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; }
+.gu-vista::after { content: ''; position: absolute; inset: auto 0 0; height: 5rem; background: linear-gradient(transparent, var(--v-panel)); }
+.gu-delante .gu-vista::after { background: linear-gradient(transparent, #1d4ed8); }
+.gu-cabe { display: grid; justify-content: center; background: #f2f4f8; }
+.gu-cabe iframe { left: calc(50% - 123px); } .gu-cabe::after { display: none; }
+.gu-encargo:has(.gu-cabe) { padding-bottom: 1.6rem; } .gu-cabe { border-radius: 14px; }
 .gu-delante { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 3vw, 2.6rem) 0; background: #1d4ed8 radial-gradient(40rem 26rem at 85% 0%, #3b82f6, transparent 70%); border: 0; color: #fff; box-shadow: 0 40px 80px -44px rgb(37 99 235 / .9); }
 .gu-delante > div:first-child { padding-bottom: clamp(1.4rem, 3vw, 2.6rem); }
 .gu-delante h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.06; letter-spacing: -.035em; }

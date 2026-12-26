@@ -99,7 +99,7 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
           </section>
         </div>
 
-        <div className="contents xl:block xl:min-w-0">
+        <div className="contents xl:block xl:min-w-0 xl:sticky xl:top-[81px]">
           <div className="order-2 mt-8 xl:mt-0">
             <CopiarAgente t={t} texto={item.prompt[lang]} />
             <p data-copiar className="mt-4 text-base text-tinta text-pretty">{item.prompt[lang]}</p>

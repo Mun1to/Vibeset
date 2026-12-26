@@ -327,9 +327,10 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
     .rejilla { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .rejilla > *, .rejilla > :last-child:nth-child(2n+1) { grid-column: span 2; }
     .rejilla > :nth-last-child(2):nth-child(3n+1), .rejilla > :nth-last-child(2):nth-child(3n+1) + * { grid-column: span 3; }
-    .rejilla > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
-    .rejilla > :last-child:nth-child(3n+1):has(> :is(img, .escena)) { grid-template-columns: 1.5fr 1fr auto; }
-    .rejilla > :last-child:nth-child(3n+1) > :is(img, .escena) { grid-column: 1; border: 0; }
+    /* Si sobra una, las cuatro últimas van de dos en dos en vez de dejarla sola. */
+    .rejilla > :nth-last-child(4):nth-child(3n+1), .rejilla > :nth-last-child(4):nth-child(3n+1) ~ * { grid-column: span 3; }
+    .rejilla > :only-child { grid-column: 1 / -1; grid-template-columns: 1.5fr 1fr auto; }
+    .rejilla > :only-child > :is(img, .escena) { grid-column: 1; border: 0; }
   }
 
   /* Los encargos de /start: el avance en una línea, y cada mitad en su lámina. */
@@ -337,10 +338,11 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   .tramo span { width: 100%; height: 7px; border-radius: 9px; transition: height 160ms; }
   .tramo:hover span, .tramo[aria-current] span { height: 11px; }
   .lamina { margin: 1rem; border-radius: 20px; background: var(--v-panel); border: 1px solid var(--v-linea); }
+  .grande { min-height: 3.5rem; padding-inline: 2rem; font-size: 1.125rem; }
   .falta-hace summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-base); font-weight: 600; color: var(--v-acento); cursor: pointer; }
   .falta-hace summary::after { content: ''; width: .5em; height: .5em; margin-left: .7em; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.15em; transition: rotate 160ms; }
   .falta-hace[open] summary::after { rotate: 225deg; translate: 0 .1em; }
-  .acabada figure { height: 300px; border-radius: 16px; overflow: hidden; outline: 1px solid var(--v-linea-viva); box-shadow: 0 30px 60px -34px rgb(37 99 235 / .9); }
+  .acabada figure { height: 380px; border-radius: 16px; overflow: hidden; outline: 1px solid var(--v-linea-viva); box-shadow: 0 30px 60px -34px rgb(37 99 235 / .9); }
   .acabada > p { margin-top: .75rem; font-size: var(--text-sm); color: var(--v-tinta-suave); }
 
   .boton-1 { background: var(--color-blue-600); color: #fff; }

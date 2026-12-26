@@ -107,14 +107,6 @@ export const CONCEPTS = [
      "what": "Blocks fade in as you reach them.",
      "use": "Giving a long page some rhythm. A couple of places are enough: when everything fades in, it gets tiring."
     },
-    "vistoEn": {
-     "sitio": "awwwards.com",
-     "url": "https://www.awwwards.com",
-     "prueba": "IntersectionObserver",
-     "visto": "2026-08-21",
-     "es": "las tarjetas aparecen al entrar en pantalla, con IntersectionObserver y no con un listener de scroll",
-     "en": "cards appear as they enter the viewport, with IntersectionObserver rather than a scroll listener"
-    },
     "prompt": {
      "es": "Haz que estos bloques aparezcan al entrar en pantalla, con IntersectionObserver y no con un listener de scroll. Que cada elemento se anime una sola vez y luego deje de observarse. Importante: el contenido tiene que estar en el HTML y visible por defecto, y que la animación solo lo esconda si hay JavaScript, para que no desaparezca en un buscador.",
      "en": "Make these blocks appear as they enter the viewport, with IntersectionObserver rather than a scroll listener. Animate each element once and then stop observing it. Important: the content must be in the HTML and visible by default, with the animation hiding it only when JavaScript runs, so it never disappears for a crawler."

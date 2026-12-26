@@ -202,7 +202,7 @@ export default function Catalogo({ lang }) {
 
   const conGroups = useMemo(() => {
     const q = conQuery.trim().toLowerCase()
-    const grupos = CONCEPTS.filter((g) => conCat === 'all' || g.key === conCat)
+    const grupos = CONCEPTOS_EN_ORDEN.filter((g) => conCat === 'all' || g.key === conCat)
       .map((g) => ({ ...g, items: g.items.filter((c) => {
         if (conFavOnly && !conFavs.has(c.name)) return false
         if (coleccion && !coleccion.concepts.includes(slugConcepto(c))) return false
@@ -488,6 +488,13 @@ const URL_APORTAR = 'https://github.com/Mun1to/Vibeset/issues/new?template=conse
 // de otros autores.
 const DELANTE = ['galeriaPaneles', 'curvasNivel', 'acordeonFaq', 'tarjetaHolo', 'menuRamas', 'pinturaMetal', 'marcaEstado', 'hazLaser', 'selectorGoma']
 const puesto = (c) => (DELANTE.includes(c.key) ? DELANTE.indexOf(c.key) : c.origin === 'propio' ? 50 : 99)
+// Lo mismo con los conceptos: primero lo que se entiende mirando la foto. Las cuatro del
+// scroll comparten receta en su demo, así que juntas parecían la misma ficha repetida.
+const ANTES = ['glassmorphism', 'aurora-mesh-gradient', 'noise-grain', 'parallax', 'scroll-snap', 'horizontal-scroll', 'marquee', 'page-transitions', 'sticky-pin']
+const sitio = (c) => (ANTES.includes(slugConcepto(c)) ? ANTES.indexOf(slugConcepto(c)) : 50)
+const CONCEPTOS_EN_ORDEN = CONCEPTS.toSorted((a, b) => (b.key === 'visual') - (a.key === 'visual'))
+  .map((g) => ({ ...g, items: g.items.toSorted((a, b) => sitio(a) - sitio(b)) }))
+
 const COMPONENTES_EN_ORDEN = COMPONENT_ITEMS.toSorted((a, b) => puesto(a) - puesto(b))
 
 // Vuelta de la URL a la clave interna. Se arman una vez, no en cada pintado.

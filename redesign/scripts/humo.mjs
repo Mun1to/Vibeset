@@ -289,6 +289,11 @@ for (const e of ENCARGOS) {
       const total = e.pasos.length
 
       await ir(base)
+      // Los que enseñan primero con qué se acaba se empiezan con su botón.
+      if (!await ev(`!!document.querySelector('main nav[data-nav]')`)) {
+        await ev(`document.querySelector('main a.boton-1').click()`)
+        await esperar(400)
+      }
       comprobar('empieza por el primer paso', await titulo() === e.pasos[0][lang].titulo, await titulo())
       comprobar('la regla lleva todos los pasos', await ev(`document.querySelectorAll('main nav[data-nav] a').length`) === total)
 

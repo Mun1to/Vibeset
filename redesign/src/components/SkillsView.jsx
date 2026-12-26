@@ -6,14 +6,23 @@ import Orden from './Orden'
 import { authorOf, MERCADO } from '../data/skills'
 import { rutaDe, slugClave } from '../lib/rutas'
 
+// Las que se llaman con un nombre propio se anuncian por lo que hacen; el nombre va debajo.
+const HACE = {
+  frontlaxweb: ['Webs con movimiento', 'Websites that move'], 'smart-defaults': ['Tema e idioma solos', 'Theme and language on their own'],
+  siteindex: ['Que te encuentre Google', 'Get found on Google'], securo: ['Revisar la seguridad', 'Check the security'],
+  galsas: ['Revisar lo legal', 'Check the legal side'], finito: ['Cerrar la sesión', 'Wrap up the session'],
+  criteria: ['Decidir con un formulario', 'Decide with a form'], gresso: ['Ver por dónde va', 'See how far it is'],
+  diretto: ['Respuestas al grano', 'Straight answers'], 'spanish-cave-man': ['Que hable como un cavernícola', 'Make it talk like a caveman'],
+}
+
 function Tarjeta({ t, lang, item, fav, onToggleFav }) {
   const d = item[lang]
   return (
     <article className="tarjeta tarjeta-texto">
       <div>
-        <h3><Link to={rutaDe('skills', slugClave(item.key), lang)}>{d.label}</Link></h3>
+        <h3><Link to={rutaDe('skills', slugClave(item.key), lang)}>{HACE[item.key]?.[lang === 'es' ? 0 : 1] ?? d.label}</Link></h3>
         <p>{d.what}</p>
-        <p className="de">{t.skillBy} {authorOf(item).name}</p>
+        <p className="de">{HACE[item.key] ? `${d.label}, ` : ''}{t.skillBy.toLowerCase()} {authorOf(item).name}</p>
       </div>
       <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} />
     </article>

@@ -33,7 +33,7 @@ function Huecos({ encargo, muestra, campos, lang, t }) {
   return (
     <figure className="m-0">
       <figcaption className="text-sm text-tinta-suave">{t.encargoAsi}</figcaption>
-      <div className="mt-4 flex flex-col gap-4 text-xl sm:text-2xl leading-[1.45] font-medium text-tinta break-words">
+      <div className="mt-4 flex flex-col gap-4 text-lg leading-[1.5] text-tinta break-words">
         {partes.join('\n').split('\n').map((linea) => (
           <p key={linea}>
             {trozosDePlantilla(linea, valores, huecos).map((x, i) =>

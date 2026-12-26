@@ -121,7 +121,7 @@ export default function ComponentDetail({ t, lang, item, values, onChange, onRes
           )}
         </div>
 
-        <div className="contents xl:block xl:min-w-0">
+        <div className="contents xl:block xl:min-w-0 xl:sticky xl:top-[81px]">
           <div className="order-2 mt-8 xl:mt-0">
             <CopiarAgente t={t} texto={peticionComponente(item, lang)} />
             <details className="falta-hace mt-2">

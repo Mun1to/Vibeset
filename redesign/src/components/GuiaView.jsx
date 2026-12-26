@@ -29,13 +29,17 @@ function Texto({ texto }) {
 }
 
 // Con qué se acaba el encargo, en pequeño: la página de verdad que contestó el agente.
-function Vista({ encargo, lang }) {
+const ALTO_VISTA = 300
+function Vista({ encargo, lang, delante }) {
   const html = useEjemplo(encargo, lang, encargo.acabada)
   const [caja, w] = useAncho()
-  const ancho = encargo.key === 'check' ? 360 : Math.max(w / 1.15, 390)
+  // La calculadora cabe entera; las webs, a tamaño de ordenador para que se vea la portada.
+  const cabe = encargo.key === 'check'
+  const ancho = cabe ? 360 : delante ? Math.max(w / 1.15, 390) : 1180
+  const escala = cabe ? ALTO_VISTA / 440 : w / ancho
   return (
-    <div ref={caja} className="gu-vista" aria-hidden="true" data-demo>
-      {html && w > 0 && <Pagina html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={900} escala={w / ancho} />}
+    <div ref={caja} className={cabe ? 'gu-vista gu-cabe' : 'gu-vista'} aria-hidden="true" data-demo>
+      {html && w > 0 && <Pagina html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={cabe ? 440 : 1100} escala={escala} />}
     </div>
   )
 }
@@ -57,7 +61,7 @@ function Encargo({ encargo, lang, t, delante }) {
           <span>{t.encargoCuantos(total)}</span>
         </div>
       </div>
-      {encargo.acabada && <Vista encargo={encargo} lang={lang} />}
+      {encargo.acabada && <Vista encargo={encargo} lang={lang} delante={delante} />}
     </article>
   )
 }

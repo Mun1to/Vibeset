@@ -1,6 +1,6 @@
 export const I18N = {
   es: {
-    nav: { languages: 'Lenguajes', resources: 'Recursos', concepts: 'Conceptos web', components: 'Componentes', skills: 'Skills', consejos: 'Consejos', guia: 'Empieza aquí', about: 'Quién lo hace', paginas: 'Secciones' },
+    nav: { languages: 'Lenguajes', resources: 'Recursos', concepts: 'Conceptos', components: 'Componentes', skills: 'Skills', consejos: 'Consejos', guia: 'Empieza aquí', about: 'Quién lo hace', paginas: 'Secciones' },
     consejosTitle: 'Consejos',
     consejosSub: 'Cosas cortas que se aprenden perdiendo tardes. Las de la casa y las que aporta la gente.',
     landingConsejos: 'Frases cortas que ahorran tardes, tuyas y de la comunidad.',
@@ -106,7 +106,7 @@ export const I18N = {
     cerrar: 'Cerrar',
   },
   en: {
-    nav: { languages: 'Languages', resources: 'Resources', concepts: 'Web concepts', components: 'Components', skills: 'Skills', consejos: 'Tips', guia: 'Start here', about: 'Who makes this', paginas: 'Sections' },
+    nav: { languages: 'Languages', resources: 'Resources', concepts: 'Concepts', components: 'Components', skills: 'Skills', consejos: 'Tips', guia: 'Start here', about: 'Who makes this', paginas: 'Sections' },
     consejosTitle: 'Tips',
     consejosSub: 'Short things you learn by losing afternoons. Ours, and whatever people send in.',
     landingConsejos: 'Short lines that save you afternoons, ours and whatever the community sends in.',

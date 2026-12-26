@@ -99,9 +99,12 @@ function Encargo({ encargo, lang, t }) {
   // Los pasos que se hacen tocando llevan su propia pieza; los demás, lo que hay que hacer a
   // un lado y lo que tiene que salir al otro.
   const Tocar = paso?.caza ? Caza : TOCAR[paso?.toca]
-  const empezado = actual > 0
+  const empezado = actual > 0 || Boolean(pedido)
   // Si no hace falta nada, se dice en una frase y no en una tabla de «ninguna» y «nada».
   const nada = typeof d.necesitas === 'string'
+  // Al entrar por primera vez se ve una sola cosa: con qué se acaba y el botón de empezar. Los
+  // pasos vienen después.
+  const cubierta = !empezado && !nada
   const siguiente = actual + 1 < total ? t.encargoSeguir(actual + 2) : d.acabar
   const cabeza = paso && (
     <>
@@ -119,7 +122,7 @@ function Encargo({ encargo, lang, t }) {
       <Canal>
         {/* Lo que hace falta se dice antes de empezar y una sola vez: del segundo paso en
             adelante queda el nombre, y el sitio es para el paso. */}
-        <header className={empezado ? 'flex items-center gap-x-3 px-5 sm:px-9 py-1.5' : `grid grid-cols-1 lg:grid-cols-2 px-5 sm:px-9 pt-3 ${nada ? 'gap-y-3 pb-6' : 'gap-y-6 pb-8'}`}>
+        <header className={empezado ? 'flex items-center gap-x-3 px-5 sm:px-9 py-1.5' : `grid grid-cols-1 lg:grid-cols-2 px-5 sm:px-9 pt-3 ${nada ? 'gap-y-3 pb-6' : 'gap-y-8 pb-12 lg:pb-16 lg:items-center'}`}>
           <div className={empezado ? 'contents' : ''}>
             <Link
               to={rutaDe('guia', null, lang)}
@@ -133,7 +136,11 @@ function Encargo({ encargo, lang, t }) {
             </h1>
             {!empezado && !nada && (
               <>
-                <p className="mt-3 text-lg text-tinta max-w-[42ch] text-pretty">{d.frase}</p>
+                <p className="mt-4 text-lg sm:text-xl text-tinta max-w-[38ch] text-pretty">{d.frase}</p>
+                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <Link to={direccion(0)} className="boton-1 grande max-sm:w-full">{t.encargoEmpezar}</Link>
+                  <span className="text-base text-tinta">{t.encargoCuantos(total)}</span>
+                </div>
                 <details className="falta-hace mt-5">
                   <summary>{t.encargoHaceFalta}</summary>
                   <dl className="text-sm">
@@ -160,6 +167,7 @@ function Encargo({ encargo, lang, t }) {
           )}
         </header>
 
+        {!cubierta && <>
         {/* Dónde estás y cuánto queda, en una línea. Cada tramo lleva a su paso. */}
         <nav ref={regla} data-nav aria-label={t.encargoPasos} className="flex items-center gap-4 px-5 sm:px-9">
           <p className="shrink-0 text-base font-bold text-tinta">
@@ -217,7 +225,7 @@ function Encargo({ encargo, lang, t }) {
                   {siguiente}
                 </button>
               </div>
-              <div className="lamina px-5 sm:px-9 py-8 lg:py-10 min-w-0">
+              <div className="lamina lg:self-start px-5 sm:px-9 py-8 lg:py-10 min-w-0">
                 <div className="lg:sticky lg:top-20">
                   <Muestra
                     key={paso.id}
@@ -235,6 +243,7 @@ function Encargo({ encargo, lang, t }) {
             <Final encargo={encargo} usuario={usuario} titulo={titulo} lang={lang} t={t} />
           )}
         </motion.div>
+        </>}
 
         <p className="px-5 sm:px-9 py-4 border-t border-linea text-sm text-tinta-suave">
           {t.encargoFirma(fechaLarga(encargo.fecha, lang), encargo.probado)}
@@ -283,7 +292,7 @@ function Paso({ encargo, paso, avance, poner, usuario, llevar, lang, t }) {
         <div className={`mt-6 grid grid-cols-1 gap-5 items-start${escritos.length % 2 ? '' : ' sm:grid-cols-2'}`}>
           {escritos.map((c) => (
             <Campo
-              key={c.id} rotulo={c[lang].rotulo} ejemplo={c[lang].ejemplo}
+              key={c.id} rotulo={c[lang].rotulo} ejemplo={t.ejemplo(c[lang].ejemplo)}
               valor={avance.campos[c.id] ?? ''} tope={300}
               onCambio={(v) => poner({ campos: { ...avance.campos, [c.id]: v.replace(/\s*\n\s*/g, ' ') } })}
             />
@@ -435,7 +444,7 @@ function Repaso({ encargo, titulo, lang, t }) {
         <p className="mt-4 text-base text-tinta max-w-[50ch] text-pretty">{fin.texto}</p>
         <Comprueba t={t} lang={lang} id={`start/${encargo.key}`} pasos={encargo.lista} como="h3" className="mt-7" />
       </div>
-      <div className="lamina px-5 sm:px-9 py-8 lg:py-10 min-w-0">
+      <div className="lamina lg:self-start px-5 sm:px-9 py-8 lg:py-10 min-w-0">
         <h3 className="text-xl font-bold tracking-tight">{fin.agenteTitulo}</h3>
         <p className="mt-2 text-base text-tinta max-w-[54ch] text-pretty">{fin.agente}</p>
         <CopiarAgente t={t} texto={encargo.revisa[lang]} etiqueta={fin.copiar} className="mt-5" />
@@ -459,7 +468,7 @@ function Final({ encargo, usuario, titulo, lang, t }) {
         <p className="mt-3 text-base text-tinta max-w-[50ch] text-pretty">{fin.ejemplo}</p>
         <Link to={rutaDe('guia', null, lang)} className="boton-1 mt-8">{t.encargoOtros}</Link>
       </div>
-      <div className="lamina px-5 sm:px-9 py-8 lg:py-10 min-w-0">
+      <div className="lamina lg:self-start px-5 sm:px-9 py-8 lg:py-10 min-w-0">
         <Navegador encargo={encargo} ejemplo={ultima} usuario={usuario} lang={lang} />
       </div>
     </>
