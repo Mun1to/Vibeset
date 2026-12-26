@@ -27,12 +27,12 @@ export const PROMESAS = [
     // El único destino de dentro: una respuesta de verdad, tal como la dio el agente.
     encargo: 'first-link', paso: 3,
     es: {
-      titulo: 'Los encargos se hacen antes de publicarlos',
+      titulo: 'Cada paso se prueba antes de publicarlo',
       texto: 'Cada petición se lanza a un agente que no sabe nada de esta web. Lo que contesta se enseña sin retocar, con el modelo y el día.',
       boton: 'Ver una respuesta',
     },
     en: {
-      titulo: 'Every task is done before it goes up',
+      titulo: 'Every step is tried before it goes up',
       texto: 'Each request goes to an agent that knows nothing about this site. What it answers is shown untouched, with the model and the date.',
       boton: 'See an answer',
     },

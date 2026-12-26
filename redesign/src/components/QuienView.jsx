@@ -5,6 +5,9 @@ import { TEXTOS } from '../data/i18nDentro'
 import { metaDePagina, useMeta } from '../lib/meta'
 import { rutaDe } from '../lib/rutas'
 
+// Todos los botones de la página miden lo mismo: lo que ocupa el más largo, el de arriba.
+const BOTON = 'w-full sm:w-auto lg:w-[18.25rem]'
+
 // Quién hace esto y cómo se comprueba. Cada fila dice una cosa y, a su derecha, lleva al
 // sitio donde se puede mirar si es verdad.
 export default function QuienView({ lang }) {
@@ -18,12 +21,12 @@ export default function QuienView({ lang }) {
         <Canal>
           <header className="flex flex-wrap items-end justify-between gap-x-9 gap-y-6 px-5 sm:px-9 pt-10 pb-9 lg:pt-14">
             <h1 className="text-3xl sm:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] text-balance">{t.quienTitulo}</h1>
-            <Link to={rutaDe('guia', 'first-link', lang)} className="boton-1 w-full sm:w-auto lg:w-[14.75rem]">{t.quienEmpezar}</Link>
+            <Link to={rutaDe('guia', 'first-link', lang)} className={`boton-1 ${BOTON}`}>{t.quienEmpezar}</Link>
           </header>
 
           {PROMESAS.map((p) => {
             const d = p[lang]
-            const clase = 'boton-2 w-full sm:w-auto lg:w-[14.75rem]'
+            const clase = `boton-2 ${BOTON}`
             return (
               <section
                 key={p.key}

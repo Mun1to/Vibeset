@@ -407,7 +407,7 @@ const DENTRO = {
     encargoTuEnlace: 'Your link',
     encargoSinUsuario: 'Type your username in step 6 and yours shows up here.',
     encargoOtros: 'Back to Start here',
-    quienTitulo: 'Who makes this and how it is checked',
+    quienTitulo: 'Who makes it and how it is checked',
     quienMeta: 'Who makes Vibeset and how it is checked',
     quienFrase: 'Vibeset is made by Munir Torres with AI agents, the same ones you learn to work with here. It is free, needs no account and tracks nobody.',
     quienEmpezar: 'Build your first site with an agent',
