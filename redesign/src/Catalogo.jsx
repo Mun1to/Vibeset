@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import NoEncontrado from './components/NoEncontrado'
 import Sidebar from './components/Sidebar'
 import FiltrosMovil from './components/FiltrosMovil'
@@ -330,7 +330,7 @@ export default function Catalogo({ lang }) {
       cjQuery, cjCat, cjFavOnly, cjFavs])
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {!ficha && <Sidebar t={t} {...sidebarProps} />}
       {/* `overflow-clip` y no `-hidden`: recorta igual, pero `hidden` convierte a
           `main` en un contenedor de scroll y `position: sticky` deja de mirar a la
@@ -463,7 +463,7 @@ export default function Catalogo({ lang }) {
       <CompareTray t={t} names={compareSet} onRemove={toggleCompare}
         onClear={() => setCompareSet([])} onOpen={() => setCmpOpen(true)} />
       <CompareModal t={t} lang={lang} open={cmpOpen} onClose={() => setCmpOpen(false)} names={compareSet} />
-    </>
+    </MotionConfig>
   )
 }
 

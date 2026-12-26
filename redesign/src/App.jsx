@@ -1,9 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
 import TopBar from './components/TopBar'
 import AvisoIdioma from './components/AvisoIdioma'
-import LandingView from './components/LandingView'
 import NoEncontrado from './components/NoEncontrado'
 import Pie from './components/Pie'
 import { leerRuta, rutaDe, traducirRuta } from './lib/rutas'
@@ -33,7 +31,8 @@ const Guia = lazy(() => import('./components/GuiaView'))
 const Encargo = lazy(() => import('./components/EncargoView'))
 const Glosario = lazy(() => import('./components/GlosarioView'))
 const Quien = lazy(() => import('./components/QuienView'))
-// PROVISIONAL: las tres portadas entre las que se elige. Ver `lib/opcion.js`.
+// PROVISIONAL: la portada de hoy y las tres entre las que se elige. Ver `lib/opcion.js`.
+const LandingView = lazy(() => import('./components/LandingView'))
 const PORTADAS_NUEVAS = {
   1: lazy(() => import('./components/portadas/PortadaPared')),
   2: lazy(() => import('./components/portadas/PortadaPeticion')),
@@ -145,24 +144,19 @@ export default function App() {
           // En un 404 la columna del contenido se vuelve flex para que el aviso
           // se centre en el hueco que deja la ventana. En el resto no cambia nada.
           <main id="principal" className={`flex-1 min-w-0 overflow-hidden${rutaRota ? ' flex flex-col' : ''}`}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={location.pathname}
-                className={rutaRota ? 'flex flex-col flex-1' : undefined}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-              >
-                {rutaRota
-                  ? <NoEncontrado t={t} lang={lang} />
-                  : enGuia
-                    ? <Suspense fallback={HUECO}><Guia lang={lang} /></Suspense>
-                    : Portada
-                      ? <Suspense fallback={HUECO}><Portada t={t} lang={lang} totals={TOTALES} /></Suspense>
-                      : <LandingView t={t} lang={lang} totals={TOTALES} onQuiz={irALaGuia} />}
-              </motion.div>
-            </AnimatePresence>
+            {/* La primera pantalla sale ya puesta; las siguientes, con un fundido corto. */}
+            <div
+              key={location.pathname}
+              className={`${location.key === 'default' ? '' : 'entra'}${rutaRota ? ' flex flex-col flex-1' : ''}`}
+            >
+              {rutaRota
+                ? <NoEncontrado t={t} lang={lang} />
+                : enGuia
+                  ? <Suspense fallback={HUECO}><Guia lang={lang} /></Suspense>
+                  : Portada
+                    ? <Suspense fallback={HUECO}><Portada t={t} lang={lang} totals={TOTALES} /></Suspense>
+                    : <Suspense fallback={HUECO}><LandingView t={t} lang={lang} totals={TOTALES} onQuiz={irALaGuia} /></Suspense>}
+            </div>
           </main>
         )}
       </div>

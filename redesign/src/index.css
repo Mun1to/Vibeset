@@ -459,11 +459,18 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
 }
 .brinca { animation: brinco 260ms cubic-bezier(.2, .8, .2, 1) }
 
+/* Al cambiar de página, la nueva entra con un fundido. Va en CSS para que la portada no se
+   baje la librería de animación, que solo usan el catálogo y los encargos. */
+@keyframes entra { from { opacity: 0; translate: 0 6px } }
+@keyframes entra-quieta { from { opacity: 0 } }
+.entra { animation: entra .18s ease-out }
+
 /* Quien pide menos movimiento se queda con el cambio de color y sin nada que se
    desplace. Framer Motion ya lo respeta por su MotionConfig; esto es lo mismo
    para lo que se anima con CSS. */
 @media (prefers-reduced-motion: reduce) {
   .brinca { animation: none }
+  .entra { animation-name: entra-quieta }
   .pulsable,
   .pulsable:active,
   .pulsable-suave:active,

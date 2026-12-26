@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, MotionConfig } from 'framer-motion'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, Check, Copy } from 'lucide-react'
 import { Banda, Canal } from './Plano'
@@ -31,7 +31,9 @@ export default function EncargoView({ lang, slug }) {
 
   return (
     <main id="principal" className={`flex-1 min-w-0 overflow-clip${encargo ? '' : ' flex flex-col'}`}>
-      {encargo ? <Encargo key={slug} encargo={encargo} lang={lang} t={t} /> : <NoEncontrado t={t} lang={lang} />}
+      {encargo
+        ? <MotionConfig reducedMotion="user"><Encargo key={slug} encargo={encargo} lang={lang} t={t} /></MotionConfig>
+        : <NoEncontrado t={t} lang={lang} />}
     </main>
   )
 }

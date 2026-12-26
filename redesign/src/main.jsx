@@ -1,15 +1,9 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { MotionConfig } from 'framer-motion'
 import './index.css'
 import App from './App.jsx'
 
-// Los efectos de canvasui ya miraban prefers-reduced-motion cada uno por su
-// cuenta; las animaciones de la propia interfaz (entradas, transiciones entre
-// vistas, barras que crecen) no. Con esto las respetan todas a la vez, y en un
-// sitio que se mueve tanto como este eso no es un detalle: hay gente a la que
-// el movimiento le marea de verdad.
 // El contenido que el build cocinó para los robots ya ha cumplido: lo quitamos
 // antes de montar, para que no se vea un instante repetido debajo de la
 // aplicación. En desarrollo el nodo está vacío y esto no hace nada.
@@ -19,11 +13,9 @@ const raiz = createRoot(document.getElementById('root'))
 
 const sitio = (
   <StrictMode>
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </MotionConfig>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </StrictMode>
 )
 

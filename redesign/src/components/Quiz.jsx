@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, MotionConfig } from 'framer-motion'
 import Modal from './Modal'
 import { LANGUAGES } from '../data/languages'
 
@@ -53,67 +53,69 @@ export default function Quiz({ t, lang, open, onClose, onSeeLanguage }) {
     : []
 
   return (
-    <Modal open={open} onClose={close} title={done ? t.quizResult : t.quizTitle} closeLabel={t.cerrar}>
-      {!done ? (
-        <div>
-          <div className="h-1 bg-zinc-100 dark:bg-zinc-800 overflow-hidden mb-3">
-            <motion.div
-              className="h-full bg-blue-500"
-              animate={{ width: `${(state.step / steps.length) * 100}%` }}
-              transition={{ duration: 0.3 }}
-            />
-          </div>
-          <div className="font-mono text-xs text-tinta-suave mb-4">{t.quizStep(state.step + 1, steps.length)}</div>
-          <p className="text-lg font-semibold mb-5">{steps[state.step].q}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {steps[state.step].opts.map((o) => (
-              <button
-                key={o.label}
-                onClick={() => pick(o)}
-                className="pulsable text-left border border-linea bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3.5 text-sm font-medium cursor-pointer hover:border-blue-500 hover:bg-blue-500/5"
-              >
-                {o.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div>
-          <p className="text-sm text-tinta-suave mb-4">{t.quizResultSub}</p>
-          <div className="flex flex-col gap-3">
-            {ranked.map((r, i) => (
+    <MotionConfig reducedMotion="user">
+      <Modal open={open} onClose={close} title={done ? t.quizResult : t.quizTitle} closeLabel={t.cerrar}>
+        {!done ? (
+          <div>
+            <div className="h-1 bg-zinc-100 dark:bg-zinc-800 overflow-hidden mb-3">
               <motion.div
-                key={r.l.name}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: i * 0.06 }}
-                className="flex items-center gap-4 border-l-[3px] border border-linea bg-zinc-50 dark:bg-zinc-800/50 p-4"
-                style={{ borderLeftColor: r.l.color[0] }}
-              >
-                {/* El borde izquierdo ya lleva el color del lenguaje: el emoji
-                    no añadía nada y venía de la identidad anterior. */}
-                <span className="font-mono font-bold text-blue-500 dark:text-blue-400">#{i + 1}</span>
-                <div className="min-w-0 flex-1">
-                  <div className="font-bold text-sm">{r.l.name}</div>
-                  <div className="text-xs text-tinta-suave line-clamp-2">{r.l[lang].desc}</div>
-                </div>
+                className="h-full bg-blue-500"
+                animate={{ width: `${(state.step / steps.length) * 100}%` }}
+                transition={{ duration: 0.3 }}
+              />
+            </div>
+            <div className="font-mono text-xs text-tinta-suave mb-4">{t.quizStep(state.step + 1, steps.length)}</div>
+            <p className="text-lg font-semibold mb-5">{steps[state.step].q}</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {steps[state.step].opts.map((o) => (
                 <button
-                  onClick={() => { onSeeLanguage(r.l.name); close() }}
-                  className="shrink-0 text-xs font-semibold text-blue-600 dark:text-blue-400 border-b border-blue-500/40 hover:border-blue-500 pb-0.5 cursor-pointer"
+                  key={o.label}
+                  onClick={() => pick(o)}
+                  className="pulsable text-left border border-linea bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3.5 text-sm font-medium cursor-pointer hover:border-blue-500 hover:bg-blue-500/5"
                 >
-                  {t.verFicha}
+                  {o.label}
                 </button>
-              </motion.div>
-            ))}
+              ))}
+            </div>
           </div>
-          <button
-            onClick={() => setState(EMPTY)}
-            className="mt-6 text-sm font-semibold text-tinta-suave border-b border-linea-viva hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500 pb-0.5 cursor-pointer transition-colors"
-          >
-            {t.quizRestart}
-          </button>
-        </div>
-      )}
-    </Modal>
+        ) : (
+          <div>
+            <p className="text-sm text-tinta-suave mb-4">{t.quizResultSub}</p>
+            <div className="flex flex-col gap-3">
+              {ranked.map((r, i) => (
+                <motion.div
+                  key={r.l.name}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: i * 0.06 }}
+                  className="flex items-center gap-4 border-l-[3px] border border-linea bg-zinc-50 dark:bg-zinc-800/50 p-4"
+                  style={{ borderLeftColor: r.l.color[0] }}
+                >
+                  {/* El borde izquierdo ya lleva el color del lenguaje: el emoji
+                      no añadía nada y venía de la identidad anterior. */}
+                  <span className="font-mono font-bold text-blue-500 dark:text-blue-400">#{i + 1}</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-bold text-sm">{r.l.name}</div>
+                    <div className="text-xs text-tinta-suave line-clamp-2">{r.l[lang].desc}</div>
+                  </div>
+                  <button
+                    onClick={() => { onSeeLanguage(r.l.name); close() }}
+                    className="shrink-0 text-xs font-semibold text-blue-600 dark:text-blue-400 border-b border-blue-500/40 hover:border-blue-500 pb-0.5 cursor-pointer"
+                  >
+                    {t.verFicha}
+                  </button>
+                </motion.div>
+              ))}
+            </div>
+            <button
+              onClick={() => setState(EMPTY)}
+              className="mt-6 text-sm font-semibold text-tinta-suave border-b border-linea-viva hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-500 pb-0.5 cursor-pointer transition-colors"
+            >
+              {t.quizRestart}
+            </button>
+          </div>
+        )}
+      </Modal>
+    </MotionConfig>
   )
 }
