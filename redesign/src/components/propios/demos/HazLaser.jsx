@@ -6,8 +6,8 @@ import './demos.css'
 // sitio, cuyo borde de arriba es la «superficie» donde aterriza. Con el puntero encima, el haz
 // se mueve hacia él; sin él, se balancea sobre la tarjeta.
 const TEXTO = {
-  es: { titulo: 'Empieza por aquí', linea: (n) => `${n.langs} lenguajes · ${n.res} recursos · ${n.concepts} conceptos` },
-  en: { titulo: 'Start here', linea: (n) => `${n.langs} languages · ${n.res} resources · ${n.concepts} concepts` },
+  es: { linea: (n) => `${n.langs} lenguajes · ${n.res} recursos · ${n.concepts} conceptos` },
+  en: { linea: (n) => `${n.langs} languages · ${n.res} resources · ${n.concepts} concepts` },
 }
 
 export default function DemoHazLaser({ values, compact, lang }) {
@@ -24,7 +24,7 @@ export default function DemoHazLaser({ values, compact, lang }) {
             textAlign: 'center',
           }}
         >
-          <div style={{ fontWeight: 800, fontSize: compact ? '0.95rem' : '1.1rem' }}>{tx.titulo}</div>
+          <div style={{ fontWeight: 800, fontSize: compact ? '0.95rem' : '1.1rem' }}>Vibeset</div>
           {!compact && <div style={{ marginTop: '0.25rem', fontSize: '0.85rem', color: '#d7dbe0' }}>{tx.linea(TOTALES)}</div>}
         </div>
       </HazLaser>
