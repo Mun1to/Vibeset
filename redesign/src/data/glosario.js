@@ -35,14 +35,14 @@ export const GLOSARIO = {
           key: 'agent',
           es: {
             palabra: 'Agente',
-            corto: 'Una IA que además cambia tus archivos.',
+            corto: 'Una IA que además escribe los archivos de tu proyecto.',
             def: 'Le pides algo, mira tu proyecto, escribe, lo prueba y vuelve a mirar hasta que cree que ha terminado. Un chat normal solo te contesta con texto.',
             donde: 'Lo que ves mientras trabaja',
             asi: '> Pon un botón de contacto\nLeo index.html\nCambio index.html\nAbro la página y pulso el botón\nListo. El botón abre tu correo.',
           },
           en: {
             palabra: 'Agent',
-            corto: 'An AI that can also change your files.',
+            corto: 'An AI that also writes the files in your project.',
             def: 'You ask for something and it looks at your project, writes, tries it and looks again until it thinks it is done. A normal chat only answers with text.',
             donde: 'What you see while it works',
             asi: '> Add a contact button\nReading index.html\nEditing index.html\nOpening the page, pressing the button\nDone. The button opens your email.',

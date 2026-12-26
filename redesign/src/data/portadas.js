@@ -32,7 +32,7 @@ export const PORTADAS = {
     },
     preguntas: [
       { q: '¿Cuesta algo?', a: 'No. Ni cuenta, ni plan de pago, ni nadie siguiéndote.' },
-      { q: '¿Tengo que instalar algo?', a: 'Para el primer encargo, no: basta con un asistente en el navegador.' },
+      { q: '¿Tengo que instalar algo?', a: 'Para tu primera web, no: basta con un asistente en el navegador.' },
       { q: '¿Aprendo o solo copio?', a: 'Copias la petición y compruebas tú lo que te dan. Lo segundo es lo que se aprende.' },
       { q: '¿Quién lo hace?', a: 'Munir Torres, con los mismos agentes que aquí se aprende a manejar.' },
     ],
@@ -157,7 +157,7 @@ export const PORTADAS = {
     },
     preguntas: [
       { q: 'Does it cost anything?', a: 'No. No account, no paid plan and nobody tracking you.' },
-      { q: 'Do I have to install anything?', a: 'Not for the first task: an assistant in your browser is enough.' },
+      { q: 'Do I have to install anything?', a: 'Not for your first site: an assistant in your browser is enough.' },
       { q: 'Will I learn or just copy?', a: 'You copy the request, then check what you got yourself. The second part is what you learn.' },
       { q: 'Who makes this?', a: 'Munir Torres, with the same agents you learn to work with here.' },
     ],
