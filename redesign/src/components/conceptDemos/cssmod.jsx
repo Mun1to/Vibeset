@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { textoDe } from './texto'
 
 // Demos del grupo "CSS moderno". Casi todas se manejan con un control para que
@@ -9,32 +9,46 @@ const rango = 'w-full accent-blue-500 h-1 cursor-pointer'
 export function ContainerQueries({ lang }) {
   const t = textoDe(lang)
   const [ancho, setAncho] = useState(300)
+  const caja = useRef(null)
+  // Lo que se cuenta es lo que mide de verdad: en una pantalla estrecha no llega a lo
+  // que pide el mando.
+  const [mide, setMide] = useState(300)
+  useLayoutEffect(() => { setMide(caja.current.offsetWidth) }, [ancho])
   return (
     <div className="cd-box p-3 flex flex-col justify-center gap-3">
-      <div className="cd-cq mx-auto" style={{ width: ancho, transition: 'width .1s linear' }}>
-        <div className="cd-cq-grid grid grid-cols-1 gap-1.5 border border-zinc-700 rounded p-2">
-          <div className="h-8 rounded bg-blue-500/70" />
-          <div className="h-8 rounded bg-blue-500/40" />
+      <div ref={caja} className="cd-cq mx-auto max-w-full" style={{ width: ancho }}>
+        <div className="cd-cq-grid grid grid-cols-1 gap-1.5 border border-zinc-700 p-2">
+          <div className="h-8 bg-blue-500/70" />
+          <div className="h-8 bg-blue-500/40" />
         </div>
       </div>
-      <input type="range" min="140" max="320" value={ancho} className={rango}
+      <input type="range" min="140" max="320" value={ancho} className={rango} aria-label={t.anchoCaja}
              onChange={(e) => setAncho(+e.target.value)} />
-      <div className="cd-nota text-center">{t.contenedorMide(ancho)}</div>
+      <div className="cd-nota text-center">{t.contenedorMide(mide)}</div>
     </div>
   )
 }
 
-export function FluidTypography({ lang }) {
+// Rota: el tamaño que el agente eligió para una pantalla ancha, escrito a mano.
+export function FluidTypography({ lang, roto = false }) {
   const t = textoDe(lang)
-  const [ancho, setAncho] = useState(280)
+  const [ancho, setAncho] = useState(roto ? 130 : 260)
   return (
     <div className="cd-box p-3 flex flex-col justify-center gap-3">
-      <div className="cd-cq mx-auto grid place-items-center" style={{ width: ancho }}>
-        <div className="cd-fluid font-extrabold text-blue-200 leading-none whitespace-nowrap">Vibeset</div>
+      <div
+        className="cd-cq mx-auto h-[52px] flex items-center max-w-full border border-dashed border-zinc-700"
+        style={{ width: ancho }}
+      >
+        <div
+          className="cd-fluid px-2 font-extrabold text-blue-200 leading-none whitespace-nowrap"
+          style={roto ? { fontSize: '2rem' } : undefined}
+        >
+          {t.titularFluido}
+        </div>
       </div>
-      <input type="range" min="120" max="330" value={ancho} className={rango}
+      <input type="range" min="130" max="280" value={ancho} className={rango} aria-label={t.anchoCaja}
              onChange={(e) => setAncho(+e.target.value)} />
-      <div className="cd-nota text-center">{t.unaLineaCss}</div>
+      <div className="cd-nota text-center">{roto ? 'font-size: 2rem' : 'font-size: clamp(1rem, .4rem + 7.5cqi, 2rem)'}</div>
     </div>
   )
 }
@@ -62,7 +76,7 @@ export function CascadeLayers({ lang }) {
       <div className="font-mono text-[10px] text-zinc-400">@layer cd-base, cd-comp, cd-util;</div>
       <div className="font-mono text-[10px] leading-relaxed text-zinc-600">
         <div>cd-base  →  {t.colorGris}</div>
-        <div>cd-comp  →  {t.colorIndigo}</div>
+        <div>cd-comp  →  {t.colorAzul}</div>
         <div>cd-util  →  {t.colorVerde}</div>
       </div>
       <div className="cd-layer-demo font-extrabold text-lg">{t.ganaUltima}</div>
@@ -77,9 +91,9 @@ export function ColorMix() {
   return (
     <div className="cd-box p-3 flex flex-col justify-center gap-3">
       <div className="flex items-center gap-2">
-        <div className="w-7 h-7 rounded shrink-0" style={{ background: '#3b82f6' }} />
-        <div className="flex-1 h-9 rounded" style={{ background: mezcla }} />
-        <div className="w-7 h-7 rounded shrink-0" style={{ background: '#f97316' }} />
+        <div className="w-7 h-7 shrink-0" style={{ background: '#3b82f6' }} />
+        <div className="flex-1 h-9" style={{ background: mezcla }} />
+        <div className="w-7 h-7 shrink-0" style={{ background: '#f97316' }} />
       </div>
       <input type="range" min="0" max="100" value={pct} className={rango}
              onChange={(e) => setPct(+e.target.value)} />
@@ -100,7 +114,7 @@ export function Subgrid({ lang }) {
           <div key={c.t} className={on ? 'cd-subgrid' : 'flex flex-col gap-1'}>
             <div className="font-bold text-[10px] text-zinc-100 leading-tight">{c.t}</div>
             <div className="text-[9px] text-zinc-400 leading-tight">{c.d}</div>
-            <div className="h-4 rounded bg-blue-500/70 self-end" />
+            <div className="h-4 bg-blue-500/70 self-end" />
           </div>
         ))}
       </div>

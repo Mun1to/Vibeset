@@ -5,12 +5,26 @@
 .cd-box {
   position: relative;
   height: 150px;
-  border-radius: .5rem;
   overflow: hidden;
   background: #09090b;
   color: #e4e4e7;
   font-size: 12px;
+  /* La caja es oscura en los dos temas, y así lo son también la casilla, el mando y
+     el campo que pinta el navegador. */
+  color-scheme: dark;
 }
+
+/* Las que apilan dos cosas (la pieza y su pista) las llevan juntas y al centro. Sin
+   esto la rejilla reparte el alto entre las filas y la pieza se va arriba. */
+.cd-box.grid { align-content: center }
+
+/* En la ficha de cada concepto la demo va en grande. Se amplía la caja entera en vez
+   de darle más alto: cada una está compuesta para 150px por unos 320, y al estirarla
+   se quedaba la misma letra pequeña en mitad de un hueco. */
+.cd-grande { zoom: 1.15 }
+@media (min-width: 640px) { .cd-grande { zoom: 1.7 } }
+@media (min-width: 1280px) { .cd-grande { zoom: 2 } }
+@media (min-width: 1440px) { .cd-grande { zoom: 2.4 } }
 
 /* Cajas con scroll propio: la demo nunca toca el scroll de la página */
 .cd-scroller {
@@ -30,7 +44,7 @@
 .cd-scroller::-webkit-scrollbar,
 .cd-scroller-x::-webkit-scrollbar { width: 6px; height: 6px }
 .cd-scroller::-webkit-scrollbar-thumb,
-.cd-scroller-x::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 3px }
+.cd-scroller-x::-webkit-scrollbar-thumb { background: #3f3f46 }
 
 /* Pista de que la caja se puede tocar o desplazar */
 .cd-hint {
@@ -38,7 +52,7 @@
   right: 8px;
   bottom: 7px;
   z-index: 5;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 9px;
   letter-spacing: .04em;
   color: #a1a1aa;
@@ -50,28 +64,15 @@
    zinc-500, que sobre este fondo se queda en el filo de lo legible: es texto que
    lleva la explicación, así que sube de tamaño y de contraste. */
 .cd-nota {
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
   font-size: 10px;
   line-height: 1.45;
   color: #a1a1aa;
 }
 
-/* La misma nota, pero flotando sobre una caja que además se desplaza por dentro.
-   Sin fondo propio las tarjetas le pasaban por debajo y los dos textos acababan
-   escritos sobre los mismos píxeles: pasaba en «Scroll-driven animations», donde
-   la nota caía justo encima de «Bloque 3». */
-.cd-nota-encima {
-  background: #09090b;
-  border: 1px solid #27272a;
-  border-radius: .3rem;
-  padding: 2px 6px;
-  z-index: 5;
-}
-
 .cd-card {
   background: #18181b;
   border: 1px solid #27272a;
-  border-radius: .4rem;
   padding: 10px 12px;
 }
 
@@ -82,10 +83,10 @@
   font: inherit;
   font-size: 11px;
   font-weight: 600;
-  color: #c7d2fe;
+  color: #bfdbfe;
   background: none;
   border: none;
-  border-bottom: 1px solid rgba(129, 140, 248, .4);
+  border-bottom: 1px solid rgba(96, 165, 250, .45);
   display: inline-flex;
   align-items: flex-end;
   min-height: 24px;
@@ -169,6 +170,13 @@
 .cd-box:active .cd-marquee-track { animation-play-state: paused }
 
 /* --- Puntero --- */
+/* Con el dedo, de lado se mueve la demo y de arriba abajo se sigue moviendo la página. */
+.cd-puntero { touch-action: pan-y }
+.cd-dedo { display: none }
+@media (hover: none) {
+  .cd-raton { display: none }
+  .cd-dedo { display: inline }
+}
 .cd-tilt { transition: transform .12s ease-out; transform-style: preserve-3d }
 .cd-magnet { transition: translate .25s cubic-bezier(.2,.8,.2,1) }
 .cd-dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; pointer-events: none }
@@ -201,17 +209,13 @@
    enseña juntas: misma forma y mismo hueco, y lo único que cambia es si algo se
    mueve. La fija no pinta nada cada fotograma, así que es la que aguanta una
    lista larga de bloques. */
-.cd-skeleton-fijo {
-  background: #27272a;
-  border-radius: 4px;
-}
+.cd-skeleton-fijo { background: #27272a }
 
 @keyframes cd-shine { to { background-position: -200% 0 } }
 .cd-skeleton {
   background: linear-gradient(90deg, #27272a, #3f3f46, #27272a);
   background-size: 200% 100%;
   animation: cd-shine 1.4s ease-in-out infinite;
-  border-radius: 4px;
 }
 
 /* El hueco de un avatar es redondo, y el bloque que lo sustituye también tiene
@@ -242,7 +246,7 @@
 .cd-resize { resize: horizontal; overflow: auto; min-width: 130px; max-width: 100% }
 .cd-cq { container-type: inline-size }
 @container (min-width: 260px) { .cd-cq-grid { grid-template-columns: 1fr 1fr } }
-.cd-fluid { font-size: clamp(.9rem, 7cqi, 2.2rem) }
+.cd-fluid { font-size: clamp(1rem, .4rem + 7.5cqi, 2rem) }
 
 .cd-has-form:has(input:checked) .cd-has-panel { opacity: 1; translate: 0 0 }
 .cd-has-panel { opacity: .25; translate: 0 6px; transition: opacity .25s, translate .25s }

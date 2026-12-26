@@ -9,7 +9,7 @@ export function Glassmorphism({ lang }) {
   const t = textoDe(lang)
   return (
     <div className="cd-box grid place-items-center" style={{ background: `url(${FOTO}) center/cover` }}>
-      <div className="cd-glass rounded-xl px-6 py-4 text-center">
+      <div className="cd-glass px-6 py-4 text-center">
         <div className="font-extrabold text-white">{t.cristal}</div>
         <div className="text-[10px] text-white/80 mt-0.5">{t.desenfoca}</div>
       </div>
@@ -23,7 +23,7 @@ export function Neumorphism({ lang }) {
   return (
     <div className="cd-box grid place-items-center gap-3" style={{ background: '#e0e5ec' }}>
       <button
-        className="cd-neu rounded-2xl px-6 py-3 font-bold cursor-pointer"
+        className="cd-neu px-6 py-3 font-bold cursor-pointer"
         data-pressed={pulsado ? 'true' : 'false'}
         onClick={() => setPulsado((v) => !v)}
       >
@@ -105,9 +105,10 @@ export function ViewTransitions({ lang }) {
 // poder pintar la misma ficha con las dos versiones y compararlas de verdad:
 // por separado no se ve que ocupan el mismo hueco, que es medio motivo de
 // montar un esqueleto en vez de un spinner.
-function FichaEsqueleto({ cargado, relleno, rotulo, t }) {
+function FichaEsqueleto({ cargado, relleno, rotulo, t, roto }) {
   return (
     <div className="flex flex-col gap-2 min-w-0">
+      {roto && !cargado ? <div className={`${relleno} h-2.5 w-full`} /> : (
       <div className="flex gap-2 items-center">
         {cargado
           ? <div className="w-8 h-8 rounded-full bg-blue-500 shrink-0" />
@@ -126,12 +127,15 @@ function FichaEsqueleto({ cargado, relleno, rotulo, t }) {
           )}
         </div>
       </div>
+      )}
       <span className="cd-nota">{rotulo}</span>
     </div>
   )
 }
 
-export function Skeleton({ lang }) {
+// Roto: el esqueleto es una raya y lo que llega es una ficha, así que al cargar todo
+// lo de debajo pega un salto.
+export function Skeleton({ lang, roto = false }) {
   const t = textoDe(lang)
   const [cargado, setCargado] = useState(false)
   const temporizador = useRef(0)
@@ -152,8 +156,8 @@ export function Skeleton({ lang }) {
   return (
     <div className="cd-box p-3 flex flex-col justify-center">
       <div className="grid grid-cols-2 gap-3">
-        <FichaEsqueleto cargado={cargado} relleno="cd-skeleton-fijo" rotulo={t.esqueletoFijo} t={t} />
-        <FichaEsqueleto cargado={cargado} relleno="cd-skeleton" rotulo={t.esqueletoBrillo} t={t} />
+        <FichaEsqueleto cargado={cargado} relleno="cd-skeleton-fijo" rotulo={t.esqueletoFijo} t={t} roto={roto} />
+        <FichaEsqueleto cargado={cargado} relleno="cd-skeleton" rotulo={t.esqueletoBrillo} t={t} roto={roto} />
       </div>
       <button className="cd-btn mt-3 self-start" onClick={reiniciar}>{t.volverCargar}</button>
     </div>

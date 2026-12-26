@@ -70,7 +70,11 @@ function cargarGrupo(grupo) {
   return cache.get(grupo)
 }
 
-export default function ConceptDemo({ nombre, etiqueta, lang }) {
+// En la ficha de un concepto la demo va `grande` (o `suelta`, a su tamaño y sin margen,
+// cuando es la que se recomienda después) y, si es de las que se pueden
+// estropear a propósito, recibe `roto`: lleva dentro el fallo de verdad, no un dibujo
+// de él. Al cambiar se monta de nuevo, para que el fallo empiece por el principio.
+export default function ConceptDemo({ nombre, etiqueta, lang, grande = false, suelta = false, roto = false }) {
   const grupo = DEMO_GRUPO[nombre]
   const vigia = useRef(null)
   const [Demo, setDemo] = useState(null)
@@ -124,8 +128,10 @@ export default function ConceptDemo({ nombre, etiqueta, lang }) {
   if (!grupo) return null
 
   return (
-    <div className="mt-3">
-      <div className="font-mono text-[12px] uppercase tracking-wider text-tinta-suave mb-1.5">{etiqueta}</div>
+    <div className={grande || suelta ? undefined : 'mt-3'}>
+      {etiqueta && (
+        <div className="font-mono text-[12px] uppercase tracking-wider text-tinta-suave mb-1.5">{etiqueta}</div>
+      )}
       {/* `data-demo` marca dónde acaba la interfaz de Vibeset y empieza el
           contenido del catálogo. Lo que hay dentro es la pieza que se enseña,
           con sus pistas a 9px y sus colores propios, y exigirle los suelos de
@@ -133,8 +139,8 @@ export default function ConceptDemo({ nombre, etiqueta, lang }) {
           aquí, así que las pistas de las demos de scroll y de puntero salían en
           la auditoría como si fueran texto nuestro. La etiqueta «demo» de arriba
           se queda fuera de la marca a propósito: esa sí es interfaz. */}
-      <div ref={observar} data-demo>
-        {Demo ? <Demo lang={lang} /> : <div className="cd-box" />}
+      <div ref={observar} data-demo className={grande ? 'cd-grande' : undefined}>
+        {Demo ? <Demo key={roto ? 'rota' : 'bien'} lang={lang} roto={roto} /> : <div className="cd-box" />}
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { textoDe } from './texto'
+import { escalaDe } from './escala'
 
 // Demos del grupo "Scroll interactivo". Cada una vive dentro de su caja y usa
 // su propio scroll: ninguna toca el de la página.
@@ -30,6 +31,8 @@ function useProgresoScroll(ref, activo = true) {
 
 // Arrastrar con el ratón una tira que solo se movía con la rueda o la barra.
 // El dedo ya lo hace de serie, así que esto solo entra con puntero de ratón.
+// En la ficha la demo va ampliada (`escalaDe`), y sin contar con ello la tira
+// corría el doble que el ratón.
 function useArrastreX(ref) {
   useEffect(() => {
     const el = ref.current
@@ -48,7 +51,7 @@ function useArrastreX(ref) {
       el.style.scrollSnapType = 'none'
       el.setPointerCapture(e.pointerId)
     }
-    const mover = (e) => { if (activo) el.scrollLeft = inicioScroll - (e.clientX - inicioX) }
+    const mover = (e) => { if (activo) el.scrollLeft = inicioScroll - (e.clientX - inicioX) / escalaDe(el) }
     const soltar = (e) => {
       if (!activo) return
       activo = false
@@ -124,7 +127,7 @@ export function Parallax({ lang }) {
       />
       <div
         className="cd-parallax-layer"
-        style={{ background: 'radial-gradient(60% 50% at 50% 60%, rgba(99,102,241,.55), transparent)',
+        style={{ background: 'radial-gradient(60% 50% at 50% 60%, rgba(37,99,235,.55), transparent)',
                  transform: `translateY(${p * -70}px)` }}
       />
       <div ref={ref} className="cd-scroller relative">
@@ -181,32 +184,31 @@ export function ScrollDriven({ lang }) {
         <div className="cd-sd-css h-full bg-blue-500" />
       </div>
       <div ref={ref} className="cd-scroller pt-4">
-        <div className="p-3 pb-8 flex flex-col gap-2">
+        <div className="p-3 pb-14 flex flex-col gap-2">
           {[0, 1, 2, 3, 4].map((i) => (
             <div key={i} className="cd-card">{t.bloque} {i + 1}</div>
           ))}
         </div>
       </div>
-      <div className="absolute left-3 bottom-2 cd-nota cd-nota-encima pointer-events-none">
-        {nativo ? t.cssPuro : t.necesitaJs}
-      </div>
+      <div className="cd-barra cd-nota pointer-events-none">{nativo ? t.cssPuro : t.necesitaJs}</div>
     </div>
   )
 }
 
-export function ScrollReveal({ lang }) {
+// Rota: el script que las enseña no llega a correr, y el CSS ya las había escondido.
+export function ScrollReveal({ lang, roto = false }) {
   const t = textoDe(lang)
   const ref = useRef(null)
   useEffect(() => {
     const raiz = ref.current
-    if (!raiz) return
+    if (!raiz || roto) return
     const io = new IntersectionObserver(
       (entradas) => entradas.forEach((e) => { if (e.isIntersecting) e.target.dataset.in = 'true' }),
       { root: raiz, threshold: 0.6 }
     )
     raiz.querySelectorAll('.cd-reveal').forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [])
+  }, [roto])
 
   return (
     <div className="cd-box">
@@ -225,14 +227,18 @@ export function ScrollReveal({ lang }) {
   )
 }
 
-export function StickyPin({ lang }) {
+// Rota: un contenedor de fuera con `overflow: hidden`. No da ningún error, solo deja de
+// pegarse.
+export function StickyPin({ lang, roto = false }) {
   const t = textoDe(lang)
   return (
     <div className="cd-box">
       <div className="cd-scroller">
-        <div className="cd-sticky-head">{t.meQuedoAqui}</div>
-        <div className="p-3 flex flex-col gap-2">
-          {[1, 2, 3, 4, 5].map((i) => <div key={i} className="cd-card">{t.contenido} {i}</div>)}
+        <div style={roto ? { overflow: 'hidden' } : undefined}>
+          <div className="cd-sticky-head">{t.meQuedoAqui}</div>
+          <div className="p-3 flex flex-col gap-2">
+            {[1, 2, 3, 4, 5].map((i) => <div key={i} className="cd-card">{t.contenido} {i}</div>)}
+          </div>
         </div>
       </div>
       <span className="cd-hint">{t.scroll}</span>
@@ -288,7 +294,7 @@ export function Scrollytelling({ lang }) {
     <div className="cd-box">
       <div className="absolute inset-0 grid place-items-center pointer-events-none">
         <div
-          className="w-14 h-14 rounded-lg bg-blue-500"
+          className="w-14 h-14 bg-blue-500"
           style={{ transform: `scale(${0.5 + p * 1.1}) rotate(${p * 180}deg)`, opacity: 0.35 + p * 0.65 }}
         />
       </div>

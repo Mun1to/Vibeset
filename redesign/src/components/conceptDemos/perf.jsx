@@ -31,11 +31,11 @@ export function AnimarTransform({ lang }) {
     <div className="cd-box p-3 flex flex-col justify-center gap-4">
       <div>
         <div className="font-mono text-[10px] text-emerald-400 mb-1.5">{t.transformGpu}</div>
-        <div className="cd-good w-8 h-5 rounded bg-emerald-500" />
+        <div className="cd-good w-8 h-5 bg-emerald-500" />
       </div>
       <div>
         <div className="font-mono text-[10px] text-rose-400 mb-1.5">{t.marginRecalcula}</div>
-        <div className="cd-bad w-8 h-5 rounded bg-rose-500" />
+        <div className="cd-bad w-8 h-5 bg-rose-500" />
       </div>
       <div className="cd-nota">{t.mismoMovimiento}</div>
     </div>
@@ -60,7 +60,7 @@ export function WillChange({ lang }) {
         {Array.from({ length: 60 }, (_, i) => (
           <div
             key={i}
-            className="w-3.5 h-3.5 rounded-sm bg-blue-500"
+            className="w-3.5 h-3.5 bg-blue-500"
             style={{
               willChange: on ? 'transform' : 'auto',
               transform: corriendo ? `rotate(${(i % 7) * 40}deg) scale(.7)` : 'none',
@@ -113,7 +113,7 @@ export function CoreWebVitals({ lang }) {
       <div className="flex items-baseline gap-2">
         <span className="font-mono text-[11px] text-zinc-400 w-9">LCP</span>
         <span className={`font-mono text-lg font-bold ${bien(m.lcp, 2500)}`}>
-          {m.lcp == null ? '—' : `${(m.lcp / 1000).toFixed(2)} s`}
+          {m.lcp == null ? t.midiendo : `${(m.lcp / 1000).toFixed(2)} s`}
         </span>
         <span className="cd-nota">{t.buenoLcp}</span>
       </div>
@@ -142,7 +142,7 @@ export function ReducedMotion({ lang }) {
       {/* la pista acota el recorrido: centrado, la caja se le quedaba corta */}
       <div className="w-[150px]">
         <div
-          className="w-12 h-12 rounded-xl bg-blue-500"
+          className="w-12 h-12 bg-blue-500"
           style={{ animation: `cd-vaiven ${reduce ? '3.4s' : '1.4s'} ease-in-out infinite alternate`,
                    opacity: reduce ? 0.85 : 1 }}
         />
@@ -183,24 +183,30 @@ export function ProgressiveEnhancement({ lang }) {
   )
 }
 
-export function MobileFirst({ lang }) {
+// Roto: tres columnas de ancho fijo. En el escritorio se ve igual de bien, que es donde
+// lo miró quien lo hizo; por eso empieza en el móvil.
+export function MobileFirst({ lang, roto = false }) {
   const t = textoDe(lang)
-  const [ancho, setAncho] = useState(1)
+  const [ancho, setAncho] = useState(roto ? 0 : 1)
   const anchos = [
-    { n: t.movil, px: 150, cols: 1 },
-    { n: t.tableta, px: 230, cols: 2 },
-    { n: t.escritorio, px: 300, cols: 3 },
+    { n: t.movil, px: 124, cols: 1 },
+    { n: t.tableta, px: 190, cols: 2 },
+    { n: t.escritorio, px: 272, cols: 3 },
   ]
   const a = anchos[ancho]
 
   return (
-    <div className="cd-box grid place-items-center gap-3">
+    <div className="cd-box flex flex-col items-center justify-center gap-3">
       <div
-        className="border border-zinc-700 rounded p-2 grid gap-1.5"
-        style={{ width: a.px, gridTemplateColumns: `repeat(${a.cols}, 1fr)`, transition: 'width .3s ease' }}
+        className="border border-zinc-700 p-1.5 grid gap-1.5 overflow-hidden"
+        style={{
+          width: a.px,
+          gridTemplateColumns: roto ? 'repeat(3, 82px)' : `repeat(${a.cols}, minmax(0, 1fr))`,
+          transition: 'width .3s ease',
+        }}
       >
-        {Array.from({ length: 3 }, (_, i) => (
-          <div key={i} className="h-9 rounded bg-blue-500/70" />
+        {t.apartados.map((x) => (
+          <div key={x} className="h-6 px-2 flex items-center bg-blue-600 text-white font-semibold whitespace-nowrap">{x}</div>
         ))}
       </div>
       <div className="flex gap-3">
@@ -212,31 +218,42 @@ export function MobileFirst({ lang }) {
   )
 }
 
-export function LazyLoading({ lang }) {
+// Rota: las fotos no dicen cuánto miden. Sin medida ninguna ocupa sitio, así que las
+// cuatro «están a la vista» y se piden a la vez, y cada una empuja lo de debajo al
+// llegar. Van un poco más despacio a propósito, que es como llegan en un móvil.
+export function LazyLoading({ lang, roto = false }) {
   const t = textoDe(lang)
   const [cargadas, setCargadas] = useState({})
   // La marca de tiempo evita que la caché sirva la imagen antes de tiempo.
   const sello = useRef(Math.floor(performance.timeOrigin))
+  const [pedidas, setPedidas] = useState(roto ? 0 : 4)
+
+  useEffect(() => {
+    if (!roto) return
+    const id = setInterval(() => setPedidas((n) => Math.min(4, n + 1)), 700)
+    return () => clearInterval(id)
+  }, [roto])
 
   return (
     <div className="cd-box">
       <div className="cd-scroller p-2 flex flex-col gap-2">
-        <div className="cd-nota">{t.bajaCadaFoto}</div>
+        <div className="cd-nota">{roto ? t.fotosDeGolpe : t.bajaCadaFoto}</div>
         {[1, 2, 3, 4].map((n) => (
-          <div key={n} className="relative h-[86px] rounded overflow-hidden bg-zinc-800 shrink-0">
-            <img
-              src={`/demo/paisaje-${n}.jpg?lazy=${sello.current}`}
-              loading="lazy"
-              decoding="async"
-              width="320" height="86"
-              alt=""
-              className="w-full h-full object-cover"
-              onLoad={() => setCargadas((c) => ({ ...c, [n]: true }))}
-            />
-            <span className="absolute left-1.5 bottom-1.5 font-mono text-[10px] px-1 text-white"
-                  style={{ textShadow: '0 1px 6px #000' }}>
-              {t.foto} {n} · {cargadas[n] ? t.cargada : t.esperando}
-            </span>
+          <div key={n} className="shrink-0">
+            <div className={roto ? undefined : 'h-[86px] bg-zinc-800'}>
+              {n <= pedidas && (
+                <img
+                  src={`/demo/paisaje-${n}.jpg?lazy=${sello.current}`}
+                  loading="lazy"
+                  decoding="async"
+                  {...(roto ? {} : { width: 320, height: 86 })}
+                  alt=""
+                  className={roto ? 'w-full max-h-[86px] object-cover' : 'w-full h-full object-cover'}
+                  onLoad={() => setCargadas((c) => ({ ...c, [n]: true }))}
+                />
+              )}
+            </div>
+            <p className="pt-1 text-zinc-300">{t.foto} {n}: {cargadas[n] ? t.cargada : t.esperando}</p>
           </div>
         ))}
       </div>
@@ -269,7 +286,7 @@ export function DebounceThrottle({ lang }) {
       <input
         onChange={alEscribir}
         placeholder={t.escribeDeprisa}
-        className="w-full bg-zinc-900 border border-zinc-700 rounded px-2 py-1.5 text-xs text-zinc-100 outline-none focus:border-blue-500"
+        className="w-full bg-zinc-900 border border-zinc-700 px-2 py-1.5 text-xs text-zinc-100 outline-none focus:border-blue-500"
       />
       <div className="flex gap-4 font-mono text-[10px]">
         <span className="text-rose-400">{t.bruto} {n.bruto}</span>
