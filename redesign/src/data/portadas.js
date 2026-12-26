@@ -96,8 +96,9 @@ export const PORTADAS = {
       dato: 'Son respuestas de verdad de Claude Haiku 5.5, del 26 de diciembre de 2026.',
     },
     senala: {
-      ejemplo: 'Web de ejemplo. Señala algo y te digo cómo se llama.',
-      ejemploTocar: 'Web de ejemplo. Toca algo y te digo cómo se llama.',
+      ejemplo: 'Web de ejemplo',
+      invita: 'Señala algo de esta web y te digo cómo se llama, cómo pedirlo y cómo ver si está bien.',
+      ejemploTocar: 'Web de ejemplo. Toca algo y te digo cómo pedirlo y cómo ver si está bien.',
       ficha: 'Ver la pieza',
       cerrar: 'Cerrar',
       // Cómo se lo dirías a un agente ahora que sabes cómo se llama. Las claves son las piezas
@@ -210,8 +211,9 @@ export const PORTADAS = {
       dato: 'These are real answers from Claude Haiku 5.5, 26 December 2026.',
     },
     senala: {
-      ejemplo: 'Example site. Point at something and I tell you its name.',
-      ejemploTocar: 'Example site. Tap something and I tell you its name.',
+      ejemplo: 'Example site',
+      invita: 'Point at something on this site and I tell you its name, how to ask for it and how to check it.',
+      ejemploTocar: 'Example site. Tap something and I tell you how to ask for it and how to check it.',
       ficha: 'See the piece',
       cerrar: 'Close',
       pide: {

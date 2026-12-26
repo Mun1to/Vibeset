@@ -70,7 +70,7 @@ export default function PortadaSenala({ t, lang }) {
     <div className="w-full papel-plano">
       <div className="lamina">
         <Nudos />
-        <section ref={seccion} className={`c3 ${activa ? 'c3-dicho' : ''}`} onKeyDown={(e) => { if (e.key === 'Escape' && activa) cerrar() }}>
+        <section ref={seccion} className="c3" onKeyDown={(e) => { if (e.key === 'Escape' && activa) cerrar() }}>
           <Cartel p={p} t={t} lang={lang} className="c3-cabeza" />
           <div className="c3-web" role="group" aria-label={plano ? w.ejemplo : w.ejemploTocar}>
             <p className="c3-barra">{plano ? w.ejemplo : w.ejemploTocar}</p>
@@ -81,7 +81,9 @@ export default function PortadaSenala({ t, lang }) {
             </div>
             <div data-demo className="c3-tramo">{zona('galeriaPaneles')}</div>
           </div>
-          {activa && <Suyo key={activa} ref={cajon} t={t} p={p} lang={lang} clave={activa} cerrar={plano ? null : cerrar} />}
+          {activa
+            ? <Suyo key={activa} ref={cajon} t={t} p={p} lang={lang} clave={activa} cerrar={plano ? null : cerrar} />
+            : plano && <p className="c3-invita">{w.invita}</p>}
           <p role="status" className="sr-only">{activa && SENALADAS[lang][activa].nombre}</p>
         </section>
         <Dentro t={t} lang={lang} />

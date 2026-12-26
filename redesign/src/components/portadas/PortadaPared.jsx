@@ -14,10 +14,7 @@ import './pared.css'
 // de lo que contestan. Al escribir o al pulsar uno sale una sola pieza, con su nombre y lo que
 // se copia para el agente.
 
-const FOTOS = import.meta.glob(
-  '../../assets/piezas/{es,en}/{concepts-responsive-mobile-first,components-acordeon-faq,components-galeria-paneles}.webp',
-  { eager: true, query: '?url&no-inline', import: 'default' },
-)
+const FOTOS = import.meta.glob('../../assets/ejemplos/{es,en}/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 
 const traerResultados = () => import('./pared/Resultados')
 const Resultados = lazy(traerResultados)
@@ -82,7 +79,7 @@ export default function PortadaPared({ t, lang }) {
       {w.ejemplos.map((e, i) => (
         <li key={e}>
           <button type="button" onClick={(ev) => { poner(e, true); if (!ev.detail) campo.current.focus() }}>
-            <img src={FOTOS[`../../assets/piezas/${lang}/${DE_LOS_EJEMPLOS[i]}.webp`]} alt="" width="720" height="450" decoding="async" />
+            <img src={FOTOS[`../../assets/ejemplos/${lang}/${DE_LOS_EJEMPLOS[i]}.webp`]} alt="" width="720" height="450" decoding="async" />
             {entreComillas(e, lang)}
           </button>
         </li>

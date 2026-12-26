@@ -36,6 +36,7 @@
 .c1-ejemplos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; padding: 0 1.1rem 2.25rem; }
 .c1-ejemplos li:first-child { grid-column: 1 / -1; }
 .c1-ejemplos li:first-child img { aspect-ratio: 16 / 9; }
+@media (width < 21rem) { .c1-ejemplos { grid-template-columns: minmax(0, 1fr); } }
 .c1-ejemplos button { display: grid; align-content: start; gap: .7rem; width: 100%; font-size: 1.05rem; font-weight: 600; line-height: 1.3; text-align: left; text-wrap: balance; color: var(--v-tinta); cursor: pointer; }
 .c1-ejemplos img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; transition: opacity 200ms ease; }
 .c1-ejemplos button:hover { color: var(--v-acento); }

@@ -10,18 +10,22 @@
 //
 // Todas se retratan en la caja para la que se componen (`src/lib/escena.js`): así, cuando
 // la pieza de verdad se pone encima de su foto, no cambia nada de sitio.
+//
+// Las tres de los ejemplos de la portada 1 (`DE_LOS_EJEMPLOS`) dejan además otra más limpia en
+// `src/assets/ejemplos/<idioma>/`: ahí se ven pequeñas y su letra no se leería.
 import { mkdir, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { RAIZ, abrir, esperar, repartir, A_LA_VEZ } from './navegador.mjs'
 import { COMPONENT_ITEMS } from '../src/data/components.js'
 import { CONCEPTS } from '../src/data/concepts.js'
-import { SIN_FOTO } from '../src/data/pared.js'
+import { DE_LOS_EJEMPLOS, SIN_FOTO } from '../src/data/pared.js'
 import { altoDe, escenaDe } from '../src/lib/escena.js'
 import { nombreDe } from '../src/lib/nombreDe.js'
 import { rutaDe, slugClave, slugConcepto } from '../src/lib/rutas.js'
 
 const CARPETA = join(RAIZ, 'src/assets/piezas')
+const LIMPIAS = join(RAIZ, 'src/assets/ejemplos')
 const args = process.argv.slice(2).filter((a) => a !== '--')
 const todas = args.includes('--todas')
 const palabras = args.filter((a) => !a.startsWith('--'))
@@ -41,6 +45,13 @@ const APARTE = {
   'core-web-vitals': { clic: true },
 }
 
+// Qué se le quita y qué trozo se queda, en partes de la caja.
+const ENTERA = { x: 0, y: 0, lado: 1 }
+const LIMPIA = {
+  galeriaPaneles: { fuera: '.gp-cabecera, .gp-cuerpo' },
+  'responsive-mobile-first': { trozo: { x: 0.215, y: 0.125, lado: 0.57 } },
+}
+
 const sueltas = ['es', 'en'].flatMap((lang) => [
   ...COMPONENT_ITEMS.filter((c) => !SIN_FOTO.includes(c.key)).map((c) => ({
     lang, clave: c.key, tipo: 'components', nombre: slugClave(c.key),
@@ -57,7 +68,13 @@ const sueltas = ['es', 'en'].flatMap((lang) => [
 const piezas = sueltas.map((p) => {
   const ancho = escenaDe(p.clave)
   return { ...p, ancho, alto: altoDe(ancho), detalle: 720 / ancho }
-}).map((p) => ({ ...p, archivo: join(CARPETA, p.lang, `${p.tipo}-${p.nombre}.webp`) }))
+}).flatMap((p) => {
+  const id = `${p.tipo}-${p.nombre}`
+  const normal = { ...p, archivo: join(CARPETA, p.lang, `${id}.webp`), trozo: ENTERA }
+  if (!DE_LOS_EJEMPLOS.includes(id)) return [normal]
+  const { fuera, trozo = ENTERA } = LIMPIA[p.clave] ?? {}
+  return [normal, { ...p, archivo: join(LIMPIAS, p.lang, `${id}.webp`), fuera, trozo, detalle: p.detalle / trozo.lado }]
+})
   .filter((p) => (palabras.length ? palabras.some((x) => p.archivo.includes(x)) : todas || !existsSync(p.archivo)))
 
 // La caja con la medida de la escena, pegada arriba a la izquierda y sin nada encima.
@@ -74,7 +91,7 @@ const enSuCaja = (demo, ancho, alto) => `(async () => {
   return { x: r.x, y: r.y, w: r.width, h: r.height, baja: scrollY }
 })()`
 
-await Promise.all(['es', 'en'].map((lang) => mkdir(join(CARPETA, lang), { recursive: true })))
+await Promise.all(['es', 'en'].flatMap((lang) => [CARPETA, LIMPIAS].map((c) => mkdir(join(c, lang), { recursive: true }))))
 const nav = await abrir()
 let hechas = 0
 const sin = []
@@ -95,10 +112,12 @@ await repartir(piezas, Array.from({ length: Math.min(3, A_LA_VEZ) }), async (_, 
     if (!sinRaton) for (let i = 0; i <= 12; i++) { await raton('mouseMoved', 0.2 + i * 0.03, 0.35 + i * 0.012); await esperar(40) }
     if (rueda) await raton('mouseWheel', 0.5, 0.5, { deltaX: 0, deltaY: rueda })
     await esperar(espera)
+    if (pieza.fuera) await p.ev(`document.querySelector(${JSON.stringify(pieza.demo)}).querySelectorAll(${JSON.stringify(pieza.fuera)}).forEach((x) => { x.style.visibility = 'hidden' })`)
     // A píxel entero: con medio píxel de más, la última fila es lo que hay detrás de la demo.
-    const alto = Math.floor(caja.h * pieza.detalle + 0.01) / pieza.detalle
+    const { x, y, lado } = pieza.trozo
+    const alto = Math.floor(caja.h * lado * pieza.detalle + 0.01) / pieza.detalle
     const { data } = await p.enviar('Page.captureScreenshot', {
-      format: 'webp', quality: 74, clip: { x: caja.x, y: caja.y + caja.baja, width: caja.w, height: alto, scale: 1 },
+      format: 'webp', quality: 74, clip: { x: caja.x + caja.w * x, y: caja.y + caja.baja + caja.h * y, width: caja.w * lado, height: alto, scale: 1 },
     })
     await writeFile(pieza.archivo, Buffer.from(data, 'base64'))
     hechas++
