@@ -270,6 +270,7 @@ function prerenderMeta() {
       // puede decir la verdad sobre sí misma y la española deja de anunciarse en
       // inglés.
       const TARJETA = { es: 'brand/og.png', en: 'brand/og-en.png' }
+      const LOCALE = { es: 'es_ES', en: 'en_US' }
       const imagenDe = (lang) => {
         const archivo = TARJETA[lang]
         const huella = createHash('sha256')
@@ -316,6 +317,8 @@ function prerenderMeta() {
           [/(<meta name="twitter:title" content=")[^"]*(")/, escapar(titulo)],
           [/(<meta name="twitter:description" content=")[^"]*(")/, escapar(descripcion)],
           [/(<meta property="og:url" content=")[^"]*(")/, escapar(url)],
+          [/(<meta property="og:locale" content=")[^"]*(")/, LOCALE[lang]],
+          [/(<meta property="og:locale:alternate" content=")[^"]*(")/, LOCALE[lang === 'es' ? 'en' : 'es']],
           [/(<link rel="canonical" href=")[^"]*(")/, escapar(url)],
           [/(<link rel="alternate" hreflang="es" href=")[^"]*(")/, escapar(BASE + hermanasDe.es)],
           [/(<link rel="alternate" hreflang="en" href=")[^"]*(")/, escapar(BASE + hermanasDe.en)],
