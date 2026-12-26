@@ -83,6 +83,8 @@
    nada vacío ni nada cortado. Debajo, el botón que las estropea. */
 .pz-preguntas { display: flex; flex-direction: column; aspect-ratio: auto; background: #0f172a; }
 .pz-acordeon { flex: 1 1 auto; min-height: 0; }
+/* El rayo nace en la oscuridad y no en el corte de la caja. */
+[data-pieza='components-haz-laser'] .pz-escena :is(canvas, img) { mask-image: linear-gradient(transparent, #000 60%); }
 .pz-romper { display: flex; flex: none; align-items: center; gap: .9rem; padding: .2rem 1rem .8rem; }
 .pz-romper button { flex: none; min-height: 2.75rem; padding: .35rem 1rem; border: 1px solid #94a3b8; font-size: var(--text-sm); font-weight: 600; color: #f8fafc; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; }
 .pz-romper button:hover { border-color: #f8fafc; background: rgb(255 255 255 / .08); }
@@ -140,15 +142,15 @@
 }
 
 @media (width >= 40rem) {
-  .pared { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 1.1rem 1rem; }
+  .pared { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: .6rem 1rem; }
   .pareja { display: contents; }
   .pz-delante { order: 0; }
   .pz-grande { grid-column: span 2; container-type: inline-size; }
   /* El botón tiene su sitio en el aire que queda hasta la fila siguiente. */
-  .pz-llevar { margin-top: .5rem; transition: opacity 140ms ease; }
-  .pz-copiar { min-height: 2.75rem; }
+  .pz-llevar { margin-top: .4rem; transition: opacity 140ms ease; }
+  .pz-copiar { min-height: 2.25rem; }
   .pz:not(.pz-tocada) .pz-llevar { opacity: 0; visibility: hidden; }
-  .pz-pie:not(:has(.pz-llevar)) { padding-bottom: 3.25rem; }
+  .pz-pie:not(:has(.pz-llevar)) { padding-bottom: 2.65rem; }
   /* La escena de las grandes, tan alta como la de las de al lado (`altoDe` en lib/escena.js),
      y su botón, en la mitad que le toca. */
   .pz-grande .pz-escena { aspect-ratio: auto; height: calc((100cqw - 1rem) / 2 * .625); }

@@ -64,6 +64,7 @@ export default function Pieza({ x, p, lang, estado, acciones, prisa = false, cla
   return (
     <article
       ref={caja}
+      data-pieza={x.id}
       className={`pz pz-${x.tipo} ${tocada ? 'pz-tocada' : ''} ${className}`}
       onPointerMove={alMover}
       onPointerLeave={alSalir}
@@ -74,7 +75,7 @@ export default function Pieza({ x, p, lang, estado, acciones, prisa = false, cla
         {x.tipo === 'texto'
           ? <p className="pz-escena pz-cartel">{x.que}</p>
           : x.rota
-            ? <Preguntas items={w.preguntas} roto={roto} romper={romper} t={I18N[lang]} alPulsar={() => { if (!tocada) { acciones.pulsar(x.id); alPulsar() } }} />
+            ? <Preguntas items={w.preguntas} roto={roto} romper={romper} pide={w.pide} t={I18N[lang]} alPulsar={() => { if (!tocada) { acciones.pulsar(x.id); alPulsar() } }} />
             : <Escena x={x} p={p} lang={lang} estado={estado} acciones={acciones} prisa={prisa} alPulsar={alPulsar} />}
         {tocada && <Encuadre />}
       </div>
