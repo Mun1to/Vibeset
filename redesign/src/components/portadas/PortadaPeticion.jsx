@@ -81,6 +81,8 @@ function trazos({ filas, pantalla: p, geo, s, desde, ancho }) {
   }
 }
 
+// En ordenador cada fila enseña el fallo y su frase. En el móvil caben de uno en uno: el fallo
+// y, al tocarlo, la frase que lo arregla. Lo que no se ve se sigue leyendo en voz alta.
 function Fila({ f, encendida, alPulsar, refFila }) {
   return (
     <button
@@ -93,8 +95,8 @@ function Fila({ f, encendida, alPulsar, refFila }) {
     >
       <span aria-hidden="true" className="interruptor"><span /></span>
       <span className="min-w-0">
-        <span className="block text-sm text-tinta-fuerte">{encendida ? f.bien : f.mal}</span>
-        <span className={`block leading-snug text-tinta text-balance ${encendida ? 'font-semibold' : 'font-medium'}`}>{f.frase}</span>
+        <span className={`fila-mal ${encendida ? 'max-lg:sr-only' : ''}`}>{encendida ? f.bien : f.mal}</span>
+        <span className={`fila-frase-suya ${encendida ? 'font-semibold' : 'font-medium max-lg:sr-only'}`}>{f.frase}</span>
       </span>
     </button>
   )
@@ -192,7 +194,7 @@ export default function PortadaPeticion({ t, lang }) {
 
           <div className="p2-pedido">
             <p className="text-base lg:text-xl font-semibold leading-snug text-tinta text-balance">{entreComillas(q.base, lang)}</p>
-            <p className="mt-1.5 text-sm text-tinta-fuerte text-pretty">{q.ayuda}</p>
+            <p className="mt-1.5 text-sm text-tinta-fuerte text-pretty">{ancho ? q.ayuda : q.ayudaMovil}</p>
           </div>
 
           <div className="p2-movil">

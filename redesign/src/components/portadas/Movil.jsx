@@ -95,9 +95,9 @@ function Sombra({ html, geo, s, alto, desde }) {
 // El móvil dibujado, con la respuesta dentro.
 //
 // `escala` es a cuánto se ve, `alto` cuánto se enseña y `desdeDe` dice, de cada respuesta,
-// cuánto se salta por arriba. Si no va `entero`, se corta por abajo con una línea de
-// rotura, como en un plano. `alMedir` avisa de dónde ha quedado cada cosa cuando cambia la
-// respuesta, y los hijos se pintan encima de la pantalla.
+// cuánto se salta por arriba. Si no va `entero`, se desvanece por abajo. `alMedir` avisa de
+// dónde ha quedado cada cosa cuando cambia la respuesta, y los hijos se pintan encima de la
+// pantalla.
 export default function Movil({ html, clave, escala: s, alto, desdeDe, entero, textos, alMedir, pantalla, children }) {
   const [capas, setCapas] = useState([])
   const [geo, setGeo] = useState(null)
@@ -160,12 +160,6 @@ export default function Movil({ html, clave, escala: s, alto, desdeDe, entero, t
           </div>
         )}
       </div>
-
-      {!entero && w > 0 && (
-        <svg aria-hidden="true" className="rotura" width={w + 18} height="16">
-          <path d={`M0 8.5H${w / 2 - 6}l4 -6l8 12l4 -6H${w + 18}`} />
-        </svg>
-      )}
     </div>
   )
 }

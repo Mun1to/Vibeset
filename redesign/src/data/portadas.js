@@ -61,7 +61,8 @@ export const PORTADAS = {
     peticion: {
       base: 'Hazme una tabla para comparar los tres planes de mi academia.',
       archivo: 'Dámelo en un solo archivo HTML.',
-      ayuda: 'Así contestó un agente. Falla en tres cosas: enciende la frase que las arregla.',
+      ayuda: 'Así contestó un agente, con tres fallos. Activa una frase y mira qué arregla.',
+      ayudaMovil: 'Así contestó un agente, con tres fallos. Toca uno y verás la frase que lo arregla.',
       frases: [
         {
           clave: 'a',
@@ -71,7 +72,7 @@ export const PORTADAS = {
         },
         {
           clave: 'b',
-          mal: 'En la primera casilla pone algo y no se lee.',
+          mal: 'La primera casilla no se lee.',
           bien: 'Ahora se lee.',
           frase: 'Que se lea todo, también la primera casilla de la cabecera.',
         },
@@ -83,10 +84,10 @@ export const PORTADAS = {
         },
       ],
       copiar: 'Copiar esta petición',
-      abrir: 'Abrir su archivo',
+      abrir: 'Ver la respuesta entera',
       movil: 'Lo que contestó el agente, visto en un móvil',
       fuera: 'Se queda fuera',
-      sin: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 26 veces sin esas frases: en ninguna caben los tres planes.',
+      sin: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 26 veces, y otras 12 a Claude Sonnet 5.6, más grande: en ninguna caben los tres planes.',
       con: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 24 veces con las tres frases: las 24 salieron bien.',
     },
     senala: {
@@ -185,7 +186,8 @@ export const PORTADAS = {
     peticion: {
       base: 'Make me a table to compare the three plans at my language school.',
       archivo: 'Give it to me as a single HTML file.',
-      ayuda: 'An agent gave us this, with three things wrong. Switch on the lines that fix them.',
+      ayuda: 'An agent answered this, with three mistakes. Turn on a sentence to fix one.',
+      ayudaMovil: 'An agent answered this, with three mistakes. Tap one to see what fixes it.',
       frases: [
         {
           clave: 'a',
@@ -195,7 +197,7 @@ export const PORTADAS = {
         },
         {
           clave: 'b',
-          mal: 'The first cell says something you cannot read.',
+          mal: 'You cannot read the first cell.',
           bien: 'Now you can read it.',
           frase: 'Everything must be readable, including the first cell of the header.',
         },
@@ -207,11 +209,11 @@ export const PORTADAS = {
         },
       ],
       copiar: 'Copy this request',
-      abrir: 'Open its file',
+      abrir: 'See the whole answer',
       movil: 'What the agent answered, seen on a phone',
       fuera: 'Cut off',
-      sin: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 26 times without those lines: the three plans never fit.',
-      con: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 24 times with all three lines: all 24 came out right.',
+      sin: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked it 26 times, and the bigger Claude Sonnet 5.6 another 12: the three plans never fit.',
+      con: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 24 times with all three sentences: all 24 came out right.',
     },
     senala: {
       pista: 'Point at anything here and I will tell you its name.',

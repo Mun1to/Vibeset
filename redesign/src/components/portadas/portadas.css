@@ -95,11 +95,10 @@
 .movil::before { top: 10px; }
 .movil::after { bottom: 10px; width: 92px; }
 
-/* El que se corta por abajo: la línea de rotura de un plano, que dice «aquí sigue». */
-.movil-roto { padding: 15px 8px 0; border-bottom: 0; }
+/* En el teléfono no cabe entero: se desvanece por abajo, que dice «aquí sigue». */
+.movil-roto { padding: 15px 8px 0; border-bottom: 0; mask-image: linear-gradient(#000 calc(100% - 3.25rem), transparent); }
 .movil-roto::before { top: 7px; }
 .movil-roto::after { content: none; }
-.rotura { position: absolute; left: -1px; bottom: -8px; fill: none; stroke: var(--v-tinta); }
 
 /* El sitio del que habla cada frase: a trazos mientras falla, en azul cuando se arregla. */
 .zona {
@@ -140,6 +139,9 @@
 }
 .fila-frase:hover { background: color-mix(in oklab, var(--v-tinta) 4%, transparent); }
 .fila-frase:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
+.fila-mal, .fila-frase-suya { display: block; line-height: 1.375; color: var(--v-tinta); text-wrap: balance; }
+@media (width < 1024px) { .fila-mal { font-weight: 600; } .fila-frase-suya { font-size: var(--text-sm); } }
+@media (width >= 1024px) { .fila-mal { font-size: var(--text-sm); color: var(--v-tinta-fuerte); } }
 
 .interruptor {
   position: relative;
@@ -164,12 +166,19 @@
 [aria-checked="true"] > .interruptor { background: var(--color-blue-600); }
 [aria-checked="true"] > .interruptor > span { translate: 1rem 0; }
 
+/* Ventanas bajas: menos aire arriba, para que los dos botones queden a la vista. */
+@media (width >= 1024px) and (height < 800px) {
+  .p2 { padding-block: 1.5rem 1rem; }
+  .p2-cabeza { margin-bottom: 1.15rem; }
+  .p2-cabeza .bajada { margin-top: .5rem; font-size: var(--text-base); line-height: 1.45; }
+}
+
 /* Pantallas altas: la petición y sus frases crecen y bajan hasta el pie del móvil, así la
    columna de la izquierda acaba donde acaba la de la derecha. */
 @media (width >= 1500px) and (height >= 900px) {
   .p2 { grid-template-rows: auto 1fr auto; }
   .p2-pedido { align-self: end; margin-bottom: 1.1rem; }
   .p2-pedido > :first-child { font-size: 1.7rem; }
-  .p2-pedido > :last-child, .fila-frase .text-sm { font-size: 1rem; }
+  .p2-pedido > :last-child, .fila-mal { font-size: 1rem; }
   .fila-frase { padding-block: 1.05rem; font-size: 1.12rem; }
 }
