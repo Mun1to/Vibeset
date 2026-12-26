@@ -27,7 +27,7 @@ export default function QuienView({ lang }) {
             return (
               <section
                 key={p.key}
-                className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] lg:items-center gap-x-9 gap-y-2 px-5 sm:px-9 py-7 border-t border-linea"
+                className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] lg:items-center gap-x-9 gap-y-2 px-5 sm:px-9 py-7 border-t border-linea"
               >
                 <h2 className="text-lg font-bold tracking-tight leading-snug text-balance">{d.titulo}</h2>
                 <p className="text-base text-tinta max-w-[56ch] text-pretty">{d.texto}</p>

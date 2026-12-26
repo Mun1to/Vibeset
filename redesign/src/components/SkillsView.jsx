@@ -90,7 +90,7 @@ export default function SkillsView({ t, lang, groups, onClear, favorites, onTogg
           sola columna, el comando quedaba al final de un párrafo largo y con
           media pantalla vacía a su derecha; y lo accionable no se esconde
           debajo de la teoría. La línea que las separa es la de la retícula. */}
-      <div className="border border-linea bg-panel/50 mb-10 grid lg:grid-cols-2">
+      <div className="border border-linea bg-panel/50 mb-10 grid grid-cols-1 lg:grid-cols-2">
         <div className="p-5">
           <div className="text-[12px] font-bold uppercase tracking-wider text-tinta-suave mb-2">
             {t.skillsWhatTitle}

@@ -65,7 +65,7 @@ export default function Quiz({ t, lang, open, onClose, onSeeLanguage }) {
           </div>
           <div className="font-mono text-xs text-tinta-suave mb-4">{t.quizStep(state.step + 1, steps.length)}</div>
           <p className="text-lg font-semibold mb-5">{steps[state.step].q}</p>
-          <div className="grid sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {steps[state.step].opts.map((o) => (
               <button
                 key={o.label}

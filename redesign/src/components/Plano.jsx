@@ -140,7 +140,7 @@ export function Cota({ children, className = '' }) {
 // entre pegarlas y separarlas y se lee peor que cualquiera de las dos.
 export function Reticula({ cols, className = '', children }) {
   return (
-    <div className={`grid ${cols} gap-4 ${className}`}>
+    <div className={`grid grid-cols-1 ${cols} gap-4 ${className}`}>
       {children}
     </div>
   )

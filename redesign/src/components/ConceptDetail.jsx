@@ -91,7 +91,7 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
 
           {/* Una sola ficha destacada, con su demo en marcha: es lo siguiente que hay
               que mirar, no un escaparate. Lo demás va al pie, en una línea. */}
-          <section className="order-6 mt-10 grid sm:grid-cols-[20rem_minmax(0,1fr)] gap-x-7 gap-y-4 sm:items-center">
+          <section className="order-6 mt-10 grid grid-cols-1 sm:grid-cols-[20rem_minmax(0,1fr)] gap-x-7 gap-y-4 sm:items-center">
             <div className="border border-linea sm:order-first order-last">
               <ConceptDemo key={extra.sigue} nombre={sigue.name} lang={lang} suelta />
             </div>

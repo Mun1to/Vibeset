@@ -101,7 +101,7 @@ function Encargo({ encargo, lang, t }) {
       <Canal>
         {/* Lo que hace falta se dice antes de empezar y una sola vez: del segundo paso en
             adelante queda el nombre, y el sitio es para el paso. */}
-        <header className={empezado ? 'flex items-center gap-x-3 px-5 sm:px-9 py-1.5' : 'grid lg:grid-cols-2 gap-y-6 px-5 sm:px-9 pt-3 pb-8'}>
+        <header className={empezado ? 'flex items-center gap-x-3 px-5 sm:px-9 py-1.5' : 'grid grid-cols-1 lg:grid-cols-2 gap-y-6 px-5 sm:px-9 pt-3 pb-8'}>
           <div className={empezado ? 'contents' : ''}>
             <Link
               to={rutaDe('guia', null, lang)}
@@ -157,7 +157,7 @@ function Encargo({ encargo, lang, t }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.28, ease: 'easeOut' }}
-          className="grid lg:grid-cols-2"
+          className="grid grid-cols-1 lg:grid-cols-2"
         >
           {paso ? (
             <>
@@ -222,7 +222,7 @@ function Paso({ encargo, paso, avance, poner, usuario, llevar, lang, t }) {
       <p className="mt-3 text-base text-tinta max-w-[54ch] text-pretty">{d.texto}</p>
 
       {paso.rellena === 'campos' && (
-        <div className="mt-6 grid sm:grid-cols-2 gap-5 items-start">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
           {encargo.campos.map((c) => (
             <Campo
               key={c.id} rotulo={c[lang].rotulo} ejemplo={c[lang].ejemplo}

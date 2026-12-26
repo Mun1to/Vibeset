@@ -149,7 +149,7 @@ export default function ComponentsView({ t, lang, items, total, quedan = 0, onVe
         <EmptyState t={t} onClear={onClear} />
       ) : (
         <>
-          <div className="grid sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {items.map((c) => (c.clase === 'referencia' ? (
               <CardRef
                 key={c.key}

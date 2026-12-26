@@ -89,7 +89,7 @@ export default function LanguageDetail({ t, lang, nombre, fav, onToggleFav, enCo
         <pre className="p-5 font-mono text-[13px] leading-relaxed text-zinc-200 overflow-x-auto">{code.example}</pre>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-x-10 gap-y-6 mt-12">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6 mt-12">
         <Dato titulo={t.creador}>{l.creator}</Dato>
         <Dato titulo={t.popularidad}>
           <div className="flex items-center gap-3">

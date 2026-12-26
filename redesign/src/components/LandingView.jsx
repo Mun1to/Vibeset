@@ -65,7 +65,7 @@ export default function LandingView({ t, lang, onQuiz, totals }) {
             media cruz del canal a propósito. */}
         <Canal nudos>
           <section className="relative px-6 sm:px-10 py-16 sm:py-24">
-            <div className="relative grid lg:grid-cols-[1.05fr_.95fr] gap-14 items-center">
+            <div className="relative grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-14 items-center">
               <div>
                 <motion.div {...aparece()} className="text-zinc-900 dark:text-white mb-7">
                   <Logo size={44} wide />
@@ -140,7 +140,7 @@ export default function LandingView({ t, lang, onQuiz, totals }) {
                 de maquetación. Y sin `overflow-hidden`, que también las cortaba;
                 lo que sangraba era la cifra de cada celda, y cada celda ya trae
                 el suyo. */}
-            <div className="relative grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-200 dark:bg-zinc-800 border border-linea">
+            <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-200 dark:bg-zinc-800 border border-linea">
               <Encuadre />
               <Seccion n={totals.langs} titulo={t.nav.languages} texto={t.landingLangs} a={rutaDe('languages', null, lang)} Icono={Braces} />
               <Seccion n={totals.res} titulo={t.nav.resources} texto={t.landingRes} a={rutaDe('resources', null, lang)} Icono={Wrench} />
@@ -158,7 +158,7 @@ export default function LandingView({ t, lang, onQuiz, totals }) {
       <Banda>
         <Canal>
           <section className="px-6 sm:px-10 py-16">
-            <div className="grid lg:grid-cols-2 gap-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
               <CodeWindow lang={lang} />
               <div>
                 <h2 className="text-2xl font-extrabold tracking-tight text-tinta mb-3">
