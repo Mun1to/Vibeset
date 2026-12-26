@@ -10,6 +10,7 @@
   overflow: hidden;
   background: #0e0f11;
   color: #f4f6f8;
+  touch-action: pan-y;
 }
 
 .cn-lienzo {

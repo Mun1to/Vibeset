@@ -200,8 +200,10 @@ export default function CurvasNivel({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fallo, caja, visible, g, reinicio])
 
+  // Con el dedo pasa lo mismo que con el ratón: la colina sale donde se toca y, si se
+  // arrastra de lado, va detrás. Al arrastrar hacia arriba o abajo se mueve la página.
   const alMover = (e) => {
-    if (e.pointerType !== 'mouse' || g === 0) return
+    if (g === 0) return
     const r = raiz.current.getBoundingClientRect()
     const pt = puntero.current
     pt.tx = (e.clientX - r.left) / r.width
@@ -214,6 +216,7 @@ export default function CurvasNivel({
     <div
       ref={raiz}
       className={`cn${fallo ? ' cn--fallo' : ''} ${className}`.trim()}
+      onPointerDown={alMover}
       onPointerMove={alMover}
       onPointerLeave={() => { puntero.current.objetivo = 0 }}
       style={style}
