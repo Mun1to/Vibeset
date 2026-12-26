@@ -228,7 +228,7 @@ export const PORTADAS = {
       ejemplos: ['look good on a phone', 'a list of questions and answers', 'not look like a template'],
       pista: 'Or touch a piece: try it and copy it for your agent.',
       preguntas: [
-        { q: 'Will I learn or just copy?', a: 'You copy the request, then check what you got yourself, with two or three tests that come next to it. The second part is what you learn.' },
+        { q: 'Will I learn or just copy?', a: 'You copy the request, then check what you got with two or three tests. The checking is the part you learn.' },
         { q: 'Does it cost anything?', a: 'No. No account, no paid plan and nobody tracking you.' },
         { q: 'Do I have to install anything?', a: 'Not for your first site: an assistant in your browser is enough.' },
       ],
