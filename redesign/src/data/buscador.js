@@ -10,7 +10,7 @@ import { GLOSARIO, PALABRAS } from './glosario.js'
 import { SINONIMOS } from './sinonimos.js'
 import { I18N } from './i18n.js'
 import { nombreDe } from '../lib/nombreDe.js'
-import { corregir, esFloja, limpiar, palabrasDe, palabrasDeFicha, palabrasQueCuentan, parecido, pesoDe } from '../lib/palabras.js'
+import { corregir, esFloja, limpiar, noDiceNada, palabrasDe, palabrasDeFicha, palabrasQueCuentan, parecido, pesoDe } from '../lib/palabras.js'
 import { rutaDe, slugClave, slugConcepto, slugLenguaje } from '../lib/rutas.js'
 
 // El buscador de la barra: una sola caja que mira en todo a la vez.
@@ -241,25 +241,32 @@ function rebuscar(indice, escritas, entero, { aMedias = false } = {}) {
 
 const masAlto = (salen) => salen.reduce((n, { puntos }) => Math.max(n, puntos), 0)
 
-const letraSuelta = (indice, letra) =>
-  indice.filter((e) => e.seccion === 'languages' && e.entero === letra).map((e) => ({ e, puntos: 30 }))
+// Una letra o una palabra de las que no dicen nada («de», «para») solo encuentran lo que se
+// llame exactamente así: C, R o Go.
+const seLlamaAsi = (indice, entero) =>
+  indice.filter((e) => e.seccion === 'languages' && e.entero === entero).map((e) => ({ e, puntos: 30 }))
 
 /**
  * Los resultados agrupados por sección, con la que mejor responde delante, y en `lista` los
  * mismos de mejor a peor. `cerca` dice que el catálogo no tiene lo que se ha pedido y eso es
- * lo más parecido. `corregida`, que lo escrito no existe y se ha buscado otra palabra.
+ * lo más parecido, y `suelto`, que además solo casa alguna palabra suelta. `corregida`, que
+ * lo escrito no existe y se ha buscado otra palabra.
+ *
+ * `corte` es lo mínimo que tiene que valer una respuesta al lado de la mejor.
  */
-export function buscar(indice, consulta, { porSeccion = 4, tope = 14 } = {}) {
+export function buscar(indice, consulta, { porSeccion = 4, tope = 14, corte = 0.15 } = {}) {
   const entero = limpiar(consulta).trim().replace(/\s+/g, ' ')
   const escritas = palabrasQueCuentan(entero)
-  if (!escritas.length) return { grupos: [], lista: [], cerca: false, corregida: '' }
+  if (!escritas.length) return { grupos: [], lista: [], cerca: false, suelto: false, corregida: '' }
 
-  let { salen, cerca, exacto } = entero.length === 1
-    ? { salen: letraSuelta(indice, entero), cerca: false }
+  const corta = entero.length === 1 || noDiceNada(entero)
+  let { salen, cerca, exacto } = corta
+    ? { salen: seLlamaAsi(indice, entero), cerca: false }
     : rebuscar(indice, escritas, entero)
   let corregida = ''
+  let suelto = false
 
-  if (entero.length > 1) {
+  if (!corta) {
     // Una palabra que no conoce nadie puede ser una errata. Se busca también con la buena, y
     // se cambia solo si así responde mejor: «photo galery» ya encontraba fotos.
     const conocidas = conocidasDe(indice)
@@ -274,7 +281,7 @@ export function buscar(indice, consulta, { porSeccion = 4, tope = 14 } = {}) {
     // Y si aun así no hay nada, vale lo que tenga alguna de las palabras.
     if (!salen.length && escritas.length > 1) {
       ({ salen } = rebuscar(indice, escritas, entero, { aMedias: true }))
-      cerca = salen.length > 0
+      cerca = suelto = salen.length > 0
     }
   }
 
@@ -282,7 +289,7 @@ export function buscar(indice, consulta, { porSeccion = 4, tope = 14 } = {}) {
 
   // Lo que se parece muy poco al lado de lo mejor no acompaña, estorba. Y más cuando se ha
   // escrito un nombre entero: quien pone «go» no busca Google Fonts.
-  const suelo = masAlto(salen) * (exacto ? 0.3 : 0.15)
+  const suelo = masAlto(salen) * Math.max(corte, exacto ? 0.3 : 0)
   const grupos = new Map()
   const lista = []
   for (const { e, puntos } of salen) {
@@ -293,7 +300,7 @@ export function buscar(indice, consulta, { porSeccion = 4, tope = 14 } = {}) {
     grupos.set(e.seccion, suyos)
     lista.push(e)
   }
-  return { grupos: [...grupos].map(([seccion, items]) => ({ seccion, items })), lista, cerca, corregida }
+  return { grupos: [...grupos].map(([seccion, items]) => ({ seccion, items })), lista, cerca, suelto, corregida }
 }
 
 // Las palabras que el buscador conoce, cada una con su tilde, para corregir una mal

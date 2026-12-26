@@ -29,6 +29,8 @@ const VACIAS = new Set((
   'thing things this those to use using want was we were what when where which who why will with would you your'
 ).split(' '))
 
+export const noDiceNada = (texto) => palabrasDe(texto).every((p) => VACIAS.has(p))
+
 export function palabrasQueCuentan(texto) {
   const todas = palabrasDe(texto)
   const utiles = todas.filter((p) => !VACIAS.has(p))

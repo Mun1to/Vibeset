@@ -13,7 +13,11 @@
 export const SINONIMOS = [
   // Piezas de una página
   {
-    dicen: ['desplegable', 'eso que se despliega', 'que se abre y se cierra', 'plegable', 'acordeón', 'pregunta que se abre al pulsar', 'preguntas frecuentes', 'preguntas y respuestas', 'dropdown', 'collapsible', 'expandable', 'faq', 'accordion', 'question that opens when you click', 'questions and answers', 'show more'],
+    dicen: ['acordeón', 'pregunta que se abre al pulsar', 'preguntas frecuentes', 'preguntas y respuestas', 'faq', 'accordion', 'question that opens when you click', 'questions and answers'],
+    lleva: ['components/acordeonFaq'],
+  },
+  {
+    dicen: ['desplegable', 'eso que se despliega', 'que se abre y se cierra', 'plegable', 'dropdown', 'collapsible', 'expandable', 'show more'],
     lleva: ['components/acordeonFaq', 'components/menuRamas'],
   },
   {
@@ -41,7 +45,7 @@ export const SINONIMOS = [
   },
   {
     dicen: ['notificación', 'aviso de guardado', 'mensaje que aparece y se va', 'toast', 'snackbar', 'notification', 'alert'],
-    lleva: ['resources/shadcn/ui', 'components/marcaEstado'],
+    lleva: ['resources/shadcn/ui', 'resources/daisyUI'],
     falta: true,
   },
   {
@@ -50,12 +54,12 @@ export const SINONIMOS = [
   },
   {
     dicen: ['formulario', 'formulario de contacto', 'contacto', 'campos', 'campo de texto', 'validar', 'form', 'contact form', 'contact', 'input', 'text field', 'validation'],
-    lleva: ['resources/shadcn/ui', 'skills/accesibilidad', 'components/codigoCasillas'],
+    lleva: ['resources/HyperUI', 'resources/shadcn/ui', 'skills/accesibilidad'],
     falta: true,
   },
   {
     dicen: ['login', 'iniciar sesión', 'registro', 'registrarse', 'usuarios', 'cuentas de usuario', 'entrar con contraseña', 'autenticación', 'sign in', 'log in', 'sign up', 'register', 'user accounts', 'authentication', 'auth'],
-    lleva: ['components/codigoCasillas', 'skills/securo', 'consejos/nada-de-secretos'],
+    lleva: ['resources/shadcn blocks', 'skills/securo', 'components/codigoCasillas'],
     falta: true,
   },
   {
@@ -96,7 +100,7 @@ export const SINONIMOS = [
   },
   {
     dicen: ['tabla', 'tablas', 'gráfico', 'gráficas', 'dashboard', 'panel de administración', 'panel de control', 'table', 'chart', 'graph', 'admin panel'],
-    lleva: ['resources/shadcn/ui', 'resources/Flowbite', 'components/contadorSube'],
+    lleva: ['resources/shadcn/ui', 'resources/Flowbite'],
     falta: true,
   },
   {
@@ -146,7 +150,7 @@ export const SINONIMOS = [
     falta: true,
   },
   {
-    dicen: ['pie de página', 'footer', 'página de precios', 'precios de los planes', 'pricing table', 'pricing page', 'testimonios', 'testimonials'],
+    dicen: ['pie de página', 'footer', 'página de precios', 'tabla de precios', 'precios de los planes', 'pricing table', 'pricing page', 'testimonios', 'testimonials'],
     lleva: ['resources/HyperUI', 'resources/Flowbite', 'resources/shadcn blocks'],
     falta: true,
   },
@@ -181,8 +185,8 @@ export const SINONIMOS = [
     lleva: ['concepts/core-web-vitals', 'concepts/lazy-loading', 'concepts/animate-transform-opacity'],
   },
   {
-    dicen: ['accesibilidad', 'lector de pantalla', 'que se use con el teclado', 'contraste', 'no se lee bien', 'accessibility', 'a11y', 'screen reader', 'keyboard navigation', 'contrast', 'hard to read'],
-    lleva: ['skills/accesibilidad', 'concepts/prefers-reduced-motion', 'consejos/contraste-antes-que-color'],
+    dicen: ['accesibilidad', 'lector de pantalla', 'que se use con el teclado', 'contraste', 'no se lee bien', 'que se lea bien', 'letra pequeña', 'accessibility', 'a11y', 'screen reader', 'keyboard navigation', 'contrast', 'hard to read', 'easy to read', 'small text'],
+    lleva: ['skills/accesibilidad', 'consejos/contraste-antes-que-color', 'resources/WAVE'],
   },
   {
     dicen: ['idiomas', 'traducir la web', 'web en dos idiomas', 'languages switch', 'translate', 'translation', 'multilingual', 'i18n'],
@@ -266,7 +270,7 @@ export const SINONIMOS = [
   },
   {
     dicen: ['pagos', 'cobrar', 'tienda', 'tienda online', 'carrito', 'pasarela de pago', 'stripe', 'payments', 'online store', 'shop', 'cart', 'checkout'],
-    lleva: ['skills/galsas', 'skills/securo', 'components/deslizaConfirma'],
+    lleva: ['skills/galsas', 'skills/securo'],
     falta: true,
   },
   {
