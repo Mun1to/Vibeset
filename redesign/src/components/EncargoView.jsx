@@ -169,12 +169,12 @@ function Encargo({ encargo, lang, t }) {
 
         {!cubierta && <>
         {/* Dónde estás y cuánto queda, en una línea. Cada tramo lleva a su paso. */}
-        <nav ref={regla} data-nav aria-label={t.encargoPasos} className="flex items-center gap-4 px-5 sm:px-9">
+        <nav ref={regla} data-nav aria-label={t.encargoPasos} className="flex items-center gap-3 sm:gap-4 px-5 sm:px-9">
           <p className="shrink-0 text-base font-bold text-tinta">
             {paso ? t.encargoPaso(actual + 1, total) : t.encargoHecho}
             {paso && <span className="max-sm:hidden font-medium text-tinta-suave"> · {paso[lang].verbo}</span>}
           </p>
-          <ol className="flex-1 flex gap-1.5">
+          <ol className="flex-1 flex sm:-mx-[3px]">
             {pasos.map((p, i) => {
               const hecho = avance.hechos.includes(p.id)
               const aqui = i === actual

@@ -334,7 +334,7 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   }
 
   /* Los encargos de /start: el avance en una línea, y cada mitad en su lámina. */
-  .tramo { display: flex; align-items: center; min-height: 3rem; }
+  .tramo { display: flex; align-items: center; min-height: 3rem; padding-inline: 3px; }
   .tramo span { width: 100%; height: 7px; border-radius: 9px; transition: height 160ms; }
   .tramo:hover span, .tramo[aria-current] span { height: 11px; }
   .lamina { margin: 1rem; border-radius: 20px; background: var(--v-panel); border: 1px solid var(--v-linea); }
