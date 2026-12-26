@@ -174,7 +174,7 @@ export default function Buscador({ t, lang, onAbrir, corto = false, className = 
         // sink midiendo el fondo REAL del control en vez del de la página, que
         // es lo que se le escapaba a las auditorías anteriores. Con el borde
         // basta para que se lea como campo, y además es el lenguaje de la casa.
-        className={`group/b flex items-center gap-2.5 w-full h-9 px-3 bg-panel border border-linea hover:border-linea-viva text-left cursor-pointer transition-colors ${corto ? 'max-sm:w-11 max-sm:h-11 max-sm:justify-center max-sm:p-0 max-sm:border-0 max-sm:bg-transparent' : ''} ${className}`}
+        className={`group/b flex items-center gap-2.5 w-full h-9 px-3 rounded-[10px] bg-panel border border-linea hover:border-linea-viva text-left cursor-pointer transition-colors ${corto ? 'max-sm:w-11 max-sm:h-11 max-sm:justify-center max-sm:p-0 max-sm:border-0 max-sm:bg-transparent' : ''} ${className}`}
       >
         <Search size={corto ? 20 : 15} className={`shrink-0 text-tinta-suave ${corto ? 'sm:w-[15px]' : ''}`} />
         <span className={`flex-1 min-w-0 truncate text-sm text-tinta-suave ${corto ? 'max-sm:hidden' : ''}`}>{t.buscarTodoPh}</span>
@@ -205,7 +205,7 @@ export default function Buscador({ t, lang, onAbrir, corto = false, className = 
             aria-modal="true"
             aria-label={t.ariaSearch}
             onKeyDown={encerrar}
-            className="mx-auto w-full max-w-[640px] border border-linea bg-white dark:bg-zinc-950 shadow-2xl shadow-zinc-900/20 dark:shadow-black/60"
+            className="mx-auto w-full max-w-[640px] rounded-[16px] overflow-hidden border border-linea bg-white dark:bg-zinc-950 shadow-2xl shadow-zinc-900/20 dark:shadow-black/60"
           >
             <div className="flex items-center gap-3 pl-4">
               <Search size={17} className="shrink-0 text-tinta-suave" />

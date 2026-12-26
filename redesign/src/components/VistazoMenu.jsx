@@ -76,7 +76,7 @@ export default function VistazoMenu({ seccion, lang, t, onCerrar, anclaX = 0 }) 
       // asoma, no una lista de opciones que haya que recorrer con las flechas.
       // Ponerle `role="menu"` le prometería a un lector de pantalla una
       // navegación por teclado que aquí no existe.
-      className="absolute top-full mt-2.5 w-max max-w-[min(56rem,calc(100vw-3rem))] border border-linea bg-white dark:bg-zinc-950 shadow-2xl shadow-zinc-900/10 dark:shadow-black/60"
+      className="absolute top-full mt-2.5 w-max max-w-[min(56rem,calc(100vw-3rem))] rounded-[14px] border border-linea bg-white dark:bg-zinc-950 shadow-2xl shadow-zinc-900/10 dark:shadow-black/60"
     >
       {/* El puente que salva el hueco con la barra. Sin él, bajar el ratón hasta
           el panel pasa por una franja que no es ni barra ni panel, y aunque el
@@ -89,10 +89,6 @@ export default function VistazoMenu({ seccion, lang, t, onCerrar, anclaX = 0 }) 
           estrenó la portada. Ahora van las cuatro: mientras el panel se pegaba a
           la barra, las de arriba caían sobre la línea del header y se leían como
           una rotura; despegado, encuadran la pieza entera. */}
-      <span aria-hidden="true" className="pointer-events-none absolute -top-px -left-px w-2.5 h-2.5 border-t border-l border-tinta" />
-      <span aria-hidden="true" className="pointer-events-none absolute -top-px -right-px w-2.5 h-2.5 border-t border-r border-tinta" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -left-px w-2.5 h-2.5 border-b border-l border-tinta" />
-      <span aria-hidden="true" className="pointer-events-none absolute -bottom-px -right-px w-2.5 h-2.5 border-b border-r border-tinta" />
 
       <div className="flex items-baseline justify-between gap-8 px-5 py-2.5 border-b border-linea">
         <span className="text-[13px] font-semibold text-tinta">

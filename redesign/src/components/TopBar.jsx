@@ -45,7 +45,7 @@ const ORDEN_NUEVO = ['concepts', 'components', 'skills', 'resources', 'consejos'
 // estrenó la portada; y el espaciado en dos escalones nada más, 8px dentro de un
 // grupo y 24px entre grupos.
 const ALTO = 'h-9'
-const CONTROL = `${ALTO} grid place-items-center w-9 text-tinta-suave hover:text-tinta hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer`
+const CONTROL = `${ALTO} rounded-[10px] grid place-items-center w-9 text-tinta-suave hover:text-tinta hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors cursor-pointer`
 
 function Enlaces({ t, lang, claves, activeNav, onAsomar, onCerrar }) {
   return (
@@ -262,7 +262,7 @@ export default function TopBar({
       </a>
 
       <header
-        className="sticky top-0 z-50 border-b border-linea bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md"
+        className="flota sticky top-0 z-50"
         // Se cierra al salir del header entero y no de cada enlace: así el
         // puntero puede bajar del enlace al panel sin cruzar tierra de nadie.
         onMouseLeave={cerrarAsomo}
@@ -274,7 +274,7 @@ export default function TopBar({
             sobra, así que el buscador cae en el centro exacto de la ventana. Con un
             simple ml-auto quedaba 70px a la izquierda, porque el logo pesa mucho
             menos que el idioma y el botón del test juntos. */}
-        <div className={`barra flex items-center h-14 ${nuevo ? `gap-2 sm:gap-6 px-4 sm:px-6 ${sinCaja ? 'xl:gap-0' : ''}` : 'gap-6 px-6'}`}>
+        <div className={`barra flex items-center ${nuevo ? `gap-2 sm:gap-6 px-4 sm:px-6 ${sinCaja ? 'xl:gap-0' : ''}` : 'gap-6 px-6'}`}>
           <div className="shrink-0 lg:flex-1 lg:basis-0 min-w-0 flex items-center justify-between gap-6">
             <Link
               to={rutaDe('home', null, lang)}

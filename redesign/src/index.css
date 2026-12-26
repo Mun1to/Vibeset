@@ -271,7 +271,25 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
+    border-radius: 10px;
     transition: background-color 160ms ease, border-color 160ms ease, transform 120ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  /* La barra flota, como en las demás webs de la casa. Ocupa los mismos 57px de antes, así
+     que lo que se queda pegado debajo de ella no se entera. El cristal va en un hermano de
+     dentro: puesto en la barra encerraría al buscador, que cubre la pantalla. */
+  .flota { padding: 7px .75rem 0; }
+  .barra { position: relative; height: 50px; }
+  .barra::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 14px;
+    border: 1px solid var(--v-linea);
+    background: color-mix(in oklab, var(--v-suelo) 84%, transparent);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px -18px rgb(0 0 0 / .45);
   }
   .boton-1 { background: var(--color-blue-600); color: #fff; }
   .boton-1:hover { background: var(--color-blue-700); }
@@ -291,6 +309,7 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
      la del navegador trae las esquinas redondas y un azul que aquí es de los botones. */
   .casilla {
     appearance: none;
+    border-radius: 6px;
     flex: none;
     display: grid;
     place-content: center;
@@ -355,13 +374,15 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   }
   .deslizador::-webkit-slider-thumb {
     appearance: none;
-    width: 1.5rem;
+    border-radius: 50%;
+    width: 1.75rem;
     height: 1.75rem;
     background: var(--v-tinta);
   }
   .deslizador::-moz-range-thumb {
-    width: 1.5rem;
+    width: 1.75rem;
     height: 1.75rem;
+    border-radius: 50%;
     border: 0;
     border-radius: 0;
     background: var(--v-tinta);
@@ -371,6 +392,7 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   /* Donde se escribe. A 17px, que por debajo de 16 el móvil amplía la página al tocar. */
   .campo {
     display: block;
+    border-radius: 10px;
     width: 100%;
     min-height: 3rem;
     padding: .625rem .875rem;
