@@ -99,12 +99,20 @@ async function lanzar(perfil) {
 // Un cliente del protocolo de Chrome. Cada mensaje lleva su número y se resuelve cuando
 // vuelve con ese mismo número; los que llegan sin él son avisos, y cada uno dice de qué
 // pestaña es.
-function conectar(url) {
-  const ws = new WebSocket(url)
+//
+// Se insiste al abrir porque el navegador deja escrito su puerto un instante antes de
+// atenderlo: con el ordenador cargado, la primera llamada a veces no la coge nadie.
+async function conectar(url) {
+  let ws
+  for (let i = 0; ; i++) {
+    ws = new WebSocket(url)
+    if (await new Promise((ok) => { ws.onopen = () => ok(true); ws.onerror = () => ok(false) })) break
+    if (i === 40) throw new Error('el navegador no atiende la conexión')
+    await esperar(250)
+  }
   const pendientes = new Map()
   const oyentes = new Set()
   let n = 0
-  const listo = new Promise((ok, mal) => { ws.onopen = ok; ws.onerror = mal })
   ws.onmessage = (e) => {
     const m = JSON.parse(e.data)
     if (m.id && pendientes.has(m.id)) {
@@ -116,12 +124,11 @@ function conectar(url) {
       for (const f of oyentes) f(m)
     }
   }
-  const enviar = (method, params = {}, sessionId) =>
-    listo.then(() => new Promise((ok, mal) => {
-      const id = ++n
-      pendientes.set(id, { ok, mal })
-      ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }))
-    }))
+  const enviar = (method, params = {}, sessionId) => new Promise((ok, mal) => {
+    const id = ++n
+    pendientes.set(id, { ok, mal })
+    ws.send(JSON.stringify({ id, method, params, ...(sessionId ? { sessionId } : {}) }))
+  })
   return { enviar, oyentes, cerrar: () => ws.close() }
 }
 
@@ -133,7 +140,7 @@ export async function abrir() {
   const perfil = await mkdtemp(join(tmpdir(), 'vibeset-prueba-'))
   const server = await servir()
   const { proc, ws } = await lanzar(perfil)
-  const cdp = conectar(ws)
+  const cdp = await conectar(ws)
   const base = `http://127.0.0.1:${server.address().port}`
 
   // Cada pestaña es un visitante distinto: su propia ventana y su propio almacenamiento,
