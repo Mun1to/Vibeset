@@ -48,7 +48,7 @@ export default function Amigo({ t, lang }) {
         </div>
         <div className="am-puertas" onPointerLeave={() => setCual(null)}>
           {PUERTAS.map(([id, foto, ruta]) => (
-            <Link key={id} to={ruta(lang)} className={`am-puerta am-${id}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setCual(id)} onFocus={() => setCual(id)} onBlur={() => setCual(null)}>
+            <Link key={id} to={ruta(lang)} className={`am-puerta am-${id}`} onPointerMove={(e) => e.pointerType === 'mouse' && setCual(id)} onFocus={() => setCual(id)} onBlur={() => setCual(null)}>
               <img src={objeto(foto)} alt="" />
               <span>{c.puertas[id][0]}</span>
             </Link>
