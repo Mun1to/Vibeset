@@ -3006,7 +3006,7 @@ something stored, it must ignore the browser language.`,
     es: {
       label: 'SiteIndex',
       what: 'Mira primero lo que ya tienes hecho, pregunta solo lo que no puede ver, y de ahí saca el plan para posicionar tu web o tu producto digital.',
-      when: 'Al publicar una web nueva, al preparar un lanzamiento, cuando llevas semanas y no sales en Google, o cuando quieres posicionar y no sabes por dónde empezar.',
+      when: 'Al publicar una web nueva, antes de un lanzamiento, o cuando llevas semanas y no sales en Google.',
       description:
         'Posiciona una web y la deja lista para que la encuentren los buscadores y los asistentes de IA. Empieza siempre barriendo el dominio para ver qué está ya hecho, incluida el alta en Search Console y Bing, y solo pregunta lo que no puede comprobar. Cubre robots.txt, sitemap, canonical, Open Graph, JSON-LD, la decisión de qué bots de IA entran, el multiidioma con hreflang, la intención de búsqueda y el contenido, los enlaces internos, la velocidad, el negocio local, la página de un producto digital y la medición final.',
       body: `# SiteIndex
@@ -3177,7 +3177,7 @@ MXToolbox Email Health, las dos en la sección de recursos de este sitio.`,
     en: {
       label: 'SiteIndex',
       what: 'Looks at what you already have first, asks only what it cannot see, and turns that into the plan to rank your site or your digital product.',
-      when: 'When shipping a new site, preparing a launch, when weeks have passed and it still does not show up, or when you want to rank and do not know where to start.',
+      when: 'When you publish a new site, before a launch, or when weeks have passed and Google still does not show it.',
       description:
         'Gets a website found and ranked by search engines and AI assistants. It always starts by sweeping the live domain to see what is already done, including whether the site is verified in Search Console and Bing, and only asks about what it cannot check. Covers robots.txt, sitemap, canonical, Open Graph, JSON-LD, the AI crawler decision, multilingual URLs with hreflang, search intent and content, internal links, speed, local business, the page of a digital product and the final measurement.',
       body: `# SiteIndex
