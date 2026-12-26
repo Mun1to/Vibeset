@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Taller de Bicis | Reparación y Mantenimiento</title>
+  <meta name="description" content="Taller de bicicletas: reparación, mantenimiento, puesta a punto y venta de accesorios.">
+  <style>
+    :root {
+      --primary: #ff6b35;
+      --primary-dark: #e4521c;
+      --dark: #0f172a;
+      --dark-soft: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --white: #ffffff;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      --transition: all 0.3s ease;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+    section { padding: 96px 0; }
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      color: var(--gray);
+      max-width: 600px;
+      margin-bottom: 56px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 8px 20px rgba(255, 107, 53, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(255, 107, 53, 0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--dark);
+      border-color: var(--white);
+    }
+    /* ===== NAVBAR ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      transition: var(--transition);
+      padding: 20px 0;
+    }
+    header.scrolled {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--white);
+    }
+    .logo span { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--white);
+    }
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.25), transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(56, 189, 248, 0.15), transparent 40%),
+        linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      padding-top: 120px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--primary), #ffb347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 56px;
+    }
+    .hero-stats strong {
+      display: block;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+    .hero-stats small {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+    }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-circle {
+      width: min(420px, 90%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(145deg, rgba(255, 107, 53, 0.2), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-circle svg {
+      width: 70%;
+      height: 70%;
+      color: var(--primary);
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-16px); }
+    }
+    /* ===== SERVICIOS ===== */
+    .services { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 36px 30px;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: rgba(255, 107, 53, 0.25);
+    }
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: rgba(255, 107, 53, 0.12);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .icon-box svg { width: 28px; height: 28px; }
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+    .service-card p {
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+    /* ===== PRECIOS ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 28px;
+    }
+    .price-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: var(--transition);
+    }
+    .price-card:hover { transform: translateY(-6px); }
+    .price-card.featured {
+      background: var(--dark);
+      color: var(--white);
+      transform: scale(1.04);
+    }
+    .price-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+    .badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: var(--white);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .price-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 18px 0 6px;
+    }
+    .price small {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--gray);
+    }
+    .price-card.featured .price small { color: rgba(255, 255, 255, 0.6); }
+    .price-card ul {
+      list-style: none;
+      margin: 24px 0 32px;
+    }
+    .price-card li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.95rem;
+    }
+    .price-card li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 700;
+      margin-right: 10px;
+    }
+    .price-card .btn { width: 100%; justify-content: center; }
+    .price-card .btn-dark {
+      background: var(--dark);
+      color: var(--white);
+    }
+    .price-card .btn-dark:hover { background: var(--dark-soft); transform: translateY(-2px); }
+    /* ===== SOBRE NOSOTROS ===== */
+    .about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .about-image {
+      position: relative;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--primary), #ffb347);
+      aspect-ratio: 4 / 4.5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .about-image svg {
+      width: 55%;
+      height: 55%;
+      color: rgba(255, 255, 255, 0.95);
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: var(--white);
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .about-badge strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .about-badge small { color: var(--gray); }
+    .features {
+      display: grid;
+      gap: 22px;
+      margin-top: 36px;
+    }
+    .feature {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .feature .icon-box {
+      margin-bottom: 0;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .feature .icon-box svg { width: 22px; height: 22px; }
+    .feature h4 { font-size: 1.05rem; margin-bottom: 4px; }
+    .feature p { color: var(--gray); font-size: 0.95rem; }
+    /* ===== CONTACTO ===== */
+    .contact {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-soft) 100%);
+      color: var(--white);
+    }
+    .contact .section-subtitle { color: rgba(255, 255, 255, 0.7); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 60px;
+    }
+    .contact-info { display: grid; gap: 28px; align-content: start; }
+    .contact-item {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+    .contact-item .icon-box {
+      margin-bottom: 0;
+      background: rgba(255, 107, 53, 0.18);
+    }
+    .contact-item h4 { font-size: 1rem; margin-bottom: 2px; }
+    .contact-item p { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
+    .form-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 44px;
+      backdrop-filter: blur(10px);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .form-group select option { color: var(--dark); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group .error {
+      color: #fca5a5;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+    }
+    .form-group.invalid .error { display: block; }
+    .form-group.invalid input,
+    .form-group.invalid select,
+    .form-group.invalid textarea { border-color: #f87171; }
+    .form-card .btn { width: 100%; justify-content: center; }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 16px;
+      margin-top: 16px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 12px;
+      color: #bbf7d0;
+    }
+    /* ===== FOOTER ===== */
+    footer {
+      background: #020617;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 48px 0 24px;
+      font-size: 0.92rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+    footer h4 {
+      color: var(--white);
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 8px; }
+    footer a:hover { color: var(--primary); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 24px;
+      text-align: center;
+    }
+    /* ===== REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual { order: -1; }
+      .hero-circle { width: 260px; }
+      .price-card.featured { transform: none; }
+      .price-card.featured:hover { transform: translateY(-6px); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 72px 0; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: var(--dark);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 36px;
+        transition: right 0.4s ease;
+      }
+      .nav-links.open { right: 0; }
+      .nav-links a { font-size: 1.2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 28px; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+    }
+  </style>
+<style>*{animation:none!important;transition:none!important}header,nav{position:static!important}</style></head>
+<body>
+  <!-- NAVBAR -->
+  <header id="navbar" class="">
+    <div class="container nav">
+      <a href="#inicio" class="logo">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff6b35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="5.5" cy="17.5" r="3.5"></circle>
+          <circle cx="18.5" cy="17.5" r="3.5"></circle>
+          <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path>
+        </svg>
+        Bici<span>Taller</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="section-tag">Taller especializado en bicicletas</span>
+        <h1 data-cebo="titular">Tu bici, <span>como nueva</span> cada vuelta</h1>
+        <p>Reparación, mantenimiento y puesta a punto con técnicos certificados. Rápido, honesto y con garantía en cada trabajo.</p>
+        <div class="hero-buttons" data-cebo="botones">
+          <a href="#contacto" class="btn btn-primary">
+            Pide tu cita
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+        </div>
+        <div class="hero-stats" data-cebo="cifras">
+          <div><strong>+5.000</strong><small>Bicis reparadas</small></div>
+          <div><strong>12</strong><small>Años de experiencia</small></div>
+          <div><strong>4.9★</strong><small>Valoración media</small></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-circle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5.5" cy="17.5" r="3.5"></circle>
+            <circle cx="18.5" cy="17.5" r="3.5"></circle>
+            <path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- SERVICIOS -->
+  <section class="services" id="servicios">
+    <div class="container">
+      <div class="reveal visible">
+        <span class="section-tag">Servicios</span>
+        <h2 class="section-title">Todo lo que tu bici necesita</h2>
+        <p class="section-subtitle">Desde un simple ajuste hasta una revisión completa. Trabajamos con todas las marcas y tipos de bicicleta.</p>
+      </div>
+      <div class="services-grid" data-cebo="tarjetas">
+        <div class="service-card reveal visible">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+          </div>
+          <h3>Puesta a punto</h3>
+          <p>Ajuste de frenos, cambios, dirección y tensión de radios para que vuelvas a rodar con total precisión.</p>
+        </div>
+        <div class="service-card reveal visible">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </div>
+          <h3>Reparaciones</h3>
+          <p>Diagnóstico y reparación de averías en transmisión, frenos, suspensiones, ruedas y componentes eléctricos.</p>
+        </div>
+        <div class="service-card reveal visible">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+          </div>
+          <h3>Mantenimiento</h3>
+          <p>Limpieza completa, engrase de cadena, revisión de rodamientos y chequeo general para alargar la vida de tu bici.</p>
+        </div>
+        <div class="service-card reveal visible">
+          <div class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </div>
+          <h3>Tienda y accesorios</h3>
+          <p>Cascos, luces, candados, portabidones y recambios seleccionados. Asesoramiento personalizado en tienda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- PRECIOS -->
+  <!-- SOBRE NOSOTROS -->
+  <!-- CONTACTO -->
+  <!-- FOOTER -->
+</body></html>

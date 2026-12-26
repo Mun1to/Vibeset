@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guitar Lessons with Alex Riff</title>
+  <meta name="description" content="Private guitar lessons for all levels. Learn chords, rhythm, lead playing and songs you love.">
+  <link rel="icon" href="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'&gt;&lt;text y='.9em' font-size='90'&gt;🎸&lt;/text&gt;&lt;/svg&gt;">
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --bg-soft: #13131d;
+      --card: rgba(255, 255, 255, 0.04);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f4f4f8;
+      --muted: #9a9ab0;
+      --accent: #ff7a3d;
+      --accent-2: #ff3d7f;
+      --accent-3: #7a5cff;
+      --radius: 20px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+    /* ---------- Background glow ---------- */
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: -1;
+      animation: float 18s ease-in-out infinite;
+    }
+    .glow-1 { width: 520px; height: 520px; background: var(--accent-2); top: -150px; left: -120px; }
+    .glow-2 { width: 480px; height: 480px; background: var(--accent-3); bottom: -150px; right: -120px; animation-delay: -9s; }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(40px, -30px); }
+    }
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(255, 61, 127, 0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(255, 61, 127, 0.5); }
+    .btn-ghost {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+      backdrop-filter: blur(10px);
+    }
+    .btn-ghost:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.08); }
+    .btn-block { width: 100%; justify-content: center; }
+    /* ---------- Navigation ---------- */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease, padding 0.3s ease;
+      padding: 1.2rem 0;
+    }
+    header.scrolled {
+      background: rgba(11, 11, 18, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.8rem 0;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 8rem 0 4rem;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #3dff9a;
+      box-shadow: 0 0 12px #3dff9a;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.5rem;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2) 50%, var(--accent-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+    .stat span { color: var(--muted); font-size: 0.9rem; }
+    /* Visual card in hero */
+    .hero-visual {
+      position: relative;
+      height: 480px;
+    }
+    .vinyl {
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--bg-soft) 0 18%, transparent 19%),
+        repeating-radial-gradient(circle at center, #1b1b27 0 2px, #101018 3px 5px);
+      box-shadow: var(--shadow);
+      top: 40px; left: 0;
+      animation: spin 14s linear infinite;
+      border: 1px solid var(--border);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .guitar-card {
+      position: absolute;
+      right: 0; bottom: 20px;
+      width: 290px;
+      padding: 1.6rem;
+      border-radius: var(--radius);
+      background: rgba(20, 20, 32, 0.7);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      animation: bob 6s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    .guitar-card h4 { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+    .chord {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.8rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .chord em {
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .equalizer {
+      display: flex;
+      gap: 4px;
+      align-items: flex-end;
+      height: 36px;
+      margin-top: 1.2rem;
+    }
+    .equalizer span {
+      flex: 1;
+      background: linear-gradient(to top, var(--accent-3), var(--accent-2));
+      border-radius: 3px;
+      animation: eq 1.2s ease-in-out infinite;
+    }
+    .equalizer span:nth-child(1) { animation-delay: 0s; }
+    .equalizer span:nth-child(2) { animation-delay: 0.2s; }
+    .equalizer span:nth-child(3) { animation-delay: 0.4s; }
+    .equalizer span:nth-child(4) { animation-delay: 0.1s; }
+    .equalizer span:nth-child(5) { animation-delay: 0.3s; }
+    .equalizer span:nth-child(6) { animation-delay: 0.5s; }
+    .equalizer span:nth-child(7) { animation-delay: 0.25s; }
+    .equalizer span:nth-child(8) { animation-delay: 0.45s; }
+    @keyframes eq {
+      0%, 100% { height: 20%; }
+      50% { height: 100%; }
+    }
+    /* ---------- Sections ---------- */
+    section { padding: 7rem 0; position: relative; }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 4rem;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.8rem;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+    }
+    h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-avatar {
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 122, 61, 0.6), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(122, 92, 255, 0.6), transparent 55%),
+        linear-gradient(160deg, #1d1d2e, #0d0d16);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-avatar::after {
+      content: "AR";
+      font-size: 6rem;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      background: linear-gradient(135deg, #fff, #ffffff55);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; font-size: 1.05rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .tag {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+    /* ---------- Lessons ---------- */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .card {
+      padding: 2.2rem;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at var(--x, 50%) var(--y, 0%), rgba(255, 122, 61, 0.12), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .card:hover { transform: translateY(-8px); border-color: rgba(255, 122, 61, 0.4); }
+    .card:hover::before { opacity: 1; }
+    .icon {
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, rgba(255, 122, 61, 0.2), rgba(255, 61, 127, 0.2));
+      border: 1px solid rgba(255, 122, 61, 0.3);
+      font-size: 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 0.7rem; }
+    .card p { color: var(--muted); font-size: 0.97rem; }
+    /* ---------- Steps ---------- */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      counter-reset: step;
+    }
+    .step {
+      padding: 2rem;
+      border-radius: var(--radius);
+      border-top: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--accent), var(--accent-3)) 1;
+      background: var(--bg-soft);
+    }
+    .step-num {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .step h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .step p { color: var(--muted); font-size: 0.93rem; }
+    /* ---------- Pricing ---------- */
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .price-card {
+      padding: 2.4rem 2rem;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s ease;
+      position: relative;
+    }
+    .price-card:hover { transform: translateY(-6px); }
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(255, 122, 61, 0.12), rgba(122, 92, 255, 0.06));
+      border: 1px solid rgba(255, 122, 61, 0.5);
+      box-shadow: 0 30px 80px rgba(255, 61, 127, 0.2);
+      transform: scale(1.04);
+    }
+    .price-card.featured:hover { transform: scale(1.04) translateY(-6px); }
+    .ribbon {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .price-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .price-card .desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; }
+    .price {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.2rem;
+    }
+    .price small { font-size: 1rem; color: var(--muted); font-weight: 500; }
+    .features {
+      list-style: none;
+      margin: 1.8rem 0 2rem;
+      display: grid;
+      gap: 0.85rem;
+      flex: 1;
+    }
+    .features li {
+      display: flex;
+      gap: 0.7rem;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .features li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    /* ---------- Testimonials ---------- */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .quote {
+      padding: 2rem;
+      border-radius: var(--radius);
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+    }
+    .quote .stars { color: #ffb84d; letter-spacing: 0.15em; margin-bottom: 1rem; }
+    .quote p { color: var(--text); margin-bottom: 1.5rem; font-size: 0.98rem; }
+    .author { display: flex; align-items: center; gap: 0.8rem; }
+    .avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .author strong { display: block; font-size: 0.95rem; }
+    .author span { color: var(--muted); font-size: 0.85rem; }
+    /* ---------- Contact ---------- */
+    .contact-box {
+      padding: 4rem;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at top left, rgba(255, 122, 61, 0.25), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(122, 92, 255, 0.25), transparent 50%),
+        var(--bg-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      box-shadow: var(--shadow);
+    }
+    .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      color: var(--text);
+    }
+    .contact-item .icon { margin: 0; width: 46px; height: 46px; font-size: 1.1rem; }
+    form { display: grid; gap: 1rem; }
+    .field {
+      display: grid;
+      gap: 0.4rem;
+    }
+    label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.95rem 1.1rem;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    select option { background: var(--bg-soft); color: var(--text); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 122, 61, 0.15);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-msg {
+      font-size: 0.9rem;
+      color: #3dff9a;
+      min-height: 1.2em;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .form-msg.show { opacity: 1; }
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .socials { display: flex; gap: 0.8rem; }
+    .socials a {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .socials a:hover { transform: translateY(-3px); border-color: var(--accent); }
+    /* ---------- Reveal animation ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .hero-grid, .about-grid, .contact-box { grid-template-columns: 1fr; }
+      .hero-visual { height: 420px; order: -1; }
+      .grid-3, .testimonials { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .pricing { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+      .price-card.featured { transform: none; }
+      .price-card.featured:hover { transform: translateY(-6px); }
+      .contact-box { padding: 2.5rem; }
+    }
+    @media (max-width: 760px) {
+      .nav-links {
+        position: fixed;
+        top: 0; right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: var(--bg-soft);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        transition: right 0.4s ease;
+        border-left: 1px solid var(--border);
+      }
+      .nav-links.open { right: 0; }
+      .nav-links a { font-size: 1.2rem; }
+      .menu-toggle { display: block; z-index: 101; }
+      .grid-3, .testimonials, .steps { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+      section { padding: 5rem 0; }
+      .guitar-card { width: 240px; }
+      .vinyl { width: 260px; height: 260px; }
+    }
+  </style>
+<style>*{animation:none!important;transition:none!important}header,nav{position:static!important}</style></head>
+<body>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <!-- Navigation -->
+  <header id="header" class="scrolled">
+    <div class="container nav">
+      <a href="#top" class="logo">🎸 <span>Alex Riff</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#lessons">Lessons</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <div class="badge"><span class="dot"></span> Now booking new students for 2027</div>
+          <h1 data-cebo="titular">Play the music you <span class="gradient-text">love</span>, one string at a time.</h1>
+          <p class="lead">
+            Private guitar lessons for beginners, intermediate players and everyone in between.
+            Clear, personal and fun — with a plan built around your goals.
+          </p>
+          <div class="hero-buttons" data-cebo="botones">
+            <a href="#contact" class="btn btn-primary">Book a free trial lesson →</a>
+            <a href="#lessons" class="btn btn-ghost">Explore lessons</a>
+          </div>
+          <div class="hero-stats" data-cebo="cifras">
+            <div class="stat"><strong>10+</strong><span>Years teaching</span></div>
+            <div class="stat"><strong>300+</strong><span>Students taught</span></div>
+            <div class="stat"><strong>4.9★</strong><span>Average rating</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal visible">
+          <div class="vinyl"></div>
+          <div class="guitar-card">
+            <h4>Now playing</h4>
+            <div class="chord"><span>Am — G — C — F</span><em>Beginner</em></div>
+            <div class="chord"><span>Smooth Strumming</span><em>Week 3</em></div>
+            <div class="equalizer">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About -->
+    <!-- Lessons -->
+    <section id="lessons">
+      <div class="container">
+        <div class="section-head reveal visible">
+          <span class="eyebrow">What you'll learn</span>
+          <h2>Lessons designed around you</h2>
+          <p>Whether you dream of strumming campfire songs or shredding solos, there's a path for you.</p>
+        </div>
+        <div class="grid-3" data-cebo="tarjetas">
+          <div class="card reveal visible">
+            <div class="icon">🎵</div>
+            <h3>Beginner Foundations</h3>
+            <p>Posture, tuning, basic chords, strumming patterns and your very first songs. Build a solid base from day one.</p>
+          </div>
+          <div class="card reveal visible">
+            <div class="icon">🔥</div>
+            <h3>Rhythm &amp; Lead Playing</h3>
+            <p>Barre chords, scales, bending, vibrato and the techniques that bring your solos to life.</p>
+          </div>
+          <div class="card reveal visible">
+            <div class="icon">🎼</div>
+            <h3>Theory &amp; Songwriting</h3>
+            <p>Understand the fretboard, build progressions and write your own songs with confidence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Process -->
+    <!-- Pricing -->
+    <!-- Testimonials -->
+    <!-- Contact -->
+  </main>
+</body></html>

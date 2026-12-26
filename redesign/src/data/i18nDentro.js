@@ -178,8 +178,8 @@ const DENTRO = {
     encargoComprobado: 'Comprobado',
     encargoFirma: (fecha, modelos) => `Por Munir Torres, ${fecha}. Probado con ${modelos.join(' y ')}.`,
     encargoAsi: 'Así queda en la petición',
-    encargoFaltan: (n, aqui) => {
-      const donde = aqui ? '' : ' del paso 1'
+    encargoFaltan: (n, paso) => {
+      const donde = paso ? ` del paso ${paso}` : ''
       return n === 1 ? `Te falta un dato${donde}: irá entre corchetes.` : `Te faltan ${n} datos${donde}: irán entre corchetes.`
     },
     cazaQue: '¿Qué falla?',
@@ -190,6 +190,7 @@ const DENTRO = {
     encargoAntes: 'Ver cómo estaba',
     encargoDespues: 'Ver cómo quedó',
     encargoAncho: 'Ancho de la pantalla',
+    comparaMando: 'Cuánto se ve de cada una',
     encargoMovil: 'Móvil',
     encargoTableta: 'Tableta',
     encargoOrdenadorAncho: 'Ordenador',
@@ -394,8 +395,8 @@ const DENTRO = {
     encargoComprobado: 'Checked on',
     encargoFirma: (fecha, modelos) => `By Munir Torres, ${fecha}. Tested with ${modelos.join(' and ')}.`,
     encargoAsi: 'How it reads in the request',
-    encargoFaltan: (n, aqui) => {
-      const donde = aqui ? '' : ' from step 1'
+    encargoFaltan: (n, paso) => {
+      const donde = paso ? ` from step ${paso}` : ''
       return n === 1 ? `One detail${donde} is missing: it will go in square brackets.` : `${n} details${donde} are missing: they will go in square brackets.`
     },
     cazaQue: 'What is wrong with it?',
@@ -406,6 +407,7 @@ const DENTRO = {
     encargoAntes: 'See how it was',
     encargoDespues: 'See how it turned out',
     encargoAncho: 'Screen width',
+    comparaMando: 'How much of each one shows',
     encargoMovil: 'Phone',
     encargoTableta: 'Tablet',
     encargoOrdenadorAncho: 'Computer',

@@ -295,18 +295,20 @@ const encargo = (e, t, lang) => {
   return `
   <h1>${esc(d.nombre)}</h1>
   ${p(d.frase)}
-  ${typeof d.necesitas === 'string' ? p(d.necesitas) : ul([...d.necesitas, [t.encargoComprobado, fechaLarga(e.revisado, lang)]].map(([que, dato]) => `<b>${esc(que)}</b>${nota(dato)}`))}
+  ${typeof d.necesitas === 'string' ? p(d.necesitas.replace('{fecha}', fechaLarga(e.revisado, lang))) : ul([...d.necesitas, [t.encargoComprobado, fechaLarga(e.revisado, lang)]].map(([que, dato]) => `<b>${esc(que)}</b>${nota(dato)}`))}
   ${e.pasos.map((x, i) => {
     const s = x[lang]
     const { muestra } = x
     return `<h2>${esc(`${i + 1}. ${s.titulo}`)}</h2>${p(s.texto)}` +
-      (x.rellena === 'campos' ? ul(e.campos.map((c) => esc(c[lang].rotulo))) : '') +
+      (x.rellena === 'campos' ? ul(e.campos.filter((c) => !c.opciones).map((c) => esc(c[lang].rotulo))) : '') +
       (x.copia === 'peticion' ? `<pre><code>${esc(peticionEntera(e, {}, lang))}</code></pre>${ul(e.peticion.map((q) => `<b>${esc(q[lang].rotulo)}</b>${nota(q[lang].por)}`))}` : '') +
       (x.copia === 'falta' ? `<pre><code>${esc(mensajeFalta(x, '', lang))}</code></pre>` : '') +
       (x.abre ? ul(x.abre.map((b) => a(b.sin ?? b.url, b[lang]))) : '') +
       (x.caza ? `${p(s.ves)}${p(s.porque)}<h3>${esc(t.cazaDilo)}</h3><blockquote>${esc(s.dilo)}</blockquote>` : '') +
       (muestra?.tipo === 'panel' ? ul(muestra.filas.map((f) => `<b>${esc([f.rotulo, poner(f.valor)].filter(Boolean).join(': '))}</b>${nota(f[lang])}`)) : '') +
-      p(s.aviso) + p(s.avisoMac) + p(s.pie) +
+      (x.senas ? ul(x.senas.map((q) => `<b>${esc(q[lang].rotulo)}</b>${nota(q[lang].dice)}`)) : '') +
+      (x.toca === 'elige' ? e.campos.filter((c) => c.opciones).map((c) => `<h3>${esc(c[lang].rotulo)}</h3>${ul(c.opciones.map((o) => `<b>${esc(o[lang].nombre)}</b>${nota(o[lang].texto)}`))}`).join('') : '') +
+      p(s.aviso) + p(s.avisoMac) + p(typeof s.pie === 'function' ? s.pie(e.probado[0], fechaLarga(e.fecha, lang)) : s.pie) +
       (x.comprueba ? `<h3>${esc(t.compruebaTitulo)}</h3>${comprobaciones(x.comprueba, t, lang)}` : '')
   }).join('')}
   <h2>${esc(d.fin.titulo)}</h2>${p(d.fin.texto)}

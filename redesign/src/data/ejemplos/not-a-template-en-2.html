@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maya's Bikes | Headingley, Leeds</title>
+<meta name="description" content="Bike repair in Headingley, Leeds, run by Maya. Send a photo of your bike on WhatsApp.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: #FFEA4F;
+    color: #000;
+  }
+
+  body {
+    font-family: Impact, "Haettenschweiler", "Franklin Gothic Heavy", "Arial Narrow Bold", "Arial Narrow", sans-serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  ::selection { background: #000; color: #FFEA4F; }
+
+  /* First screen: the sentence, then the one button */
+  main {
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 14px 20px;
+    overflow: hidden;
+  }
+
+  #headline {
+    font-size: 16vw; /* fallback before the script fits it */
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+  }
+
+  .cta {
+    display: block;
+    width: 100%;
+    flex: none;
+    margin-top: 16px;
+    padding: 16px 10px;
+    background: #000;
+    color: #FFEA4F;
+    border: 4px solid #000;
+    font: inherit;
+    font-size: clamp(1.2rem, 6.5vw, 2.2rem);
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .cta:hover { background: #FFEA4F; color: #000; }
+  .cta:focus-visible { outline: 4px solid #000; outline-offset: 4px; }
+
+  /* Footer */
+  footer {
+    border-top: 4px solid #000;
+    padding: 18px 14px 22px;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+
+  footer p + p { margin-top: 6px; }
+
+  footer a { color: #000; }
+  footer a:focus-visible { outline: 4px solid #000; outline-offset: 3px; }
+</style>
+<style>#headline{font-size:145.82px!important}@media(max-width:700px){#headline{font-size:56.8047px!important}}</style>
+</head>
+<body>
+
+<main>
+  <h1 id="headline">Drop your bike off before 11 and you get it back that evening. A puncture is £9</h1>
+
+  <!-- Replace [WHATSAPP NUMBER] with the full number, country code first, digits only (e.g. 447700900123) -->
+  <a class="cta" href="https://wa.me/447700900123" target="_blank" rel="noopener">
+    Send a photo of your bike on WhatsApp
+  </a>
+</main>
+
+<footer>
+  <p>Maya's Bikes, Headingley, Leeds</p>
+  <p>12 Example Street</p>
+  <p>Open Monday to Friday, 9 to 5</p>
+</footer>
+
+</body>
+</html>

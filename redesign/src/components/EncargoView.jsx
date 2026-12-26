@@ -8,6 +8,8 @@ import CopiarAgente from './CopiarAgente'
 import NoEncontrado from './NoEncontrado'
 import Muestra, { Navegador } from './encargo/Muestras'
 import Caza from './encargo/Caza'
+import Elige from './encargo/Elige'
+import Repite from './encargo/Repite'
 import { ENCARGOS } from '../data/encargos'
 import { TEXTOS } from '../data/i18nDentro'
 import { esMac } from '../lib/atajos'
@@ -16,7 +18,7 @@ import { fechaLarga } from '../lib/fecha'
 import { metaDePagina, useMeta } from '../lib/meta'
 import { rutaDe } from '../lib/rutas'
 import {
-  desempaquetar, empaquetar, guardarAvance, leerAvance, limpiarUsuario, mensajeFalta, peticionEntera,
+  desempaquetar, empaquetar, guardarAvance, leerAvance, limpiarUsuario, mensajeFalta, peticionEntera, valoresDe,
 } from '../lib/encargo'
 
 // Un encargo de /start: un paso cada vez, en grande, con lo que hay que hacer a la
@@ -94,6 +96,9 @@ function Encargo({ encargo, lang, t }) {
     if (arriba < 56 || arriba > window.innerHeight * 0.45) window.scrollTo({ top: window.scrollY + arriba - 56 })
   }, [actual])
 
+  // Los pasos que se hacen tocando llevan su propia pieza; los demás, lo que hay que hacer a
+  // un lado y lo que tiene que salir al otro.
+  const Tocar = paso?.caza ? Caza : TOCAR[paso?.toca]
   const empezado = actual > 0
   // Si no hace falta nada, se dice en una frase y no en una tabla de «ninguna» y «nada».
   const nada = typeof d.necesitas === 'string'
@@ -132,7 +137,7 @@ function Encargo({ encargo, lang, t }) {
           {!empezado && nada && (
             <div className="lg:pl-9 lg:pt-3 lg:self-end max-w-[58ch]">
               <p className="text-base text-tinta text-pretty">{d.frase}</p>
-              <p className="mt-1.5 text-sm text-tinta-suave text-pretty">{d.necesitas}</p>
+              <p className="mt-1.5 text-sm text-tinta-suave text-pretty">{d.necesitas.replace('{fecha}', fechaLarga(encargo.revisado, lang))}</p>
             </div>
           )}
           {!empezado && !nada && (
@@ -177,12 +182,13 @@ function Encargo({ encargo, lang, t }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.28, ease: 'easeOut' }}
-          className={`grid grid-cols-1 lg:grid-cols-2${paso?.caza ? ' lg:grid-rows-[auto_1fr]' : ''}`}
+          className={`grid grid-cols-1 lg:grid-cols-2${Tocar ? ' lg:grid-rows-[auto_1fr]' : ''}`}
         >
-          {paso?.caza ? (
-            <Caza
+          {Tocar ? (
+            <Tocar
               key={paso.id}
-              encargo={encargo} paso={paso} seguir={seguir} siguiente={siguiente} lang={lang} t={t}
+              encargo={encargo} paso={paso} avance={avance} poner={poner}
+              seguir={seguir} siguiente={siguiente} lang={lang} t={t}
               cabeza={<>{cabeza}<p className="mt-3 text-base text-tinta max-w-[54ch] text-pretty">{paso[lang].texto}</p></>}
             />
           ) : paso ? (
@@ -228,6 +234,7 @@ function Encargo({ encargo, lang, t }) {
   )
 }
 
+const TOCAR = { repite: Repite, elige: Elige }
 const tieneAccion = (paso) => Boolean(paso.copia || paso.abre)
 const enlaceDe = (x, usuario) => (x.sin && !usuario ? x.sin : x.url.replaceAll('{usuario}', usuario))
 
@@ -238,7 +245,13 @@ function Paso({ encargo, paso, avance, poner, usuario, llevar, lang, t }) {
   const [mac, setMac] = useState(false)
   useEffect(() => { setMac(esMac()) }, [])
 
-  const faltan = encargo.campos.filter((c) => !(avance.campos[c.id] ?? '').trim()).length
+  const valores = valoresDe(encargo, avance.campos, lang)
+  const faltan = encargo.campos.filter((c) => !valores[c.id].trim()).length
+  const escritos = encargo.campos.filter((c) => !c.opciones)
+  // En qué paso se arregla lo primero que falta; nada, si es en este mismo.
+  const falta = encargo.campos.find((c) => !valores[c.id].trim())
+  const donde = encargo.pasos.findIndex((x) => (falta?.opciones ? x.toca === 'elige' : x.rellena === 'campos')) + 1
+  const dondeFaltan = encargo.pasos[donde - 1] === paso ? null : donde
   const aviso = mac && d.avisoMac ? d.avisoMac : d.aviso
 
   return (
@@ -247,8 +260,8 @@ function Paso({ encargo, paso, avance, poner, usuario, llevar, lang, t }) {
       <p className="mt-3 text-base text-tinta max-w-[54ch] text-pretty">{d.texto}</p>
 
       {paso.rellena === 'campos' && (
-        <div className={`mt-6 grid grid-cols-1 gap-5 items-start${encargo.campos.length % 2 ? '' : ' sm:grid-cols-2'}`}>
-          {encargo.campos.map((c) => (
+        <div className={`mt-6 grid grid-cols-1 gap-5 items-start${escritos.length % 2 ? '' : ' sm:grid-cols-2'}`}>
+          {escritos.map((c) => (
             <Campo
               key={c.id} rotulo={c[lang].rotulo} ejemplo={c[lang].ejemplo}
               valor={avance.campos[c.id] ?? ''} tope={300}
@@ -284,7 +297,7 @@ function Paso({ encargo, paso, avance, poner, usuario, llevar, lang, t }) {
       {paso.copia === 'peticion' && (
         <>
           <CopiarAgente t={t} texto={peticionEntera(encargo, avance.campos, lang)} etiqueta={d.copiar} enlace={llevar} className="mt-6" />
-          {faltan > 0 && <p className="mt-2.5 text-sm text-tinta-suave text-pretty">{t.encargoFaltan(faltan, paso.rellena === 'campos')}</p>}
+          {faltan > 0 && <p className="mt-2.5 text-sm text-tinta-suave text-pretty">{t.encargoFaltan(faltan, dondeFaltan)}</p>}
         </>
       )}
       {paso.copia === 'falta' && (

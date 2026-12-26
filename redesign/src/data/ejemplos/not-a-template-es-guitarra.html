@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clases de Guitarra | Profesor</title>
+  <meta name="description" content="Clases de guitarra para todos los niveles. Aprende a tocar tu música favorita.">
+  <style>
+    :root {
+      --bg: #0b0b12;
+      --bg-alt: #13131d;
+      --card: #1a1a27;
+      --text: #f2f2f7;
+      --muted: #9a9ab0;
+      --accent: #ff7a18;
+      --accent-2: #af2bff;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { line-height: 1.2; font-weight: 800; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    .container {
+      width: min(1150px, 90%);
+      margin: 0 auto;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(175, 43, 255, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(175, 43, 255, 0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    section { padding: 6rem 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 3.5rem;
+    }
+    /* ---------- NAVBAR ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(11, 11, 18, 0.75);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 72px;
+      overflow: hidden;
+    }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      z-index: 0;
+    }
+    .hero::before {
+      width: 500px;
+      height: 500px;
+      background: var(--accent);
+      top: -100px;
+      left: -120px;
+    }
+    .hero::after {
+      width: 450px;
+      height: 450px;
+      background: var(--accent-2);
+      bottom: -120px;
+      right: -100px;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      margin-bottom: 1.2rem;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 520px;
+      margin-bottom: 2.2rem;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+    .guitar-card {
+      width: min(380px, 100%);
+      aspect-ratio: 3 / 4;
+      border-radius: 28px;
+      background: linear-gradient(160deg, #222235, #0f0f18);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .guitar-card svg { width: 75%; height: auto; }
+    .string {
+      stroke: url(#strGrad);
+      stroke-width: 2;
+    }
+    /* ---------- ABOUT ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-photo {
+      aspect-ratio: 1;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      box-shadow: var(--shadow);
+    }
+    .about-text h2 {
+      font-size: clamp(2rem, 4vw, 2.6rem);
+      margin-bottom: 1.2rem;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat strong {
+      display: block;
+      font-size: 2.2rem;
+    }
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    /* ---------- CLASSES ---------- */
+    .classes { background: var(--bg-alt); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.8rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2.2rem 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 122, 24, 0.5);
+    }
+    .card .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 1.4rem;
+    }
+    .card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+    /* ---------- PRICING ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+    .price-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2.6rem 2.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .price-card.featured {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(var(--card), var(--card)) padding-box,
+        linear-gradient(135deg, var(--accent), var(--accent-2)) border-box;
+      transform: scale(1.04);
+    }
+    .popular {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .price-card h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .price {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin: 1rem 0 0.2rem;
+    }
+    .price small {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .price-card ul {
+      list-style: none;
+      margin: 1.5rem 0 2rem;
+      flex-grow: 1;
+    }
+    .price-card li {
+      padding: 0.5rem 0;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .price-card li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .price-card .btn { text-align: center; }
+    /* ---------- TESTIMONIALS ---------- */
+    .testimonials { background: var(--bg-alt); }
+    .quote {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border-left: 4px solid var(--accent);
+    }
+    .quote p {
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+    .quote strong { color: var(--text); }
+    .stars {
+      color: var(--accent);
+      letter-spacing: 3px;
+      margin-bottom: 0.8rem;
+    }
+    /* ---------- CONTACT ---------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+    }
+    .contact-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+    }
+    .contact-info p {
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      color: var(--muted);
+    }
+    .contact-item span.ic {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    form {
+      background: var(--card);
+      padding: 2.4rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 1.2rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 122, 24, 0.2);
+    }
+    textarea { resize: vertical; min-height: 120px; }
+    select option { background: var(--bg-alt); }
+    form .btn { justify-self: start; }
+    .form-msg {
+      color: var(--accent);
+      font-weight: 600;
+      display: none;
+    }
+    /* ---------- FOOTER ---------- */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2.5rem 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    /* ---------- ANIMATIONS ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual { order: -1; }
+      .about-photo { max-width: 360px; margin: 0 auto; }
+      .price-card.featured { transform: none; }
+    }
+    @media (max-width: 760px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg-alt);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+      .nav-links.open { max-height: 400px; }
+      .nav-links li a {
+        display: block;
+        padding: 1rem 5%;
+      }
+      .form-row { grid-template-columns: 1fr; }
+      section { padding: 4.5rem 0; }
+    }
+  </style>
+<style>*{animation:none!important;transition:none!important}header,nav{position:static!important}</style></head>
+<body>
+  <!-- NAVBAR -->
+  <header>
+    <nav class="container nav">
+      <a href="#inicio" class="logo">🎸 <span class="gradient-text">Tu Nombre</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#clases">Clases</a></li>
+        <li><a href="#precios">Precios</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">🎶 Clases presenciales y online</span>
+        <h1 data-cebo="titular">Aprende a tocar la <span class="gradient-text">guitarra</span> de verdad</h1>
+        <p>Clases personalizadas para principiantes, intermedios y avanzados. Toca tus canciones favoritas desde la primera semana.</p>
+        <div class="hero-buttons" data-cebo="botones">
+          <a href="#contacto" class="btn btn-primary">Reserva tu primera clase</a>
+          <a href="#clases" class="btn btn-outline">Ver clases</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="guitar-card">
+          <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="strGrad" x1="0" x2="1">
+                <stop offset="0%" stop-color="#ff7a18"></stop>
+                <stop offset="100%" stop-color="#af2bff"></stop>
+              </linearGradient>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff7a18"></stop>
+                <stop offset="100%" stop-color="#af2bff"></stop>
+              </linearGradient>
+            </defs>
+            <!-- Cuerpo -->
+            <path d="M100 150 C60 150 40 175 40 210 C40 245 65 270 100 270 C135 270 160 245 160 210 C160 175 140 150 100 150 Z" fill="url(#bodyGrad)" opacity="0.9"></path>
+            <path d="M100 40 C85 40 80 50 80 65 L80 150 L120 150 L120 65 C120 50 115 40 100 40 Z" fill="url(#bodyGrad)" opacity="0.7"></path>
+            <!-- Boca -->
+            <circle cx="100" cy="210" r="22" fill="#0b0b12"></circle>
+            <circle cx="100" cy="210" r="26" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="2"></circle>
+            <!-- Cuerdas -->
+            <line class="string" x1="88" y1="20" x2="88" y2="290"></line>
+            <line class="string" x1="94" y1="20" x2="94" y2="290"></line>
+            <line class="string" x1="100" y1="20" x2="100" y2="290"></line>
+            <line class="string" x1="106" y1="20" x2="106" y2="290"></line>
+            <line class="string" x1="112" y1="20" x2="112" y2="290"></line>
+            <line class="string" x1="118" y1="20" x2="118" y2="290"></line>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- SOBRE MÍ -->
+  <section id="sobre-mi">
+    <div class="container about-grid">
+      <div class="about-photo reveal visible" aria-hidden="true">🎸</div>
+      <div class="about-text reveal visible">
+        <h2>Hola, soy <span class="gradient-text">Tu Nombre</span></h2>
+        <p>Llevo más de 10 años tocando y enseñando guitarra. Creo que aprender música debe ser divertido, cercano y muy práctico.</p>
+        <p>Mis clases se adaptan a tus gustos: rock, pop, blues, flamenco o lo que tú quieras tocar. Sin prisas y sin complicaciones.</p>
+        <div class="stats" data-cebo="cifras">
+          <div class="stat"><strong>10+</strong><span>Años de experiencia</span></div>
+          <div class="stat"><strong>200+</strong><span>Alumnos</span></div>
+          <div class="stat"><strong>98%</strong><span>Satisfacción</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CLASES -->
+  <section class="classes" id="clases">
+    <div class="container">
+      <h2 class="section-title reveal visible">Lo que <span class="gradient-text">puedes aprender</span></h2>
+      <p class="section-subtitle reveal visible">Un plan adaptado a tu nivel y a tus objetivos musicales.</p>
+      <div class="cards" data-cebo="tarjetas">
+        <div class="card reveal visible">
+          <div class="icon">🌱</div>
+          <h3>Iniciación</h3>
+          <p>Postura, afinación, primeros acordes y ritmos sencillos para empezar con buen pie.</p>
+        </div>
+        <div class="card reveal visible">
+          <div class="icon">🎵</div>
+          <h3>Tus canciones</h3>
+          <p>Aprende a tocar los temas que te gustan, paso a paso, con tablaturas y acordes.</p>
+        </div>
+        <div class="card reveal visible">
+          <div class="icon">🔥</div>
+          <h3>Técnica avanzada</h3>
+          <p>Solos, improvisación, bends, slides y técnicas que llevarán tu toque al siguiente nivel.</p>
+        </div>
+        <div class="card reveal visible">
+          <div class="icon">🎤</div>
+          <h3>Tocar en grupo</h3>
+          <p>Ritmo, escalas y dinámica para tocar con otros músicos y disfrutar de la banda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- PRECIOS -->
+  <!-- OPINIONES -->
+  <!-- CONTACTO -->
+  <!-- FOOTER -->
+</body></html>

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { animate } from 'framer-motion'
 import { Cota } from '../Plano'
-import { huecosDe, rellenar, trozosDePlantilla } from '../../lib/encargo'
+import { huecosDe, rellenar, trozosDePlantilla, valoresDe } from '../../lib/encargo'
 import { conAncho } from '../../lib/marco'
 import { useAncho, useEjemplo } from './ejemplos'
 
@@ -27,15 +27,16 @@ function Pagina({ html, titulo, ancho, alto, escala, onCarga }) {
 
 // La parte de la petición que habla de ti, escribiéndose mientras rellenas.
 function Huecos({ encargo, muestra, campos, lang, t }) {
-  const parte = encargo.peticion.find((p) => p.id === muestra.parte)[lang]
+  const partes = [muestra.parte].flat().map((id) => encargo.peticion.find((p) => p.id === id)[lang].texto)
   const huecos = huecosDe(encargo, lang)
+  const valores = valoresDe(encargo, campos, lang)
   return (
     <figure className="m-0">
       <figcaption className="text-sm text-tinta-suave">{t.encargoAsi}</figcaption>
       <div className="mt-4 flex flex-col gap-4 text-xl sm:text-2xl leading-[1.45] font-medium text-tinta break-words">
-        {parte.texto.split('\n').map((linea) => (
+        {partes.join('\n').split('\n').map((linea) => (
           <p key={linea}>
-            {trozosDePlantilla(linea, campos, huecos).map((x, i) =>
+            {trozosDePlantilla(linea, valores, huecos).map((x, i) =>
               !x.id ? <span key={i}>{x.texto}</span>
                 : <span key={i} className={x.lleno ? 'border-b-2 border-tinta' : 'border-b border-dashed border-tinta-suave text-tinta-suave'}>{x.texto}</span>
             )}
@@ -51,6 +52,7 @@ function Huecos({ encargo, muestra, campos, lang, t }) {
 function Peticion({ encargo, campos, lang }) {
   const [cual, setCual] = useState('limites')
   const huecos = huecosDe(encargo, lang)
+  const valores = valoresDe(encargo, campos, lang)
   return (
     <ol className="flex flex-col">
       {encargo.peticion.map((p) => {
@@ -64,7 +66,7 @@ function Peticion({ encargo, campos, lang }) {
           >
             <div className={`max-sm:order-last sm:border-r pl-0 sm:pr-5 transition-colors ${activa ? 'border-tinta' : 'border-linea-viva'}`}>
               <p data-copiar className="text-sm text-tinta whitespace-pre-line text-pretty">
-                {rellenar(d.texto, campos, huecos)}
+                {rellenar(d.texto, valores, huecos)}
               </p>
             </div>
             <div className="max-sm:pb-1">
@@ -293,6 +295,73 @@ function VentanaDelPaso({ encargo, muestra, paso, lang, t }) {
   return <Ventana html={html} titulo={encargo[lang].nombre} pie={paso[lang].pie} t={t} />
 }
 
+// ------------------------------------------------------------------ una sobre otra
+
+// En un teléfono, la de siempre abre con un dibujo: se baja hasta donde dice algo.
+const alTitular = (doc) => {
+  const el = doc.querySelector('[data-cebo=titular]')
+  if (el) doc.defaultView.scrollTo(0, el.getBoundingClientRect().top + doc.defaultView.scrollY - 60)
+}
+
+// Dos páginas en el mismo sitio y una raya que se arrastra: a la izquierda se ve la primera
+// y a la derecha, la segunda. Vale el dedo encima, el mando de debajo o sus dos nombres.
+function Compara({ encargo, muestra, paso, lang, t }) {
+  const antes = useEjemplo(encargo, lang, muestra.antes)
+  const despues = useEjemplo(encargo, lang, muestra.ejemplo)
+  const [caja, w] = useAncho()
+  const [corte, setCorte] = useState(50)
+  const viaje = useRef(null)
+  const d = paso[lang]
+  // Con sitio, como en un ordenador; en un móvil, como en un móvil.
+  const ancho = w >= 460 ? 1280 : MOVIL
+  const escala = w / ancho || 1
+  const alto = ancho === MOVIL ? 560 : 800
+
+  useEffect(() => () => viaje.current?.stop(), [])
+  const llevar = (hasta) => {
+    viaje.current?.stop()
+    viaje.current = animate(corte, hasta, { duration: 0.6, ease: [0.2, 0.8, 0.2, 1], onUpdate: setCorte })
+  }
+  const seguirDedo = (e) => {
+    if (e.type === 'pointermove' && !e.buttons) return
+    viaje.current?.stop()
+    const { left, width } = e.currentTarget.getBoundingClientRect()
+    setCorte(Math.max(0, Math.min(100, ((e.clientX - left) / width) * 100)))
+  }
+
+  return (
+    <figure className="m-0">
+      <div
+        ref={caja} data-demo onPointerDown={seguirDedo} onPointerMove={seguirDedo}
+        className="relative overflow-hidden bg-white outline outline-1 outline-tinta cursor-ew-resize select-none touch-pan-y"
+        style={{ height: alto * escala }}
+      >
+        {despues && w > 0 && <Pagina html={despues} titulo={d.despues} ancho={ancho} alto={alto} escala={escala} />}
+        <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - corte}% 0 0)` }}>
+          {antes && w > 0 && <Pagina key={ancho} html={antes} titulo={d.antes} ancho={ancho} alto={alto} escala={escala} onCarga={ancho === MOVIL ? alTitular : undefined} />}
+        </div>
+        <span aria-hidden="true" className="absolute inset-y-0 w-1 -ml-0.5 bg-white border-x border-zinc-950 pointer-events-none" style={{ left: `${corte}%` }} />
+      </div>
+      <input
+        type="range" min={0} max={100} value={Math.round(corte)} aria-label={t.comparaMando}
+        onChange={(e) => { viaje.current?.stop(); setCorte(Number(e.target.value)) }}
+        className="deslizador mt-2"
+      />
+      <div className="flex justify-between gap-4">
+        {[[100, d.antes], [0, d.despues]].map(([hasta, nombre]) => (
+          <button
+            key={hasta} type="button" aria-pressed={Math.round(corte) === hasta} onClick={() => llevar(hasta)}
+            className={`min-h-11 text-base cursor-pointer border-b-[3px] transition-colors ${Math.round(corte) === hasta ? 'font-bold text-tinta border-tinta' : 'font-medium text-tinta-fuerte border-transparent hover:text-tinta'}`}
+          >
+            {nombre}
+          </button>
+        ))}
+      </div>
+      <figcaption className="mt-3 text-sm text-tinta-suave text-pretty">{d.pie}</figcaption>
+    </figure>
+  )
+}
+
 // ----------------------------------------------------------- los paneles de fuera
 
 const Baja = () => (
@@ -369,7 +438,7 @@ export function Navegador({ encargo, ejemplo, usuario, lang }) {
   )
 }
 
-const TIPOS = { huecos: Huecos, peticion: Peticion, telefono: Telefono, ventana: VentanaDelPaso, panel: Panel }
+const TIPOS = { huecos: Huecos, peticion: Peticion, telefono: Telefono, ventana: VentanaDelPaso, compara: Compara, panel: Panel }
 
 export default function Muestra(props) {
   const Tipo = TIPOS[props.muestra.tipo]

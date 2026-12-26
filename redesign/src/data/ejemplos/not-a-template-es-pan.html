@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panadería La Espiga | Pan artesano</title>
+  <meta name="description" content="Panadería artesana: pan recién horneado, bollería, tartas y pedidos especiales.">
+  <style>
+    :root {
+      --crema: #FBF6EE;
+      --trigo: #E8C07D;
+      --miel: #C9862B;
+      --tostado: #7A4A21;
+      --carbon: #2B1D12;
+      --blanco: #FFFFFF;
+      --sombra: 0 10px 30px rgba(43, 29, 18, 0.12);
+      --radio: 18px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--crema);
+      color: var(--carbon);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .contenedor {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+    /* ---------- NAVEGACIÓN ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(251, 246, 238, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: box-shadow 0.3s ease;
+    }
+    header.scrolled { box-shadow: 0 4px 20px rgba(43, 29, 18, 0.08); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.3px;
+    }
+    .logo-icono {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--trigo), var(--miel));
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(201, 134, 43, 0.35);
+    }
+    .menu {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .menu a {
+      font-weight: 500;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--miel);
+      transition: width 0.3s ease;
+    }
+    .menu a:hover { color: var(--miel); }
+    .menu a:hover::after { width: 100%; }
+    .btn-menu {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+      color: var(--carbon);
+    }
+    /* ---------- BOTONES ---------- */
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .btn-principal {
+      background: linear-gradient(135deg, var(--miel), var(--tostado));
+      color: var(--blanco);
+      box-shadow: 0 8px 20px rgba(122, 74, 33, 0.3);
+    }
+    .btn-principal:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(122, 74, 33, 0.4);
+    }
+    .btn-secundario {
+      background: transparent;
+      color: var(--carbon);
+      border: 2px solid var(--carbon);
+    }
+    .btn-secundario:hover {
+      background: var(--carbon);
+      color: var(--crema);
+    }
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(232, 192, 125, 0.45), transparent 40%),
+        radial-gradient(circle at 10% 80%, rgba(201, 134, 43, 0.2), transparent 40%),
+        var(--crema);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .etiqueta {
+      display: inline-block;
+      background: rgba(201, 134, 43, 0.15);
+      color: var(--tostado);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      line-height: 1.05;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--miel), var(--tostado));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: #5a4636;
+      max-width: 520px;
+      margin-bottom: 2rem;
+    }
+    .hero-botones {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 440px;
+    }
+    .pan-grande {
+      width: min(400px, 90%);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, #F7D9A0, transparent 55%),
+        linear-gradient(145deg, #E0A458, #A8621E);
+      box-shadow: var(--sombra), inset -20px -25px 50px rgba(0,0,0,0.12);
+      display: grid;
+      place-items: center;
+      font-size: 9rem;
+      animation: flotar 6s ease-in-out infinite;
+    }
+    .insignia {
+      position: absolute;
+      background: var(--blanco);
+      padding: 0.8rem 1.1rem;
+      border-radius: 14px;
+      box-shadow: var(--sombra);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .insignia-1 { top: 8%; left: 0; animation: flotar 5s ease-in-out infinite reverse; }
+    .insignia-2 { bottom: 10%; right: 0; animation: flotar 7s ease-in-out infinite; }
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+    /* ---------- SECCIONES GENERALES ---------- */
+    section { padding: 6rem 0; }
+    .titulo-seccion {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .titulo-seccion h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 0.6rem;
+    }
+    .titulo-seccion p {
+      color: #6b5645;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    /* ---------- PRODUCTOS ---------- */
+    .filtros {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .filtro {
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      border: 2px solid rgba(122, 74, 33, 0.2);
+      background: transparent;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--carbon);
+      transition: all 0.2s ease;
+    }
+    .filtro:hover { border-color: var(--miel); color: var(--miel); }
+    .filtro.activo {
+      background: var(--carbon);
+      border-color: var(--carbon);
+      color: var(--crema);
+    }
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.8rem;
+    }
+    .producto {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(43, 29, 18, 0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+    .producto:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--sombra);
+    }
+    .producto-emoji {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 1.2rem;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--crema), var(--trigo));
+      display: grid;
+      place-items: center;
+      font-size: 3.5rem;
+      transition: transform 0.4s ease;
+    }
+    .producto:hover .producto-emoji { transform: rotate(-8deg) scale(1.08); }
+    .producto h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+    .producto p {
+      font-size: 0.95rem;
+      color: #6b5645;
+      margin-bottom: 1rem;
+      min-height: 3em;
+    }
+    .precio {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--miel);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .btn-pequeno {
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      background: var(--carbon);
+      color: var(--crema);
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-pequeno:hover { background: var(--miel); }
+    .badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--miel);
+      color: var(--blanco);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .producto.oculto { display: none; }
+    /* ---------- SOBRE NOSOTROS ---------- */
+    .sobre {
+      background: var(--carbon);
+      color: var(--crema);
+      border-radius: 40px;
+      margin: 0 3%;
+      padding: 5rem 0;
+    }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .sobre h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 1.2rem;
+    }
+    .sobre h2 span { color: var(--trigo); }
+    .sobre p {
+      color: #d9cbb8;
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+    .estadisticas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .estadistica {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(232, 192, 125, 0.2);
+      border-radius: var(--radio);
+      padding: 2rem 1rem;
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .estadistica:hover { background: rgba(255, 255, 255, 0.1); }
+    .estadistica strong {
+      display: block;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--trigo);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .estadistica span {
+      font-size: 0.9rem;
+      color: #d9cbb8;
+    }
+    /* ---------- PEDIDOS ---------- */
+    .pedidos-caja {
+      background: var(--blanco);
+      border-radius: 28px;
+      box-shadow: var(--sombra);
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .pedidos-caja h2 {
+      font-size: clamp(1.9rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+    .pedidos-caja p { color: #6b5645; margin-bottom: 1.5rem; }
+    .lista-check {
+      list-style: none;
+    }
+    .lista-check li {
+      padding: 0.5rem 0;
+      display: flex;
+      gap: 0.7rem;
+      align-items: center;
+    }
+    .lista-check li::before {
+      content: "✓";
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--trigo);
+      color: var(--carbon);
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .campo { display: flex; flex-direction: column; gap: 0.4rem; }
+    .campo.completo { grid-column: 1 / -1; }
+    .campo label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--tostado);
+    }
+    .campo input,
+    .campo select,
+    .campo textarea {
+      padding: 0.85rem 1rem;
+      border: 2px solid #efe4d2;
+      border-radius: 12px;
+      font: inherit;
+      background: var(--crema);
+      color: var(--carbon);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      outline: none;
+      border-color: var(--miel);
+      box-shadow: 0 0 0 4px rgba(201, 134, 43, 0.15);
+    }
+    .campo textarea { resize: vertical; min-height: 100px; }
+    .btn-enviar {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--miel), var(--tostado));
+      color: var(--blanco);
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 20px rgba(122, 74, 33, 0.25);
+    }
+    .btn-enviar:hover { transform: translateY(-2px); }
+    .mensaje-ok {
+      grid-column: 1 / -1;
+      display: none;
+      background: #E7F5E9;
+      color: #256B33;
+      padding: 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .mensaje-ok.visible { display: block; }
+    /* ---------- HORARIOS Y CONTACTO ---------- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+    .info-tarjeta {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 4px 16px rgba(43, 29, 18, 0.06);
+      text-align: center;
+    }
+    .info-icono {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+    .info-tarjeta h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    .info-tarjeta p,
+    .info-tarjeta li {
+      color: #6b5645;
+      font-size: 0.97rem;
+    }
+    .info-tarjeta ul {
+      list-style: none;
+    }
+    .info-tarjeta li {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.35rem 0;
+      border-bottom: 1px dashed #eadfcf;
+    }
+    .info-tarjeta li:last-child { border-bottom: none; }
+    .info-tarjeta li strong { color: var(--carbon); }
+    .info-tarjeta a {
+      color: var(--miel);
+      font-weight: 600;
+    }
+    .info-tarjeta a:hover { text-decoration: underline; }
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--carbon);
+      color: #d9cbb8;
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+    footer .logo {
+      justify-content: center;
+      color: var(--crema);
+      margin-bottom: 1rem;
+    }
+    footer p { font-size: 0.9rem; }
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .redes a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      transition: background 0.2s, transform 0.2s;
+      font-size: 1.1rem;
+    }
+    .redes a:hover {
+      background: var(--miel);
+      transform: translateY(-3px);
+    }
+    /* ---------- ANIMACIONES DE APARICIÓN ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .sobre-grid,
+      .pedidos-caja {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual { height: 340px; }
+      .pedidos-caja { padding: 2rem; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .btn-menu { display: block; }
+      .menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--crema);
+        padding: 1rem 0;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        display: none;
+      }
+      .menu.abierto { display: flex; }
+      .menu li { text-align: center; padding: 0.8rem 0; }
+      .estadisticas { grid-template-columns: 1fr; }
+      .sobre { margin: 0; border-radius: 0; }
+      form { grid-template-columns: 1fr; }
+      section { padding: 4.5rem 0; }
+      .insignia { display: none; }
+    }
+  </style>
+<style>*{animation:none!important;transition:none!important}header,nav{position:static!important}</style></head>
+<body>
+  <!-- NAVEGACIÓN -->
+  <header id="cabecera" class="">
+    <nav class="contenedor nav">
+      <a href="#inicio" class="logo">
+        <span class="logo-icono">🌾</span>
+        La Espiga
+      </a>
+      <ul class="menu" id="menu">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#pedidos">Encargos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button class="btn-menu" id="btnMenu" aria-label="Abrir menú">☰</button>
+    </nav>
+  </header>
+  <!-- HERO -->
+  <section class="hero" id="inicio" style="padding-bottom:0;">
+    <div class="contenedor hero-grid">
+      <div class="hero-texto reveal visible">
+        <span class="etiqueta">Horneado cada mañana</span>
+        <h1 data-cebo="titular">El pan de <span>toda la vida</span>, hecho con calma.</h1>
+        <p>Masa madre, harinas seleccionadas y horneado lento. Cada barra, cada cruasán y cada tarta sale de nuestro obrador con el sabor de siempre.</p>
+        <div class="hero-botones" data-cebo="botones">
+          <a href="#productos" class="btn btn-principal">Ver productos</a>
+          <a href="#pedidos" class="btn btn-secundario">Hacer un encargo</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal visible">
+        <div class="pan-grande">🥖</div>
+        <div class="insignia insignia-1">🔥 Recién horneado</div>
+        <div class="insignia insignia-2">🌱 Masa madre</div>
+      </div>
+    </div>
+  </section>
+  <!-- PRODUCTOS -->
+  <section id="productos">
+    <div class="contenedor">
+      <div class="titulo-seccion reveal visible">
+        <h2>Nuestros productos</h2>
+        <p>Pan, bollería y pastelería elaborados a diario con ingredientes naturales.</p>
+      </div>
+      <div class="filtros reveal visible" id="filtros">
+        <button class="filtro activo" data-filtro="todos">Todos</button>
+        <button class="filtro" data-filtro="pan">Pan</button>
+        <button class="filtro" data-filtro="bolleria">Bollería</button>
+        <button class="filtro" data-filtro="pasteleria">Pastelería</button>
+      </div>
+      <div class="productos-grid" data-cebo="tarjetas">
+        <article class="producto reveal visible" data-categoria="pan">
+          <div class="producto-emoji">🥖</div>
+          <h3>Barra artesana</h3>
+          <p>Corteza crujiente y miga alveolada con fermentación lenta de 24 horas.</p>
+          <span class="precio">2,20 €</span>
+          <button class="btn-pequeno">Añadir al pedido</button>
+        </article>
+        <article class="producto reveal visible" data-categoria="pan">
+          <div class="producto-emoji">🍞</div>
+          <h3>Pan de masa madre</h3>
+          <p>Hogaza rústica de larga conservación, ideal para tostadas y bocadillos.</p>
+          <span class="precio">4,50 €</span>
+          <button class="btn-pequeno">Añadir al pedido</button>
+        </article>
+        <article class="producto reveal visible" data-categoria="pan">
+          <div class="producto-emoji">🥯</div>
+          <h3>Pan integral de centeno</h3>
+          <p>Sabor profundo y textura densa, con semillas de girasol y lino.</p>
+          <span class="precio">3,80 €</span>
+          <button class="btn-pequeno">Añadir al pedido</button>
+        </article>
+        <article class="producto reveal visible" data-categoria="bolleria">
+          <span class="badge">Lo más vendido</span>
+          <div class="producto-emoji">🥐</div>
+          <h3>Cruasán de mantequilla</h3>
+          <p>Hojaldre de mantequilla francesa, laminado a mano y horneado dorado.</p>
+          <span class="precio">1,60 €</span>
+          <button class="btn-pequeno">Añadir al pedido</button>
+        </article>
+        <article class="producto reveal visible" data-categoria="bolleria">
+          <div class="producto-emoji">🥨</div>
+          <h3>Napolitana de chocolate</h3>
+          <p>Hojaldre crujiente relleno de chocolate negro fundido.</p>
+          <span class="precio">1,90 €</span>
+          <button class="btn-pequeno">Añadir al pedido</button>
+        </article>
+        <article class="producto reveal visible" data-categoria="pasteleria">
+          <div class="producto-emoji">🍰</div>
+          <h3>Tarta de queso</h3>
+          <p>Cremosa, con base de galleta y un toque de limón. Ideal para celebraciones.</p>
+          <span class="precio">18,00 €</span>
+          <button class="btn-pequeno">Añadir al pedido</button>
+        </article>
+        <article class="producto reveal visible" data-categoria="pasteleria">
+          <div class="producto-emoji">🧁</div>
+          <h3>Magdalenas de limón</h3>
+          <p>Esponjosas y perfumadas, horneadas en moldes de papel por tandas.</p>
+          <span class="precio">0,95 €</span>
+          <button class="btn-pequeno">Añadir al pedido</button>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- SOBRE NOSOTROS -->
+  <section id="nosotros" style="padding:0;">
+    <div class="sobre">
+      <div class="contenedor sobre-grid">
+        <div class="reveal visible">
+          <h2>Tres generaciones <span>amasando</span> historia</h2>
+          <p>Trabajamos con harinas de molinos locales, agua filtrada y tiempos de fermentación largos, sin atajos ni aditivos.</p>
+        </div>
+        <div class="estadisticas reveal visible" data-cebo="cifras">
+          <div class="estadistica">
+            <strong>50+</strong>
+            <span>años de oficio</span>
+          </div>
+          <div class="estadistica">
+            <strong>24h</strong>
+            <span>de fermentación</span>
+          </div>
+          <div class="estadistica">
+            <strong>0</strong>
+            <span>conservantes</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ENCARGOS -->
+  <!-- HORARIOS Y CONTACTO -->
+  <!-- FOOTER -->
+</body></html>

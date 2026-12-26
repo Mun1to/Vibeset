@@ -1,0 +1,31 @@
+/* El boceto de «Que no se note hecha en cinco minutos»: tres formas de empezar una página,
+   con el color y la letra que vienen de fuera. Aquí solo está cómo se reparte el sitio. */
+
+.bo {
+  display: flex; flex-direction: column; overflow: hidden; padding: 20px;
+  outline: 1px solid var(--v-tinta); overflow-wrap: anywhere;
+  transition: background-color .35s ease, color .35s ease;
+}
+.bo p { margin: 0; text-wrap: pretty; }
+.bo-que { font-size: 15px; line-height: 1.35; }
+.bo-accion {
+  padding: 14px 18px; font-size: 17px; line-height: 1.25; text-align: center;
+  background: var(--bo-boton); color: var(--bo-sobre); transition: background-color .35s ease, color .35s ease;
+}
+/* Sin color elegido, el botón es solo su borde. */
+.bo-sin .bo-accion { border: 1px solid currentColor; }
+
+.bo-nada { justify-content: center; gap: 14px; }
+.bo-nada .bo-accion { align-self: flex-start; }
+
+.bo-dato { gap: 16px; }
+.bo-dato .bo-dato { flex: 1 1 0; min-height: 0; display: flex; align-items: center; }
+
+.bo-lista { padding: 0; }
+.bo-lista p { padding: 16px 20px; border-bottom: 5px solid var(--bo-tinta); }
+.bo-lista .bo-que { font-size: 19px; }
+.bo-lista .bo-dato { flex: 1 1 0; min-height: 0; display: flex; align-items: center; }
+.bo-lista .bo-accion { padding: 24px 20px; font-size: 21px; border-bottom: 0; }
+
+.bo-boton { gap: 16px; }
+.bo-boton .bo-accion { flex: 1 1 0; min-height: 0; display: grid; place-items: center; padding: 20px; font-size: clamp(24px, 9cqw, 44px); line-height: 1.1; }

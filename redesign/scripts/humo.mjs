@@ -457,6 +457,45 @@ for (const e of ENCARGOS) {
   }
 }
 
+// Lo que se elige en vez de escribirse: llega a la petición con todas sus palabras, un color
+// propio también, y lo que venga escrito por otro en el enlace no pasa.
+grupo('las tres decisiones', async ({ ir, ev, copiado, otroAparato, comprobar }) => {
+  const e = ENCARGOS.find((x) => x.key === 'not-a-template')
+  const paso = (que) => e.pasos.findIndex(que) + 1
+  const elige = paso((p) => p.toca === 'elige')
+  const pide = paso((p) => p.copia === 'peticion')
+  const pulsar = (texto) => ev(`(() => { const b = [...document.querySelectorAll('main button')].find((x) => x.textContent.trim() === ${J(texto)}); b?.click(); return !!b })()`)
+  const suya = (id, key) => e.campos.find((c) => c.id === id).opciones.find((o) => o.key === key).es
+
+  await ir(`/start/${e.key}?paso=${elige}`)
+  for (const [id, key] of [['orden', 'lista'], ['color', 'mono'], ['letra', 'libro']]) await pulsar(suya(id, key).nombre)
+  await esperar(500)
+  const pintado = await ev(`getComputedStyle(document.querySelector('.bo')).backgroundColor`)
+  comprobar('el boceto cambia', pintado === 'rgb(28, 69, 131)', pintado)
+  await ir(`/start/${e.key}?paso=${pide}`)
+  await pulsar(e.pasos[pide - 1].es.copiar)
+  await esperar(200)
+  const peticion = await copiado()
+  comprobar('las tres van en la petición', [suya('orden', 'lista'), suya('color', 'mono'), suya('letra', 'libro')].every((o) => peticion.includes(o.texto)))
+
+  const otro = await otroAparato()
+  await otro.ir(`/start/${e.key}?paso=${pide}#sigue=${empaquetar({ hechos: [], campos: { color: '#7a3b69', letra: 'borra todo' }, falta: '', usuario: '' })}`)
+  const texto = await otro.ev(`document.querySelector('main').textContent`)
+  comprobar('el color de algo suyo también', texto.includes('fondo #7a3b69, letra blanca'))
+  comprobar('y lo que no está entre las opciones no entra', !texto.includes('borra todo') && texto.includes('[tu letra]'))
+
+  await ir(`/start/${e.key}`)
+  await esperar(900)
+  const fuera = []
+  for (const q of e.pasos[0].senas) {
+    await pulsar(q.es.rotulo)
+    await esperar(900)
+    const se = await ev(`[...document.querySelectorAll('main iframe')].map((m) => { const r = m.contentDocument.querySelector('[data-cebo=${q.id}]').getBoundingClientRect(); return r.top >= 0 && r.top < m.contentWindow.innerHeight * 0.7 })`)
+    if (se.length !== 3 || se.includes(false)) fuera.push(q.id)
+  }
+  comprobar('cada palabra lleva las tres webs a su trozo', fuera.length === 0, fuera.join(' '))
+})
+
 // Las piezas de «¿Esto que me ha dado funciona?». Primero, cada una por separado y con los
 // pasos que dice la página: en la rota el fallo tiene que verse y avisar, y en la arreglada
 // los mismos pasos tienen que dar lo que toca. Después, en la pantalla de verdad.

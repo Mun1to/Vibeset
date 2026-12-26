@@ -12,7 +12,8 @@
 // de cada uno. Si se cambia una petición, se repite el ejemplo. Los de `check` son la
 // excepción: llevan un fallo puesto, y se dice al pie de cada pieza.
 //
-// `{nombre}` y compañía son los huecos que rellena quien lee.
+// `{nombre}` y compañía son los huecos que rellena quien lee. Un campo con `opciones` no se
+// escribe, se elige, y lo que viaja a la petición es el `texto` de la elegida.
 export const ENCARGOS = [
   {
     key: 'first-link',
@@ -605,6 +606,349 @@ export const ENCARGOS = [
           titulo: 'Tell it what happened, not why',
           texto: 'When something of yours breaks, say what you did, what you expected and what you got. Finding out why is its job.',
           copiar: 'Copy the message',
+        },
+      },
+    ],
+  },
+
+  // Tres webs que pidió cualquiera y una que solo podía pedir una persona. Las tres de
+  // `webs` son respuestas enteras de Claude Haiku 5.5 a «Hazme una web para una panadería.
+  // Que quede moderna y bonita»; se guarda de cada una lo que se enseña. La del final es
+  // del mismo modelo, el mismo día, con la petición de esta página.
+  {
+    key: 'not-a-template',
+    fecha: '2026-12-26',
+    revisado: '2026-12-26',
+    probado: ['Claude Haiku 5.5', 'Claude Sonnet 5.6'],
+    busca: 'plantilla genérica parece hecha con ia se nota todas iguales diseño bonito original propio personalidad estilo color letra tipografía slop template generic looks ai made design unique style colour font',
+
+    campos: [
+      {
+        id: 'que',
+        es: { rotulo: 'Qué es, dónde está y quién lo lleva', hueco: 'qué es y dónde está', ejemplo: 'un taller de bicis en el barrio de Delicias, en Zaragoza, que lleva Nuria ella sola' },
+        en: { rotulo: 'What it is, where it is and who runs it', hueco: 'what it is and where', ejemplo: 'a bike repair shop in Headingley, Leeds, that Maya runs on her own' },
+      },
+      {
+        id: 'dato',
+        es: { rotulo: 'Una frase que nadie más pueda decir', hueco: 'tu frase', ejemplo: 'Si dejas la bici antes de las 11, la tienes esa misma tarde. Un pinchazo, 9 €' },
+        en: { rotulo: 'A sentence nobody else can say', hueco: 'your sentence', ejemplo: 'Drop your bike off before 11 and you get it back that evening. A puncture is £9' },
+      },
+      {
+        id: 'accion',
+        es: { rotulo: 'Qué tiene que acabar haciendo quien entra', hueco: 'qué hace quien entra', ejemplo: 'mandar una foto de la bici por WhatsApp' },
+        en: { rotulo: 'What visitors should end up doing', hueco: 'what visitors do', ejemplo: 'send a photo of the bike on WhatsApp' },
+      },
+      {
+        id: 'orden',
+        es: { rotulo: 'Lo primero que se ve', hueco: 'lo que tú elijas' },
+        en: { rotulo: 'The first thing people see', hueco: 'whatever you choose' },
+        opciones: [
+          {
+            key: 'dato',
+            es: { nombre: 'Mi frase, enorme', texto: 'mi frase, todo lo grande que quepa entera en la pantalla con su botón debajo' },
+            en: { nombre: 'My sentence, huge', texto: 'my sentence, as big as it can go and still fit on the screen whole with its button below' },
+          },
+          {
+            key: 'lista',
+            es: { nombre: 'Una lista', texto: 'una sola lista de arriba abajo, con renglones grandes separados por rayas gruesas' },
+            en: { nombre: 'A list', texto: 'one single list from top to bottom, with big rows split by thick rules' },
+          },
+          {
+            key: 'boton',
+            es: { nombre: 'El botón', texto: 'el botón, tan grande que ocupa media pantalla, y encima una sola frase' },
+            en: { nombre: 'The button', texto: 'the button, so big it takes up half the screen, with a single sentence above it' },
+          },
+        ],
+      },
+      {
+        id: 'color',
+        es: { rotulo: 'El color de algo que exista', hueco: 'tu color', propio: ['fondo {color}, letra blanca y el botón al revés, y ninguno más', 'fondo {color}, letra negra y el botón al revés, y ninguno más'] },
+        en: { rotulo: 'The colour of something real', hueco: 'your colour', propio: ['background {color}, white type and the button the other way round, and no other colour', 'background {color}, black type and the button the other way round, and no other colour'] },
+        opciones: [
+          {
+            key: 'nota',
+            es: { nombre: 'Nota adhesiva', texto: 'amarillo de nota adhesiva de fondo y tinta negra, y ninguno más' },
+            en: { nombre: 'Sticky note', texto: 'sticky-note yellow background and black ink, and no other colour' },
+          },
+          {
+            key: 'mono',
+            es: { nombre: 'Mono de trabajo', texto: 'azul de mono de trabajo de fondo, letra blanca y amarillo solo en el botón' },
+            en: { nombre: 'Boiler suit', texto: 'boiler-suit blue background, white type and yellow only on the button' },
+          },
+          {
+            key: 'cartel',
+            es: { nombre: 'Cartel pintado', texto: 'fondo crema, letra marrón muy oscura y rojo de cartel pintado solo en el botón' },
+            en: { nombre: 'Painted sign', texto: 'cream background, very dark brown type and painted-sign red only on the button' },
+          },
+          {
+            key: 'pizarra',
+            es: { nombre: 'Pizarra', texto: 'verde de pizarra de fondo, letra color tiza y rosa claro solo en el botón' },
+            en: { nombre: 'Blackboard', texto: 'blackboard green background, chalk-coloured type and light pink only on the button' },
+          },
+        ],
+      },
+      {
+        id: 'letra',
+        es: { rotulo: 'La letra', hueco: 'tu letra' },
+        en: { rotulo: 'The type', hueco: 'your type' },
+        opciones: [
+          {
+            key: 'cartel',
+            es: { nombre: 'De cartel', texto: 'de cartel, estrecha y muy gorda (Impact o parecida)' },
+            en: { nombre: 'Poster', texto: 'poster type, narrow and very heavy (Impact or similar)' },
+          },
+          {
+            key: 'libro',
+            es: { nombre: 'De libro', texto: 'de libro, con remates (Georgia o parecida)' },
+            en: { nombre: 'Book', texto: 'book type, with serifs (Georgia or similar)' },
+          },
+          {
+            key: 'sistema',
+            es: { nombre: 'La del móvil', texto: 'la del propio aparato, sin adornos' },
+            en: { nombre: "The phone's own", texto: "the device's own type, with no frills" },
+          },
+        ],
+      },
+    ],
+
+    peticion: [
+      {
+        id: 'que',
+        es: {
+          rotulo: 'Qué es y para qué se entra',
+          texto: 'Hazme una web para {que}.\nQuien entra tiene que acabar haciendo esto: {accion}. Un solo botón, para eso.',
+          por: 'Sin esto, pone dos botones y no manda ninguno.',
+        },
+        en: {
+          rotulo: 'What it is and why people come',
+          texto: 'Make me a website for {que}.\nWhoever visits should end up doing this: {accion}. One button, for that.',
+          por: 'Leave this out and it adds two buttons, with neither in charge.',
+        },
+      },
+      {
+        id: 'dato',
+        es: {
+          rotulo: 'Tu frase',
+          texto: 'Mi frase, que nadie más puede decir, con estas palabras: «{dato}».',
+          por: 'Si no se la das, escribe una que vale para cualquiera.',
+        },
+        en: {
+          rotulo: 'Your sentence',
+          texto: 'My sentence, which nobody else can say, in these words: "{dato}".',
+          por: 'Without yours, it writes one that fits anybody.',
+        },
+      },
+      {
+        id: 'cara',
+        es: {
+          rotulo: 'Tus tres decisiones',
+          texto: 'Cómo se ve:\n- Lo primero que se ve: {orden}.\n- Color: {color}.\n- Letra: {letra}.\nUsa las tres decisiones en toda la página, hasta el pie.',
+          por: '«Moderna y bonita» no decide nada: elige ella.',
+        },
+        en: {
+          rotulo: 'Your three decisions',
+          texto: 'How it looks:\n- The first thing people see: {orden}.\n- Colour: {color}.\n- Type: {letra}.\nUse all three choices on the whole page, down to the footer.',
+          por: '"Modern and beautiful" decides nothing, so the AI does.',
+        },
+      },
+      {
+        id: 'limites',
+        es: {
+          rotulo: 'Lo que no quieres',
+          texto: 'No quiero:\n- Titular a dos colores, tarjetas iguales con icono ni luces de color en el fondo.\n- Cifras, opiniones, años de experiencia ni servicios que yo no te haya dado. Lo que te falte, entre corchetes.\n\nTodo en un solo archivo, index.html, sin cargar nada de otras webs. A 360 píxeles de ancho, nada se sale por los lados.',
+          por: 'Es lo que se repetía en las tres del primer paso.',
+        },
+        en: {
+          rotulo: 'What you do not want',
+          texto: 'I do not want:\n- A two-colour headline, matching cards with icons or coloured glows in the background.\n- Numbers, reviews, years of experience or services I have not given you. Put whatever is missing in square brackets.\n\nEverything in one file, index.html, loading nothing from other sites. At 360 pixels wide, nothing runs off the sides.',
+          por: 'It is what all three sites in the first step had in common.',
+        },
+      },
+    ],
+
+    // Para pasárselo a una web ya hecha, y el mensaje para que ayude el agente. Se probó con
+    // la del taller de bicis: señaló las frases de folleto y las cifras, y no escribió nada.
+    lista: [
+      { es: 'Sin el nombre, se sabe de quién es.', en: 'With the name covered, you can tell whose it is.' },
+      { es: 'Todas las cifras son de verdad.', en: 'Every number is true.' },
+      { es: 'Manda un solo botón.', en: 'One button is in charge.' },
+      { es: 'El color y la letra siguen hasta el pie.', en: 'The colour and the type carry on down to the footer.' },
+      { es: 'A 360 de ancho se lee entera.', en: 'At 360 wide you can read all of it.' },
+    ],
+    revisa: {
+      es: 'Esta es mi web. Dime qué trozos podrían estar igual en la web de otro: frases, cifras, bloques y colores. De cada uno, copia el trozo y hazme la pregunta que necesitas para que solo pueda ser mío. No escribas nada por mí ni cambies nada todavía.',
+      en: "This is my website. Tell me which parts could sit unchanged on somebody else's site: sentences, numbers, blocks and colours. For each one, copy the part and ask me the question you need answered so that it can only be mine. Do not write anything for me or change anything yet.",
+    },
+
+    es: {
+      nombre: 'Que no se note hecha en cinco minutos',
+      metaTitulo: 'Que tu web no parezca hecha con IA',
+      metaDesc: 'Le pedimos tres webs distintas a una IA y las tres tienen el mismo titular, los mismos botones y cifras inventadas. Cinco pasos para que la tuya sea tuya.',
+      frase: 'Si no le dices cómo la quieres, la IA te hace la web de todo el mundo. Aquí decides tú.',
+      necesitas: 'Con el asistente que uses: Claude, ChatGPT y Gemini tenían plan gratis el {fecha}. Vale el móvil y no se instala nada.',
+      acabar: 'Ya está quitado',
+      fin: {
+        titulo: 'Ahora, tápale el nombre',
+        texto: 'Si aún se sabe de quién es, ya no parece de plantilla.',
+        agenteTitulo: 'Que te pregunte tu agente',
+        agente: 'Señala lo que valdría para cualquiera y te hace las preguntas. Las respuestas solo las tienes tú.',
+        copiar: 'Copiar el mensaje',
+        entrevistaTitulo: 'Si te preguntan en una entrevista',
+        entrevista: 'Cuenta una decisión y su porqué: de dónde sale el color, o qué quitaste.',
+      },
+    },
+    en: {
+      nombre: 'Make it look like yours, not a template',
+      metaTitulo: 'How to stop your website looking AI-made',
+      metaDesc: 'We asked an AI for three different websites and all three came back with the same headline, the same buttons and made-up numbers. Five steps to make yours yours.',
+      frase: "Don't say how you want it and the AI makes everyone's website. Here, you decide.",
+      necesitas: 'Use any assistant: Claude, ChatGPT and Gemini had a free plan on {fecha}. Your phone will do, and there is nothing to install.',
+      acabar: 'I have taken it out',
+      fin: {
+        titulo: 'Now cover up the name',
+        texto: 'If you can still tell whose it is, it no longer looks like a template.',
+        agenteTitulo: 'Let your agent ask you',
+        agente: 'It points at what would fit anybody and asks the questions. Only you have the answers.',
+        copiar: 'Copy the message',
+        entrevistaTitulo: 'If they ask in an interview',
+        entrevista: 'Tell them one decision and the reason: where the colour comes from, or what you took out.',
+      },
+    },
+
+    pasos: [
+      {
+        id: 'repite',
+        toca: 'repite',
+        webs: [
+          { id: 'bicis', es: 'Taller de bicis', en: 'Bike repair shop' },
+          { id: 'guitarra', es: 'Profesor de guitarra', en: 'Guitar teacher' },
+          { id: 'pan', es: 'Panadería', en: 'Bakery' },
+        ],
+        senas: [
+          {
+            id: 'titular',
+            es: { rotulo: 'Titular', dice: 'Media frase en otro color, en las tres. Y una frase que vale para el de al lado.' },
+            en: { rotulo: 'Headline', dice: 'Half a sentence in another colour, all three times. And a line that fits the shop next door.' },
+          },
+          {
+            id: 'botones',
+            es: { rotulo: 'Botones', dice: 'Uno relleno y otro con borde. Si mandan dos, no manda ninguno.' },
+            en: { rotulo: 'Buttons', dice: 'One filled, one outlined. When two are in charge, neither is.' },
+          },
+          {
+            id: 'cifras',
+            es: { rotulo: 'Cifras', dice: 'Nadie se las dio: se las ha inventado. Si las publicas, quien miente eres tú.' },
+            en: { rotulo: 'Numbers', dice: 'Nobody gave it those: it made them up. Publish them and the one lying is you.' },
+          },
+          {
+            id: 'tarjetas',
+            es: { rotulo: 'Tarjetas', dice: 'Un dibujito, un título y dos renglones. Y otra igual, y otra.' },
+            en: { rotulo: 'Cards', dice: 'A little picture, a title and two lines. Then another one, and another.' },
+          },
+        ],
+        es: {
+          verbo: 'Reconoce',
+          titulo: 'Tres webs con la misma cara',
+          texto: 'Le pedimos a una IA tres webs «modernas y bonitas»: para un taller, un profesor y una panadería. Toca cada palabra y mira las tres.',
+          pie: (modelo, fecha) => `Las hizo ${modelo} el ${fecha}, con la misma frase. Lo que ves está sin retocar.`,
+        },
+        en: {
+          verbo: 'Spot it',
+          titulo: 'Three websites, one face',
+          texto: 'We asked an AI for three "modern and beautiful" websites: a bike shop, a teacher and a bakery. Tap each word and look at all three.',
+          pie: (modelo, fecha) => `${modelo} made them on ${fecha}, from the same sentence. What you see is untouched.`,
+        },
+      },
+      {
+        id: 'cuenta',
+        rellena: 'campos',
+        muestra: { tipo: 'huecos', parte: ['que', 'dato'] },
+        es: {
+          verbo: 'Cuenta',
+          titulo: 'Escribe lo que solo puedes decir tú',
+          texto: 'Un precio, una hora, un nombre. Si la frase vale para la web de otro, todavía no es la tuya.',
+        },
+        en: {
+          verbo: 'Tell it',
+          titulo: 'Write what only you can say',
+          texto: "A price, a time, a name. If the sentence fits somebody else's site, it is not yours yet.",
+        },
+      },
+      {
+        id: 'elige',
+        toca: 'elige',
+        es: {
+          verbo: 'Elige',
+          titulo: 'Decide tres cosas antes que la IA',
+          texto: 'Lo que no decidas lo pone ella, y pone lo de siempre.',
+          pie: 'Un boceto con tus palabras, o con las del taller de bicis si aún no has escrito nada.',
+          propio: 'El de algo tuyo',
+        },
+        en: {
+          verbo: 'Choose',
+          titulo: 'Decide three things before the AI does',
+          texto: 'Whatever you leave open, it fills in, and it fills it in the usual way.',
+          pie: "A sketch with your words, or with the bike shop's if you have not written anything yet.",
+          propio: 'Something of yours',
+        },
+      },
+      {
+        id: 'pide',
+        copia: 'peticion',
+        muestra: { tipo: 'peticion' },
+        abre: [
+          { es: 'Abrir ChatGPT', en: 'Open ChatGPT', url: 'https://chatgpt.com/' },
+          { es: 'Abrir Claude', en: 'Open Claude', url: 'https://claude.ai/' },
+          { es: 'Abrir Gemini', en: 'Open Gemini', url: 'https://gemini.google.com/' },
+        ],
+        es: {
+          verbo: 'Pide',
+          titulo: 'Pídela con lo que has decidido',
+          texto: 'Copia la petición y pégala en tu asistente. Si ya tienes la web hecha, pega también su código.',
+          copiar: 'Copiar la petición',
+        },
+        en: {
+          verbo: 'Ask',
+          titulo: 'Ask for it with what you decided',
+          texto: 'Copy the request and paste it into your assistant. If the site already exists, paste its code as well.',
+          copiar: 'Copy the request',
+        },
+        comprueba: [
+          { es: 'Tu frase sale con tus palabras.', en: 'Your sentence is there, in your words.' },
+          { es: 'El botón se ve sin bajar.', en: 'You can see the button without scrolling.' },
+          { es: 'No hay ninguna cifra que no le hayas dado.', en: 'There is no number you did not give it.' },
+        ],
+      },
+      {
+        id: 'quita',
+        rellena: 'falta',
+        copia: 'falta',
+        muestra: { tipo: 'compara', antes: 'bicis', ejemplo: 2 },
+        es: {
+          verbo: 'Quita',
+          titulo: 'Quita lo que valdría para otro',
+          texto: 'Lee la tuya entera. Lo que podría estar igual en otra web, fuera. Y rellena los corchetes que haya dejado.',
+          campo: 'Lo que cambias, una cosa por línea',
+          ejemplo: 'Se llama Taller Nuria y está en la calle Ejemplo, 12.\nEl WhatsApp es el 600 000 000.\nAbre de lunes a viernes, de 9 a 14 y de 17 a 20.\nQuita el teléfono: con el WhatsApp basta.',
+          hueco: 'una línea por cada cambio',
+          mensaje: 'Cambia esto y deja lo demás como está:\n{falta}\nLo que te pida quitar, no lo sustituyas por nada. Devuélveme el archivo entero.',
+          copiar: 'Copiar el mensaje',
+          antes: 'Sin decidir nada',
+          despues: 'Decidiendo tú',
+          pie: 'El mismo taller, la misma IA y el mismo día. Solo cambia lo que se le pidió.',
+        },
+        en: {
+          verbo: 'Take out',
+          titulo: 'Take out what would fit anybody',
+          texto: 'Read yours from top to bottom. Whatever could sit on another site, out. And fill in the brackets it left.',
+          campo: 'What you are changing, one thing per line',
+          ejemplo: "It's called Maya's Bikes and it's at 12 Example Street.\nThe WhatsApp number is 07700 900123.\nIt's open Monday to Friday, 9 to 5.\nTake the phone line out: WhatsApp is enough.",
+          hueco: 'one line for every change',
+          mensaje: 'Change this and leave everything else as it is:\n{falta}\nWhatever I ask you to take out, do not replace it with anything. Give me back the whole file.',
+          copiar: 'Copy the message',
+          antes: 'Nothing decided',
+          despues: 'You decide',
+          pie: 'The same shop, the same AI and the same day. Only the request is different.',
         },
       },
     ],

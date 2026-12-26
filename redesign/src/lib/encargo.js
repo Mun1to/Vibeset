@@ -1,3 +1,5 @@
+import { conLetraBlanca, esPropio } from '../data/decisiones.js'
+
 // Lo que lleva hecho y escrito quien sigue un encargo de /start.
 //
 // No hay cuentas, así que vive en su navegador y en ningún sitio más. Para seguir en
@@ -66,8 +68,19 @@ export const rellenar = (plantilla, valores, huecos) =>
 
 export const huecosDe = (encargo, lang) => Object.fromEntries(encargo.campos.map((c) => [c.id, c[lang].hueco]))
 
+// Lo elegido se guarda por su nombre corto y se escribe con todas sus palabras. Lo que no
+// esté entre las opciones (el enlace lo puede haber escrito cualquiera) cuenta como vacío.
+export const valoresDe = (encargo, campos, lang) => Object.fromEntries(encargo.campos.map((c) => {
+  const valor = campos[c.id] ?? ''
+  if (!c.opciones) return [c.id, valor]
+  const elegida = c.opciones.find((o) => o.key === valor)
+  if (elegida) return [c.id, elegida[lang].texto]
+  const propio = c[lang].propio && esPropio(valor) && c[lang].propio[conLetraBlanca(valor) ? 0 : 1].replace('{color}', valor)
+  return [c.id, propio || '']
+}))
+
 export const peticionEntera = (encargo, campos, lang) =>
-  encargo.peticion.map((p) => rellenar(p[lang].texto, campos, huecosDe(encargo, lang))).join('\n\n')
+  encargo.peticion.map((p) => rellenar(p[lang].texto, valoresDe(encargo, campos, lang), huecosDe(encargo, lang))).join('\n\n')
 
 // El mensaje de «lo que falta»: cada línea escrita se convierte en un guion.
 export function mensajeFalta(paso, falta, lang) {

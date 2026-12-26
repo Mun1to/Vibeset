@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Velocity Bike Repair | Expert Bicycle Service</title>
+  <meta name="description" content="Professional bicycle repair and maintenance. Tune-ups, flat repairs, brake and gear service, and custom builds.">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-soft: #13161b;
+      --surface: #1a1e25;
+      --surface-2: #222731;
+      --text: #f2f4f7;
+      --muted: #9aa3b2;
+      --accent: #ff6b35;
+      --accent-2: #ffb347;
+      --success: #22c55e;
+      --radius: 18px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+    section { padding: 110px 0; position: relative; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; }
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.9rem);
+      margin-bottom: 16px;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 60px;
+    }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #120a05;
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(255, 107, 53, 0.5);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-3px);
+    }
+    /* ---------- Header ---------- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: background 0.3s ease, padding 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    header.scrolled {
+      background: rgba(11, 13, 16, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #120a05;
+    }
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { padding: 10px 22px; font-size: 0.9rem; }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      padding: 6px;
+    }
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 80px;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(255, 107, 53, 0.22), transparent 55%),
+        radial-gradient(ellipse at 10% 80%, rgba(255, 179, 71, 0.12), transparent 50%),
+        var(--bg);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.6rem);
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat strong {
+      display: block;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+    }
+    .orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      animation: spin 30s linear infinite;
+    }
+    .orbit.o1 { width: 100%; height: 100%; }
+    .orbit.o2 { width: 75%; height: 75%; animation-duration: 20s; animation-direction: reverse; }
+    .hero-card {
+      position: relative;
+      width: 82%;
+      padding: 36px;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      animation: float 6s ease-in-out infinite;
+    }
+    .hero-card svg.bike {
+      width: 100%;
+      height: auto;
+      color: var(--accent);
+    }
+    .badge {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .badge .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 12px var(--success);
+    }
+    .badge.b1 { top: 8%; left: -4%; }
+    .badge.b2 { bottom: 10%; right: -2%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    /* ---------- Services ---------- */
+    #services { background: var(--bg-soft); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      padding: 34px 30px;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,107,53,0.15), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 107, 53, 0.35);
+      box-shadow: var(--shadow);
+    }
+    .card:hover::after { opacity: 1; }
+    .icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: rgba(255, 107, 53, 0.12);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      margin-bottom: 22px;
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.97rem; }
+    /* ---------- Pricing ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+    .price {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 40px 34px;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+    .price:hover { transform: translateY(-6px); }
+    .price.featured {
+      background: linear-gradient(170deg, #2a1d17, var(--surface));
+      border: 1px solid rgba(255, 107, 53, 0.45);
+      box-shadow: 0 25px 60px rgba(255, 107, 53, 0.18);
+      position: relative;
+    }
+    .price.featured::before {
+      content: "Most popular";
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #120a05;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .price h3 { font-size: 1.3rem; margin-bottom: 8px; }
+    .price .desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 26px; }
+    .amount {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 26px;
+    }
+    .amount small {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .price ul {
+      list-style: none;
+      margin-bottom: 34px;
+      flex: 1;
+    }
+    .price li {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #d4d9e2;
+      font-size: 0.95rem;
+    }
+    .price li svg { color: var(--success); flex-shrink: 0; }
+    .price .btn { justify-content: center; width: 100%; }
+    /* ---------- About ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+    .checklist {
+      list-style: none;
+      margin-top: 26px;
+      display: grid;
+      gap: 14px;
+    }
+    .checklist li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .checklist .tick {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: #120a05;
+      margin-top: 2px;
+    }
+    .about-visual {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, #2b1a12, #0f1116 60%),
+        var(--surface);
+      aspect-ratio: 4 / 5;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+    .about-visual .gear-big {
+      width: 70%;
+      color: rgba(255, 107, 53, 0.9);
+      animation: spin 40s linear infinite;
+    }
+    .about-visual .quote {
+      position: absolute;
+      bottom: 28px;
+      left: 28px;
+      right: 28px;
+      background: rgba(11,13,16,0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 20px 22px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.95rem;
+    }
+    .quote strong { display: block; margin-top: 6px; color: var(--accent-2); font-size: 0.85rem; }
+    /* ---------- Booking ---------- */
+    #booking { background: var(--bg-soft); }
+    .booking-wrap {
+      background: linear-gradient(150deg, var(--surface), var(--surface-2));
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 28px;
+      padding: 56px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 50px;
+    }
+    .booking-info p { color: var(--muted); margin-bottom: 30px; }
+    .info-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 22px;
+      align-items: flex-start;
+    }
+    .info-item .icon { margin: 0; width: 46px; height: 46px; border-radius: 14px; }
+    .info-item strong { display: block; font-weight: 600; }
+    .info-item span { color: var(--muted); font-size: 0.95rem; }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #cfd5de;
+    }
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.97rem;
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      width: 100%;
+    }
+    select option { background: var(--surface); color: var(--text); }
+    textarea { resize: vertical; min-height: 110px; }
+    input::placeholder, textarea::placeholder { color: #5f6878; }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.15);
+      background: rgba(255,255,255,0.06);
+    }
+    form .btn { grid-column: 1 / -1; justify-content: center; }
+    .form-note {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--success);
+      min-height: 1.4em;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .form-note.show { opacity: 1; }
+    /* ---------- Contact / Footer ---------- */
+    footer {
+      background: #07080a;
+      padding: 70px 0 30px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+    .footer-grid p { color: var(--muted); font-size: 0.95rem; margin-top: 16px; max-width: 320px; }
+    footer h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+    footer ul { list-style: none; }
+    footer li {
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer li a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: #5f6878;
+      font-size: 0.88rem;
+    }
+    /* ---------- Reveal animation ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      section { padding: 85px 0; }
+      .hero-grid, .about-grid, .booking-wrap { grid-template-columns: 1fr; }
+      .hero-visual { max-width: 480px; margin: 0 auto; width: 100%; }
+      .about-visual { max-width: 480px; margin: 0 auto; width: 100%; }
+      .booking-wrap { padding: 36px; gap: 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-toggle { display: block; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(11,13,16,0.97);
+        padding: 24px 6%;
+        gap: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .badge.b1 { left: 0; }
+      .badge.b2 { right: 0; }
+      form { grid-template-columns: 1fr; }
+      .booking-wrap { padding: 28px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+<style>*{animation:none!important;transition:none!important}header,nav{position:static!important}</style></head>
+<body>
+  <!-- Header -->
+  <header id="header" class="">
+    <div class="container nav">
+      <a href="#top" class="logo">
+        <span class="logo-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+        </span>
+        Velocity
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#booking" class="btn btn-primary nav-cta">Book Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+    </div>
+  </header>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="reveal visible" style="transition-delay: 0ms;">
+        <span class="eyebrow">Expert Bicycle Repair</span>
+        <h1 data-cebo="titular">Ride Further.<br><span>Worry Less.</span></h1>
+        <p class="lead">Precision bike service by certified mechanics. From a quick flat fix to a full overhaul, we get you back on the road faster and smoother.</p>
+        <div class="hero-actions" data-cebo="botones">
+          <a href="#booking" class="btn btn-primary">
+            Book a Service
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a href="#services" class="btn btn-ghost">Our Services</a>
+        </div>
+        <div class="hero-stats" data-cebo="cifras">
+          <div class="stat"><strong>12k+</strong><span>Bikes serviced</span></div>
+          <div class="stat"><strong>4.9★</strong><span>Average rating</span></div>
+          <div class="stat"><strong>24h</strong><span>Fast turnaround</span></div>
+        </div>
+      </div>
+      <div class="hero-visual reveal visible" style="transition-delay: 80ms;">
+        <div class="orbit o1"></div>
+        <div class="orbit o2"></div>
+        <div class="hero-card">
+          <svg class="bike" viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="70" cy="150" r="50"></circle>
+            <circle cx="250" cy="150" r="50"></circle>
+            <path d="M70 150 L130 80 L200 80 L250 150"></path>
+            <path d="M130 80 L160 150 L70 150"></path>
+            <path d="M160 150 L200 80"></path>
+            <path d="M200 80 L215 52 L235 52"></path>
+            <path d="M120 66 L140 66"></path>
+            <circle cx="70" cy="150" r="8" fill="currentColor"></circle>
+            <circle cx="250" cy="150" r="8" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="badge b1"><span class="dot"></span> Tune-up complete</div>
+        <div class="badge b2"><span class="dot" style="background:var(--accent-2);box-shadow:0 0 12px var(--accent-2)"></span> Ready in 2 hours</div>
+      </div>
+    </div>
+  </section>
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal visible" style="transition-delay: 160ms;">
+        <span class="eyebrow">What We Do</span>
+        <h2>Everything your bike needs</h2>
+        <p>Whether you ride to work or race on weekends, our mechanics treat every bike with the same care and precision.</p>
+      </div>
+      <div class="services-grid" data-cebo="tarjetas">
+        <article class="card reveal visible" style="transition-delay: 0ms;">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"></path></svg>
+          </div>
+          <h3>Full Tune-Up</h3>
+          <p>Complete inspection, drivetrain cleaning, brake and gear adjustment, and wheel truing for smooth, quiet riding.</p>
+        </article>
+        <article class="card reveal visible" style="transition-delay: 80ms;">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2"></circle><path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path></svg>
+          </div>
+          <h3>Flat &amp; Puncture Repair</h3>
+          <p>Fast tube and tubeless repairs, tire replacement, and sealant top-ups so you are never stranded for long.</p>
+        </article>
+        <article class="card reveal visible" style="transition-delay: 160ms;">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"></path><path d="M12 6v6l4 2"></path></svg>
+          </div>
+          <h3>Brake Service</h3>
+          <p>Pad replacement, hydraulic bleeding, and cable tensioning. Stop with confidence on every ride.</p>
+        </article>
+        <article class="card reveal visible" style="transition-delay: 0ms;">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>
+          </div>
+          <h3>Gear &amp; Derailleur</h3>
+          <p>Precise indexing, chain and cassette replacement, and drivetrain upgrades for crisp, reliable shifts.</p>
+        </article>
+        <article class="card reveal visible" style="transition-delay: 80ms;">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>
+          </div>
+          <h3>Custom Builds</h3>
+          <p>From frame selection to final component fit, we build a bike around how you actually ride.</p>
+        </article>
+        <article class="card reveal visible" style="transition-delay: 160ms;">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"></path><path d="M5 10v10h14V10"></path><path d="M9 20v-6h6v6"></path></svg>
+          </div>
+          <h3>Pickup &amp; Delivery</h3>
+          <p>Can't get to the shop? We collect your bike from your door and return it fully serviced.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- Pricing -->
+  <!-- About -->
+  <!-- Booking -->
+  <!-- Footer -->
+</body></html>

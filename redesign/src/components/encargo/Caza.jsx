@@ -10,9 +10,6 @@ import './caza.css'
 // Un paso de «¿Esto que me ha dado funciona?»: una pieza que hizo un agente, con un fallo
 // dentro, y quien llega la usa hasta que lo ve. No hay nota ni respuesta correcta: la pieza
 // avisa cuando el fallo ya está en pantalla y entonces se dice qué era y cómo se pide.
-//
-// Son tres hijos de la misma rejilla y no dos columnas: en un móvil la pieza va justo
-// debajo de lo que hay que hacer, y en un ordenador, al lado.
 export default function Caza({ encargo, paso, cabeza, seguir, siguiente, lang, t }) {
   const d = paso[lang]
   const [cazado, setCazado] = useState(false)
