@@ -13,6 +13,8 @@
 .rc:hover .rc-foto { border-color: var(--v-tinta); }
 .rc:hover h3 { color: var(--v-acento); }
 .rc h3 { font-weight: 600; color: var(--v-tinta); }
+/* El nombre llega a los 24 px que hay que poder pulsar sin separar los renglones. */
+.rc h3 a { display: inline-block; min-width: 1.5rem; padding-block: .2rem; margin-block: -.2rem; }
 .rc-que { font-size: var(--text-sm); line-height: 1.45; color: var(--v-tinta-fuerte); text-wrap: pretty; }
 .rc-dinero { font-size: var(--text-xs); color: var(--v-tinta-suave); }
 .rc > button { position: absolute; z-index: 1; top: 0; right: 0; }

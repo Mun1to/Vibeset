@@ -29,7 +29,7 @@ export const DIEZ = [
       en: 'Makes a web page do things: buttons, forms, menus.',
     },
     revisa: {
-      es: 'No falló nada. Aun así, pruébalo con tu Excel: en español separa con punto y coma, y esta línea lo tiene en cuenta.',
+      es: 'No falló nada. Pruébalo con tu Excel: en español separa con punto y coma, y esta línea lo tiene en cuenta.',
       en: 'Nothing failed. Look at what it does with a row it cannot read: this one says which line it skipped.',
     },
     codigo: {
