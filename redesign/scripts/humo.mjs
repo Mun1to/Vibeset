@@ -450,7 +450,7 @@ grupo('idioma', async ({ ir, ev, enviar, comprobar }) => {
 
 grupo('idioma desde el pie', async ({ ir, ev, comprobar }) => {
   await ir('/languages')
-  await ev(`[...document.querySelectorAll('footer button')].find(e=>/ES\\s*\\/\\s*EN|EN\\s*\\/\\s*ES/.test(e.textContent))?.click()`)
+  await ev(`document.querySelector('footer button[lang=en]')?.click()`)
   await esperar(1200)
   comprobar('lleva a /en/languages', await ev('location.pathname') === '/en/languages', await ev('location.pathname'))
 })

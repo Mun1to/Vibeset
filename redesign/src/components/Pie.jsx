@@ -1,68 +1,42 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Languages } from 'lucide-react'
-import { rutaDe } from '../lib/rutas'
+import { Languages } from 'lucide-react'
+import { gruposDelPie } from '../lib/pie'
 
-// El pie vivía dentro de la portada, así que en las seis vistas de catálogo no
-// existía: quien llega por un buscador a una ficha suelta, la lee y se va, no
-// veía en ningún momento que esto tiene el código a la vista, que se puede
-// auditar y que acepta aportaciones. Ahora va en la plantilla, debajo de todo, y
-// lleva enlaces, que es lo que un pie hace.
-const REPO = 'https://github.com/Mun1to/Vibeset'
+// El pie va en la plantilla y no en la portada: quien llega por un buscador a una ficha
+// suelta también tiene que ver por dónde se empieza, que el código está a la vista y que se
+// puede aportar. Va por grupos con su nombre, y todos los enlaces dicen adónde llevan.
+const ENLACE = 'inline-flex items-center min-h-7 pointer-coarse:min-h-11 text-sm text-tinta-fuerte hover:text-tinta hover:underline underline-offset-4'
 
-const ENLACES = [
-  { clave: 'pieCodigo', url: REPO },
-  // Al elegir plantilla, no al documento: el documento explica cómo se aporta,
-  // y lo que hace falta es un sitio donde aportar.
-  { clave: 'pieAportar', url: `${REPO}/issues/new/choose` },
-  { clave: 'pieLicencia', url: `${REPO}/blob/main/LICENSING.md` },
-  { clave: 'pieAuditar', url: `${REPO}/blob/main/AI-AUDIT.md` },
-]
-
-export default function Pie({ t, totals, lang, onToggleLang }) {
+export default function Pie({ t, lang, onToggleLang }) {
   return (
-    <footer className="border-t border-linea px-6 sm:px-10 py-8 mt-4">
-      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <p className="font-mono text-[12px] text-tinta-suave">
-          {t.stats({ langs: totals.langs, res: totals.res, concepts: totals.concepts, skills: totals.skills })}
-        </p>
-        <nav className="flex flex-wrap items-center gap-x-5 gap-y-1" aria-label={t.pieTitulo}>
-          <Link
-            to={rutaDe('about', null, lang)}
-            className="pulsable inline-flex items-center min-h-6 text-xs font-medium text-tinta-suave hover:text-tinta transition-colors"
-          >
-            {t.nav.about}
-          </Link>
-          {ENLACES.map(({ clave, url }) => (
-            <a
-              key={clave}
-              href={url}
-              target="_blank"
-              rel="noreferrer"
-              className="pulsable inline-flex items-center gap-1 min-h-6 text-xs font-medium text-tinta-suave hover:text-tinta transition-colors"
-            >
-              {t[clave]}
-              <ArrowUpRight size={12} />
-            </a>
-          ))}
-
-          {/* El idioma vive aquí y no en la barra: es un control que la mayoría
-              no toca nunca y no se gana la primera fila. Pero sigue estando, y a
-              la vista: quien
-              lee en un idioma distinto al de su navegador (un español fuera de
-              España, alguien que prefiere los términos técnicos en inglés) se
-              quedaría atrapado si esto no existiera en ningún sitio.
-
-              Y llega: las listas largas se paginan justamente para que el pie se
-              alcance, así que aquí no se esconde nada. */}
-          <button
-            onClick={onToggleLang}
-            aria-label={t.ariaLang}
-            className="pulsable inline-flex items-center gap-1.5 min-h-6 font-mono text-xs font-bold text-tinta-suave hover:text-tinta transition-colors cursor-pointer"
-          >
-            <Languages size={12} />
-            {lang === 'es' ? 'ES / EN' : 'EN / ES'}
+    <footer className="border-t border-linea">
+      <div className="mx-auto w-[calc(100%-2rem)] lg:w-[calc(100%-4rem)] max-w-[1680px] lg:px-[clamp(1.5rem,2.6vw,3rem)] py-9 lg:py-11 grid gap-x-6 gap-y-9 lg:grid-cols-4">
+        <div>
+          <p className="text-lg lg:text-xl font-semibold leading-snug text-tinta text-balance max-w-[24ch]">{t.pieGratis}</p>
+          {/* El idioma vive aquí y no en la barra: casi nadie lo toca, pero quien lee en un
+              idioma distinto al de su navegador se quedaría atrapado sin él. Va escrito en
+              el otro idioma, que es el que entiende quien lo busca. */}
+          <button onClick={onToggleLang} lang={lang === 'es' ? 'en' : 'es'} className="boton-2 mt-5">
+            <Languages size={16} />
+            {t.pieIdioma}
           </button>
-        </nav>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 lg:contents">
+          {gruposDelPie(t, lang).map(({ nombre, enlaces }) => (
+            <nav key={nombre} aria-label={nombre}>
+              <h2 className="text-sm font-semibold text-tinta">{nombre}</h2>
+              <ul className="mt-2">
+                {enlaces.map(([texto, url, fuera]) => (
+                  <li key={url}>
+                    {fuera
+                      ? <a href={url} target="_blank" rel="noreferrer" className={ENLACE}>{texto}</a>
+                      : <Link to={url} className={ENLACE}>{texto}</Link>}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
       </div>
     </footer>
   )

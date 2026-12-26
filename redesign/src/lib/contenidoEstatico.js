@@ -37,6 +37,7 @@ import { mensajeFalta, peticionEntera } from './encargo.js'
 import { REVISADOS, cuesta } from './dinero.js'
 import { fechaLarga } from './fecha.js'
 import { AUTOR, PROMESAS } from '../data/quien.js'
+import { gruposDelPie } from './pie.js'
 import { rutaDe, slugClave, slugConcepto, slugLenguaje } from './rutas.js'
 
 const SECCIONES = ['languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
@@ -72,7 +73,8 @@ function cabecera(t, vista, lang) {
 }
 
 const pie = (t, lang) =>
-  `<footer>${ul([a(rutaDe('about', null, lang), t.nav.about), a('https://github.com/Mun1to/Vibeset', t.githubAria)])}</footer>`
+  `<footer>${p(t.pieGratis)}${gruposDelPie(t, lang).map(({ nombre, enlaces }) =>
+    `<h2>${esc(nombre)}</h2>${ul(enlaces.map(([texto, url]) => a(url, texto)))}`).join('')}</footer>`
 
 // ---------------------------------------------------------------- las vistas
 
