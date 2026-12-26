@@ -12,8 +12,7 @@ export default function EnPlano({ lang, cabeza, children }) {
   // Con la primera pregunta abierta se entiende antes lo que es, si hay sitio para ella.
   const abierta = useVentana().alta(860) ? 0 : null
 
-  // Se entra con una ya señalada: así se ve qué pasa sin tener que contarlo.
-  const [activa, setActiva] = useState('acordeonFaq')
+  const [activa, setActiva] = useState(null)
   const web = useRef(null)
   const respuesta = useRef(null)
   const volviendo = useRef(false)
@@ -39,6 +38,20 @@ export default function EnPlano({ lang, cabeza, children }) {
     document.addEventListener('pointerdown', fuera)
     return () => { document.removeEventListener('keydown', tecla); document.removeEventListener('pointerdown', fuera) }
   }, [activa, cerrar])
+
+  // La respuesta se pinta en medio de la web, pero con el tabulador va detrás de la parte de la
+  // que habla: al salir de ella se sigue por donde se iba.
+  const tabular = (e) => {
+    if (e.key !== 'Tab') return
+    const suyos = [...respuesta.current.querySelectorAll('a, button')]
+    if (e.target !== (e.shiftKey ? suyos[0] : suyos.at(-1))) return
+    const parte = web.current.querySelector('.p3-senalada .p3-pregunta')
+    const todos = [...web.current.parentElement.querySelectorAll('a, button')].filter((x) => x.offsetParent && !suyos.includes(x))
+    const sigue = e.shiftKey ? parte : todos[todos.indexOf(parte) + 1]
+    if (!sigue) return
+    e.preventDefault()
+    sigue.focus()
+  }
 
   // Una parte de la web de ejemplo. Señalarla con el ratón enseña su nombre y pulsarla lo deja
   // puesto. Detrás lleva un botón de su tamaño, que es por donde se llega con el teclado.
@@ -67,9 +80,8 @@ export default function EnPlano({ lang, cabeza, children }) {
     )
   }
 
-  // La respuesta sale siempre pegada a lo que se señala. Entre las dos mitades de la web hay un
-  // hueco, como en cualquier otra, y ahí cabe la de las partes de arriba y la de las de abajo
-  // sin tapar ni mover nada.
+  // Entre las dos mitades de la web hay un hueco, como en cualquier otra. Ahí sale la respuesta:
+  // pegada a las partes de arriba y a las de abajo, sin tapar ni mover nada.
   return (
     <div className="p3-plano papel-plano">
       <div className="lamina">
@@ -89,17 +101,7 @@ export default function EnPlano({ lang, cabeza, children }) {
             </div>
           </div>
           {zona('tarjetaHolo')}
-          {activa && (
-            <Franja
-              key={activa}
-              ref={respuesta}
-              p={p}
-              lang={lang}
-              clave={activa}
-              derecha={activa === 'tarjetaHolo' || activa === 'acordeonFaq'}
-              cerrar={cerrar}
-            />
-          )}
+          {activa && <Franja ref={respuesta} p={p} lang={lang} clave={activa} cerrar={cerrar} onKeyDown={tabular} />}
           {zona('galeriaPaneles')}
           {zona('acordeonFaq', { abierta })}
         </div>

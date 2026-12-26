@@ -78,13 +78,14 @@
   /* Todo cabe en la primera pantalla: la web de ejemplo se queda con lo que dejan libre la
      barra (57px), el titular en dos renglones con su frase y el renglón que dice qué se hace. */
   .p3-plano {
-    --p3-titular: clamp(1.75rem, min(2.7vw, 5.2svh), 3.6rem);
+    --p3-titular: clamp(1.75rem, min(2.7vw, 5.2svh), 2.95rem);
     --p3-arriba: clamp(1.25rem, 3.2svh, 3.25rem);
     --p3-abajo: clamp(.75rem, 1.9svh, 1.75rem);
     --p3-bajada: 4.35rem;
     --p3-dice: 3.1rem;
     --p3-hueco: 6.6rem;
     --p3-aire: clamp(1rem, 2.6svh, 2.25rem);
+    --entre: clamp(1.75rem, 3.2vw, 3.75rem);
     --p3-cabecera: calc(var(--p3-arriba) + 2.2 * var(--p3-titular) + var(--p3-bajada) + var(--p3-abajo));
   }
   .p3-cabeza {
@@ -105,7 +106,6 @@
   }
 
   .p3-dentro {
-    --entre: clamp(1.75rem, 3.2vw, 3.75rem);
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     grid-template-rows: auto auto var(--p3-hueco) minmax(9.5rem, 1fr);
@@ -123,7 +123,7 @@
   .p3-zona.p3-galeriaPaneles { grid-area: 4 / 1; }
   .p3-zona.p3-acordeonFaq { grid-area: 4 / 2; }
   .p3-textoDestello { width: fit-content; }
-  .p3-titulo { font-size: clamp(2rem, min(3.3vw, 6svh), 4.1rem); }
+  .p3-titulo { font-size: clamp(2rem, min(3.1vw, 5.8svh), 3.4rem); }
   .p3-accion-suya { display: flex; align-items: center; gap: 1.35rem; margin-top: clamp(.7rem, 1.8svh, 1.4rem); }
   .p3-zona.p3-botonCristal { flex: none; }
   .p3-pieza { position: relative; }
@@ -153,40 +153,50 @@
   .p3-galeria .gp-cuerpo { inset: 0; display: flex; align-items: flex-end; }
   .p3-galeria .gp-detalle { margin: 0 .5rem 1.05rem 1.1rem; }
 
-  /* La respuesta. En las de la derecha el texto mide lo que su columna, así que cae justo
-     encima o debajo de lo señalado, y los botones quedan hacia dentro. */
+  /* La respuesta, de lado a lado de la web: el nombre, cómo se pide y qué se mira. */
   .p3-franja {
-    display: flex;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.5rem;
     grid-area: 3 / 1 / 4 / 3;
-    place-self: center start;
-    padding: .55rem .4rem .55rem 1.1rem;
+    align-self: center;
+    min-height: 4.6rem;
+    padding: .5rem .4rem .5rem 1.1rem;
     background: var(--v-suelo);
     color: var(--v-tinta);
     animation: asoma 200ms ease both;
   }
-  .p3-dicho { font-size: var(--text-sm); line-height: 1.35rem; }
-  .p3-dicho b { font-size: var(--text-lg); font-weight: 700; letter-spacing: -.01em; }
+  /* El pico, en el borde que toca a la parte señalada. */
+  .p3-franja::before { content: ''; position: absolute; width: 16px; height: 16px; background: inherit; rotate: 45deg; }
+  .p3-de-botonCristal::before { top: -7px; left: 3.4rem; }
+  .p3-de-tarjetaHolo::before { top: -7px; right: calc((100% - var(--entre)) / 4.6); }
+  .p3-de-galeriaPaneles::before { bottom: -7px; left: 9rem; }
+  .p3-de-acordeonFaq::before { bottom: -7px; right: calc((100% - var(--entre)) / 4.6); }
+  .p3-de-textoDestello::before { content: none; }
+  .p3-dicho { display: grid; grid-template-columns: minmax(8.5rem, .62fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; font-size: var(--text-sm); line-height: 1.35rem; text-wrap: pretty; animation: asoma 200ms ease both; }
   .p3-botones { display: flex; flex: none; align-items: center; gap: .6rem; }
   /* Al copiar cambia lo que dice, no lo que mide. */
   .p3-botones .p3-copiar { min-width: 13.75rem; }
   .p3-ver { padding-inline: 1rem; }
   .p3-cerrar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--v-tinta-fuerte); cursor: pointer; }
   .p3-cerrar:hover { color: var(--v-tinta); }
-  .p3-a-la-derecha { flex-direction: row-reverse; justify-self: end; padding-inline: .4rem 0; }
-  .p3-a-la-derecha .p3-botones { flex-direction: row-reverse; }
-  .p3-a-la-derecha .p3-dicho { min-width: calc((100cqw - var(--entre)) / 2.3); padding-right: 1.1rem; }
 }
-@media (64rem <= width < 75rem) {
+/* Con menos sitio va todo seguido, en tres renglones. */
+@media (64rem <= width < 80rem) {
   .p3-franja { gap: 1rem; padding-left: .9rem; }
-  .p3-a-la-derecha { padding-inline: .2rem 0; }
-  .p3-a-la-derecha .p3-dicho { padding-right: .9rem; }
+  .p3-dicho { display: block; }
+  .p3-dicho > p:not(:last-child) { display: inline; }
+  .p3-dicho .p3-suyo { margin-right: .35rem; font-size: var(--text-lg); line-height: 1.35rem; }
   .p3-botones { gap: .4rem; }
   .p3-botones .p3-copiar { min-width: 12.9rem; padding-inline: .7rem; }
   .p3-ver { padding-inline: .8rem; }
   .p3-cerrar { width: 2.5rem; }
 }
+
+/* El botón empieza donde empieza la segunda columna de la web de ejemplo. */
+@media (width >= 80rem) { .p3-cabeza { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: var(--entre); } }
 
 /* En un portátil con la ventana baja se aprieta todo un poco, para que la web de ejemplo se
    vea entera. */
@@ -212,7 +222,7 @@
   .p3-plano { --p3-dice: 3.75rem; --p3-hueco: 8rem; }
   .p3-pista { font-size: var(--text-xl); }
   .p3-dicho { font-size: var(--text-base); line-height: 1.55rem; }
-  .p3-dicho b { font-size: var(--text-xl); }
+  .p3-dicho .p3-suyo { font-size: var(--text-2xl); }
   .p3-copiar, .p3-botones .boton-2 { min-height: 3rem; font-size: 1rem; }
   .p3-sub { font-size: 1.25rem; }
   .p3-marca b { font-size: 1.4rem; }

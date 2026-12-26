@@ -146,8 +146,8 @@ export const PORTADAS = {
       },
       // Lo mismo antes de saberlo: lo que ve cualquiera.
       partes: {
-        galeriaPaneles: 'Fotos que se abren',
-        acordeonFaq: 'Preguntas que se despliegan',
+        galeriaPaneles: 'Proyectos que se abren',
+        acordeonFaq: 'Preguntas desplegables',
         tarjetaHolo: 'Una tarjeta que se inclina',
         cintaLogos: 'Nombres que pasan solos',
         botonCristal: 'Un botón de cristal',
@@ -314,7 +314,7 @@ export const PORTADAS = {
         textoDestello: 'it still reads as the glint goes by',
       },
       partes: {
-        galeriaPaneles: 'Photos that open up',
+        galeriaPaneles: 'Projects that open up',
         acordeonFaq: 'Questions that unfold',
         tarjetaHolo: 'A card that tilts',
         cintaLogos: 'Names that slide past',
