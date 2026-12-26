@@ -92,7 +92,7 @@ export default function PortadaPared({ t, lang }) {
       foto={fotoDe(x, lang)}
       estado={estado}
       acciones={acciones}
-      conFrase={x.grande}
+      conFrase
       amplia={x.grande}
       prisa={x === PARED[lang][0]}
       dentro={x.logo && <LogoVivo t={t} color={oscuro ? '#fafafa' : '#18181b'} className="pz-logo" />}
@@ -123,11 +123,12 @@ export default function PortadaPared({ t, lang }) {
           <div ref={fila} className="p1-pregunta" onPointerEnter={() => { traerResultados(); traerDemos() }}>
             <div className="p1-caja">
               <Search aria-hidden="true" className="p1-lupa" />
+              <label htmlFor="p1-campo">{w.pregunta}</label>
               <input
                 ref={campo}
+                id="p1-campo"
                 type="text"
-                aria-label={w.pregunta}
-                placeholder={w.pregunta}
+                placeholder={w.escribe}
                 autoComplete="off"
                 spellCheck="false"
                 enterKeyHint="search"
@@ -142,11 +143,14 @@ export default function PortadaPared({ t, lang }) {
               )}
             </div>
             {!escrito && (
-              <ul className="p1-ejemplos">
-                {w.ejemplos.map((e) => (
-                  <li key={e}><button type="button" onClick={() => poner(e, true)}>{entreComillas(e, lang)}</button></li>
-                ))}
-              </ul>
+              <div className="p1-ejemplos">
+                <p>{w.porEjemplo}</p>
+                <ul>
+                  {w.ejemplos.map((e) => (
+                    <li key={e}><button type="button" onClick={() => poner(e, true)}>{entreComillas(e, lang)}</button></li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
 

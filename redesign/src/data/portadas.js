@@ -43,8 +43,10 @@ export const PORTADAS = {
 
     pared: {
       pregunta: '¿Qué quieres hacer?',
-      ejemplos: ['que se vea bien en el móvil', 'una pregunta que se abre', 'que no parezca de plantilla'],
-      pista: 'Toca una pieza: cobra vida y te la puedes llevar.',
+      escribe: 'Escríbelo como te salga',
+      porEjemplo: 'Por ejemplo:',
+      ejemplos: ['que se vea bien en el móvil', 'unas preguntas frecuentes', 'que no parezca de plantilla'],
+      pista: 'Son piezas para tu web. Toca una, pruébala y copia lo que hay que pedirle a tu agente.',
       copiar: 'Copiar para tu agente',
       borrar: 'Borrar lo escrito',
       buscando: 'Buscando…',
@@ -165,8 +167,10 @@ export const PORTADAS = {
 
     pared: {
       pregunta: 'What do you want to do?',
-      ejemplos: ['look good on a phone', 'a question that opens', 'not look like a template'],
-      pista: 'Touch a piece: it comes alive and you can take it with you.',
+      escribe: 'Say it in your own words',
+      porEjemplo: 'For example:',
+      ejemplos: ['look good on a phone', 'a list of questions and answers', 'not look like a template'],
+      pista: 'These are pieces for your site. Touch one, try it and copy what to ask your agent for.',
       copiar: 'Copy for your agent',
       borrar: 'Clear what you typed',
       buscando: 'Searching…',

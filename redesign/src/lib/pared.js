@@ -10,9 +10,9 @@ const ficha = (seccion, clave, lang) => {
   return x
 }
 
-const deUnIdioma = (lang) => EN_LA_PARED.map(({ seccion, clave, grande, entera = false, logo = false }) => {
+const deUnIdioma = (lang) => EN_LA_PARED.map(({ seccion, clave, grande, entera = false, logo = false, [lang]: que }) => {
   const x = ficha(seccion, clave, lang)
-  return { ...x, ...(grande && { grande: true, ancho: grande }), entera, logo }
+  return { ...x, ...(grande && { grande: true, ancho: grande }), ...(que && { que }), entera, logo }
 })
 
 export const PARED = { es: deUnIdioma('es'), en: deUnIdioma('en') }

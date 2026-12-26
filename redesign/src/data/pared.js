@@ -7,16 +7,19 @@
 //
 // La del logo es la única que se mueve sola, y no es una foto: es el componente «ASCII
 // Object» del catálogo con nuestro logo dentro.
+//
+// `es` y `en` dicen qué es con palabras de cualquiera, para quien no conoce el nombre. En un
+// móvil van dos por renglón: que quepan en 30 letras. Sin ellas se pone la frase de su ficha.
 export const EN_LA_PARED = [
   { seccion: 'components', clave: 'curvasNivel', grande: 800, entera: true },
-  { seccion: 'components', clave: 'notaAsoma' },
-  { seccion: 'concepts', clave: 'neumorphism' },
-  { seccion: 'components', clave: 'asciiObject', logo: true },
-  { seccion: 'components', clave: 'acordeonFaq' },
-  { seccion: 'components', clave: 'colorDepth' },
+  { seccion: 'components', clave: 'notaAsoma', es: 'Estrellas para puntuar', en: 'Stars to rate something' },
+  { seccion: 'concepts', clave: 'neumorphism', es: 'Botones en relieve', en: 'Buttons that look molded' },
+  { seccion: 'components', clave: 'asciiObject', logo: true, es: 'Nuestro logo, hecho con letras', en: 'Our logo, made of letters' },
+  { seccion: 'components', clave: 'acordeonFaq', es: 'Preguntas que se despliegan', en: 'Questions that unfold' },
+  { seccion: 'components', clave: 'colorDepth', es: 'Un botón en diez materiales', en: 'One button, ten materials' },
   { seccion: 'components', clave: 'tarjetaHolo', grande: 480 },
-  { seccion: 'components', clave: 'lineaPensando' },
-  { seccion: 'components', clave: 'deslizaConfirma' },
+  { seccion: 'components', clave: 'lineaPensando', es: 'Un agente, mientras trabaja', en: 'An agent while it works' },
+  { seccion: 'components', clave: 'deslizaConfirma', es: 'Arrastra para confirmar', en: 'Drag to confirm' },
 ]
 
 // Lo que asoma de Conceptos y de Componentes en «Qué hay dentro».

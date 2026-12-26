@@ -5,25 +5,16 @@
 
 /* La pregunta es lo más grande que se puede tocar, y ocupa un renglón entero. */
 .p1-pregunta { margin-top: .9rem; scroll-margin-top: 4.25rem; }
-.p1-caja { position: relative; display: flex; align-items: center; min-width: 0; border-bottom: 2px solid var(--v-tinta); transition: border-color 160ms ease; }
+/* En el teléfono la pregunta va encima y se escribe debajo; en ordenador, seguidas. */
+.p1-caja { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: .75rem; align-items: center; border-bottom: 2px solid var(--v-tinta); transition: border-color 160ms ease; }
 .p1-caja:focus-within { border-color: var(--v-acento); }
-.p1-lupa { flex: none; width: 1.6rem; height: 1.6rem; color: var(--v-tinta); stroke-width: 2.2; }
-.p1-caja input {
-  flex: 1;
-  min-width: 0;
-  height: 3.4rem;
-  padding: 0 .75rem;
-  background: none;
-  outline: none;
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -.02em;
-  color: var(--v-tinta);
-}
-.p1-caja input::placeholder { color: var(--v-tinta); opacity: 1; }
-.p1-caja:focus-within input::placeholder { color: var(--v-tinta-suave); }
-.p1-caja input:not(:placeholder-shown) { font-size: 1.1rem; }
-.p1-borrar { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--v-tinta); cursor: pointer; }
+.p1-caja label { grid-area: 1 / 1 / 2 / 4; font-size: 1.35rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; color: var(--v-tinta); cursor: text; }
+.p1-lupa { grid-area: 2 / 1; width: 1.35rem; height: 1.35rem; color: var(--v-tinta); stroke-width: 2.2; pointer-events: none; }
+.p1-caja input { grid-area: 2 / 2; min-width: 0; height: 2.9rem; background: none; outline: none; font-size: 1.1rem; color: var(--v-tinta); }
+.p1-caja input::placeholder { color: var(--v-tinta-suave); opacity: 1; }
+.p1-borrar { grid-area: 2 / 3; display: grid; place-items: center; width: 3rem; height: 2.9rem; color: var(--v-tinta); cursor: pointer; }
+.p1-ejemplos { margin-top: .6rem; }
+.p1-ejemplos > p { font-size: var(--text-sm); color: var(--v-tinta-fuerte); }
 .p1-ejemplos button {
   width: 100%;
   min-height: 2.75rem;
@@ -70,11 +61,12 @@
 .pz-lista { opacity: 1; }
 .pz-viva > div:has(> [data-demo]), .pz-viva > div > [data-demo], .pz-viva .cd-box { height: 100%; }
 
-.pz-pie { display: flex; flex-direction: column; justify-content: center; flex: 1; padding: 0 .85rem; }
+.pz-pie { display: flex; flex-direction: column; flex: 1; padding: 0 .85rem; }
 .pz-nombre { display: flex; align-items: center; gap: .4rem; min-height: 3rem; font-weight: 600; line-height: 1.25; color: var(--v-tinta); }
+.pz-nombre:not(:last-child) { min-height: 0; padding: .75rem 0 .2rem; }
 .pz-nombre:hover { text-decoration: underline; text-decoration-color: var(--v-acento); text-underline-offset: .22em; }
 .pz-que { font-size: var(--text-sm); line-height: 1.5; color: var(--v-tinta-fuerte); text-wrap: pretty; }
-.pz-nombre + .pz-que { margin-top: -.45rem; padding-bottom: .8rem; }
+.pz-nombre + .pz-que { padding-bottom: .8rem; }
 
 /* «Copiar para tu agente»: sale en la que se toca, en tinta, que el azul es solo del primer
    encargo. En las amplias, en su pie; en las demás, debajo, y en ordenador se monta sobre lo
@@ -108,7 +100,7 @@
 .pz-alta { background: none; border-color: transparent; }
 .pz-alta .pz-escena { background: none; aspect-ratio: auto; height: 15rem; }
 .pz-logo { position: absolute; inset: 0; }
-.pz-alta .pz-pie { flex: none; align-items: center; }
+.pz-alta .pz-pie { flex: none; align-items: center; text-align: center; }
 
 /* ---- Lo que sale al escribir ---- */
 .pared-suya { animation: asoma 260ms ease both; }
@@ -132,11 +124,6 @@
   .pz-otra .pz-llevar { justify-self: stretch; }
 }
 
-/* En los teléfonos más estrechos, la frase de un ejemplo cabe entera si la lupa le deja sitio. */
-@media (width < 380px) {
-  .p1-caja:has(input:not(:placeholder-shown)) .p1-lupa { display: none; }
-  .p1-caja input:not(:placeholder-shown) { padding-left: 0; }
-}
 
 @media (width >= 640px) {
   .pared { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
@@ -159,10 +146,13 @@
   .p1-dicho .titular { font-size: clamp(1.75rem, min(4.9cqi, 6svh), 3.6rem); }
   .p1-empezar { flex-direction: column; align-items: flex-start; }
   .p1-pregunta { margin-top: clamp(1.1rem, 2.6svh, 2.25rem); }
-  .p1-caja input { height: 4.25rem; padding-inline: 1rem; font-size: 2.15rem; }
-  .p1-caja input:not(:placeholder-shown) { font-size: 2.15rem; }
-  .p1-lupa { width: 2.1rem; height: 2.1rem; }
-  .p1-ejemplos { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+  .p1-caja { grid-template-columns: auto auto minmax(0, 1fr) auto; column-gap: 1rem; }
+  .p1-caja label { grid-area: 1 / 2; font-size: 2.15rem; }
+  .p1-lupa { grid-area: 1 / 1; width: 2.1rem; height: 2.1rem; }
+  .p1-caja input { grid-area: 1 / 3; height: 4.25rem; font-size: 1.5rem; }
+  .p1-borrar { grid-area: 1 / 4; }
+  .p1-ejemplos { display: flex; align-items: center; gap: 1rem; margin-top: .35rem; }
+  .p1-ejemplos ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
   .p1-ejemplos li + li { border-top: 0; }
   .p1-pista { margin: .85rem 0 1rem; }
 }
@@ -170,6 +160,9 @@
 @media (width >= 1280px) {
   .pared { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .pz-grande { grid-row: span 2; }
+  /* Las casillas grandes miden lo que las dos de al lado: lo que sobra se lo lleva la pieza. */
+  .pz-grande .pz-escena { flex: 1; aspect-ratio: auto; min-height: 20rem; }
+  .pz-grande .pz-pie { flex: none; }
   .pz-alta { grid-column: 3; grid-row: 1 / span 2; }
   .pz-alta .pz-escena { flex: 1; height: auto; }
   .pz-curvasNivel.pz-grande { grid-area: 1 / 1 / 3 / 3; }
@@ -182,11 +175,6 @@
   .pz-ancha .pz-cartel { flex: 1; aspect-ratio: auto; font-size: var(--text-xl); }
   .pz-otra { grid-column: span var(--c4); grid-row: span var(--f4); }
   .pz-otra-larga { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 2rem; }
-}
-@media (width >= 1400px) {
-  .p1-pregunta { display: flex; align-items: stretch; }
-  .p1-caja { flex: 1; }
-  .p1-ejemplos { flex: none; flex-wrap: nowrap; align-items: center; padding-left: 1.75rem; border-bottom: 2px solid var(--v-tinta); }
 }
 
 /* ---- «Qué hay dentro» de la portada 1: un renglón por sección ---- */

@@ -12,12 +12,16 @@ const DemoPieza = lazy(traerDemos)
 // Se enseña cuando ya ha pintado: hasta entonces se ve la foto, que es ella misma quieta.
 function Viva({ x, lang }) {
   const caja = useRef(null)
-  const [zoom, setZoom] = useState(0)
+  const [{ zoom, alto }, setMedida] = useState({ zoom: 0 })
   const [lista, setLista] = useState(false)
 
   useLayoutEffect(() => {
     const sitio = caja.current.parentElement
-    const medir = () => setZoom(x.ancho ? sitio.clientWidth / x.ancho : 1)
+    const medir = () => {
+      const z = x.ancho ? sitio.clientWidth / x.ancho : 1
+      // Donde la casilla es más alta que la caja de la demo, la demo crece con ella.
+      setMedida({ zoom: z, alto: x.ancho ? Math.max(altoDe(x.ancho), sitio.clientHeight / z) : undefined })
+    }
     medir()
     const mira = new ResizeObserver(medir)
     mira.observe(sitio)
@@ -43,7 +47,7 @@ function Viva({ x, lang }) {
       ref={caja}
       data-demo
       className={`pz-viva ${lista ? 'pz-lista' : ''}`}
-      style={x.ancho ? { width: x.ancho, height: altoDe(x.ancho), zoom: zoom || undefined } : { inset: 0 }}
+      style={x.ancho ? { width: x.ancho, height: alto, zoom: zoom || undefined } : { inset: 0 }}
     >
       {zoom > 0 && <Suspense fallback={null}><DemoPieza x={x} lang={lang} /></Suspense>}
     </div>

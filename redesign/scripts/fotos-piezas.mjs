@@ -57,20 +57,20 @@ const piezas = sueltas.flatMap((p) => {
   const { grande, entera } = EN_LA_PARED.find((x) => x.clave === p.clave) ?? {}
   const suya = entera ? { ruta: rutaDe(p.tipo, p.nombre, p.lang), demo: 'main [data-demo]' } : {}
   return [
-    { ...p, ancho, detalle: 720 / ancho },
-    ...(grande ? [{ ...p, ...suya, ancho: grande, detalle: 1440 / grande, nombre: `${p.nombre}-grande` }] : []),
+    { ...p, ancho, alto: altoDe(ancho), detalle: 720 / ancho },
+    ...(grande ? [{ ...p, ...suya, ancho: grande, alto: Math.round(altoDe(grande, true)), detalle: 1440 / grande, nombre: `${p.nombre}-grande` }] : []),
   ]
 }).map((p) => ({ ...p, archivo: join(CARPETA, p.lang, `${p.tipo}-${p.nombre}.webp`) }))
   .filter((p) => (palabras.length ? palabras.some((x) => p.archivo.includes(x)) : todas || !existsSync(p.archivo)))
 
 // La caja con la medida de la escena, pegada arriba a la izquierda y sin nada encima.
-const enSuCaja = (demo, ancho) => `(async () => {
+const enSuCaja = (demo, ancho, alto) => `(async () => {
   const d = document.querySelector(${JSON.stringify(demo)})
   if (!d) return null
   for (let x = d.parentElement; x; x = x.parentElement) { x.style.transform = 'none'; x.style.contain = 'none' }
-  d.style.cssText += ';position:fixed;left:0;top:0;zoom:1;border:0;z-index:999;margin:0;width:${ancho}px;height:${altoDe(ancho)}px'
+  d.style.cssText += ';position:fixed;left:0;top:0;zoom:1;border:0;z-index:999;margin:0;width:${ancho}px;height:${alto}px'
   const caja = d.querySelector('.cd-box')
-  if (caja) caja.style.height = '${altoDe(ancho)}px'
+  if (caja) caja.style.height = '${alto}px'
   scrollTo(0, 0)
   await new Promise((ok) => setTimeout(ok, 900))
   const r = d.getBoundingClientRect()
@@ -91,7 +91,7 @@ await repartir(piezas, Array.from({ length: Math.min(3, A_LA_VEZ) }), async (_, 
     })
     await p.ir(pieza.ruta)
     if (clic) for (const type of ['mousePressed', 'mouseReleased']) await p.enviar('Input.dispatchMouseEvent', { type, x: 4, y: 400, button: 'left', clickCount: 1 })
-    const caja = await p.ev(enSuCaja(pieza.demo, pieza.ancho))
+    const caja = await p.ev(enSuCaja(pieza.demo, pieza.ancho, pieza.alto))
     if (!caja?.w) throw new Error('no se ve la demo')
     const raton = (type, fx, fy, mas = {}) => p.enviar('Input.dispatchMouseEvent', { type, x: caja.x + caja.w * fx, y: caja.y + caja.h * fy, ...mas })
     // Muchas no enseñan nada hasta que pasa el ratón: se cruza la pieza y se deja dentro.
