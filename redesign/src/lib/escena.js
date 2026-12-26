@@ -14,4 +14,8 @@ const ANCHAS = {
 }
 
 export const escenaDe = (clave) => ANCHAS[clave] ?? JUSTA
+
+// La de una pieza que se enseña como en su página, al buscarla en la portada. El menú de ramas
+// se abre hacia abajo y pide más alto.
+export const enSuPaginaDe = (clave) => (clave === 'menuRamas' ? 680 : 600)
 export const altoDe = (ancho, grande = false) => ancho * (grande ? 25 / 32 : 5 / 8)

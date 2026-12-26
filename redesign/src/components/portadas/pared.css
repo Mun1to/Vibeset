@@ -208,6 +208,8 @@
 }
 
 @media (width >= 80rem) {
+  /* «Míralo roto» guarda el sitio de su explicación, que si no lo de encima daría un salto. */
+  .mejor-comprueba > div { min-height: 4.4rem; }
   .pregunta { grid-column: span var(--c4); }
   .pregunta-larga { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; }
 }

@@ -6,6 +6,7 @@ import { AlOrdenador, Nombre } from './Pieza'
 import MiraloRoto from '../../MiraloRoto'
 import { TEXTOS } from '../../../data/i18nDentro'
 import { useCopiar } from '../../../lib/copiar'
+import { enSuPaginaDe } from '../../../lib/escena'
 import { useVentana } from '../../../lib/ventana'
 
 // Lo que se copia, dónde se pega y, debajo, qué hay que mirar cuando el agente la dé hecha.
@@ -29,7 +30,8 @@ function Peticion({ x, p }) {
 
 // La que mejor responde, a todo lo ancho y en marcha: a la izquierda se prueba, y a la
 // derecha está lo que se copia y cómo se sabe si ha salido bien. Las que se pueden estropear
-// a propósito llevan el botón debajo, que es como se aprende a reconocer el fallo.
+// a propósito llevan el botón al pie de las comprobaciones, que es como se aprende a reconocer
+// el fallo; donde esa columna es estrecha, va debajo de la pieza.
 export default function Mejor({ x, p, lang, estado, acciones, traer }) {
   const w = p.pared
   const v = useVentana()
@@ -37,26 +39,27 @@ export default function Mejor({ x, p, lang, estado, acciones, traer }) {
   const [roto, setRoto] = useState(false)
   const seVe = x.tipo !== 'texto'
 
-  // `traer`: que se vea entera, bajando lo justo.
-  useEffect(() => {
-    if (traer) caja.current.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
-  }, [traer])
+  // `traer`: que se vea entera.
+  useEffect(() => { traer?.(caja.current) }, [traer])
 
   const alPulsar = () => setTimeout(() => caja.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260)
   const romper = (si) => { setRoto(si); acciones.pulsar(x.id) }
 
-  // Un componente se enseña como en su página, a su tamaño, y un concepto, ampliado. En el
-  // teléfono van todos ajustados a su caja, menos el acordeón, que tiene que salir abierto.
+  // Un componente se enseña como en su página, en una caja que se amplía si hay sitio, y un
+  // concepto, en la suya de siempre. En el teléfono van todos ajustados a su caja, menos el
+  // acordeón, que tiene que salir abierto.
   const enSuTamano = x.seccion === 'components' && (v.desde(640) || x.clave === 'acordeonFaq')
-  const suya = enSuTamano ? { ...x, entera: true, ancho: null } : x
+  const suya = enSuTamano ? { ...x, entera: true, ancho: v.desde(1024) ? enSuPaginaDe(x.clave) : null } : x
   const clase = x.tipo === 'web' ? 'mejor-web' : enSuTamano ? 'mejor-suya' : ''
+  const alLado = v.desde(1280)
+  const rota = x.roto && <MiraloRoto roto={roto} poner={romper} texto={x.roto} t={TEXTOS[lang]} />
 
   return (
     <article ref={caja} className={`mejor ${seVe ? '' : 'mejor-texto'}`}>
       {seVe && (
         <div className="mejor-pieza">
           <Escena x={suya} p={p} lang={lang} estado={estado} acciones={acciones} roto={roto} prisa alPulsar={alPulsar} className={clase} />
-          {x.roto && <MiraloRoto roto={roto} poner={romper} texto={x.roto} t={TEXTOS[lang]} />}
+          {!alLado && rota}
         </div>
       )}
       <div className="mejor-dicho">
@@ -76,6 +79,7 @@ export default function Mejor({ x, p, lang, estado, acciones, traer }) {
                 <li key={c.texto}>{c.texto}{c.solo && <span className="text-tinta-fuerte"> ({w.solo})</span>}</li>
               ))}
             </ul>
+            {alLado && rota}
           </div>
         )}
       </div>

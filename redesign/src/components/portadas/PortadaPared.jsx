@@ -109,6 +109,14 @@ export default function PortadaPared({ t, lang }) {
     traerResultados()
     if (!v.desde(1024)) setTimeout(() => fila.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 260)
   }
+  // Al pulsar un ejemplo, si lo que sale no cabe entero. En ordenador sube la pregunta hasta la
+  // barra, que así el titular no se queda partido por la mitad.
+  const ancha = v.desde(1024)
+  const traer = useCallback((panel) => {
+    if (panel.getBoundingClientRect().bottom < window.innerHeight - 8) return
+    if (ancha) fila.current.scrollIntoView({ block: 'start', behavior: 'smooth' })
+    else panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [ancha])
   const teclas = (e) => {
     if (e.key === 'Escape' && escrito) { e.preventDefault(); borrar() }
     if (e.key === 'Enter' && !v.desde(1024)) campo.current.blur()
@@ -190,7 +198,7 @@ export default function PortadaPared({ t, lang }) {
               <Suspense fallback={pared}>
                 <Resultados
                   q={q} t={t} p={p} lang={lang} estado={estado} acciones={acciones}
-                  enSeguida={deEjemplo} alContar={alContar}
+                  enSeguida={deEjemplo} traer={traer} alContar={alContar}
                 >
                   {pared}
                 </Resultados>

@@ -84,7 +84,7 @@ function Preguntar({ q, t, p, titulo, primera, n }) {
   )
 }
 
-export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida, alContar, children }) {
+export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida, traer, alContar, children }) {
   const w = p.pared
   const indice = useMemo(() => construirIndice(lang), [lang])
   const { fichas, falta, aviso } = useMemo(() => {
@@ -117,7 +117,7 @@ export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida,
     <>
       {(mejor || falta) && (
         <div className="resultados">
-          {mejor && <Mejor key={mejor.id} x={mejor} {...comun} traer={enSeguida} />}
+          {mejor && <Mejor key={mejor.id} x={mejor} {...comun} traer={enSeguida ? traer : null} />}
           <div className="pared">
             {falta && <Preguntar q={q} t={t} p={p} titulo={w.preguntar} n={otras.length} primera />}
             {otras.map((x) => <Pieza key={x.id} {...comun} x={x} className="pz-fila" />)}

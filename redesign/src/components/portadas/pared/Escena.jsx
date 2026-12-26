@@ -5,8 +5,9 @@ import { traerDemos } from './tocada'
 const DemoPieza = lazy(traerDemos)
 
 // La demo, montada en la caja para la que está compuesta y ampliada hasta llenar el sitio:
-// manda el lado que llega antes, y el otro se lo queda la demo. Se enseña cuando ya ha
-// pintado: hasta entonces se ve la foto, que es ella misma quieta.
+// manda el lado que llega antes, y el otro se lo queda la demo. Las que van como en su página
+// (`entera`) nunca se encogen. Se enseña cuando ya ha pintado: hasta entonces se ve la foto,
+// que es ella misma quieta.
 function Viva({ x, lang, roto, tapada }) {
   const caja = useRef(null)
   const [medida, setMedida] = useState(null)
@@ -18,14 +19,14 @@ function Viva({ x, lang, roto, tapada }) {
     const medir = () => {
       const { clientWidth: w, clientHeight: h } = sitio
       if (!w || !h) return
-      const zoom = Math.min(w / x.ancho, h / altoDe(x.ancho))
+      const zoom = Math.max(Math.min(w / x.ancho, h / altoDe(x.ancho)), x.entera ? 1 : 0)
       setMedida({ zoom, width: w / zoom, height: h / zoom })
     }
     medir()
     const mira = new ResizeObserver(medir)
     mira.observe(sitio)
     return () => mira.disconnect()
-  }, [x.ancho])
+  }, [x.ancho, x.entera])
 
   useEffect(() => {
     const el = caja.current
