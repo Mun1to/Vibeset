@@ -1,117 +1,91 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import Franja from './Franja'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Parte from './piezas'
+import Suyo from './Suyo'
 import { useSenalar } from './senalar'
-import { Encuadre, Nudos } from '../../Plano'
-import { PORTADAS } from '../../../data/portadas'
-import { useVentana } from '../../../lib/ventana'
+import { SENALADAS } from '../../../lib/senaladas'
 
-export default function EnPlano({ lang, cabeza, children }) {
-  const p = PORTADAS[lang]
+// En ordenador: la web en medio y los nombres a los lados, cada uno a la altura de su parte y
+// con su línea hasta ella. Siempre hay una señalada, así que se ve de entrada qué pasa.
+const LADOS = { izq: ['botonCristal', 'galeriaPaneles'], der: ['tarjetaHolo', 'acordeonFaq'] }
+
+export default function EnPlano({ t, p, lang }) {
   const w = p.senala
-  // Con la primera pregunta abierta se entiende antes lo que es, si hay sitio para ella.
-  const abierta = useVentana().alta(860) ? 0 : null
+  const [activa, setActiva] = useState('acordeonFaq')
+  const [altos, setAltos] = useState({})
+  const plano = useRef(null)
+  const suyo = useRef(null)
+  const { mover, entrar, salir, fijar } = useSenalar(setActiva, suyo)
 
-  const [activa, setActiva] = useState(null)
-  const web = useRef(null)
-  const respuesta = useRef(null)
-  const volviendo = useRef(false)
-  const { mover, entrar, salir, fijar, callar } = useSenalar(setActiva, respuesta)
-
-  const cerrar = useCallback(() => {
-    // Con el teclado, al cerrar se vuelve a la parte de la que se venía, sin abrirla otra vez.
-    if (respuesta.current?.contains(document.activeElement)) {
-      volviendo.current = true
-      web.current.querySelector('.p3-senalada .p3-pregunta')?.focus({ preventScroll: true })
-      volviendo.current = false
+  // A qué altura sale la línea de cada parte y cuánto le falta para llegar a ella. La de abajo
+  // baja lo que haga falta para que a la de arriba le quepa lo suyo.
+  useLayoutEffect(() => {
+    const medir = () => {
+      const marco = plano.current.getBoundingClientRect()
+      const web = plano.current.querySelector('.c3-web').getBoundingClientRect()
+      const aire = window.innerHeight < 800 ? 142 : 222
+      setAltos(Object.fromEntries(Object.entries(LADOS).flatMap(([lado, ids]) => {
+        let antes = -aire
+        return ids.map((id) => {
+          const r = plano.current.querySelector(`[data-parte="${id}"]`).getBoundingClientRect()
+          const abajo = Math.min(r.bottom, marco.bottom) - marco.top - 12
+          const y = Math.round(Math.min(Math.max(r.top - marco.top + Math.min(r.height / 2, 44), antes + aire), abajo))
+          antes = y
+          return [[id, { y, entra: Math.round(lado === 'izq' ? r.left - web.left : web.right - r.right) }]]
+        }).flat()
+      })))
     }
-    callar(activa)
-    setActiva(null)
-  }, [activa, callar])
+    medir()
+    const ro = new ResizeObserver(medir)
+    ro.observe(plano.current)
+    document.fonts?.ready.then(medir)
+    return () => ro.disconnect()
+  }, [lang])
 
-  // Se quita con Escape y pulsando en cualquier otro sitio.
-  useEffect(() => {
-    if (!activa) return undefined
-    const tecla = (e) => { if (e.key === 'Escape') cerrar() }
-    const fuera = (e) => { if (!e.target.closest('.p3-zona, .p3-franja')) cerrar() }
-    document.addEventListener('keydown', tecla)
-    document.addEventListener('pointerdown', fuera)
-    return () => { document.removeEventListener('keydown', tecla); document.removeEventListener('pointerdown', fuera) }
-  }, [activa, cerrar])
+  const zona = (id) => (
+    <div
+      data-demo
+      data-parte={id}
+      className={`c3-parte c3-${id} ${activa === id ? 'c3-senalada' : ''}`}
+      onPointerEnter={entrar}
+      onPointerMove={(e) => mover(id, e)}
+      onPointerLeave={salir}
+      onClick={() => fijar(id)}
+      onFocus={(e) => e.target.matches(':focus-visible') && fijar(id)}
+    >
+      <Parte id={id} w={w.web} lang={lang} abierta={0} />
+    </div>
+  )
 
-  // La respuesta se pinta en medio de la web, pero con el tabulador va detrás de la parte de la
-  // que habla: al salir de ella se sigue por donde se iba.
-  const tabular = (e) => {
-    if (e.key !== 'Tab') return
-    const suyos = [...respuesta.current.querySelectorAll('a, button')]
-    if (e.target !== (e.shiftKey ? suyos[0] : suyos.at(-1))) return
-    const parte = web.current.querySelector('.p3-senalada .p3-pregunta')
-    const todos = [...web.current.parentElement.querySelectorAll('a, button')].filter((x) => x.offsetParent && !suyos.includes(x))
-    const sigue = e.shiftKey ? parte : todos[todos.indexOf(parte) + 1]
-    if (!sigue) return
-    e.preventDefault()
-    sigue.focus()
-  }
+  const nombres = (lado) => LADOS[lado].map((id) => altos[id] && (
+    <div
+      key={id}
+      ref={activa === id ? suyo : null}
+      className={`c3-nombre c3-al-${lado} ${activa === id ? 'c3-dicho' : ''}`}
+      style={{ top: altos[id].y, '--entra': `${altos[id].entra}px` }}
+    >
+      <button type="button" aria-pressed={activa === id} onClick={() => fijar(id)} onPointerEnter={(e) => e.pointerType === 'mouse' && fijar(id)}>
+        {SENALADAS[lang][id].nombre}
+      </button>
+      {activa === id && <Suyo t={t} p={p} lang={lang} clave={id} />}
+    </div>
+  ))
 
-  // Una parte de la web de ejemplo. Señalarla con el ratón enseña su nombre y pulsarla lo deja
-  // puesto. Detrás lleva un botón de su tamaño, que es por donde se llega con el teclado.
-  const zona = (id, mas) => {
-    const suya = activa === id
-    return (
-      <div
-        data-demo
-        className={`p3-zona p3-${id} ${suya ? 'p3-senalada' : ''}`}
-        onPointerEnter={entrar}
-        onPointerMove={(e) => mover(id, e)}
-        onPointerLeave={salir}
-        onClick={() => fijar(id)}
-        onFocus={(e) => { if (!volviendo.current && e.target.matches(':focus-visible')) fijar(id) }}
-      >
-        <button
-          type="button"
-          className="p3-pregunta"
-          aria-pressed={suya}
-          aria-label={w.preguntar(w.partes[id])}
-          onClick={(e) => { if (!e.detail) requestAnimationFrame(() => respuesta.current?.querySelector('button')?.focus()) }}
-        />
-        <div className="p3-pieza"><Parte id={id} w={w.web} lang={lang} {...mas} /></div>
-        {suya && <span className="p3-marcas"><Encuadre tono="border-white" /></span>}
-      </div>
-    )
-  }
-
-  // Entre las dos mitades de la web hay una franja nuestra. Dice qué se hace y, al señalar una
-  // parte, lo que era la respuesta: pegada a las de arriba y a las de abajo, sin mover nada.
   return (
-    <div className="p3-plano papel-plano">
-      <div className="lamina">
-        <Nudos />
-        {cabeza}
-      </div>
-
-      <section ref={web} className="p3-web" aria-label={w.ejemplo}>
-        <div className="p3-dentro">
-          <p className="p3-marca" data-demo><b>{w.web.nombre}</b> <span>{w.marca}</span></p>
-          <div className="p3-texto">
-            {zona('textoDestello')}
-            <div className="p3-accion-suya">
-              {zona('botonCristal')}
-              <p className="p3-sub" data-demo>{w.web.sub}</p>
-            </div>
+    <div ref={plano} className="c3-plano">
+      {nombres('izq')}
+      <div className="c3-web" role="group" aria-label={w.ejemplo}>
+        <p className="c3-barra">{w.ejemplo}</p>
+        <div className="c3-dentro">
+          <div data-demo className="c3-saludo">
+            <Parte id="textoDestello" w={w.web} />
+            {zona('botonCristal')}
           </div>
           {zona('tarjetaHolo')}
-          {activa
-            ? <Franja ref={respuesta} p={p} lang={lang} clave={activa} cerrar={cerrar} onKeyDown={tabular} />
-            : <p className="p3-franja p3-pista">{w.pista}</p>}
           {zona('galeriaPaneles')}
-          {zona('acordeonFaq', { abierta })}
+          {zona('acordeonFaq')}
         </div>
-      </section>
-
-      <div className="lamina">
-        <Nudos />
-        {children}
       </div>
+      {nombres('der')}
     </div>
   )
 }

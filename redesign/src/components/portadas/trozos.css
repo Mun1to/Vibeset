@@ -1,61 +1,106 @@
-/* Los trozos de cada sección que enseña la portada. Las cajas oscuras lo son en los dos
-   temas, como en el catálogo: son la pieza, no una caja nuestra. */
+/* «Qué hay dentro»: el nombre de cada sección, una línea y un trozo de verdad. La pieza llena
+   el sitio que le da cada portada. Las cajas oscuras lo son en los dos temas, como en el
+   catálogo: son la pieza, no una caja nuestra. */
+.dentro { border-top: 1px solid var(--v-linea); }
 
-.rotulo { display: inline-block; padding-block: 3px; margin-block: -3px; text-decoration: underline; text-decoration-color: var(--v-linea-viva); text-decoration-thickness: 1px; text-underline-offset: .22em; }
-.rotulo:hover { text-decoration-color: var(--v-acento); color: var(--v-acento); }
+.rotulo h3 { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--v-tinta); }
+.rotulo a { display: inline-block; padding-block: .2rem; }
+.rotulo a:hover { color: var(--v-acento); }
+.rotulo a:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
+.rotulo p { margin-top: .35rem; line-height: 1.45; color: var(--v-tinta-fuerte); text-wrap: balance; }
+@media (width >= 64rem) {
+  .rotulo h3 { font-size: clamp(2.4rem, 3.4vw, 3.6rem); }
+  .rotulo p { margin-top: .6rem; font-size: 1.2rem; }
+}
 
-/* La demo se enseña del tamaño de una foto y con su letra ampliada, como en su ficha. */
-.tz-demo { min-height: 15rem; }
-.tz-demo > div { height: 100%; }
+.tz { width: 100%; height: 100%; margin: 0; }
+.tz-demo > div, .tz-demo > div > div, .tz-demo .cd-box { height: 100%; }
 .tz-demo > div > div { zoom: 1.6; }
 
-.tz-nombre { display: grid; gap: .4rem 1.75rem; font-size: var(--text-sm); line-height: 1.55; }
-@media (width >= 40rem) { .tz-nombre { grid-template-columns: 12.5rem minmax(0, 1fr); } }
-
-.tz-skill { display: grid; gap: 1rem; font-size: var(--text-sm); line-height: 1.55; color: var(--v-tinta-fuerte); }
-.tz-skill ol { display: grid; gap: .8rem; }
-.tz-skill li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); }
-
-.tz-componente { min-height: 17rem; background: #0f172a; }
-.tz-componente .af-caja { display: flex; flex-direction: column; height: 100%; max-width: none; padding: .5rem 1.25rem; }
+.tz-componente { background: #0f172a; }
+.tz-componente .af-caja { display: flex; flex-direction: column; height: 100%; max-width: none; padding: .5rem 1.5rem; }
 .tz-componente .af-item { flex: 1 1 auto; display: grid; align-content: center; }
-.tz-componente .af-pregunta { padding-block: 1rem; font-size: var(--text-base); }
-.tz-componente .af-cajon p { font-size: var(--text-sm); }
+.tz-componente .af-pregunta { padding-block: .8rem; font-size: 1.15rem; }
+.tz-componente .af-cajon p { font-size: var(--text-base); }
 .tz-componente .af-item:last-child { border-bottom: 0; }
 
-.tz-lenguaje { display: grid; gap: 1rem; }
+.tz-skill { display: grid; align-content: center; gap: 1.1rem; padding: 2rem 1.5rem; background: #09090b; font-size: 1.35rem; font-weight: 500; line-height: 1.4; color: #e4e4e7; }
+.tz-skill > p { overflow-wrap: anywhere; }
+.tz-skill > p:first-child { font-size: 1.05rem; color: #93c5fd; }
+
 /* Aquí el código se lee y no se copia: si no cabe, baja de renglón. */
+.tz-lenguaje { display: grid; align-content: center; background: #09090b; }
+.tz-lenguaje .lg-codigo { border: 0; font-size: 1.05rem; line-height: 1.9; }
 .tz-lenguaje .lg-codigo code { width: auto; }
 .tz-lenguaje .lg-linea { grid-template-columns: 3rem minmax(0, 1fr); white-space: pre-wrap; }
+/* En oscuro el fondo de la página ya es ese negro: un escalón más claro, o parecen huecos. */
+[data-theme='dark'] :is(.tz-skill, .tz-lenguaje, .tz-lenguaje .lg-codigo) { background: #1b1b1f; }
+[data-theme='dark'] .tz-lenguaje .lg-codigo figcaption { border-color: #34343b; }
 
-.tz-webs a { display: block; }
-.tz-webs img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--v-linea); transition: border-color 160ms ease; }
-.tz-webs a:hover img { border-color: var(--v-linea-viva); }
+.tz-webs { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--v-linea); }
+.tz-webs a { overflow: hidden; }
+.tz-webs img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity 200ms ease; }
+.tz-webs a:hover img { opacity: .8; }
 
-.tz-notas .cj-nota { margin: 0; min-height: 0; justify-content: center; font-size: var(--text-lg); line-height: 1.4; text-wrap: pretty; font-weight: 500; color: var(--v-tinta); }
+.tz-nota.cj-nota { min-height: 0; justify-content: center; border: 0; padding: 2rem 1.5rem; font-size: 1.6rem; font-weight: 600; line-height: 1.3; letter-spacing: -.015em; text-wrap: balance; }
+@media (width >= 64rem) { .tz-nota.cj-nota { padding: 3rem; font-size: 2.1rem; } .tz-skill { padding: 3rem; font-size: 1.75rem; } .tz-componente .af-caja { padding-inline: 2.5rem; } }
 
-/* ---- «Qué hay dentro» de la portada 2: franjas de dos con la línea cambiando de lado ---- */
-.d2 { border-top: 1px solid var(--v-linea); }
-.d2-titulo { padding: 1.5rem 1rem .25rem; font-size: var(--text-lg); font-weight: 600; color: var(--v-tinta); }
-.d2-franja { border-bottom: 1px solid var(--v-linea); }
-.d2-lado { display: grid; gap: 1.25rem; align-content: start; min-width: 0; padding: 1.5rem 1rem 1.75rem; }
-.d2-lado + .d2-lado { border-top: 1px solid var(--v-linea); }
-.d2 .tz-concepto { display: grid; gap: 1rem; }
-.d2 .tz-webs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .8rem; }
-.d2 .tz-notas { display: grid; gap: .8rem; }
-.d2-cierre { display: grid; gap: 1rem; padding: 1.5rem 1rem 2.5rem; }
-.d2-logo { position: relative; height: 15rem; }
-
+.cierre { display: grid; justify-items: center; gap: 1.5rem; padding: 2.5rem 1.1rem 3.5rem; text-align: center; border-top: 1px solid var(--v-linea); }
+.cierre-logo { position: relative; width: min(17rem, 100%); height: 15rem; }
+.cierre p { max-width: 24ch; margin-inline: auto; font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; text-wrap: pretty; color: var(--v-tinta); }
+.cierre .boton-2 { margin-top: 1.4rem; }
 @media (width >= 64rem) {
-  .d2-titulo { padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 0; }
-  .d2-franja { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
-  .d2-lado { gap: 1.75rem; padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 2.75rem; }
-  .d2-lado + .d2-lado { border-top: 0; border-left: 1px solid var(--v-linea); }
-  .d2 .tz-concepto { grid-template-rows: minmax(16rem, 1fr) auto; }
-  .d2-concepts, .d2-components { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
-  /* Las notas llenan la altura que marcan las fotos de al lado. */
-  .d2-consejos { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
-  .d2 .tz-notas { grid-auto-rows: 1fr; }
-  .d2-cierre { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); align-items: center; padding: 1rem clamp(1.5rem, 2.6vw, 3rem) 2rem; }
-  .d2-logo { height: 24rem; }
+  .cierre { grid-template-columns: 1fr 1fr; justify-items: stretch; align-items: center; gap: 0; padding: 3rem 0; text-align: left; }
+  .cierre-logo { width: 100%; height: 22rem; }
+  .cierre > div:last-child { padding-inline: 2.5rem; }
+  .cierre p { margin: 0; font-size: 2.1rem; }
 }
+
+/* ---- Portada 1: una rejilla, como la pared ---- */
+.en-rejilla { display: grid; grid-template-columns: minmax(0, 1fr); }
+.en-rejilla > article { display: grid; grid-template-rows: auto 15rem; }
+.en-rejilla .rotulo { padding: 1.9rem 1.1rem 1.25rem; }
+@media (width >= 40rem) {
+  .en-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .en-rejilla > article + article { border-left: 1px solid var(--v-linea); }
+}
+@media (40rem <= width < 64rem) { .en-rejilla > article:nth-child(odd) { border-left: 0; } }
+@media (width >= 64rem) {
+  .en-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .en-rejilla > article { grid-template-rows: auto clamp(16rem, 20vw, 22rem); }
+  .en-rejilla > article:nth-child(4) { border-left: 0; }
+  .en-rejilla .rotulo { padding: 3.25rem 2rem 1.75rem; }
+  .en-rejilla .rotulo h3 { font-size: 2.1rem; }
+  .en-rejilla .rotulo p { margin-top: .3rem; font-size: 1.05rem; }
+  .en-rejilla .tz-nota.cj-nota { padding: 2rem; font-size: 1.55rem; }
+  .en-rejilla .tz-skill { padding: 2rem; font-size: 1.35rem; }
+  .en-rejilla .tz-componente .af-caja { padding: .25rem 1.75rem; }
+  .en-rejilla .tz-componente .af-pregunta { padding-block: .35rem; font-size: 1.05rem; }
+}
+
+/* ---- Portada 2: mitad y mitad, como la de arriba ---- */
+.en-mitades > article { display: grid; grid-template: auto 16rem / minmax(0, 1fr); }
+.en-mitades > article + article { border-top: 1px solid var(--v-linea); }
+.en-mitades .rotulo { padding: 1.9rem 1.1rem 1.25rem; }
+@media (width >= 64rem) {
+  .en-mitades > article { grid-template: clamp(22rem, 29vw, 30rem) / repeat(2, minmax(0, 1fr)); }
+  .en-mitades .rotulo { align-self: center; padding: 2.5rem; }
+  .en-mitades > article:nth-child(odd) .rotulo { order: 1; }
+}
+
+/* ---- Portada 3: el índice, y al lado lo que se señala ---- */
+.en-indice > article { display: grid; grid-template: auto 16rem / minmax(0, 1fr); border-bottom: 1px solid var(--v-linea); }
+.en-indice .rotulo { padding: 1.9rem 1.1rem 1.25rem; }
+@media (width >= 64rem) {
+  .en-indice { position: relative; display: grid; grid-template-columns: 5fr 6fr; }
+  .en-indice > article { display: block; grid-column: 1; }
+  .en-indice > article:last-child { border-bottom: 0; }
+  .en-indice .rotulo { position: relative; padding: 1.4rem 2.5rem 1.5rem; }
+  .en-indice .rotulo a::after { content: ''; position: absolute; inset: 0; }
+  .en-indice .rotulo h3 { font-size: 2.5rem; }
+  .en-indice .rotulo p { margin-top: .2rem; font-size: 1.05rem; }
+  .en-indice > article:not(.en-vista) h3 { color: var(--v-tinta-suave); }
+  .en-indice > article:not(.en-vista) .tz { display: none; }
+  .en-indice > article > .tz { position: absolute; inset: 0 0 0 auto; width: calc(100% * 6 / 11); animation: asoma 260ms ease both; }
+}
+@keyframes asoma { from { opacity: 0; } }

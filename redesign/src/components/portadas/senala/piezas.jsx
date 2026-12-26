@@ -8,10 +8,8 @@ import TextoDestello from '../../propios/TextoDestello'
 // Las partes de la web de ejemplo: los componentes del catálogo, tal cual, con los textos y
 // los colores de una web que no es la nuestra. Es lo que haría quien se los lleva.
 //
-// Es la página de quien acaba de terminar, la misma que se hace en el primer encargo. Los
-// cuatro proyectos son pantallas que hizo un agente (LICENSING.md dice cuál y cuándo).
-const FOTOS = import.meta.glob('../../../assets/senala/{es,en}/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
-const PROYECTOS = ['turnos', 'piso', 'cita', 'recetas']
+// Es la de una casa rural inventada. Las fotos son las de la galería del catálogo.
+const FOTOS = import.meta.glob('../../../assets/galeria/{valle,cascada,prado,canal}.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 
 function Titulo({ w }) {
   return (
@@ -29,11 +27,12 @@ function Carne({ w, lang }) {
   return <TarjetaHolo nombre={w.nombre} cargo={w.cargo} usuario={w.con} estado={w.estado} disposicion="horizontal" idioma={lang} className="p3-carne" />
 }
 
-function Galeria({ w, lang }) {
+function Galeria({ w }) {
   return (
     <GaleriaPaneles
-      paneles={w.proyectos.map((x, i) => ({ id: PROYECTOS[i], imagen: FOTOS[`../../../assets/senala/${lang}/${PROYECTOS[i]}.webp`], ...x }))}
-      rotulo={w.hecho}
+      paneles={w.fotos.map(([id, etiqueta]) => ({ id, etiqueta, imagen: FOTOS[`../../../assets/galeria/${id}.webp`] }))}
+      rotulo={w.alrededor}
+      carga="eager"
       className="p3-galeria"
     />
   )
@@ -45,7 +44,7 @@ function Preguntas({ w, abierta = null }) {
 
 // La cinta está parada hasta que se señala: en la portada solo se mueve solo el logo.
 function Cinta({ w, lang }) {
-  return <CintaLogos items={w.sabe.map((nombre) => ({ nombre }))} rotulo={w.usa} idioma={lang} hueco={40} alPasar="sigue" botonPausa={false} className="p3-cinta" />
+  return <CintaLogos items={w.tiene.map((nombre) => ({ nombre }))} rotulo={w.incluye} idioma={lang} hueco={40} alPasar="sigue" botonPausa={false} className="p3-cinta" />
 }
 
 // Cada parte, con el nombre de la pieza del catálogo que es.

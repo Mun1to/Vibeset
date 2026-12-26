@@ -1,63 +1,23 @@
-/* ---- Portada 3: una web de ejemplo en la que se señala ---- */
+/* ---- Portada 3: el plano de una web ----
+   La web de ejemplo en medio y, a los lados, el nombre de cada parte con su línea. */
+.c3-cabeza { padding: 1.6rem 1.1rem 1.35rem; }
 
-.p3-plano { position: relative; width: 100%; }
-.p3-cabeza { display: grid; gap: .5rem; padding: 1.1rem 1rem .9rem; }
-.p3-pista { font-weight: 600; line-height: 1.3; color: var(--v-tinta); text-wrap: balance; }
+/* Los nombres y lo que sale de ellos. */
+.c3-suyo { display: grid; justify-items: start; gap: .7rem; margin-top: .5rem; line-height: 1.45; }
+.c3-suyo > p { color: var(--v-tinta-fuerte); text-wrap: pretty; }
+.c3-copiar { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .4rem 1rem; background: var(--v-tinta); color: var(--v-suelo); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+.c3-copiar:hover { opacity: .88; }
+.c3-ficha { padding-block: .3rem; font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; text-decoration-color: var(--v-linea-viva); }
+.c3-ficha:hover { color: var(--v-acento); }
+:is(.c3-copiar, .c3-ficha, .c3-nombre button, .c3-pie button):focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
 
-/* ---- La respuesta ---- */
-.p3-suyo { font-size: var(--text-xl); font-weight: 700; letter-spacing: -.015em; line-height: 1.2; color: var(--v-tinta); }
-.p3-pide { font-size: var(--text-sm); line-height: 1.45; color: var(--v-tinta); text-wrap: pretty; }
-.p3-copiar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .6rem;
-  min-height: 2.75rem;
-  padding: .4rem 1.1rem;
-  background: var(--v-tinta);
-  color: var(--v-suelo);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  line-height: 1.3;
-  cursor: pointer;
-}
-.p3-copiar:focus-visible, .p3-cerrar:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
-
-/* ---- La web de ejemplo. Es de otra persona: sus colores y su letra son suyos, y no cambian
-   con el tema ---- */
-.p3-web { position: relative; background: #0f2f29; color: #f6f1e7; }
-.p3-dentro { container-type: inline-size; }
-.p3-marca { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .75rem; }
-.p3-marca b { font: 700 1.15rem / 1.2 Georgia, 'Times New Roman', serif; }
-/* Para que nadie crea que la web es de quien sale en ella. */
-.p3-marca span { padding-left: .75rem; border-left: 1px solid rgb(246 241 231 / .5); font-size: var(--text-sm); line-height: 1.2; color: #cfdad3; }
+/* La web de ejemplo, que no es la nuestra: su verde y su letra. */
+.c3-web, .c3-parte { background: #0f2f29; color: #f6f1e7; }
+.c3-parte { position: relative; cursor: pointer; }
 .p3-titulo { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: -.015em; line-height: 1.1; }
-.p3-sub { color: #cfdad3; text-wrap: pretty; }
-
-.p3-zona { position: relative; min-width: 0; cursor: pointer; }
-.p3-marcas { position: absolute; inset: -8px; pointer-events: none; animation: asoma 240ms ease both; }
-.p3-marcas > span > span { width: 14px; height: 14px; border-width: 2px 0 0 2px; }
-.p3-marcas > span > span:nth-child(2) { border-width: 2px 2px 0 0; }
-.p3-marcas > span > span:nth-child(3) { border-width: 0 0 2px 2px; }
-.p3-marcas > span > span:nth-child(4) { border-width: 0 2px 2px 0; }
-
-/* Cada pieza, en el sitio que le toca. Son las del catálogo, sin su marco. */
-
-/* Los cuatro proyectos: el abierto es su pantalla entera, que ya dice cómo se llama, y los
-   demás están de canto, lisos y del color de su app, como los lomos de una estantería. */
 .p3-galeria.gp { height: 100%; gap: 6px; }
-.p3-galeria .gp-panel { border: 0; background: var(--papel); }
-.p3-galeria .gp-panel:nth-child(1) { --papel: #f3e6d4; --letra: #2b1812; }
-.p3-galeria .gp-panel:nth-child(2) { --papel: #0e4c49; --letra: #fdf0d9; }
-.p3-galeria .gp-panel:nth-child(3) { --papel: #f8c9c0; --letra: #3c1023; }
-.p3-galeria .gp-panel:nth-child(4) { --papel: #e9d469; --letra: #1f3a1e; }
-.p3-galeria .gp-imagen { opacity: 0; filter: none; transition: opacity var(--gp-vel); }
-.p3-galeria .gp-abierto .gp-imagen { opacity: 1; filter: none; }
-.p3-galeria .gp-cabecera { padding: 0; background: none; color: var(--letra); }
-.p3-galeria .gp-panel:not(.gp-abierto) .gp-cabecera { padding-bottom: .9rem; }
-.p3-galeria .gp-abierto .gp-etiqueta { opacity: 0; }
+.p3-galeria .gp-panel { border: 0; }
 .p3-galeria .gp-cuerpo { display: none; }
-
 .p3-carne.th { width: 100%; }
 .p3-carne .th-giro { border-color: #47705f; background: linear-gradient(150deg, #1f5447 0%, #0a211c 60%, #143d34 100%); }
 .p3-carne .th-avatar { border: 0; background: #f6f1e7; color: #0f2f29; }
@@ -67,241 +27,79 @@
 .p3-acordeon .af-item { border-color: rgb(246 241 231 / .26); }
 .p3-acordeon .af-item:last-child { border-bottom: 0; }
 .p3-acordeon .af-pregunta { color: #f6f1e7; }
-.p3-acordeon .af-pregunta:hover { color: #ffc861; }
-.p3-acordeon .af-flecha { color: #cfdad3; }
-.p3-acordeon .af-cajon p { color: #cfdad3; }
-.p3-cinta .ct-enlace { color: #cfdad3; }
-/* Solo pasa mientras se señala: en la portada lo único que se mueve solo es el logo. */
-.p3-zona:not(.p3-senalada) .p3-cinta .ct-pista { animation-play-state: paused; }
-.p3-zona:not(.p3-senalada) .p3-cinta .ct-ventana { -webkit-mask-image: linear-gradient(to right, #000 88%, transparent); mask-image: linear-gradient(to right, #000 88%, transparent); }
+.p3-acordeon .af-flecha, .p3-acordeon .af-cajon p, .p3-cinta .ct-enlace { color: #cfdad3; }
+.c3-fila:not(.c3-senalada) .p3-cinta .ct-pista { animation-play-state: paused; }
 
-@media (width >= 64rem) {
-  /* Todo cabe en la primera pantalla: la web de ejemplo se queda con lo que dejan libre la
-     barra (57px) y el titular en dos renglones con su frase. */
-  .p3-plano {
-    --p3-titular: clamp(1.75rem, min(2.7vw, 5.2svh), 2.95rem);
-    --p3-arriba: clamp(1.25rem, 3.2svh, 3.25rem);
-    --p3-abajo: clamp(.75rem, 1.9svh, 1.75rem);
-    --p3-bajada: 4.35rem;
-    --p3-hueco: 6.6rem;
-    --p3-aire: clamp(1rem, 2.6svh, 2.25rem);
-    --entre: clamp(1.75rem, 3.2vw, 3.75rem);
-    --p3-cabecera: calc(var(--p3-arriba) + 2.2 * var(--p3-titular) + var(--p3-bajada) + var(--p3-abajo));
-  }
-  .p3-cabeza {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 3rem;
-    padding: var(--p3-arriba) clamp(1.5rem, 2.6vw, 3rem) var(--p3-abajo);
-  }
-  .p3-cabeza .titular { font-size: var(--p3-titular); }
-  /* Acaba donde acaba la web de ejemplo. */
-  .p3-accion { flex-direction: column; justify-content: end; align-items: flex-end; }
-  .p3-dentro {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    grid-template-rows: auto auto var(--p3-hueco) minmax(9.5rem, 1fr);
-    column-gap: var(--entre);
-    box-sizing: border-box;
-    width: calc(100% - 4rem);
-    max-width: 1680px;
-    min-height: clamp(27rem, calc(100svh - 57px - var(--p3-cabecera) - .75rem), 56rem);
-    margin-inline: auto;
-    padding: var(--p3-aire) clamp(1.5rem, 2.6vw, 3rem) calc(var(--p3-aire) * 1.15);
-  }
-  .p3-marca { grid-area: 1 / 1; margin-bottom: var(--p3-aire); }
-  .p3-texto { grid-area: 2 / 1; }
-  .p3-zona.p3-tarjetaHolo { grid-area: 1 / 2 / 3; }
-  .p3-zona.p3-galeriaPaneles { grid-area: 4 / 1; }
-  .p3-zona.p3-acordeonFaq { grid-area: 4 / 2; }
-  .p3-textoDestello { width: fit-content; }
-  .p3-titulo { font-size: clamp(2rem, min(3.1vw, 5.8svh), 3.4rem); }
-  .p3-accion-suya { display: flex; align-items: center; gap: 1.35rem; margin-top: clamp(.7rem, 1.8svh, 1.4rem); }
-  .p3-zona.p3-botonCristal { flex: none; }
-  .p3-pieza { position: relative; }
-  :is(.p3-galeriaPaneles, .p3-acordeonFaq, .p3-tarjetaHolo) .p3-pieza, .p3-carne.th, .p3-carne .th-giro, .p3-carne .th-contenido, .p3-acordeon.af-marco, .p3-acordeon .af-caja { height: 100%; }
-  .p3-carne .th-contenido { align-content: space-between; }
-  /* Las preguntas se reparten el alto, y al abrir una le cede el suyo: nada se mueve fuera. */
-  .p3-acordeon .af-caja, .p3-acordeon .af-item { display: flex; flex-direction: column; }
-  .p3-acordeon .af-item { flex: 1 1 auto; }
-  .p3-acordeon .af-pregunta { flex: 1 1 auto; padding-block: .5rem; font-size: 1rem; }
+/* En el teléfono: la pieza, su nombre y, al tocarla, lo suyo. */
+.c3-pila { margin-inline: calc(-1rem - 1px); }
+.c3-fila > .c3-parte { display: grid; align-items: center; min-height: 14rem; padding: 1rem; }
+.c3-fila.c3-galeriaPaneles > .c3-parte { height: 15.5rem; }
+.c3-fila.c3-acordeonFaq > .c3-parte { align-items: start; }
+.c3-fila.c3-botonCristal > .c3-parte, .c3-fila.c3-cintaLogos > .c3-parte { justify-items: center; min-height: 9rem; }
+.c3-pie { padding: .35rem 2.1rem .9rem; background: var(--v-suelo); }
+.c3-pie > button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; min-height: 3.5rem; font-size: 1.4rem; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; text-align: left; color: var(--v-tinta); cursor: pointer; }
+.c3-como { flex: none; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; text-decoration: underline; text-underline-offset: .25em; }
+.c3-pie .c3-suyo { margin: 0; padding-bottom: .9rem; }
+.c3-pie .c3-suyo > div, .c3-pie .c3-copiar { width: 100%; }
+
+/* En una tableta o un portátil pequeño, de dos en dos y la galería a lo ancho. */
+@media (48rem <= width < 80rem) {
+  .c3-pila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 0; border-top: 1px solid var(--v-linea); }
+  .c3-fila { display: grid; grid-template-rows: 1fr auto; }
+  .c3-fila:nth-child(even) { border-right: 1px solid var(--v-linea); }
+  .c3-fila.c3-galeriaPaneles { grid-column: 1 / -1; }
+  .c3-fila.c3-galeriaPaneles > .c3-parte { height: 22rem; }
+  .c3-fila > .c3-parte { padding: 1.75rem; }
+  .c3-pie { padding-inline: 1.75rem; }
+}
+
+@media (width >= 80rem) {
+  .c3 { display: grid; grid-template-rows: auto minmax(0, 1fr); height: clamp(40rem, 100svh - 57px, 70rem); }
+  .c3-cabeza { display: grid; grid-template: auto auto / minmax(0, 1fr) auto; align-items: end; gap: 0 3rem; padding: clamp(1.75rem, 5svh, 3.5rem) 2.5rem clamp(1.5rem, 4svh, 2.75rem); }
+  .c3-cabeza h1 { grid-row: 1 / 3; font-size: clamp(2.5rem, min(3.9vw, 7svh), 4.6rem); }
+  .c3-cabeza .cartel-para { max-width: 24rem; margin: 0; font-size: 1.05rem; }
+  .c3-cabeza .cartel-puerta { margin-top: 1rem; }
+
+  .c3-plano { position: relative; display: grid; justify-content: center; grid-template-columns: min(60%, 66rem); min-height: 0; overflow: clip; border-top: 1px solid var(--v-linea); }
+  .c3-web { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; }
+  .c3-barra { padding: .5rem 1rem; background: #0a211c; font-size: var(--text-sm); text-align: center; color: #cfdad3; }
+  .c3-dentro { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(1.25rem, 3.4svh, 2.25rem) 2rem; min-height: 0; padding: clamp(1.25rem, 3.6svh, 2.5rem) 2rem 0; }
+  .p3-titulo { font-size: clamp(1.8rem, min(2.8vw, 5.4svh), 3rem); }
+  .c3-saludo { display: grid; justify-items: start; align-content: center; gap: 1.1rem; }
+  .c3-galeriaPaneles { min-height: 0; }
+  .p3-acordeon .af-pregunta { font-size: 1.05rem; }
   .p3-acordeon .af-cajon p { font-size: var(--text-sm); }
 
-  /* El botón que hay detrás de cada parte mide lo mismo que ella: el foco se ve en toda. */
-  .p3-pregunta { position: absolute; inset: -8px; cursor: pointer; }
-  .p3-pregunta:focus-visible { outline: 2px solid #8fc0ff; outline-offset: 2px; }
+  .c3-parte::after { content: ''; position: absolute; inset: -8px; border: 2px solid transparent; pointer-events: none; transition: border-color 160ms ease; }
+  .c3-galeriaPaneles::after { bottom: 0; }
+  .c3-senalada::after { border-color: #fff; }
 
-  /* La pantalla de la app mide lo que el alto del panel deja, así que el abierto ocupa justo eso
-     y los demás se reparten el resto. */
-  .p3-galeriaPaneles .p3-pieza { container-type: size; }
-  .p3-galeria .gp-panel { flex: 1 1 0px; transition: flex-grow var(--gp-vel) cubic-bezier(.3, .7, .2, 1), flex-basis var(--gp-vel) cubic-bezier(.3, .7, .2, 1); }
-  .p3-galeria .gp-abierto { flex: 0 0 min(100cqh * 900 / 579, 100cqw - 9rem); }
-  .p3-galeria .gp-imagen { inset: 0 auto 0 0; width: auto; max-width: none; aspect-ratio: 900 / 579; }
-
-  /* La respuesta, de lado a lado de la web: el nombre, cómo se pide y qué se mira. */
-  .p3-franja {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1.5rem;
-    grid-area: 3 / 1 / 4 / 3;
-    align-self: center;
-    min-height: 4.6rem;
-    padding: .5rem .4rem .5rem 1.1rem;
-    background: var(--v-suelo);
-    color: var(--v-tinta);
-    animation: asoma 200ms ease both;
-  }
-  /* Sin nada señalado es una línea más de la web, no un cartel. */
-  .p3-franja.p3-pista { padding-inline: 0; border-block: 1px solid rgb(246 241 231 / .28); background: none; font-size: clamp(1.15rem, 1.35vw, 1.5rem); letter-spacing: -.01em; color: #f6f1e7; }
-  /* El pico, en el borde que toca a la parte señalada. */
-  .p3-franja:not(.p3-pista)::before { content: ''; position: absolute; width: 16px; height: 16px; background: inherit; rotate: 45deg; }
-  .p3-de-botonCristal::before { top: -7px; left: 3.4rem; }
-  .p3-de-tarjetaHolo::before { top: -7px; right: calc((100% - var(--entre)) / 4.6); }
-  .p3-de-galeriaPaneles::before { bottom: -7px; left: 9rem; }
-  .p3-de-acordeonFaq::before { bottom: -7px; right: calc((100% - var(--entre)) / 4.6); }
-  .p3-de-textoDestello::before { content: none; }
-  .p3-dicho { display: grid; grid-template-columns: minmax(8.5rem, .62fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 1.5rem; font-size: var(--text-sm); line-height: 1.35rem; text-wrap: pretty; animation: asoma 200ms ease both; }
-  .p3-botones { display: flex; flex: none; align-items: center; gap: .6rem; }
-  /* Al copiar cambia lo que dice, no lo que mide. */
-  .p3-botones .p3-copiar { min-width: 13.75rem; }
-  .p3-ver { padding-inline: 1rem; }
-  .p3-cerrar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--v-tinta-fuerte); cursor: pointer; }
-  .p3-cerrar:hover { color: var(--v-tinta); }
+  /* El nombre se apoya en su línea, y la línea llega hasta la parte. */
+  .c3-nombre { position: absolute; width: calc(20% - 1px); }
+  .c3-al-izq { left: 0; padding-left: 2.5rem; }
+  .c3-al-der { right: 0; padding-left: 1.25rem; padding-right: 1rem; }
+  .c3-nombre > button { width: 100%; padding: 0 0 .35rem; translate: 0 -100%; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; text-align: left; text-wrap: balance; color: var(--v-tinta-suave); cursor: pointer; transition: color 160ms ease; }
+  .c3-nombre > button { position: absolute; left: 0; bottom: 100%; translate: none; padding-inline: inherit; }
+  .c3-nombre > button:hover, .c3-dicho > button { color: var(--v-tinta); }
+  .c3-nombre::before { content: ''; position: absolute; top: 0; height: 0; border-top: 1px solid var(--v-linea-viva); transition: border-color 160ms ease; }
+  .c3-al-izq::before { left: 2.5rem; right: calc(-1 * var(--entra) + 9px); }
+  .c3-al-der::before { right: 1rem; left: calc(-1 * var(--entra) + 9px); }
+  .c3-dicho::before { border-top: 2px solid var(--v-tinta); }
+  .c3-dicho { z-index: 2; }
+  .c3-suyo { font-size: var(--text-sm); }
+  .c3-suyo { gap: .45rem; }
+  .c3-copiar { white-space: nowrap; }
+  .c3-acordeonFaq { align-self: start; }
 }
-/* Con menos sitio va todo seguido, en tres renglones. */
-@media (64rem <= width < 80rem) {
-  .p3-franja { gap: 1rem; padding-left: .9rem; }
-  .p3-dicho { display: block; }
-  .p3-dicho > p:not(:last-child) { display: inline; }
-  .p3-dicho .p3-suyo { margin-right: .35rem; font-size: var(--text-lg); line-height: 1.35rem; }
-  .p3-botones { gap: .4rem; }
-  .p3-botones .p3-copiar { min-width: 12.9rem; padding-inline: .7rem; }
-  .p3-ver { padding-inline: .8rem; }
-  .p3-cerrar { width: 2.5rem; }
+/* En un portátil la web se queda en 740 u 860: el vale, sin su recuadro, y menos aire. */
+@media (80rem <= width < 96rem) {
+  .c3-dentro { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 1.5rem; padding-inline: 1.5rem; }
+  .c3-tarjetaHolo .th-avatar { display: none; }
+  .c3-tarjetaHolo .th-contenido { grid-template-columns: 1fr; }
 }
-
-/* El botón empieza donde empieza la segunda columna de la web de ejemplo. */
-@media (width >= 80rem) { .p3-cabeza { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: var(--entre); } }
-
-/* En un portátil con la ventana baja se aprieta todo un poco, para que la web de ejemplo se
-   vea entera. */
-@media (width >= 64rem) and (height < 53.75rem) {
-  .p3-plano {
-    --p3-titular: clamp(1.75rem, min(2.7vw, 4.7svh), 2.25rem);
-    --p3-arriba: 1rem;
-    --p3-abajo: .8rem;
-    --p3-bajada: 3.5rem;
-    --p3-hueco: 5.9rem;
-    --p3-aire: .9rem;
-  }
-  .p3-cabeza .bajada { margin-top: .5rem; font-size: var(--text-base); line-height: 1.4; }
-  .p3-titulo { font-size: clamp(1.75rem, min(2.9vw, 5.6svh), 2.75rem); }
-  .p3-carne .th-contenido { padding: .85rem 1rem; gap: .6rem 1rem; }
-  .p3-carne .th-avatar { width: 3.5rem; height: 3.5rem; font-size: 1.25rem; }
-  .p3-boton.bc { min-height: 2.4rem; }
+@media (80rem <= width < 90rem) {
+  .c3-cabeza h1 { font-size: 2.6rem; }
+  .p3-titulo { font-size: 1.95rem; }
 }
-
-/* En una pantalla grande todo crece a la vez, también las piezas. */
-@media (width >= 100rem) and (height >= 56.25rem) {
-  .p3-plano { --p3-hueco: 8rem; }
-  .p3-dicho { font-size: var(--text-base); line-height: 1.55rem; }
-  .p3-dicho .p3-suyo { font-size: var(--text-2xl); }
-  .p3-copiar, .p3-botones .boton-2 { min-height: 3rem; font-size: 1rem; }
-  .p3-sub { font-size: 1.25rem; }
-  .p3-marca b { font-size: 1.4rem; }
-  .p3-marca span { font-size: 1.05rem; }
-  .p3-galeria .gp-etiqueta { font-size: 1.2rem; }
-  .p3-carne .th-contenido { padding: 1.75rem; }
-  .p3-carne .th-avatar { width: 6rem; height: 6rem; font-size: 2rem; }
-  .p3-carne .th-nombre { font-size: 1.6rem; }
-  .p3-carne :is(.th-cargo, .th-usuario) { font-size: 1.1rem; }
-  .p3-carne .th-estado { font-size: 1rem; }
-  .p3-boton.bc { min-height: 3.1rem; padding-inline: 1.75rem; font-size: 1.1rem; }
-  .p3-acordeon .af-pregunta { font-size: 1.2rem; }
-  .p3-acordeon .af-cajon p { font-size: 1.1rem; }
-}
-
-/* ---- En el teléfono: una columna, y cada parte es una fila que se toca ---- */
-@media (width < 64rem) {
-  .lamina > .p3-pista { padding: .8rem 1rem; border-top: 1px solid var(--v-linea); }
-  .p3-dentro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.15rem 1rem 1.5rem; }
-  .p3-titulo { margin-top: .55rem; font-size: clamp(1.4rem, 7.1vw, 1.75rem); }
-  .p3-sub { margin-top: .5rem; }
-  .p3-etiqueta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .75rem;
-    width: 100%;
-    min-height: 2.75rem;
-    border-top: 1px solid rgb(246 241 231 / .3);
-    font-weight: 600;
-    line-height: 1.25;
-    text-align: left;
-    cursor: pointer;
-  }
-  .p3-etiqueta:focus-visible { outline: 2px solid #8fc0ff; outline-offset: -2px; }
-  .p3-como { flex: none; border-bottom: 1px solid; font-size: var(--text-sm); color: #ffc861; }
-  .p3-marcas { inset: -7px; }
-  /* La abierta se lleva seis partes de nueve: justo su pantalla entera. */
-  .p3-galeria.gp { height: calc((100cqw - 18px) * .4289); }
-  .p3-galeria .gp-imagen { inset: 0 0 auto; height: auto; aspect-ratio: 900 / 579; }
-  .p3-carne .th-contenido { padding: 1rem; }
-  .p3-boton.bc { width: 100%; }
-  .p3-cajon { margin-top: .9rem; scroll-margin-bottom: 1rem; }
-  .p3-cajon-dentro { padding: 1rem; background: var(--v-suelo); color: var(--v-tinta); animation: asoma 260ms ease both; }
-  .p3-cajon-dentro .p3-pide { margin-top: .4rem; }
-}
-@media (width < 40rem) { .p3-cajon .p3-copiar, .p3-cajon .p3-ver { width: 100%; min-height: 3rem; } }
-/* Con la letra del navegador muy grande: lo que no cabe en un renglón baja al siguiente. */
-@media (width < 17rem) {
-  .p3-etiqueta { flex-wrap: wrap; padding-block: .5rem; }
-  .p3-carne .th-contenido { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* ---- «Qué hay dentro»: seis casillas iguales ---- */
-.d3-titulo { padding: 1.5rem 1rem 0; font-size: var(--text-lg); font-weight: 600; color: var(--v-tinta); }
-.d3-bajada { padding: .2rem 1rem 1.25rem; color: var(--v-tinta-fuerte); }
-/* Cada casilla pone su línea de arriba y la de la izquierda, y las del borde quedan fuera. */
-.d3-rejilla { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; border-block: 1px solid var(--v-linea); }
-.d3-casa { display: grid; gap: 1.25rem; align-content: start; min-width: 0; margin: -1px 0 0 -1px; padding: 1.5rem 1rem 1.75rem; border: solid var(--v-linea); border-width: 1px 0 0 1px; }
-.d3-pieza { display: grid; gap: 1rem; font-size: var(--text-sm); line-height: 1.55; }
-.d3-pieza h4 { font-size: var(--text-base); line-height: 1.4; }
-.d3-casillas { display: grid; place-items: center; min-height: 15rem; padding: 1rem; background: #0e0f11; }
-/* La demo llena la caja sin estirarla: lo que no cabe es lo que se ve bajar. */
-.d3 .tz-demo { position: relative; }
-.d3 .tz-demo > div { position: absolute; inset: 0; }
-.d3 .tz-demo :is([data-demo], .cd-box) { height: 100%; }
-.d3 .tz-demo [data-demo] { zoom: 1.4; }
-/* Lo que contesta el agente, en su ventana: un renglón por fallo, y todos igual de altos. */
-.d3 .tz-skill { grid-template-rows: auto minmax(0, 1fr); gap: 0; background: #0e0f11; color: #d4d4d8; line-height: 1.5; }
-.d3 .tz-skill > p { padding: .6rem 1rem; border-bottom: 1px solid #27272a; color: #fafafa; font-size: var(--text-xs); }
-.d3 .tz-skill > p span { color: #a1a1aa; }
-.d3 .tz-skill ol { grid-auto-rows: 1fr; gap: 0; }
-.d3 .tz-skill li { align-content: center; padding: .8rem 1rem; }
-.d3 .tz-skill li + li { border-top: 1px solid #27272a; }
-.d3 .tz-skill li :is(b, .tabular-nums) { color: #fafafa; }
-[data-theme="dark"] .d3 :is(.tz-demo, .d3-casillas, .tz-skill, .lg-codigo) { border: 1px solid var(--v-linea); }
-.d3 .tz-webs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .8rem; align-content: start; }
-.d3 .tz-notas { display: grid; gap: .8rem; }
-.d3-cierre { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem 1rem 2rem; }
-.d3-logo { position: relative; width: min(100%, 17rem); height: 13.5rem; }
-
-@media (width >= 48rem) { .d3-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (width >= 64rem) {
-  .d3-titulo { padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 0; }
-  .d3-bajada { padding: .25rem clamp(1.5rem, 2.6vw, 3rem) 1.5rem; }
-  .d3-casa { gap: 1.5rem; padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 2.25rem; }
-  /* En una columna que mide lo que su contenido, un ancho en tanto por ciento sale cero. */
-  .d3-logo { width: 17rem; }
-  .d3-cierre { grid-template-columns: auto minmax(0, 1fr) auto; gap: 2.5rem; align-items: center; padding: 1.25rem clamp(1.5rem, 2.6vw, 3rem) 1.5rem; }
-}
-/* Lo que se puede tocar llena la altura de su renglón, y así ninguna casilla acaba en hueco. */
-@media (width >= 48rem) {
-  .d3-casa { grid-template-rows: auto minmax(0, 1fr); align-content: stretch; }
-  .d3-pieza { grid-template-rows: minmax(15rem, 1fr) auto; }
-  .d3 .tz-notas { grid-auto-rows: 1fr; }
-  .d3 .tz-lenguaje { grid-template-rows: auto minmax(0, 1fr) auto; }
-}
-@media (width >= 80rem) { .d3-rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* En una pantalla baja no cabe la frase: se copia igual, y está en su página. */
+@media (width >= 80rem) and (height < 50rem) { .c3-suyo > p { display: none; } }

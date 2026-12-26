@@ -1,32 +1,30 @@
-import DentroRejilla from './DentroRejilla'
-import Dicho from './Dicho'
-import Empezar from './Empezar'
+import Cartel from './Cartel'
+import DentroIndice from './DentroIndice'
 import EnPila from './senala/EnPila'
 import EnPlano from './senala/EnPlano'
+import { Nudos } from '../Plano'
 import { PORTADAS } from '../../data/portadas'
 import { useVentana } from '../../lib/ventana'
-import './portadas.css'
+import './cara.css'
 import './senala.css'
 
 // Portada 3, «Señala y te digo cómo se llama». Una web de ejemplo hecha con piezas del
-// catálogo, a todo lo ancho: el plano pone el nombre de cada parte y su línea, y al señalar
-// una sale cómo se pide y dónde está su ficha. En el teléfono, cada parte es una fila.
+// catálogo, dibujada como en un plano: cada parte con su línea y su nombre al lado. Al señalar
+// una sale cómo se pide y dónde está su ficha.
 export default function PortadaSenala({ t, lang }) {
   const p = PORTADAS[lang]
-  const Web = useVentana().desde(1024) ? EnPlano : EnPila
+  const Web = useVentana().desde(1280) ? EnPlano : EnPila
 
   return (
-    <Web
-      t={t}
-      lang={lang}
-      cabeza={(
-        <header className="p3-cabeza">
-          <div><Dicho p={p} /></div>
-          <Empezar t={t} lang={lang} gratis={p.gratis} className="p3-accion" />
-        </header>
-      )}
-    >
-      <DentroRejilla t={t} lang={lang} />
-    </Web>
+    <div className="w-full papel-plano">
+      <div className="lamina">
+        <Nudos />
+        <section className="c3">
+          <Cartel p={p} t={t} lang={lang} className="c3-cabeza" />
+          <Web t={t} p={p} lang={lang} />
+        </section>
+        <DentroIndice t={t} lang={lang} />
+      </div>
+    </div>
   )
 }

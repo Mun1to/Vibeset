@@ -1,0 +1,97 @@
+/* ---- Lo que comparten las tres portadas ----
+   En la primera pantalla hay cuatro cosas: el titular, para quién es, el botón y una pieza
+   grande. Lo demás espera a que se toque o a que se baje. */
+.cartel h1 {
+  font-size: 2.3rem;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+  color: var(--v-tinta);
+}
+.cartel-para { margin-top: .8rem; font-size: 1.05rem; line-height: 1.45; color: var(--v-tinta-fuerte); text-wrap: balance; }
+.cartel-puerta { display: none; }
+@media (width >= 64rem) {
+  .cartel h1 { font-size: clamp(3rem, min(5.3vw, 8.4svh), 6rem); line-height: 1; }
+  .cartel-para { margin-top: 1.5rem; font-size: 1.25rem; }
+  .cartel-puerta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 2rem; color: var(--v-tinta-fuerte); }
+  .cartel-puerta a { min-height: 3.25rem; padding-inline: 1.75rem; font-size: 1.05rem; }
+}
+
+/* La lámina: más ancha que el canal de las demás páginas, porque enseña una pieza y no un
+   texto. Las dos verticales llegan de arriba abajo. */
+.lamina {
+  position: relative;
+  margin-inline: auto;
+  width: calc(100% - 2rem);
+  max-width: 1680px;
+  border-inline: 1px solid var(--v-linea);
+  background: var(--v-suelo);
+  font-size: var(--text-base);
+}
+@media (width >= 64rem) { .lamina { width: calc(100% - 4rem); } }
+
+/* El botón de lo que se prueba: negro, que el azul es de «empieza». */
+.c-negro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 3.25rem;
+  padding: .5rem 1.6rem;
+  background: var(--v-tinta);
+  color: var(--v-suelo);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 200ms ease, transform 120ms ease;
+}
+.c-negro:hover { opacity: .88; }
+.c-negro:active { transform: scale(.98); }
+.c-negro:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
+.c-negro.c-espera { opacity: 0; cursor: default; }
+
+/* ---- Portada 2: un fallo cada vez ---- */
+.c2 { display: grid; grid-template-columns: minmax(0, 1fr); }
+.c2-cabeza { padding: 1.6rem 1.1rem 1.35rem; }
+.c2-bloque {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: clamp(15rem, 37svh, 24rem);
+  overflow: hidden;
+  background: #101013;
+}
+[data-theme='dark'] .c2-bloque { background: #1b1b1f; }
+@media (width < 64rem) { .c2-bloque { margin-inline: calc(-1rem - 1px); } }
+.c2-pedido { flex: none; display: grid; place-items: center; text-wrap: balance; height: 54px; padding-inline: .5rem; font-weight: 600; line-height: 1.25; text-align: center; color: #f4f4f5; }
+.c2-juego { padding: 1.15rem 1.1rem 1.75rem; }
+.c2-cuenta { color: var(--v-tinta-fuerte); }
+.c2-dice { display: flex; align-items: center; gap: .6rem; font-size: 1.6rem; font-weight: 750; letter-spacing: -.025em; line-height: 1.2; color: var(--v-tinta); }
+.c2-dice svg { flex: none; width: 1.75rem; height: 1.75rem; }
+.c2-juego .c-negro { width: 100%; }
+.c2 .movil { position: relative; flex: none; width: max-content; padding: 22px 10px; background: #2e2e33; }
+.c2 .movil::before { content: ''; position: absolute; top: 9px; left: 50%; width: 52px; height: 4px; translate: -50%; background: #6b6b73; }
+.c2-cerco { position: absolute; z-index: 2; border: 3px solid #155dfc; pointer-events: none; animation: cerco 420ms cubic-bezier(.2, .8, .2, 1) both; }
+/* La tabla sigue por fuera de la pantalla: el cerco se queda abierto por ese lado. */
+.c2-cerco-a { border-right: 0; }
+@keyframes cerco { from { opacity: 0; transform: scale(1.06); } }
+
+@media (width >= 64rem) {
+  .c2 {
+    grid-template: 'cabeza bloque' 1fr 'juego bloque' auto / minmax(0, 1fr) minmax(0, 1fr);
+    height: clamp(36rem, 100svh - 57px, 66rem);
+  }
+  .c2-cabeza { grid-area: cabeza; padding: clamp(2.75rem, 8.5svh, 6.5rem) 2.5rem 1.5rem; }
+  .c2-bloque { grid-area: bloque; height: auto; }
+  .c2-pedido { height: 92px; font-size: 1.2rem; }
+  .c2-juego { grid-area: juego; min-height: 12.5rem; padding: 0 2.5rem clamp(2rem, 5svh, 3.5rem); }
+  .c2-dice { margin-top: .15rem; font-size: clamp(1.9rem, 2.5vw, 2.6rem); }
+  .c2-dice svg { width: 2.4rem; height: 2.4rem; }
+  .c2-juego .c-negro { width: auto; }
+}
+
+.c2-otra { min-height: 3.25rem; }
+@media (width < 64rem) { .c2-otra { width: 100%; } }
+.c2-dato { margin-top: .9rem; font-size: var(--text-sm); line-height: 1.45; color: var(--v-tinta-fuerte); }

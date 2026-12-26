@@ -183,10 +183,6 @@ it federates: it indexes and links them, it does not rehost them.
 The photographs in `redesign/public/demo/` and `redesign/src/assets/galeria/` come from
 [Lorem Picsum](https://picsum.photos) and are only there to give the demos something to distort.
 
-The four app screens in `redesign/src/assets/senala/` are screenshots of pages written by agents
-(Claude Sonnet 5.6 and Claude Opus 5.6, 26 December 2026) for this site. The people and the
-shops in them do not exist.
-
 ## Contributing
 
 Contributions are welcome, and they are the point: this is meant to grow with them. By opening a

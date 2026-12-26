@@ -16,16 +16,3 @@ const deUnIdioma = (lang) => Object.fromEntries(Object.keys(PORTADAS[lang].senal
 }))
 
 export const SENALADAS = { es: deUnIdioma('es'), en: deUnIdioma('en') }
-
-// Lo que se enseña en «Qué hay dentro»: algo que todo el mundo ha visto y casi nadie sabe
-// nombrar, y una pieza para probar.
-const deDentro = (lang) => {
-  const { demo, ruta } = ficha('concepts', 'sticky-pin', lang)
-  const pieza = ficha('components', 'codigoCasillas', lang)
-  return {
-    concepto: { demo, ruta },
-    componente: { nombre: pieza.nombre, ruta: pieza.ruta, luego: pieza.luego },
-  }
-}
-
-export const EN_DENTRO = { es: deDentro('es'), en: deDentro('en') }
