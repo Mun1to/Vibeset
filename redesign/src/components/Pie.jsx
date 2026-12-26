@@ -21,7 +21,8 @@ export default function Pie({ t, lang, onToggleLang }) {
             {t.pieIdioma}
           </button>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8 lg:contents">
+        {/* La primera columna mide lo que su enlace más largo: a medias, en un teléfono se partían. */}
+        <div className="grid grid-cols-[auto_1fr] sm:grid-cols-3 gap-x-6 gap-y-8 lg:contents">
           {gruposDelPie(t, lang).map(({ nombre, enlaces }) => (
             <nav key={nombre} aria-label={nombre}>
               <h2 className="text-sm font-semibold text-tinta">{nombre}</h2>
