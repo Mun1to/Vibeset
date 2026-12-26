@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import EmptyState from './EmptyState'
 import FavButton from './FavButton'
 import BotonCopiar from './BotonCopiar'
-import CodeBlock from './CodeBlock'
+import Orden from './Orden'
 import { Encuadre, Reticula } from './Plano'
 import { authorOf, hasOwnRepo, MERCADO, repoLabel, skillFile, slugOf } from '../data/skills'
 import { rutaDe, slugClave } from '../lib/rutas'
@@ -109,14 +109,14 @@ export default function SkillsView({ t, lang, groups, onClear, favorites, onTogg
           <p className="text-sm text-tinta-fuerte leading-relaxed">
             {t.skillMarketplace(TOTALES.skillsPlugin)}
           </p>
-          <div className="mt-4">
-            <CodeBlock
-              t={t}
-              title="claude code"
-              code={`/plugin marketplace add ${MERCADO}${conPlugin ? `
-/plugin install ${conPlugin.plugin}` : ''}`}
-            />
-          </div>
+          <ol className="mt-4 flex flex-col gap-4 text-sm text-tinta">
+            {[`/plugin marketplace add ${MERCADO}`, conPlugin && `/plugin install ${conPlugin.plugin}`].filter(Boolean).map((orden, i) => (
+              <li key={orden}>
+                <p>{i + 1}. {t.skillPega[i]}</p>
+                <Orden t={t} texto={orden} />
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
 

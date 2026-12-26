@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import CodeBlock from './CodeBlock'
 import CopiarAgente from './CopiarAgente'
 import EjemploSkill from './skill/EjemploSkill'
+import Orden from './Orden'
 import Texto from './Texto'
 import FavButton from './FavButton'
 import CopiarEnlace from './CopiarEnlace'
 import { authorOf, hasOwnRepo, MERCADO, repoLabel, repoOf, skillFile, skillPath, skillPeticion, slugOf } from '../data/skills'
 import { EJEMPLOS_SKILL } from '../data/skillsEjemplo'
-import { useCopiar } from '../lib/copiar'
 import { rutaDe } from '../lib/rutas'
 
 const DOCS = 'https://code.claude.com/docs/en/skills'
@@ -46,19 +46,6 @@ const CAMPOS = {
 
 // Cuántas líneas del archivo se enseñan de entrada: hay skills de trescientas.
 const LINEAS = 42
-
-// Un comando para pegar, con su botón. Van sueltos y no juntos porque Claude Code lee el
-// primero y toma lo que venga detrás como si fuera parte de él.
-function Orden({ t, texto }) {
-  const [estado, copiar] = useCopiar()
-  return (
-    <button type="button" data-copiar onClick={() => copiar(texto)} className="mt-1.5 flex w-full min-h-12 items-center gap-3 border border-linea-viva bg-panel px-3.5 text-left cursor-pointer hover:border-tinta transition-colors">
-      <code className="min-w-0 flex-1 font-mono text-[13px] break-words">{texto}</code>
-      {estado === 'hecho' ? <Check size={16} className="text-esmeralda brinca shrink-0" /> : <Copy size={16} className="shrink-0" />}
-      <span className="sr-only">{t.compCopy}</span>
-    </button>
-  )
-}
 
 // La ficha de una skill, en el orden de quien no ha usado ninguna: qué hace, cómo se pone, un
 // uso de verdad (lo que se escribe y lo que contesta) y el archivo entero.
@@ -121,7 +108,8 @@ export default function SkillDetail({ t, lang, item, fav, onToggleFav }) {
       {ejemplo && <div className="mt-9 border-t border-linea pt-8 lg:mt-14 lg:pt-12"><EjemploSkill ejemplo={ejemplo} lang={lang} t={t} /></div>}
 
       <section className="mt-12 border-t border-linea pt-8 grid grid-cols-1 gap-x-14 gap-y-8 lg:grid-cols-[25rem_minmax(0,1fr)]">
-        <div>
+        {/* Con el archivo entero desplegado, esto baja con quien lee. */}
+        <div className="lg:sticky lg:top-[calc(57px+1.5rem)] lg:self-start">
           <h2 className="text-xl font-bold tracking-tight">{t.skillArchivo}</h2>
           <p className="mt-3 text-base text-tinta text-pretty break-words"><Texto texto={t.skillMano(skillPath(item, 'proyecto', lang), skillPath(item, 'personal', lang))} /></p>
 

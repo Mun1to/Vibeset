@@ -17,10 +17,12 @@ import { COMPONENT_ITEMS, originalDe } from '../src/data/components.js'
 import { CONCEPTS } from '../src/data/concepts.js'
 import { FICHAS_CONCEPTO } from '../src/data/conceptosFicha.js'
 import { FICHAS_COMPONENTE } from '../src/data/componentesFicha.js'
+import { DIEZ } from '../src/data/diezLenguajes.js'
 import { ENCARGOS } from '../src/data/encargos.js'
 import { GLOSARIO, PALABRAS } from '../src/data/glosario.js'
 import { I18N } from '../src/data/i18n.js'
 import { TEXTOS } from '../src/data/i18nDentro.js'
+import { LANGUAGES } from '../src/data/languages.js'
 import { PROMESAS } from '../src/data/quien.js'
 import { empaquetar } from '../src/lib/encargo.js'
 import { slugClave, slugConcepto } from '../src/lib/rutas.js'
@@ -42,8 +44,12 @@ grupo('portada', async ({ ir, ev, comprobar }) => {
 
 grupo('lenguajes', async ({ ir, ev, comprobar }) => {
   await ir('/languages')
+  const diez = await ev(`document.querySelectorAll('.lg-uno pre').length`)
+  comprobar('los diez de delante enseñan su código', diez === DIEZ.length, `${diez}`)
+  await ev(`[...document.querySelectorAll('main button')].find((b) => b.textContent.trim() === ${J(TEXTOS.es.diezResto(LANGUAGES.length - DIEZ.length))})?.click()`)
+  await esperar(300)
   const fichas = await ev(`document.querySelectorAll('#grid article').length`)
-  comprobar('24 fichas de entrada', fichas === 24, `${fichas}`)
+  comprobar('el botón saca los demás, de 24 en 24', fichas === 24, `${fichas}`)
   comprobar('la lateral tiene categorías', await ev(`document.querySelectorAll('aside button').length > 5`))
   await ir('/languages?cat=movil')
   const conFiltro = await ev(`document.querySelectorAll('#grid article').length`)
@@ -84,13 +90,15 @@ grupo('lo que no existe', async ({ ir, ev, comprobar }) => {
   }
 })
 
-// El carril de una skill larga (columna derecha: instalar, dónde va, cómo se usa) se queda a
-// la vista mientras se lee el SKILL.md. Dejó de hacerlo cuando `main` llevaba
-// `overflow-hidden`, que rompe `position: sticky`, y el carril se iba pantallas arriba.
+// En una skill larga, lo que dice dónde va el archivo se queda a la vista mientras se lee
+// entero. Dejó de hacerlo cuando `main` llevaba `overflow-hidden`, que rompe
+// `position: sticky`, y se iba pantallas arriba.
 grupo('skill larga', async ({ ir, ev, comprobar }) => {
   await ir('/skills/criteria')
-  const carril = await ev(`(async () => { const g = document.querySelector('main section > div.flex.flex-col'); const r = g?.children[1]; if (!r) return null; scrollTo(0, 1200); await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))); const b = r.getBoundingClientRect(); return { top: Math.round(b.top), abajo: Math.round(b.bottom), vh: innerHeight } })()`)
-  comprobar('el carril se queda a la vista al bajar', !!carril && carril.top >= 0 && carril.top <= 100 && carril.abajo <= carril.vh, J(carril))
+  await ev(`[...document.querySelectorAll('main button')].find((b) => /^Ver las \\d+ líneas/.test(b.textContent.trim()))?.click()`)
+  await esperar(200)
+  const carril = await ev(`(async () => { const h = [...document.querySelectorAll('main h2')].find((x) => x.textContent === ${J(TEXTOS.es.skillArchivo)}); if (!h) return null; scrollTo(0, h.getBoundingClientRect().top + 1500); await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))); const b = h.parentElement.getBoundingClientRect(); return { top: Math.round(b.top), abajo: Math.round(b.bottom), vh: innerHeight } })()`)
+  comprobar('lo de al lado se queda a la vista al bajar', !!carril && carril.top >= 0 && carril.top <= 100 && carril.abajo <= carril.vh, J(carril))
 })
 
 // Los mandos de la ficha los lee un lector de pantalla: cada campo con su nombre, y el
