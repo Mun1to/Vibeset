@@ -29,7 +29,9 @@ const VACIAS = new Set((
   'thing things this those to use using want was we were what when where which who why will with would you your'
 ).split(' '))
 
-export const noDiceNada = (texto) => palabrasDe(texto).every((p) => VACIAS.has(p))
+// «has» a secas no dice nada, pero «:has()» es el nombre de algo.
+const DE_CODIGO = /[:({<@]/
+export const noDiceNada = (texto) => !DE_CODIGO.test(texto) && palabrasDe(texto).every((p) => VACIAS.has(p))
 
 export function palabrasQueCuentan(texto) {
   const todas = palabrasDe(texto)
