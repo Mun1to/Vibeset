@@ -31,6 +31,8 @@ const palabras = args.filter((a) => !a.startsWith('--'))
 // mueve esta página contaría también lo que movemos aquí para retratarla: con un clic justo
 // antes, el navegador lo da por cosa de quien mira y no lo suma.
 const APARTE = {
+  // Con el ratón encima, el rayo va al ratón y no a su botón.
+  hazLaser: { sinRaton: true },
   matrioska: { rueda: 260 },
   chromaGlow: { sinRaton: true },
   panelFichas: { espera: 3900 },
@@ -99,8 +101,10 @@ await repartir(piezas, Array.from({ length: Math.min(3, A_LA_VEZ) }), async (_, 
     if (!sinRaton) for (let i = 0; i <= 12; i++) { await raton('mouseMoved', 0.2 + i * 0.03, 0.35 + i * 0.012); await esperar(40) }
     if (rueda) await raton('mouseWheel', 0.5, 0.5, { deltaX: 0, deltaY: rueda })
     await esperar(espera)
+    // A píxel entero: con medio píxel de más, la última fila es lo que hay detrás de la demo.
+    const alto = Math.floor(caja.h * pieza.detalle + 0.01) / pieza.detalle
     const { data } = await p.enviar('Page.captureScreenshot', {
-      format: 'webp', quality: 74, clip: { x: caja.x, y: caja.y + caja.baja, width: caja.w, height: caja.h, scale: 1 },
+      format: 'webp', quality: 74, clip: { x: caja.x, y: caja.y + caja.baja, width: caja.w, height: alto, scale: 1 },
     })
     await writeFile(pieza.archivo, Buffer.from(data, 'base64'))
     hechas++

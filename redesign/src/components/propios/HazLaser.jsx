@@ -138,6 +138,9 @@ export default function HazLaser({
   const lienzo = useRef(null)
   const pantalla = useRef(null)
   const mira = useRef({ x: 0.5, y: 0.3, tx: 0.5, ty: 0.3, hay: false })
+  const contenido = useRef(null)
+  // Dónde aterriza en reposo: en el borde de arriba de lo que lleva dentro.
+  const borde = useRef(0.72)
   const par = useRef({})
   par.current = { color, intensidad, ancho, niebla, semilla, velocidad, g, seguirPuntero }
   const [caja, visible] = useCaja(raiz)
@@ -183,7 +186,7 @@ export default function HazLaser({
     // Con el puntero encima, el impacto va hacia él; si no, el haz se balancea despacio.
     const balanceo = Math.sin(t * 0.45) * 0.07
     const objX = a.seguirPuntero && m.hay ? m.tx : 0.5 + balanceo
-    const objY = a.seguirPuntero && m.hay ? Math.min(Math.max(m.ty, 0.35), 0.85) : 0.72
+    const objY = a.seguirPuntero && m.hay ? Math.min(Math.max(m.ty, 0.35), 0.85) : borde.current
     m.x += (objX - m.x) * 0.1
     m.y += (objY - m.y) * 0.1
     p.poner({
@@ -201,6 +204,8 @@ export default function HazLaser({
 
   useEffect(() => {
     if (fallo || !caja.w) return
+    const dentro = contenido.current?.firstElementChild
+    borde.current = dentro ? Math.min(Math.max(dentro.offsetTop / caja.h, 0.35), 0.9) : 0.72
     if (g === 0 || !visible) {
       pintar(0)
       return
@@ -234,7 +239,7 @@ export default function HazLaser({
       style={style}
     >
       {/* El lienzo lo crea el efecto y lo pone aquí delante; ver más arriba. */}
-      <div className="hl-contenido">{children}</div>
+      <div ref={contenido} className="hl-contenido">{children}</div>
     </div>
   )
 }
