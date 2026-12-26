@@ -1,6 +1,7 @@
 import { Suspense, lazy, useCallback, useDeferredValue, useEffect, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import DentroFilas from './DentroFilas'
+import Dicho from './Dicho'
 import Empezar from './Empezar'
 import Pieza from './pared/Pieza'
 import { traerDemos, useTocada } from './pared/tocada'
@@ -114,8 +115,7 @@ export default function PortadaPared({ t, lang }) {
         <section className="p1">
           <header className="p1-cabeza">
             <div className="p1-dicho">
-              <h1 className="titular">{p.titular}</h1>
-              <p className="mt-2 lg:mt-3 lg:text-lg text-tinta-fuerte text-pretty max-lg:leading-snug">{p.sub}</p>
+              <Dicho p={p} />
             </div>
             <Empezar t={t} lang={lang} gratis={p.gratis} className="p1-empezar" />
           </header>

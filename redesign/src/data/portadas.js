@@ -7,7 +7,8 @@ export const entreComillas = (texto, lang) => (lang === 'es' ? `«${texto}»` : 
 export const PORTADAS = {
   es: {
     titular: 'Aprende a construir con agentes de\u00a0IA y a saber si lo que te dan está bien.',
-    sub: 'Un agente es una IA que además cambia tus archivos.',
+    para: 'Para quien acaba de terminar DAM, DAW, la carrera o un bootcamp.',
+    sub: 'Un agente es una IA que además escribe los archivos de tu proyecto.',
     gratis: 'Gratis, sin cuenta y sin rastreo',
     copia: {
       agenteCopiado: 'Copiada',
@@ -128,7 +129,8 @@ export const PORTADAS = {
 
   en: {
     titular: 'Learn to build with AI\u00a0agents and tell if what they give you is any good.',
-    sub: 'An agent is an AI that also changes your files.',
+    para: 'For anyone fresh out of a CS degree or a bootcamp.',
+    sub: 'An agent is an AI that also writes the files in your project.',
     gratis: 'Free, no account, no tracking',
     copia: {
       agenteCopiado: 'Copied',

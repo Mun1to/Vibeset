@@ -1,4 +1,5 @@
 import DentroIndice from './DentroIndice'
+import Dicho from './Dicho'
 import Empezar from './Empezar'
 import EnPila from './senala/EnPila'
 import EnPlano from './senala/EnPlano'
@@ -20,8 +21,7 @@ export default function PortadaSenala({ t, lang }) {
       lang={lang}
       cabeza={(
         <header className="p3-cabeza">
-          <h1 className="titular">{p.titular}</h1>
-          <p className="p3-bajada">{p.sub}</p>
+          <div><Dicho p={p} /></div>
           <Empezar t={t} lang={lang} gratis={p.gratis} className="p3-accion" />
         </header>
       )}

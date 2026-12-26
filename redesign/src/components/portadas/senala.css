@@ -1,7 +1,6 @@
 /* ---- Portada 3: una web de ejemplo con el nombre de cada parte ---- */
 
 .p3-cabeza { display: grid; gap: .5rem; padding: 1.1rem 1rem .9rem; }
-.p3-bajada { color: var(--v-tinta-fuerte); text-wrap: pretty; }
 
 /* ---- El plano: los nombres en el papel y su línea hasta la pieza ---- */
 .p3-plano { position: relative; width: 100%; }
@@ -82,7 +81,8 @@
     --p3-arriba: clamp(1.25rem, 3.2svh, 3.25rem);
     --p3-abajo: clamp(.5rem, 1.6svh, 1.75rem);
     --p3-nombres: clamp(2.75rem, 5.8svh, 3.5rem);
-    --p3-cabeza: calc(var(--p3-arriba) + 2.2 * var(--p3-titular) + 2.4rem + var(--p3-abajo));
+    --p3-bajada: 4.35rem;
+    --p3-cabeza: calc(var(--p3-arriba) + 2.2 * var(--p3-titular) + var(--p3-bajada) + var(--p3-abajo));
   }
   .p3-cabeza {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -91,8 +91,7 @@
     padding: var(--p3-arriba) clamp(1.5rem, 2.6vw, 3rem) var(--p3-abajo);
   }
   .p3-cabeza .titular { font-size: var(--p3-titular); }
-  .p3-bajada { font-size: var(--text-lg); }
-  .p3-accion { grid-area: 1 / 2 / 3; flex-direction: column; justify-content: end; align-items: flex-start; }
+  .p3-accion { flex-direction: column; justify-content: end; align-items: flex-start; }
 
   .p3-pista { position: absolute; left: clamp(1.5rem, 2.6vw, 3rem); bottom: .4rem; max-width: 13rem; }
 

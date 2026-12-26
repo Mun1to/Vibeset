@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { SquareArrowOutUpRight } from 'lucide-react'
 import Movil, { ANCHO } from './Movil'
+import Dicho from './Dicho'
 import Empezar from './Empezar'
 import DentroFranjas from './DentroFranjas'
 import CopiarAgente from '../CopiarAgente'
@@ -185,8 +186,7 @@ export default function PortadaPeticion({ t, lang }) {
           </svg>
 
           <header className="p2-cabeza">
-            <h1 className="titular">{p.titular}</h1>
-            <p className="mt-2 lg:mt-3 lg:text-lg text-tinta-fuerte text-pretty max-lg:leading-snug">{p.sub}</p>
+            <Dicho p={p} />
             <Empezar t={t} lang={lang} gratis={p.gratis} className="mt-1 lg:mt-5" />
           </header>
 

@@ -27,6 +27,11 @@
   .p2-cabeza .titular { font-size: clamp(1.75rem, min(5.35cqi, 6.6svh), 3.9rem); }
 }
 
+/* Debajo del titular: para quién es y qué es un agente. */
+.bajada { margin-top: .5rem; line-height: 1.375; color: var(--v-tinta-fuerte); text-wrap: pretty; }
+.bajada p + p { margin-top: .15rem; }
+@media (width >= 1024px) { .bajada { margin-top: .75rem; font-size: var(--text-lg); line-height: 1.5; } .bajada p + p { margin-top: 0; } }
+
 /* Lo que entra por primera vez (la tabla que se sale del móvil) aparece y ya. */
 .asoma { animation: asoma 380ms cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes asoma { from { opacity: 0; } }
