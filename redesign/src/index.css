@@ -291,6 +291,17 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
     backdrop-filter: blur(14px);
     box-shadow: 0 10px 30px -18px rgb(0 0 0 / .45);
   }
+/* Los encargos de /start: el avance en una línea, y cada mitad en su lámina. */
+  .tramo { display: flex; align-items: center; min-height: 3rem; }
+  .tramo span { width: 100%; height: 7px; border-radius: 9px; transition: height 160ms; }
+  .tramo:hover span, .tramo[aria-current] span { height: 11px; }
+  .lamina { margin: 1rem; border-radius: 20px; background: var(--v-panel); border: 1px solid var(--v-linea); }
+  .falta-hace summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-base); font-weight: 600; color: var(--v-acento); cursor: pointer; }
+  .falta-hace summary::after { content: ''; width: .5em; height: .5em; margin-left: .7em; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.15em; transition: rotate 160ms; }
+  .falta-hace[open] summary::after { rotate: 225deg; translate: 0 .1em; }
+  .acabada figure { height: 300px; border-radius: 16px; overflow: hidden; outline: 1px solid var(--v-linea-viva); box-shadow: 0 30px 60px -34px rgb(37 99 235 / .9); }
+  .acabada > p { margin-top: .75rem; font-size: var(--text-sm); color: var(--v-tinta-suave); }
+
   .boton-1 { background: var(--color-blue-600); color: #fff; }
   .boton-1:hover { background: var(--color-blue-700); }
   .boton-2 { border: 1px solid var(--v-linea-viva); color: var(--v-tinta); }

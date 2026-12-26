@@ -6,7 +6,17 @@ export const PORTADA = {
     empezar: 'Hacer mi primera web', ver: 'Ver los componentes',
     promesa: 'Gratis, sin cuenta y sin rastreo.',
     ventana: 'Piezas del catálogo', copiar: 'Copiar para tu agente', ficha: 'Ver su ficha',
-    agentes: 'Funciona con el agente que uses',
+    agentes: 'Conéctalo a tu agente', agentesSub: 'Y que busque él las piezas mientras construyes.',
+    pregunta: 'busca un acordeón accesible en Vibeset', respuesta: ['Buscando en el catálogo…', 'Encontrado: Acordeón de preguntas', 'Licencia MIT, funciona con el teclado'],
+    copiarOrden: 'Copiar la orden', otros: 'En Codex, Cursor y los demás',
+    dudas: 'Lo que pregunta todo el mundo',
+    faq: [
+      { q: '¿Tengo que saber programar?', a: 'No. Empiezas pidiéndole la web a una IA desde el navegador. Cada palabra rara se explica la primera vez que sale.' },
+      { q: '¿Qué es un agente?', a: 'Una IA que, además de contestarte, abre tus archivos, los cambia y prueba si funcionan.' },
+      { q: '¿Cuánto cuesta?', a: 'Vibeset, nada. Donde una herramienta de fuera cobra, lo dice su ficha con la fecha en que se miró.' },
+      { q: '¿Puedo usar el código en mi proyecto?', a: 'El de las piezas propias, sí: es MIT. Las de otros autores llevan su licencia y su enlace en la ficha.' },
+      { q: '¿Me vais a pedir el correo?', a: 'No hay registro ni rastreo. Lo que escribes se queda en tu navegador.' },
+    ],
     dentro: 'Todo lo que hay dentro',
     secciones: {
       components: 'Los tocas aquí y te los llevas.',
@@ -29,7 +39,17 @@ export const PORTADA = {
     empezar: 'Make my first website', ver: 'See the components',
     promesa: 'Free, no account, no tracking.',
     ventana: 'Pieces from the catalog', copiar: 'Copy for your agent', ficha: 'See its page',
-    agentes: 'Works with whichever agent you use',
+    agentes: 'Plug it into your agent', agentesSub: 'And let it find the pieces while you build.',
+    pregunta: 'find an accessible accordion on Vibeset', respuesta: ['Searching the catalog…', 'Found: FAQ accordion', 'MIT licence, works with the keyboard'],
+    copiarOrden: 'Copy the command', otros: 'In Codex, Cursor and the rest',
+    dudas: 'What everybody asks',
+    faq: [
+      { q: 'Do I need to know how to code?', a: 'No. You start by asking an AI for the website from your browser. Every odd word is explained the first time it shows up.' },
+      { q: 'What is an agent?', a: 'An AI that, besides answering, opens your files, changes them and tests whether they work.' },
+      { q: 'How much is it?', a: 'Vibeset, nothing. Where an outside tool charges, its page says so, with the date we checked.' },
+      { q: 'Can I use the code in my project?', a: 'Our own pieces, yes: they are MIT. Other authors have their licence and link on the page.' },
+      { q: 'Will you ask for my email?', a: 'There is no sign-up and no tracking. What you type stays in your browser.' },
+    ],
     dentro: 'Everything inside',
     secciones: {
       components: 'Try them here and take them with you.',
@@ -47,4 +67,4 @@ export const PORTADA = {
     },
   },
 }
-export const AGENTES = ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'GitHub Copilot', 'Cline', 'Aider']
+export const ORDEN_MCP = 'claude mcp add --transport http vibeset https://vibeset.dev/api/mcp'

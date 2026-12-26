@@ -3,9 +3,10 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Boxes, Braces, Lightbulb, Sparkles, Terminal, Wrench } from 'lucide-react'
 import LogoAscii from '../LogoAscii'
 import CopiarAgente from '../CopiarAgente'
+import AcordeonFaq from '../propios/AcordeonFaq'
 import { DEMOS_PROPIOS } from '../propios/demos'
 import { VITRINA } from '../../lib/vitrina'
-import { AGENTES, PORTADA } from '../../data/portada'
+import { ORDEN_MCP, PORTADA } from '../../data/portada'
 import { TEXTOS } from '../../data/i18nDentro'
 import { rutaDe } from '../../lib/rutas'
 import { useEsOscuro } from '../../lib/tema'
@@ -124,9 +125,28 @@ export default function Portada({ t, lang, totals }) {
         </div>
       </section>
 
-      <section className="po-agentes">
-        <h2>{p.agentes}</h2>
-        <p>{AGENTES.map((a) => <span key={a}>{a}</span>)}</p>
+      <section className="po-lamina po-azul">
+        <div className="po-igual">
+          <div>
+            <h2>{p.agentes}</h2>
+            <p className="po-sub">{p.agentesSub}</p>
+            <CopiarAgente t={t} texto={ORDEN_MCP} etiqueta={p.copiarOrden} clase="boton-1 po-blanco">
+              <a href="/api/mcp" target="_blank" rel="noreferrer" className="boton-2 po-otros">{p.otros}</a>
+            </CopiarAgente>
+          </div>
+          <div className="po-terminal">
+            <p><i>$</i> {ORDEN_MCP}</p>
+            <p><i>&gt;</i> {p.pregunta}</p>
+            {p.respuesta.map((l, i) => <p key={l} className="po-dicho">{i ? '✓' : '·'} {l}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="po-lamina po-papel">
+        <div className="po-dudas">
+          <h2>{p.dudas}</h2>
+          <AcordeonFaq items={p.faq} abiertaAlEmpezar={0} />
+        </div>
       </section>
     </div>
   )

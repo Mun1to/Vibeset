@@ -17,6 +17,7 @@
 export const ENCARGOS = [
   {
     key: 'first-link',
+    acabada: 2,
     fecha: '2026-12-26',
     revisado: '2026-12-26',
     probado: ['Claude Sonnet 5.6', 'Claude Haiku 5.5'],
@@ -101,10 +102,10 @@ export const ENCARGOS = [
     ],
 
     es: {
-      nombre: 'Ten un enlace para tu currículum',
+      nombre: 'Haz tu primera web',
       metaTitulo: 'Publica gratis la web que te ha hecho la IA',
       metaDesc: 'Ocho pasos para tener una página con tu nombre y tu enlace: la petición que se copia, qué mirar antes de publicarla y cómo subirla gratis.',
-      frase: 'Una página con tu nombre y lo que has hecho, publicada gratis en una dirección tuya.',
+      frase: 'Una página con tu nombre y lo que has hecho, publicada gratis. Tú decides, la IA la escribe y aquí te llevamos paso a paso.',
       necesitas: [
         ['Con qué', 'Los dos primeros pasos, desde el móvil. El resto, con un ordenador.'],
         ['Cuentas', 'La de tu asistente y una en GitHub, donde se guarda y se enseña código.'],
@@ -120,10 +121,10 @@ export const ENCARGOS = [
       },
     },
     en: {
-      nombre: 'Get a link for your CV',
+      nombre: 'Build your first website',
       metaTitulo: 'Put the website AI built you online for free',
       metaDesc: 'Eight steps to a page with your name and your own link: the request to copy, what to check before you publish it and how to put it online for free.',
-      frase: 'One page with your name and what you have built, online for free at an address of your own.',
+      frase: 'One page with your name and what you have built, online for free. You decide, the AI writes it, and we take you step by step.',
       necesitas: [
         ['You need', 'Your phone for the first two steps. A computer for the rest.'],
         ['Accounts', 'One with your assistant and one on GitHub, where people keep and show code.'],

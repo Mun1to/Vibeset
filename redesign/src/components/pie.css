@@ -1,0 +1,30 @@
+/* El pie cierra la web en oscuro siempre, con el nombre hecho de puntos: una pieza del
+   catálogo trabajando de verdad. */
+.pie {
+  --color-tinta: #fafafa; --color-tinta-fuerte: #d4d4d8; --color-tinta-suave: #a1a1aa; --color-linea: rgb(255 255 255 / .14);
+  --v-tinta: #fafafa; --v-tinta-suave: #a1a1aa; --v-linea-viva: rgb(255 255 255 / .32);
+  position: relative;
+  overflow: clip;
+  border-radius: clamp(28px, 4vw, 52px) clamp(28px, 4vw, 52px) 0 0;
+  color: #fafafa;
+  background: radial-gradient(70rem 30rem at 50% 100%, rgb(37 99 235 / .55), transparent 72%), radial-gradient(44rem 22rem at 8% 0%, rgb(37 99 235 / .22), transparent 70%) #0a0b0f;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16);
+}
+.pie-dentro { width: min(1240px, 100% - 2 * clamp(1.1rem, 4vw, 3rem)); margin-inline: auto; }
+.pie-arriba { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.6fr); gap: 3rem clamp(2rem, 6vw, 6rem); padding-top: clamp(3rem, 6vw, 5.5rem); }
+.pie-lema { font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 800; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.pie-botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.pie-grupos { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 2rem 1.5rem; }
+.pie-grupos h2 { font-size: 1.0625rem; font-weight: 700; }
+.pie-puntos { position: relative; height: clamp(190px, 25vw, 340px); margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.pie-puntos > div { position: absolute !important; inset: 0; height: 100%; background: none !important; }
+.pie-logo { display: none; }
+@media (max-width: 60rem) { .pie-arriba { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) {
+  .pie-grupos { grid-template-columns: repeat(2, auto); justify-content: start; gap: 2rem 2.5rem; }
+  .pie-botones > * { width: 100%; }
+  .pie-puntos { display: none; }
+  .pie-logo { display: grid; place-items: center; padding: 2.5rem 0 3rem; }
+  .pie-logo svg { width: 70%; height: auto; }
+}
+@media (max-width: 21rem) { .pie-grupos { grid-template-columns: minmax(0, 1fr); } }

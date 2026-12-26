@@ -105,8 +105,7 @@ function Encargo({ encargo, lang, t }) {
   const siguiente = actual + 1 < total ? t.encargoSeguir(actual + 2) : d.acabar
   const cabeza = paso && (
     <>
-      <p className="text-sm text-tinta-suave lg:sr-only">{t.encargoPaso(actual + 1, total)}</p>
-      <h2 ref={titulo} tabIndex={-1} className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.15] text-balance outline-none">
+      <h2 ref={titulo} tabIndex={-1} className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.15] text-balance outline-none">
         {paso[lang].titulo}
       </h2>
     </>
@@ -132,7 +131,22 @@ function Encargo({ encargo, lang, t }) {
             <h1 className={empezado ? 'sm:ml-auto text-sm font-semibold text-tinta' : 'mt-2 text-3xl font-extrabold tracking-tight leading-[1.12] text-balance'}>
               {d.nombre}
             </h1>
-            {!empezado && !nada && <p className="mt-3 text-base text-tinta max-w-[42ch] text-pretty">{d.frase}</p>}
+            {!empezado && !nada && (
+              <>
+                <p className="mt-3 text-lg text-tinta max-w-[42ch] text-pretty">{d.frase}</p>
+                <details className="falta-hace mt-5">
+                  <summary>{t.encargoHaceFalta}</summary>
+                  <dl className="text-sm">
+                    {[...d.necesitas, [t.encargoComprobado, fechaLarga(encargo.revisado, lang)]].map(([que, dato]) => (
+                      <div key={que} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-2 border-t border-linea">
+                        <dt className="text-tinta-suave">{que}</dt>
+                        <dd className="m-0 text-tinta text-pretty">{dato}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </details>
+              </>
+            )}
           </div>
           {!empezado && nada && (
             <div className="lg:pl-9 lg:pt-3 lg:self-end max-w-[58ch]">
@@ -140,36 +154,32 @@ function Encargo({ encargo, lang, t }) {
               <p className="mt-1.5 text-sm text-tinta-suave text-pretty">{d.necesitas.replace('{fecha}', fechaLarga(encargo.revisado, lang))}</p>
             </div>
           )}
+          {/* Lo primero que se enseña es con qué se acaba: sin eso, los pasos no se entienden. */}
           {!empezado && !nada && (
-            <dl className="text-sm lg:pl-9 lg:pt-1.5">
-              {[...d.necesitas, [t.encargoComprobado, fechaLarga(encargo.revisado, lang)]].map(([que, dato]) => (
-                <div key={que} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-2 border-t border-linea first:border-t-0">
-                  <dt className="text-tinta-suave">{que}</dt>
-                  <dd className="m-0 text-tinta text-pretty">{dato}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="lg:pl-9 lg:pt-3">{encargo.acabada && <Acabada encargo={encargo} usuario={usuario} lang={lang} t={t} />}</div>
           )}
         </header>
 
-        <nav ref={regla} data-nav aria-label={t.encargoPasos} className="border-y border-linea">
-          <ol className="grid" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
+        {/* Dónde estás y cuánto queda, en una línea. Cada tramo lleva a su paso. */}
+        <nav ref={regla} data-nav aria-label={t.encargoPasos} className="flex items-center gap-4 px-5 sm:px-9">
+          <p className="shrink-0 text-base font-bold text-tinta">
+            {paso ? t.encargoPaso(actual + 1, total) : t.encargoHecho}
+            {paso && <span className="max-sm:hidden font-medium text-tinta-suave"> · {paso[lang].verbo}</span>}
+          </p>
+          <ol className="flex-1 flex gap-1.5">
             {pasos.map((p, i) => {
               const hecho = avance.hechos.includes(p.id)
               const aqui = i === actual
               return (
-                <li key={p.id} className={i ? 'border-l border-linea' : ''}>
+                <li key={p.id} className="flex-1">
                   <Link
                     to={direccion(i)}
                     aria-current={aqui ? 'step' : undefined}
+                    title={`${i + 1}. ${p[lang].titulo}`}
                     aria-label={`${t.encargoPaso(i + 1, total)}: ${p[lang].titulo}${hecho ? `. ${t.encargoHecho}` : ''}`}
-                    className={`relative flex flex-col items-center lg:items-start justify-center min-h-12 lg:min-h-16 lg:px-4 transition-colors ${
-                      aqui ? 'bg-tinta text-zinc-50 dark:text-zinc-950' : `hover:text-tinta ${hecho ? 'text-tinta' : 'text-tinta-suave'}`
-                    }`}
+                    className="tramo"
                   >
-                    {hecho && !aqui && <span aria-hidden="true" className="absolute inset-x-0 -top-px h-[3px] bg-tinta" />}
-                    <span className={`text-base leading-none tabular-nums ${aqui || hecho ? 'font-bold' : 'font-medium'}`}>{i + 1}</span>
-                    <span className={`max-lg:hidden mt-1.5 text-sm leading-none ${aqui || hecho ? 'font-semibold' : ''}`}>{p[lang].verbo}</span>
+                    <span className={aqui ? 'bg-tinta' : hecho ? 'bg-tinta-suave' : 'bg-linea-viva'} />
                   </Link>
                 </li>
               )
@@ -182,7 +192,7 @@ function Encargo({ encargo, lang, t }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.28, ease: 'easeOut' }}
-          className={`grid grid-cols-1 lg:grid-cols-2${Tocar ? ' lg:grid-rows-[auto_1fr]' : ''}`}
+          className={`laminas grid grid-cols-1 lg:grid-cols-2${Tocar ? ' lg:grid-rows-[auto_1fr]' : ''}`}
         >
           {Tocar ? (
             <Tocar
@@ -193,7 +203,7 @@ function Encargo({ encargo, lang, t }) {
             />
           ) : paso ? (
             <>
-              <div className="px-5 sm:px-9 py-8 lg:py-10 lg:border-r border-linea min-w-0">
+              <div className="px-5 sm:px-9 py-8 lg:py-10 min-w-0">
                 {cabeza}
                 <Paso
                   key={paso.id}
@@ -207,7 +217,7 @@ function Encargo({ encargo, lang, t }) {
                   {siguiente}
                 </button>
               </div>
-              <div className="px-5 sm:px-9 py-8 lg:py-10 min-w-0 bg-panel max-lg:border-t border-linea">
+              <div className="lamina px-5 sm:px-9 py-8 lg:py-10 min-w-0">
                 <div className="lg:sticky lg:top-20">
                   <Muestra
                     key={paso.id}
@@ -231,6 +241,16 @@ function Encargo({ encargo, lang, t }) {
         </p>
       </Canal>
     </Banda>
+  )
+}
+
+// La página acabada, en pequeño y en su navegador.
+function Acabada({ encargo, usuario, lang, t }) {
+  return (
+    <div className="acabada" data-demo>
+      <Navegador encargo={encargo} ejemplo={encargo.acabada} usuario={usuario} lang={lang} />
+      <p>{t.encargoAcabaras}</p>
+    </div>
   )
 }
 
@@ -410,12 +430,12 @@ function Repaso({ encargo, titulo, lang, t }) {
   const { fin } = encargo[lang]
   return (
     <>
-      <div className="px-5 sm:px-9 py-8 lg:py-10 lg:border-r border-linea min-w-0">
+      <div className="px-5 sm:px-9 py-8 lg:py-10 min-w-0">
         <h2 ref={titulo} tabIndex={-1} className="text-3xl sm:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] outline-none">{fin.titulo}</h2>
         <p className="mt-4 text-base text-tinta max-w-[50ch] text-pretty">{fin.texto}</p>
         <Comprueba t={t} lang={lang} id={`start/${encargo.key}`} pasos={encargo.lista} como="h3" className="mt-7" />
       </div>
-      <div className="px-5 sm:px-9 py-8 lg:py-10 min-w-0 bg-panel max-lg:border-t border-linea">
+      <div className="lamina px-5 sm:px-9 py-8 lg:py-10 min-w-0">
         <h3 className="text-xl font-bold tracking-tight">{fin.agenteTitulo}</h3>
         <p className="mt-2 text-base text-tinta max-w-[54ch] text-pretty">{fin.agente}</p>
         <CopiarAgente t={t} texto={encargo.revisa[lang]} etiqueta={fin.copiar} className="mt-5" />
@@ -431,7 +451,7 @@ function Final({ encargo, usuario, titulo, lang, t }) {
   const ultima = Math.max(...encargo.pasos.map((p) => p.muestra.ejemplo ?? 0))
   return (
     <>
-      <div className="px-5 sm:px-9 py-8 lg:py-10 lg:border-r border-linea min-w-0">
+      <div className="px-5 sm:px-9 py-8 lg:py-10 min-w-0">
         <h2 ref={titulo} tabIndex={-1} className="text-3xl sm:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] outline-none">{fin.titulo}</h2>
         <p className="mt-4 text-base text-tinta max-w-[50ch] text-pretty">{fin.texto}</p>
         <h3 className="mt-9 text-lg font-bold tracking-tight">{fin.entrevistaTitulo}</h3>
@@ -439,7 +459,7 @@ function Final({ encargo, usuario, titulo, lang, t }) {
         <p className="mt-3 text-base text-tinta max-w-[50ch] text-pretty">{fin.ejemplo}</p>
         <Link to={rutaDe('guia', null, lang)} className="boton-1 mt-8">{t.encargoOtros}</Link>
       </div>
-      <div className="px-5 sm:px-9 py-8 lg:py-10 min-w-0 bg-panel max-lg:border-t border-linea">
+      <div className="lamina px-5 sm:px-9 py-8 lg:py-10 min-w-0">
         <Navegador encargo={encargo} ejemplo={ultima} usuario={usuario} lang={lang} />
       </div>
     </>

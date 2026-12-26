@@ -119,17 +119,27 @@
 .po-orden b { display: block; margin-bottom: .4rem; font-family: var(--font-mono); color: #7db2ff; overflow-wrap: anywhere; }
 .po-muestra blockquote { display: grid; align-content: center; padding: 1.2rem; border-radius: 12px; background: #1d4ed8; color: #fff; font-size: 1.55rem; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; text-wrap: balance; }
 
-/* ---- con qué agentes ---- */
-.po-agentes { padding: 0 1.1rem clamp(4rem, 8vw, 7rem); margin-top: calc(-1 * var(--lamina)); text-align: center; background: var(--v-suelo); }
-.po-agentes h2 { font-size: clamp(1.4rem, 2.4vw, 2rem); letter-spacing: -.025em; }
-.po-agentes p { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem clamp(1.4rem, 3vw, 2.75rem); margin-top: 1.5rem; font-size: clamp(1.1rem, 1.7vw, 1.45rem); font-weight: 600; color: var(--color-tinta-suave); }
+/* ---- la terminal, como la de winshotx, y las preguntas ---- */
+.po-terminal { padding: 1.6rem 1.7rem; border-radius: 18px; background: #0c0d10; box-shadow: 0 34px 70px -24px rgb(5 16 60 / .8); font-family: var(--font-mono); font-size: 1rem; line-height: 1.6; color: #fafafa; overflow-wrap: anywhere; }
+.po-terminal p + p { margin-top: .9rem; }
+.po-terminal i { font-style: normal; font-weight: 700; color: #7db2ff; }
+.po-terminal .po-dicho { margin-top: .35rem; color: #7ee2a8; }
+.po-terminal .po-dicho:nth-of-type(3) { margin-top: .9rem; color: #a1a1aa; }
+.po-otros { margin-top: 1.7rem; min-height: 3.25rem; }
+.po-papel:last-child { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+.po-dudas { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
+.po-dudas .af-marco { background: none; }
+.po-dudas .af-caja { max-width: none; padding: 0; }
+.po-dudas .af-item { border-color: var(--color-linea-viva); }
+.po-dudas .af-pregunta { min-height: 4rem; font-size: 1.1875rem; font-weight: 600; color: var(--color-tinta); }
+.po-dudas .af-item p { font-size: 1.0625rem; color: var(--color-tinta-fuerte); }
 
 /* ---- el plano de siempre: rayado en los márgenes, dos verticales y sus cruces ---- */
 .po-canal { position: absolute; top: 57px; bottom: calc(var(--lamina) + 1.5rem); left: 50%; translate: -50%; width: calc(var(--ancho) + 5rem); border: 1px solid var(--color-linea-viva); border-top: 0;
   background: radial-gradient(60rem 34rem at 78% 12%, rgb(37 99 235 / .2), transparent 70%), radial-gradient(70rem 36rem at 50% 78%, rgb(37 99 235 / .26), transparent 72%), var(--v-suelo); }
 [data-theme="dark"] .po-canal { background: radial-gradient(60rem 34rem at 78% 12%, rgb(37 99 235 / .3), transparent 70%), radial-gradient(70rem 36rem at 50% 78%, rgb(37 99 235 / .5), transparent 72%), var(--v-suelo); }
 @media (max-width: 60rem) {
-  .po-cabeza, .po-igual { grid-template-columns: minmax(0, 1fr); }
+  .po-cabeza, .po-igual, .po-dudas { grid-template-columns: minmax(0, 1fr); }
   .po-logo { height: 230px; margin-top: 1.5rem; }
   .po-canal { width: calc(100% + 2px); }
   .po-pie { flex-direction: column; align-items: stretch; }

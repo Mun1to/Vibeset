@@ -176,6 +176,8 @@ const DENTRO = {
     encargoHecho: 'Hecho',
     encargoSeguir: (n) => `Ir al paso ${n}`,
     encargoComprobado: 'Comprobado',
+    encargoHaceFalta: 'Qué te hace falta',
+    encargoAcabaras: 'Así acaba la de Lucía. La tuya, con lo tuyo.',
     encargoFirma: (fecha, modelos) => `Por Munir Torres, ${fecha}. Probado con ${modelos.join(' y ')}.`,
     encargoAsi: 'Así queda en la petición',
     encargoFaltan: (n, paso) => {
@@ -393,6 +395,8 @@ const DENTRO = {
     encargoHecho: 'Done',
     encargoSeguir: (n) => `Go to step ${n}`,
     encargoComprobado: 'Checked on',
+    encargoHaceFalta: 'What you need',
+    encargoAcabaras: 'How this one ended up. Yours will have your own things.',
     encargoFirma: (fecha, modelos) => `By Munir Torres, ${fecha}. Tested with ${modelos.join(' and ')}.`,
     encargoAsi: 'How it reads in the request',
     encargoFaltan: (n, paso) => {
