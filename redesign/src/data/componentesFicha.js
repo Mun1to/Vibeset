@@ -180,7 +180,7 @@ export const FICHAS_COMPONENTE = {
     },
     comprueba: [
       { es: 'Baja el brillo del móvil: la letra del botón se sigue leyendo.', en: 'Turn down the brightness on your phone: the text on the button still reads.' },
-      { es: 'Púlsalo: hace lo que dice su letrero.', en: 'Press it: it does what its label says.' },
+      { es: 'Púlsalo: tiene que hacer lo que pone.', en: 'Press it: it has to do what it says.' },
     ],
   },
   headerPildora: {
@@ -551,7 +551,7 @@ export const FICHAS_COMPONENTE = {
       en: 'The label can be read where the light falls too. And it is a real button that answers to Enter and the space bar.',
     },
     comprueba: [
-      { es: 'Púlsalo: hace lo que dice su letrero.', en: 'Press it: it does what its label says.' },
+      { es: 'Púlsalo: tiene que hacer lo que pone.', en: 'Press it: it has to do what it says.' },
       { solo: 'ordenador', es: 'Pon el ratón justo encima de la letra: se sigue leyendo.', en: 'Put the mouse right on top of the text: it still reads.' },
     ],
   },
