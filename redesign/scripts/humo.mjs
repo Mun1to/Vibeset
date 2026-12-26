@@ -469,7 +469,8 @@ grupo('las tres decisiones', async ({ ir, ev, copiado, otroAparato, comprobar })
 
   await ir(`/start/${e.key}?paso=${elige}`)
   for (const [id, key] of [['orden', 'lista'], ['color', 'mono'], ['letra', 'libro']]) await pulsar(suya(id, key).nombre)
-  await esperar(500)
+  // El color entra con un fundido, y con el ordenador ocupado tarda más de lo que dura.
+  await esperar(1500)
   const pintado = await ev(`getComputedStyle(document.querySelector('.bo')).backgroundColor`)
   comprobar('el boceto cambia', pintado === 'rgb(28, 69, 131)', pintado)
   await ir(`/start/${e.key}?paso=${pide}`)
