@@ -98,7 +98,7 @@ export default function App() {
     // Se recuerda porque es una elección explícita: a partir de aquí ya no se le
     // sugiere el otro idioma aunque su navegador lo pida.
     guardarIdioma(nuevo)
-    irA(traducirRuta(location.pathname, nuevo) + location.search)
+    irA(traducirRuta(location.pathname, nuevo) + window.location.search)
   }
 
   const irAlInicio = () => irA(rutaDe('home', null, lang))
