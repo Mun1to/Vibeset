@@ -1,0 +1,20 @@
+/* El código de /start/check, en el que cada línea se puede tocar. Oscuro en los dos temas,
+   como todas las ventanas de código de la web. */
+
+.cz-codigo { overflow: hidden; }
+.cz-codigo .cz-nombre { padding: .6rem 1rem; border-bottom: 1px solid #27272a; font: 400 13px/1.4 var(--font-mono); color: #a1a1aa; }
+.cz-codigo ol { padding-block: .5rem; }
+.cz-codigo button {
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); width: 100%; min-height: 2.5rem;
+  align-items: center; padding: .3rem 1rem .3rem 0; text-align: left; cursor: pointer;
+  font: 400 14px/1.5 var(--font-mono); color: #e4e4e7;
+  /* Las líneas largas bajan de renglón: con el dedo, arrastrar hacia los lados y tocar a la
+     vez no hay quien lo haga. */
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.cz-codigo button:disabled { cursor: default; }
+.cz-codigo button:not(:disabled):hover { background: #18181b; }
+.cz-codigo button.cz-otra { background: #27272a; }
+.cz-codigo button.cz-esa { background: rgb(37 99 235 / .34); box-shadow: inset 3px 0 0 #60a5fa; color: #fff; }
+.cz-codigo button.cz-esa .lg-numero { color: #dbeafe; }
+.cz-codigo button:focus-visible { outline: 2px solid #60a5fa; outline-offset: -2px; }

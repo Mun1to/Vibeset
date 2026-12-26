@@ -1,38 +1,11 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { animate } from 'framer-motion'
 import { Cota } from '../Plano'
 import { huecosDe, rellenar, trozosDePlantilla } from '../../lib/encargo'
 import { conAncho } from '../../lib/marco'
+import { useAncho, useEjemplo } from './ejemplos'
 
 // Lo que tiene que salir en cada paso de un encargo, al lado de lo que hay que hacer.
-//
-// Las páginas de ejemplo son las que contestó el agente, enteras y sin retocar. Van
-// dentro del código y no en una dirección propia para que ningún buscador indexe el
-// currículum de una persona inventada.
-const EJEMPLOS = import.meta.glob('../../data/ejemplos/*.html', { query: '?raw', import: 'default' })
-
-function useEjemplo({ key }, lang, n) {
-  const [html, setHtml] = useState('')
-  useEffect(() => {
-    let vivo = true
-    EJEMPLOS[`../../data/ejemplos/${key}-${lang}-${n}.html`]?.().then((x) => { if (vivo) setHtml(x) })
-    return () => { vivo = false }
-  }, [key, lang, n])
-  return html
-}
-
-function useAncho() {
-  const ref = useRef(null)
-  const [ancho, setAncho] = useState(0)
-  useLayoutEffect(() => {
-    const medir = () => setAncho(ref.current?.clientWidth ?? 0)
-    medir()
-    const ro = new ResizeObserver(medir)
-    ro.observe(ref.current)
-    return () => ro.disconnect()
-  }, [])
-  return [ref, ancho]
-}
 
 // Una página a su ancho de verdad, reducida para que quepa. Sin guiones y sin poder
 // pulsarse: sus enlaces llevan a perfiles que no existen.
@@ -266,8 +239,7 @@ const MAX = 1280
 // La misma página con el ancho en la mano: es la comprobación que casi nadie hace y la
 // que decide si se puede leer donde se va a leer. El mando va encima de la ventana, que
 // al estrecharse crece hacia abajo, y así no se mueve mientras se arrastra.
-function Ventana({ encargo, muestra, paso, lang, t }) {
-  const html = useEjemplo(encargo, lang, muestra.ejemplo)
+export function Ventana({ html, titulo, pie, onAncho, t }) {
   const [caja, w] = useAncho()
   const [ancho, setAncho] = useState(MAX)
   const id = useId()
@@ -277,6 +249,7 @@ function Ventana({ encargo, muestra, paso, lang, t }) {
   const alto = bajo + (420 - bajo) * (MAX - ancho) / (MAX - MIN)
 
   useEffect(() => () => viaje.current?.stop(), [])
+  useEffect(() => { onAncho?.(ancho) }, [ancho, onAncho])
   const llevar = (hasta) => {
     viaje.current?.stop()
     viaje.current = animate(ancho, hasta, { duration: 0.45, ease: [0.2, 0.8, 0.2, 1], onUpdate: (v) => setAncho(Math.round(v)) })
@@ -284,12 +257,12 @@ function Ventana({ encargo, muestra, paso, lang, t }) {
 
   return (
     <figure className="m-0">
-      <figcaption className="text-sm text-tinta text-pretty">{paso[lang].pie}</figcaption>
+      {pie && <figcaption className="mb-3 text-sm text-tinta text-pretty">{pie}</figcaption>}
       <label htmlFor={id} className="sr-only">{t.encargoAncho}</label>
       <input
         id={id} type="range" min={MIN} max={MAX} value={ancho}
         onChange={(e) => { viaje.current?.stop(); setAncho(Number(e.target.value)) }}
-        className="deslizador mt-3"
+        className="deslizador"
       />
       <div className="flex justify-between gap-2">
         {ANCHOS.map(([px, nombre]) => (
@@ -306,13 +279,18 @@ function Ventana({ encargo, muestra, paso, lang, t }) {
           <Cota>{ancho} px</Cota>
           <div className="relative mt-2 overflow-hidden bg-white outline outline-1 outline-tinta" style={{ height: alto }}>
             {html && w > 0 && (
-              <Pagina html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={alto / escala} escala={escala} />
+              <Pagina html={html} titulo={titulo} ancho={ancho} alto={alto / escala} escala={escala} />
             )}
           </div>
         </div>
       </div>
     </figure>
   )
+}
+
+function VentanaDelPaso({ encargo, muestra, paso, lang, t }) {
+  const html = useEjemplo(encargo, lang, muestra.ejemplo)
+  return <Ventana html={html} titulo={encargo[lang].nombre} pie={paso[lang].pie} t={t} />
 }
 
 // ----------------------------------------------------------- los paneles de fuera
@@ -391,7 +369,7 @@ export function Navegador({ encargo, ejemplo, usuario, lang }) {
   )
 }
 
-const TIPOS = { huecos: Huecos, peticion: Peticion, telefono: Telefono, ventana: Ventana, panel: Panel }
+const TIPOS = { huecos: Huecos, peticion: Peticion, telefono: Telefono, ventana: VentanaDelPaso, panel: Panel }
 
 export default function Muestra(props) {
   const Tipo = TIPOS[props.muestra.tipo]

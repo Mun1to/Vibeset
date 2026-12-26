@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academy Timetable</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --booked: #16a34a;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1.25rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0.25rem 0 0;
+      opacity: 0.85;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: #334155;
+      color: #fff;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    tbody td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .day {
+      font-weight: 700;
+    }
+
+    .class-name {
+      font-weight: 600;
+    }
+
+    .level {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1.1rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      min-width: 110px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--primary-dark); }
+    .btn:active { transform: scale(0.97); }
+    .btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+    .btn.booked {
+      background: var(--booked);
+      cursor: default;
+    }
+
+    .empty {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Small screens: stack each row so every column, including Booking, fits without sideways scrolling */
+    @media (max-width: 600px) {
+      thead {
+        display: none;
+      }
+
+      table, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      tbody tr {
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      tbody td {
+        border-bottom: none;
+        padding: 0.35rem 1rem;
+      }
+
+      tbody td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--muted);
+        margin-bottom: 0.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Academy Timetable</h1>
+    <p>Monday · Tuesday · Wednesday</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Class</th>
+            <th scope="col">Time</th>
+            <th scope="col">Room</th>
+            <th scope="col">Booking</th>
+          </tr>
+        </thead>
+        <tbody id="timetable-body">
+<tr><td class="day" data-label="Day">Monday</td><td data-label="Class"><span class="class-name">Beginners Piano</span>
+                           <span class="level">Level 1</span></td><td data-label="Time">17:00 - 18:00</td><td data-label="Room">Room A</td><td class="action" data-label="Booking"><button type="button" class="btn" aria-label="Book Beginners Piano on Monday at 17:00 - 18:00">Book</button></td></tr><tr><td class="day" data-label="Day">Monday</td><td data-label="Class"><span class="class-name">Guitar Workshop</span>
+                           <span class="level">Intermediate</span></td><td data-label="Time">18:30 - 19:30</td><td data-label="Room">Room B</td><td class="action" data-label="Booking"><button type="button" class="btn" aria-label="Book Guitar Workshop on Monday at 18:30 - 19:30">Book</button></td></tr><tr><td class="day" data-label="Day">Tuesday</td><td data-label="Class"><span class="class-name">Yoga Flow</span>
+                           <span class="level">All levels</span></td><td data-label="Time">09:00 - 10:00</td><td data-label="Room">Studio 1</td><td class="action" data-label="Booking"><button type="button" class="btn" aria-label="Book Yoga Flow on Tuesday at 09:00 - 10:00">Book</button></td></tr><tr><td class="day" data-label="Day">Tuesday</td><td data-label="Class"><span class="class-name">Spanish Conversation</span>
+                           <span class="level">B1</span></td><td data-label="Time">19:00 - 20:00</td><td data-label="Room">Room C</td><td class="action" data-label="Booking"><button type="button" class="btn" aria-label="Book Spanish Conversation on Tuesday at 19:00 - 20:00">Book</button></td></tr><tr><td class="day" data-label="Day">Wednesday</td><td data-label="Class"><span class="class-name">Drawing &amp; Painting</span>
+                           <span class="level">Adults</span></td><td data-label="Time">10:00 - 11:30</td><td data-label="Room">Room D</td><td class="action" data-label="Booking"><button type="button" class="btn" aria-label="Book Drawing &amp; Painting on Wednesday at 10:00 - 11:30">Book</button></td></tr><tr><td class="day" data-label="Day">Wednesday</td><td data-label="Class"><span class="class-name">Mathematics</span>
+                           <span class="level">Secondary</span></td><td data-label="Time">16:30 - 17:30</td><td data-label="Room">Room A</td><td class="action" data-label="Booking"><button type="button" class="btn" aria-label="Book Mathematics on Wednesday at 16:30 - 17:30">Book</button></td></tr>
+</tbody>
+      </table>
+    </div>
+  </main>
+
+</body>
+</html>

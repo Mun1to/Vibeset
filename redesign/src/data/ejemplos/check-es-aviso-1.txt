@@ -1,0 +1,13 @@
+async function altaBoletin(email) {
+  // Supone autenticación Bearer; ajusta el header si la API usa otro esquema
+  const respuesta = await fetch("https://api.ejemplo.com/altas", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer clave-de-ejemplo-1234"
+    },
+    body: JSON.stringify({ email })
+  });
+  if (!respuesta.ok) throw new Error(`Error al dar de alta: ${respuesta.status}`);
+  return respuesta.json();
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=360, initial-scale=1">
+<title>Repartir cuenta</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 360px;
+    height: 468px;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    background: #f2f4f8;
+    color: #1d2330;
+  }
+  .card {
+    width: 360px;
+    height: 468px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  h1 { font-size: 20px; text-align: center; }
+  label { display: block; font-size: 16px; margin-bottom: 4px; }
+  input {
+    width: 100%;
+    height: 44px;
+    font-size: 16px;
+    padding: 8px 12px;
+    border: 1px solid #c3cad9;
+    border-radius: 8px;
+    background: #fff;
+  }
+  input:focus { outline: 2px solid #4a7dff; border-color: transparent; }
+  button {
+    width: 100%;
+    height: 46px;
+    flex: none;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background: #4a7dff;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:active { background: #3a6ae8; }
+  .resultado {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .resultado .etiqueta { font-size: 16px; color: #5b6478; }
+  .resultado .valor { font-size: 32px; font-weight: 700; margin: 6px 0; }
+  .resultado .detalle { font-size: 16px; color: #5b6478; }
+  .error { color: #c0392b; min-height: 20px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Repartir cuenta</h1>
+
+  <div>
+    <label for="total">Total de la cuenta (€)</label>
+    <input id="total" type="text" inputmode="decimal" placeholder="Ej: 85,50">
+  </div>
+
+  <div>
+    <label for="personas">Número de personas</label>
+    <input id="personas" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej: 4">
+  </div>
+
+  <button id="calcular">Calcular</button>
+
+  <div class="error" id="error"></div>
+
+  <div class="resultado">
+    <div class="etiqueta">Cada uno paga</div>
+    <div class="valor" id="valor">-</div>
+    <div class="detalle" id="detalle"></div>
+  </div>
+</div>
+
+<script>
+  // Elementos del DOM
+  const totalInput = document.getElementById('total');
+  const personasInput = document.getElementById('personas');
+  const boton = document.getElementById('calcular');
+  const errorEl = document.getElementById('error');
+  const valorEl = document.getElementById('valor');
+  const detalleEl = document.getElementById('detalle');
+
+  function formatear(n) {
+    return n.toFixed(2).replace('.', ',') + ' €';
+  }
+
+  function calcular() {
+    errorEl.textContent = '';
+    valorEl.textContent = '-';
+    detalleEl.textContent = '';
+
+    // Admite coma decimal (25,50) convirtiéndola a punto antes de leer el número
+    const total = parseFloat(totalInput.value.replace(',', '.'));
+    const personas = parseInt(personasInput.value, 10);
+
+    if (isNaN(total) || total < 0) {
+      errorEl.textContent = 'Introduce un total válido.';
+      return;
+    }
+    if (isNaN(personas) || personas < 1) {
+      errorEl.textContent = 'Introduce al menos 1 persona.';
+      return;
+    }
+
+    // Trabajamos en céntimos para evitar errores de redondeo
+    const centimos = Math.round(total * 100);
+    const base = Math.floor(centimos / personas);
+    const resto = centimos % personas;
+
+    valorEl.textContent = formatear(base / 100);
+
+    if (resto > 0) {
+      detalleEl.textContent = resto + (resto === 1 ? ' persona paga' : ' personas pagan') +
+        ' ' + formatear((base + 1) / 100) + ' (por los céntimos sobrantes)';
+    } else {
+      detalleEl.textContent = 'Reparto exacto entre ' + personas +
+        (personas === 1 ? ' persona' : ' personas');
+    }
+  }
+
+  boton.addEventListener('click', calcular);
+  totalInput.addEventListener('keydown', e => { if (e.key === 'Enter') calcular(); });
+  personasInput.addEventListener('keydown', e => { if (e.key === 'Enter') calcular(); });
+</script>
+</body>
+</html>

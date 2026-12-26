@@ -295,7 +295,7 @@ const encargo = (e, t, lang) => {
   return `
   <h1>${esc(d.nombre)}</h1>
   ${p(d.frase)}
-  ${ul([...d.necesitas, [t.encargoComprobado, fechaLarga(e.revisado, lang)]].map(([que, dato]) => `<b>${esc(que)}</b>${nota(dato)}`))}
+  ${typeof d.necesitas === 'string' ? p(d.necesitas) : ul([...d.necesitas, [t.encargoComprobado, fechaLarga(e.revisado, lang)]].map(([que, dato]) => `<b>${esc(que)}</b>${nota(dato)}`))}
   ${e.pasos.map((x, i) => {
     const s = x[lang]
     const { muestra } = x
@@ -304,11 +304,13 @@ const encargo = (e, t, lang) => {
       (x.copia === 'peticion' ? `<pre><code>${esc(peticionEntera(e, {}, lang))}</code></pre>${ul(e.peticion.map((q) => `<b>${esc(q[lang].rotulo)}</b>${nota(q[lang].por)}`))}` : '') +
       (x.copia === 'falta' ? `<pre><code>${esc(mensajeFalta(x, '', lang))}</code></pre>` : '') +
       (x.abre ? ul(x.abre.map((b) => a(b.sin ?? b.url, b[lang]))) : '') +
-      (muestra.tipo === 'panel' ? ul(muestra.filas.map((f) => `<b>${esc([f.rotulo, poner(f.valor)].filter(Boolean).join(': '))}</b>${nota(f[lang])}`)) : '') +
+      (x.caza ? `${p(s.ves)}${p(s.porque)}<h3>${esc(t.cazaDilo)}</h3><blockquote>${esc(s.dilo)}</blockquote>` : '') +
+      (muestra?.tipo === 'panel' ? ul(muestra.filas.map((f) => `<b>${esc([f.rotulo, poner(f.valor)].filter(Boolean).join(': '))}</b>${nota(f[lang])}`)) : '') +
       p(s.aviso) + p(s.avisoMac) + p(s.pie) +
       (x.comprueba ? `<h3>${esc(t.compruebaTitulo)}</h3>${comprobaciones(x.comprueba, t, lang)}` : '')
   }).join('')}
   <h2>${esc(d.fin.titulo)}</h2>${p(d.fin.texto)}
+  ${e.lista ? comprobaciones(e.lista, t, lang) + `<h3>${esc(d.fin.agenteTitulo)}</h3>${p(d.fin.agente)}<pre><code>${esc(e.revisa[lang])}</code></pre>` : ''}
   <h3>${esc(d.fin.entrevistaTitulo)}</h3>${p(d.fin.entrevista)}${p(d.fin.ejemplo)}
   ${p(t.encargoFirma(fechaLarga(e.fecha, lang), e.probado))}`
 }

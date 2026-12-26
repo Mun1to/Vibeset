@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horario de la academia</title>
+  <style>
+    /* Variables de color */
+    :root {
+      --color-fondo: #f4f6fb;
+      --color-tarjeta: #ffffff;
+      --color-primario: #3b5bdb;
+      --color-primario-hover: #2f4ac0;
+      --color-texto: #1f2937;
+      --color-texto-suave: #6b7280;
+      --color-borde: #e5e7eb;
+      --color-reservado: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      line-height: 1.5;
+    }
+
+    .contenedor {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin: 0 0 4px;
+    }
+
+    .subtitulo {
+      margin: 0 0 20px;
+      color: var(--color-texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .tarjeta {
+      background: var(--color-tarjeta);
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: #eef2ff;
+      color: var(--color-primario);
+      text-align: left;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 14px 16px;
+    }
+
+    tbody tr {
+      border-top: 1px solid var(--color-borde);
+    }
+
+    tbody tr.inicio-dia {
+      border-top: 2px solid var(--color-borde);
+    }
+
+    td {
+      padding: 14px 16px;
+      vertical-align: middle;
+    }
+
+    td.dia {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td.clase {
+      font-weight: 500;
+    }
+
+    .boton-reservar {
+      background: var(--color-primario);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      min-width: 110px;
+    }
+
+    .boton-reservar:hover {
+      background: var(--color-primario-hover);
+    }
+
+    .boton-reservar:focus-visible {
+      outline: 3px solid #a5b4fc;
+      outline-offset: 2px;
+    }
+
+    .boton-reservar.reservado {
+      background: var(--color-reservado);
+    }
+
+    /* Móviles: cada clase se muestra como tarjeta apilada para que el botón sea visible sin desplazarse */
+    @media (max-width: 600px) {
+      thead {
+        display: none;
+      }
+
+      table,
+      tbody,
+      tr,
+      td {
+        display: block;
+        width: 100%;
+      }
+
+      tbody tr {
+        padding: 12px 16px;
+      }
+
+      td {
+        padding: 4px 0;
+      }
+
+      td.dia:empty {
+        display: none;
+      }
+
+      td[data-etiqueta]::before {
+        content: attr(data-etiqueta) ": ";
+        font-weight: 600;
+        color: var(--color-texto-suave);
+      }
+
+      td.accion {
+        padding-top: 8px;
+      }
+
+      .boton-reservar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Horario de la academia</h1>
+    <p class="subtitulo">Selecciona una clase y pulsa «Reservar» para apuntarte.</p>
+
+    <div class="tarjeta">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Día</th>
+            <th scope="col">Clase</th>
+            <th scope="col">Hora</th>
+            <th scope="col">Aula</th>
+            <th scope="col">Reserva</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Lunes -->
+          <tr>
+            <td class="dia" data-etiqueta="Día">Lunes</td>
+            <td class="clase" data-etiqueta="Clase">Inglés básico</td>
+            <td data-etiqueta="Hora">17:00 - 18:00</td>
+            <td data-etiqueta="Aula">Aula 1</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="dia" data-etiqueta="Día"></td>
+            <td class="clase" data-etiqueta="Clase">Matemáticas</td>
+            <td data-etiqueta="Hora">18:00 - 19:00</td>
+            <td data-etiqueta="Aula">Aula 2</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="dia" data-etiqueta="Día"></td>
+            <td class="clase" data-etiqueta="Clase">Programación</td>
+            <td data-etiqueta="Hora">19:00 - 20:30</td>
+            <td data-etiqueta="Aula">Laboratorio</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+
+          <!-- Martes -->
+          <tr class="inicio-dia">
+            <td class="dia" data-etiqueta="Día">Martes</td>
+            <td class="clase" data-etiqueta="Clase">Francés intermedio</td>
+            <td data-etiqueta="Hora">17:30 - 18:30</td>
+            <td data-etiqueta="Aula">Aula 3</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="dia" data-etiqueta="Día"></td>
+            <td class="clase" data-etiqueta="Clase">Dibujo artístico</td>
+            <td data-etiqueta="Hora">18:30 - 20:00</td>
+            <td data-etiqueta="Aula">Aula 4</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="dia" data-etiqueta="Día"></td>
+            <td class="clase" data-etiqueta="Clase">Física</td>
+            <td data-etiqueta="Hora">20:00 - 21:00</td>
+            <td data-etiqueta="Aula">Aula 2</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+
+          <!-- Miércoles -->
+          <tr class="inicio-dia">
+            <td class="dia" data-etiqueta="Día">Miércoles</td>
+            <td class="clase" data-etiqueta="Clase">Inglés conversación</td>
+            <td data-etiqueta="Hora">17:00 - 18:00</td>
+            <td data-etiqueta="Aula">Aula 1</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="dia" data-etiqueta="Día"></td>
+            <td class="clase" data-etiqueta="Clase">Música (guitarra)</td>
+            <td data-etiqueta="Hora">18:00 - 19:00</td>
+            <td data-etiqueta="Aula">Sala de música</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+          <tr>
+            <td class="dia" data-etiqueta="Día"></td>
+            <td class="clase" data-etiqueta="Clase">Cocina creativa</td>
+            <td data-etiqueta="Hora">19:30 - 21:00</td>
+            <td data-etiqueta="Aula">Taller</td>
+            <td class="accion" data-etiqueta="Reserva">
+              <button class="boton-reservar" type="button">Reservar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    // Gestiona el botón «Reservar»: al pulsarlo cambia a «Reservada» y se puede deshacer.
+    document.querySelectorAll('.boton-reservar').forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        const reservado = boton.classList.toggle('reservado');
+        boton.textContent = reservado ? 'Reservada' : 'Reservar';
+        boton.setAttribute('aria-pressed', String(reservado));
+      });
+    });
+  </script>
+</body>
+</html>

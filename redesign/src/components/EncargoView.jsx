@@ -7,6 +7,7 @@ import Comprueba from './Comprueba'
 import CopiarAgente from './CopiarAgente'
 import NoEncontrado from './NoEncontrado'
 import Muestra, { Navegador } from './encargo/Muestras'
+import Caza from './encargo/Caza'
 import { ENCARGOS } from '../data/encargos'
 import { TEXTOS } from '../data/i18nDentro'
 import { esMac } from '../lib/atajos'
@@ -94,6 +95,17 @@ function Encargo({ encargo, lang, t }) {
   }, [actual])
 
   const empezado = actual > 0
+  // Si no hace falta nada, se dice en una frase y no en una tabla de «ninguna» y «nada».
+  const nada = typeof d.necesitas === 'string'
+  const siguiente = actual + 1 < total ? t.encargoSeguir(actual + 2) : d.acabar
+  const cabeza = paso && (
+    <>
+      <p className="text-sm text-tinta-suave lg:sr-only">{t.encargoPaso(actual + 1, total)}</p>
+      <h2 ref={titulo} tabIndex={-1} className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.15] text-balance outline-none">
+        {paso[lang].titulo}
+      </h2>
+    </>
+  )
   const usuario = avance.usuario || pasos.find((p) => p.rellena === 'usuario')?.[lang].hueco
   const llevar = () =>
     `${window.location.origin}${rutaDe('guia', encargo.key, lang)}${direccion(actual)}#sigue=${empaquetar(avance)}`
@@ -103,7 +115,7 @@ function Encargo({ encargo, lang, t }) {
       <Canal>
         {/* Lo que hace falta se dice antes de empezar y una sola vez: del segundo paso en
             adelante queda el nombre, y el sitio es para el paso. */}
-        <header className={empezado ? 'flex items-center gap-x-3 px-5 sm:px-9 py-1.5' : 'grid grid-cols-1 lg:grid-cols-2 gap-y-6 px-5 sm:px-9 pt-3 pb-8'}>
+        <header className={empezado ? 'flex items-center gap-x-3 px-5 sm:px-9 py-1.5' : `grid grid-cols-1 lg:grid-cols-2 px-5 sm:px-9 pt-3 ${nada ? 'gap-y-3 pb-6' : 'gap-y-6 pb-8'}`}>
           <div className={empezado ? 'contents' : ''}>
             <Link
               to={rutaDe('guia', null, lang)}
@@ -115,9 +127,15 @@ function Encargo({ encargo, lang, t }) {
             <h1 className={empezado ? 'sm:ml-auto text-sm font-semibold text-tinta' : 'mt-2 text-3xl font-extrabold tracking-tight leading-[1.12] text-balance'}>
               {d.nombre}
             </h1>
-            {!empezado && <p className="mt-3 text-base text-tinta max-w-[42ch] text-pretty">{d.frase}</p>}
+            {!empezado && !nada && <p className="mt-3 text-base text-tinta max-w-[42ch] text-pretty">{d.frase}</p>}
           </div>
-          {!empezado && (
+          {!empezado && nada && (
+            <div className="lg:pl-9 lg:pt-3 lg:self-end max-w-[58ch]">
+              <p className="text-base text-tinta text-pretty">{d.frase}</p>
+              <p className="mt-1.5 text-sm text-tinta-suave text-pretty">{d.necesitas}</p>
+            </div>
+          )}
+          {!empezado && !nada && (
             <dl className="text-sm lg:pl-9 lg:pt-1.5">
               {[...d.necesitas, [t.encargoComprobado, fechaLarga(encargo.revisado, lang)]].map(([que, dato]) => (
                 <div key={que} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 py-2 border-t border-linea first:border-t-0">
@@ -159,15 +177,18 @@ function Encargo({ encargo, lang, t }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.28, ease: 'easeOut' }}
-          className="grid grid-cols-1 lg:grid-cols-2"
+          className={`grid grid-cols-1 lg:grid-cols-2${paso?.caza ? ' lg:grid-rows-[auto_1fr]' : ''}`}
         >
-          {paso ? (
+          {paso?.caza ? (
+            <Caza
+              key={paso.id}
+              encargo={encargo} paso={paso} seguir={seguir} siguiente={siguiente} lang={lang} t={t}
+              cabeza={<>{cabeza}<p className="mt-3 text-base text-tinta max-w-[54ch] text-pretty">{paso[lang].texto}</p></>}
+            />
+          ) : paso ? (
             <>
               <div className="px-5 sm:px-9 py-8 lg:py-10 lg:border-r border-linea min-w-0">
-                <p className="text-sm text-tinta-suave lg:sr-only">{t.encargoPaso(actual + 1, total)}</p>
-                <h2 ref={titulo} tabIndex={-1} className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight leading-[1.15] text-balance outline-none">
-                  {paso[lang].titulo}
-                </h2>
+                {cabeza}
                 <Paso
                   key={paso.id}
                   encargo={encargo} paso={paso} avance={avance} poner={poner}
@@ -177,7 +198,7 @@ function Encargo({ encargo, lang, t }) {
                   type="button" onClick={seguir}
                   className={`${tieneAccion(paso) ? 'boton-2' : 'boton-1'}${paso.ordenador ? ' cede' : ''} mt-8 w-full sm:w-auto`}
                 >
-                  {actual + 1 < total ? t.encargoSeguir(actual + 2) : d.acabar}
+                  {siguiente}
                 </button>
               </div>
               <div className="px-5 sm:px-9 py-8 lg:py-10 min-w-0 bg-panel max-lg:border-t border-linea">
@@ -192,6 +213,8 @@ function Encargo({ encargo, lang, t }) {
                 </div>
               </div>
             </>
+          ) : encargo.lista ? (
+            <Repaso encargo={encargo} titulo={titulo} lang={lang} t={t} />
           ) : (
             <Final encargo={encargo} usuario={usuario} titulo={titulo} lang={lang} t={t} />
           )}
@@ -224,7 +247,7 @@ function Paso({ encargo, paso, avance, poner, usuario, llevar, lang, t }) {
       <p className="mt-3 text-base text-tinta max-w-[54ch] text-pretty">{d.texto}</p>
 
       {paso.rellena === 'campos' && (
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5 items-start">
+        <div className={`mt-6 grid grid-cols-1 gap-5 items-start${encargo.campos.length % 2 ? '' : ' sm:grid-cols-2'}`}>
           {encargo.campos.map((c) => (
             <Campo
               key={c.id} rotulo={c[lang].rotulo} ejemplo={c[lang].ejemplo}
@@ -261,7 +284,7 @@ function Paso({ encargo, paso, avance, poner, usuario, llevar, lang, t }) {
       {paso.copia === 'peticion' && (
         <>
           <CopiarAgente t={t} texto={peticionEntera(encargo, avance.campos, lang)} etiqueta={d.copiar} enlace={llevar} className="mt-6" />
-          {faltan > 0 && <p className="mt-2.5 text-sm text-tinta-suave text-pretty">{t.encargoFaltan(faltan)}</p>}
+          {faltan > 0 && <p className="mt-2.5 text-sm text-tinta-suave text-pretty">{t.encargoFaltan(faltan, paso.rellena === 'campos')}</p>}
         </>
       )}
       {paso.copia === 'falta' && (
@@ -365,6 +388,28 @@ function TuEnlace({ usuario, muestra, etiqueta, t }) {
         <p className="mt-1.5 text-sm text-tinta-suave text-pretty">{t.encargoSinUsuario}</p>
       )}
     </div>
+  )
+}
+
+// El final de un encargo que enseña a comprobar: la lista para pasársela a lo propio, que se
+// queda marcada en el navegador, y el mismo repaso pedido a un agente.
+function Repaso({ encargo, titulo, lang, t }) {
+  const { fin } = encargo[lang]
+  return (
+    <>
+      <div className="px-5 sm:px-9 py-8 lg:py-10 lg:border-r border-linea min-w-0">
+        <h2 ref={titulo} tabIndex={-1} className="text-3xl sm:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] outline-none">{fin.titulo}</h2>
+        <p className="mt-4 text-base text-tinta max-w-[50ch] text-pretty">{fin.texto}</p>
+        <Comprueba t={t} lang={lang} id={`start/${encargo.key}`} pasos={encargo.lista} como="h3" className="mt-7" />
+      </div>
+      <div className="px-5 sm:px-9 py-8 lg:py-10 min-w-0 bg-panel max-lg:border-t border-linea">
+        <h3 className="text-xl font-bold tracking-tight">{fin.agenteTitulo}</h3>
+        <p className="mt-2 text-base text-tinta max-w-[54ch] text-pretty">{fin.agente}</p>
+        <CopiarAgente t={t} texto={encargo.revisa[lang]} etiqueta={fin.copiar} className="mt-5" />
+        <h3 className="mt-10 text-xl font-bold tracking-tight">{fin.entrevistaTitulo}</h3>
+        <p className="mt-2 text-base text-tinta max-w-[54ch] text-pretty">{fin.entrevista}</p>
+      </div>
+    </>
   )
 }
 

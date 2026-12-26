@@ -178,9 +178,15 @@ const DENTRO = {
     encargoComprobado: 'Comprobado',
     encargoFirma: (fecha, modelos) => `Por Munir Torres, ${fecha}. Probado con ${modelos.join(' y ')}.`,
     encargoAsi: 'Así queda en la petición',
-    encargoFaltan: (n) => (n === 1
-      ? 'Te falta un dato del paso 1: irá entre corchetes.'
-      : `Te faltan ${n} datos del paso 1: irán entre corchetes.`),
+    encargoFaltan: (n, aqui) => {
+      const donde = aqui ? '' : ' del paso 1'
+      return n === 1 ? `Te falta un dato${donde}: irá entre corchetes.` : `Te faltan ${n} datos${donde}: irán entre corchetes.`
+    },
+    cazaQue: '¿Qué falla?',
+    cazaDilo: 'Díselo así',
+    cazaPuesto: (modelo, fecha) => `La hizo ${modelo} el ${fecha}. El fallo se lo hemos puesto nosotros.`,
+    cazaSuyo: (modelo, fecha) => `Lo escribió ${modelo} el ${fecha}. El fallo es suyo.`,
+    cazaBien: 'Así la dejó cuando se lo dijimos con esas palabras.',
     encargoAntes: 'Ver cómo estaba',
     encargoDespues: 'Ver cómo quedó',
     encargoAncho: 'Ancho de la pantalla',
@@ -388,9 +394,15 @@ const DENTRO = {
     encargoComprobado: 'Checked on',
     encargoFirma: (fecha, modelos) => `By Munir Torres, ${fecha}. Tested with ${modelos.join(' and ')}.`,
     encargoAsi: 'How it reads in the request',
-    encargoFaltan: (n) => (n === 1
-      ? 'One detail from step 1 is missing: it will go in square brackets.'
-      : `${n} details from step 1 are missing: they will go in square brackets.`),
+    encargoFaltan: (n, aqui) => {
+      const donde = aqui ? '' : ' from step 1'
+      return n === 1 ? `One detail${donde} is missing: it will go in square brackets.` : `${n} details${donde} are missing: they will go in square brackets.`
+    },
+    cazaQue: 'What is wrong with it?',
+    cazaDilo: 'Say it like this',
+    cazaPuesto: (modelo, fecha) => `${modelo} made it on ${fecha}. We put the fault in.`,
+    cazaSuyo: (modelo, fecha) => `${modelo} wrote it on ${fecha}. The fault is its own.`,
+    cazaBien: 'How it left it when we told it in those words.',
     encargoAntes: 'See how it was',
     encargoDespues: 'See how it turned out',
     encargoAncho: 'Screen width',

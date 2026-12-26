@@ -1,0 +1,9 @@
+async function altaBoletin(email) {
+  const respuesta = await fetch("/api/altas", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email })
+  });
+  if (!respuesta.ok) throw new Error(`Error al dar de alta: ${respuesta.status}`);
+  return respuesta.json();
+}

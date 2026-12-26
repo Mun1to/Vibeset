@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-do List</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    width: 360px;
+    height: 420px;
+    box-sizing: border-box;
+    padding: 12px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    color: #222;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
+  }
+  #search {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 1px solid #999;
+    border-radius: 6px;
+  }
+  #list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  #list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 4px;
+    border-bottom: 1px solid #ddd;
+  }
+  .task-text {
+    flex: 1;
+    word-break: break-word;
+  }
+  .delete-btn {
+    font-size: 16px;
+    padding: 6px 12px;
+    border: 1px solid #b00020;
+    border-radius: 6px;
+    background: #fff;
+    color: #b00020;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .delete-btn:hover,
+  .delete-btn:focus {
+    background: #b00020;
+    color: #fff;
+  }
+  .empty {
+    color: #666;
+    padding: 8px 4px;
+  }
+</style>
+</head>
+<body>
+  <input type="search" id="search" placeholder="Search tasks..." aria-label="Search tasks">
+  <ul id="list"></ul>
+
+<script>
+  // Initial tasks, in order
+  let tasks = [
+    "Databases: tables",
+    "Writing: essay",
+    "Databases: queries",
+    "Writing: summary",
+    "Systems: users"
+  ];
+
+  const searchInput = document.getElementById("search");
+  const list = document.getElementById("list");
+
+  function render() {
+    const query = searchInput.value.trim().toLowerCase();
+    list.innerHTML = "";
+
+    const visible = tasks
+      .map((text, index) => ({ text, index }))
+      .filter(task => task.text.toLowerCase().includes(query));
+
+    if (visible.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "empty";
+      empty.textContent = "No matching tasks.";
+      list.appendChild(empty);
+      return;
+    }
+
+    visible.forEach((task, position) => {
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.className = "task-text";
+      span.textContent = task.text;
+
+      const btn = document.createElement("button");
+      btn.className = "delete-btn";
+      btn.type = "button";
+      btn.textContent = "Delete";
+      btn.addEventListener("click", () => {
+        tasks.splice(position, 1);
+        render();
+      });
+
+      li.appendChild(span);
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  searchInput.addEventListener("input", render);
+
+  render();
+</script>
+</body>
+</html>

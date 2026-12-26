@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill Splitter</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 360px;
+    height: 420px;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    background: #f4f6fb;
+    color: #1d2233;
+  }
+
+  .app {
+    width: 360px;
+    height: 420px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  h1 {
+    font-size: 20px;
+    text-align: center;
+    color: #3a4bd1;
+  }
+
+  label {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    height: 44px;
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 2px solid #c7cde0;
+    border-radius: 8px;
+    background: #fff;
+    color: #1d2233;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #3a4bd1;
+  }
+
+  button {
+    width: 100%;
+    height: 46px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background: #3a4bd1;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  button:active {
+    background: #2d3bb0;
+  }
+
+  .result {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 2px solid #c7cde0;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .result .caption {
+    font-size: 16px;
+    color: #5a6280;
+  }
+
+  .result .amount {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1d2233;
+    margin: 6px 0;
+  }
+
+  .result .detail {
+    font-size: 16px;
+    color: #5a6280;
+  }
+
+  .error {
+    color: #c0392b;
+    font-size: 16px;
+    min-height: 20px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Split the Bill</h1>
+
+  <div>
+    <label for="total">Total bill ($)</label>
+    <input type="text" id="total" placeholder="e.g. 85.50" inputmode="decimal">
+  </div>
+
+  <div>
+    <label for="people">Number of people</label>
+    <input type="number" id="people" min="1" step="1" placeholder="e.g. 4" inputmode="numeric">
+  </div>
+
+  <button id="calc">Calculate</button>
+
+  <div class="error" id="error"></div>
+
+  <div class="result">
+    <div class="caption">Each person pays</div>
+    <div class="amount" id="perPerson">$0.00</div>
+    <div class="detail" id="detail">Enter a total and number of people</div>
+  </div>
+</div>
+
+<script>
+  const totalInput = document.getElementById('total');
+  const peopleInput = document.getElementById('people');
+  const button = document.getElementById('calc');
+  const errorEl = document.getElementById('error');
+  const perPersonEl = document.getElementById('perPerson');
+  const detailEl = document.getElementById('detail');
+
+  function calculate() {
+    const total = parseFloat(totalInput.value);
+    const people = parseInt(peopleInput.value, 10);
+
+    errorEl.textContent = '';
+
+    if (isNaN(total) || total < 0) {
+      errorEl.textContent = 'Please enter a valid total.';
+      perPersonEl.textContent = '$0.00';
+      detailEl.textContent = 'Enter a total and number of people';
+      return;
+    }
+
+    if (isNaN(people) || people < 1) {
+      errorEl.textContent = 'Please enter at least 1 person.';
+      perPersonEl.textContent = '$0.00';
+      detailEl.textContent = 'Enter a total and number of people';
+      return;
+    }
+
+    // Work in cents to avoid floating point issues.
+    const totalCents = Math.round(total * 100);
+    const baseCents = Math.floor(totalCents / people);
+    const remainder = totalCents - baseCents * people;
+
+    const perPerson = (totalCents / people) / 100;
+    perPersonEl.textContent = '$' + (Math.ceil(totalCents / people) / 100).toFixed(2);
+
+    if (remainder === 0) {
+      detailEl.textContent = people + (people === 1 ? ' person' : ' people') + ', split evenly';
+    } else {
+      // Some people pay one cent more so the sum matches the total exactly.
+      const extraPayers = remainder;
+      const lowPayers = people - extraPayers;
+      detailEl.textContent =
+        lowPayers + ' pay $' + (baseCents / 100).toFixed(2) +
+        ', ' + extraPayers + ' pay $' + ((baseCents + 1) / 100).toFixed(2);
+    }
+  }
+
+  button.addEventListener('click', calculate);
+  totalInput.addEventListener('input', calculate);
+  peopleInput.addEventListener('input', calculate);
+</script>
+</body>
+</html>

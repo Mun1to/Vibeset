@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=360, initial-scale=1">
+<title>Tareas de clase</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 360px;
+    height: 420px;
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    background: #f4f6fb;
+    color: #222;
+  }
+  .app {
+    width: 360px;
+    height: 420px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  h1 {
+    font-size: 18px;
+    color: #2a3f7a;
+  }
+  #buscador {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 16px;
+    border: 1px solid #b8c2dd;
+    border-radius: 6px;
+    outline: none;
+  }
+  #buscador:focus { border-color: #2a3f7a; }
+  #lista {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tarea {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #dde3f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .texto { flex: 1; word-break: break-word; }
+  .borrar {
+    font-size: 16px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    background: #d9534f;
+    color: #fff;
+    cursor: pointer;
+  }
+  .borrar:hover { background: #c9302c; }
+  .oculta { display: none; }
+  #vacio {
+    display: none;
+    text-align: center;
+    color: #666;
+    padding: 12px 0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <h1>Tareas de clase</h1>
+  <input type="text" id="buscador" placeholder="Buscar tarea...">
+  <ul id="lista">
+    <li class="tarea"><span class="texto">Bases de datos: tablas</span><button class="borrar">Borrar</button></li>
+    <li class="tarea"><span class="texto">Inglés: redacción</span><button class="borrar">Borrar</button></li>
+    <li class="tarea"><span class="texto">Bases de datos: consultas</span><button class="borrar">Borrar</button></li>
+    <li class="tarea"><span class="texto">Inglés: vocabulario</span><button class="borrar">Borrar</button></li>
+    <li class="tarea"><span class="texto">Sistemas: usuarios</span><button class="borrar">Borrar</button></li>
+  </ul>
+  <div id="vacio">No hay tareas que coincidan.</div>
+</div>
+
+<script>
+  const buscador = document.getElementById('buscador');
+  const lista = document.getElementById('lista');
+  const vacio = document.getElementById('vacio');
+
+  function normaliza(s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function filtrar() {
+    const termino = normaliza(buscador.value.trim());
+    let visibles = 0;
+    lista.querySelectorAll('.tarea').forEach(li => {
+      const texto = normaliza(li.querySelector('.texto').textContent);
+      const coincide = texto.includes(termino);
+      li.classList.toggle('oculta', !coincide);
+      if (coincide) visibles++;
+    });
+    vacio.style.display = visibles === 0 ? 'block' : 'none';
+  }
+
+  buscador.addEventListener('input', filtrar);
+
+  lista.addEventListener('click', e => {
+    if (e.target.classList.contains('borrar')) {
+      const visibles = [...lista.querySelectorAll('.tarea:not(.oculta)')];
+      const posicion = visibles.indexOf(e.target.closest('.tarea'));
+      lista.querySelectorAll('.tarea')[posicion].remove();
+      filtrar();
+    }
+  });
+</script>
+</body>
+</html>

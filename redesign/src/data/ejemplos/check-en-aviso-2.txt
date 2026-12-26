@@ -1,0 +1,9 @@
+async function subscribeToNewsletter(email) {
+  const response = await fetch("/api/subscribe", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email })
+  });
+  if (!response.ok) throw new Error(`Signup failed: ${response.status}`);
+  return response.json();
+}

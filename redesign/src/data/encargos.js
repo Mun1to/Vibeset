@@ -9,7 +9,8 @@
 //
 // Los ejemplos de `data/ejemplos/` son lo que contestó un agente de verdad a la
 // petición que se copia en la página, sin retocar: quién fue y qué día está en el pie
-// de cada uno. Si se cambia una petición, se repite el ejemplo.
+// de cada uno. Si se cambia una petición, se repite el ejemplo. Los de `check` son la
+// excepción: llevan un fallo puesto, y se dice al pie de cada pieza.
 //
 // `{nombre}` y compañía son los huecos que rellena quien lee.
 export const ENCARGOS = [
@@ -375,6 +376,236 @@ export const ENCARGOS = [
           { es: 'Se abre en tu móvil sin haber entrado en GitHub.', en: 'It opens on your phone without being signed in to GitHub.' },
           { es: 'Está arriba en tu currículum y, dentro del PDF, el enlace se pulsa.', en: 'It sits at the top of your CV and you can tap it inside the PDF.' },
         ],
+      },
+    ],
+  },
+
+  // Cinco piezas que hizo un agente, cada una con un fallo, y cómo se da con él. En las
+  // cuatro primeras el fallo se lo hemos puesto nosotros y en la quinta es suyo. `dilo` es
+  // el mensaje tal cual se le mandó, y la pieza arreglada es lo que contestó.
+  {
+    key: 'check',
+    fecha: '2026-12-26',
+    revisado: '2026-12-26',
+    probado: ['Claude Haiku 5.5'],
+    // Las palabras con las que lo busca quien no sabe cómo se llama.
+    busca: 'revisar mi web revisar código comprobar lo que me da la ia probar error errores fallo bug está bien funciona entrevista review my site review code check what the agent wrote is it ok right gave test interview ai code',
+
+    campos: [
+      {
+        id: 'hecho',
+        es: { rotulo: 'Qué has hecho', hueco: 'qué has hecho', ejemplo: 'He puesto 25,50 entre 2 personas' },
+        en: { rotulo: 'What you did', hueco: 'what you did', ejemplo: 'I typed 1,250 between 5 people' },
+      },
+      {
+        id: 'esperado',
+        es: { rotulo: 'Qué esperabas', hueco: 'qué esperabas', ejemplo: '12,75 para cada uno' },
+        en: { rotulo: 'What you expected', hueco: 'what you expected', ejemplo: '$250 each' },
+      },
+      {
+        id: 'pasado',
+        es: { rotulo: 'Qué ha salido', hueco: 'qué ha salido', ejemplo: 'dice 12,50' },
+        en: { rotulo: 'What you got', hueco: 'what you got', ejemplo: 'it says $0.20' },
+      },
+    ],
+
+    peticion: [
+      {
+        id: 'mensaje',
+        es: {
+          rotulo: 'Lo que ha pasado, sin decir por qué',
+          texto: 'He hecho esto: {hecho}.\nEsperaba esto: {esperado}.\nHa salido esto: {pasado}.\n\nAntes de tocar nada, dime por qué pasa. Luego arréglalo cambiando lo menos posible y dime cómo compruebo que ya va.',
+          por: 'Si le dices el porqué y te equivocas, arregla lo que no era.',
+        },
+        en: {
+          rotulo: 'What happened, without saying why',
+          texto: 'What I did: {hecho}.\nWhat I expected: {esperado}.\nWhat happened: {pasado}.\n\nBefore you change anything, tell me why it happens. Then fix it, changing as little as possible, and tell me how to check that it works.',
+          por: 'Tell it why and get that wrong, and it fixes the wrong thing.',
+        },
+      },
+    ],
+
+    es: {
+      nombre: '¿Esto que me ha dado funciona?',
+      metaTitulo: 'Cómo saber si lo que te ha hecho la IA funciona',
+      metaDesc: 'Cinco pruebas para lo que te da un agente, con un fallo de verdad que cazar en cada una, y el mensaje para pedir el arreglo sin romper lo demás.',
+      frase: 'Cinco piezas hechas por una IA, cada una con un fallo. Cázalos y luego mira lo tuyo.',
+      necesitas: 'Se hace aquí mismo, desde el móvil o el ordenador. Gratis, sin cuentas y sin instalar nada.',
+      acabar: 'Ahora, con lo mío',
+      fin: {
+        titulo: 'Ahora, con lo tuyo',
+        texto: 'Abre lo último que te ha hecho tu agente.',
+        entrevistaTitulo: 'Si te preguntan en una entrevista',
+        entrevista: 'Cuenta un fallo que cazaste: qué probaste, qué salió y cómo lo pediste.',
+        agenteTitulo: 'Que lo mire también tu agente',
+        agente: 'Claude Haiku 5.5 encontró así los cinco fallos, pero solo leyendo el código. Probarlo te toca a ti.',
+        copiar: 'Copiar el mensaje',
+      },
+    },
+    en: {
+      nombre: 'Does what it gave me work?',
+      metaTitulo: 'How to tell if what AI built you actually works',
+      metaDesc: 'Five checks for anything an agent gives you, each with a real fault to catch, and the message that gets it fixed without breaking the rest.',
+      frase: 'Five pieces made by AI, each with a fault in it. Catch them, then check your own.',
+      necesitas: 'You do it all right here, on your phone or a computer. Free, no accounts and nothing to install.',
+      acabar: 'Now, with mine',
+      fin: {
+        titulo: 'Now, with yours',
+        texto: 'Open the last thing your agent made for you.',
+        entrevistaTitulo: 'If they ask in an interview',
+        entrevista: 'Tell them about a fault you caught: what you tried, what you got and how you asked for the fix.',
+        agenteTitulo: 'Have your agent check it too',
+        agente: 'Claude Haiku 5.5 found all five faults this way, but only by reading the code. Trying it out is up to you.',
+        copiar: 'Copy the message',
+      },
+    },
+
+    // Lo que se repasa en lo propio, y el mismo repaso pedido a un agente.
+    lista: [
+      { es: 'Acierta una cuenta que yo ya sé.', en: 'It gets a sum I already know right.' },
+      { es: 'Con todo vacío, avisa de lo que falta.', en: 'With everything empty, it says what is missing.' },
+      { es: 'Hago tres cosas seguidas y ninguna estropea a otra.', en: 'I do three things in a row and none breaks another.' },
+      { es: 'A 360 de ancho se ve y se pulsa todo.', en: 'At 360 wide, I can see and press everything.' },
+      { es: 'No hay claves en el código.', en: 'There are no keys in the code.' },
+    ],
+    revisa: {
+      es: 'Revisa lo que me acabas de dar como si lo hubiera hecho otra persona. Mira esto y sáltate lo que no toque:\n- Un cálculo del que ya sepas el resultado, escrito como lo escribiría yo: 25,50 y no 25.50.\n- Qué pasa si le doy al botón sin rellenar nada.\n- Tres acciones seguidas: ¿alguna estropea a otra?\n- Qué se corta o no se ve a 360 píxeles de ancho.\n- Claves o contraseñas escritas en el código.\n\nDame solo lo que falla y los pasos para verlo yo. Di qué has probado de verdad y qué solo has leído. No arregles nada todavía.',
+      en: "Check what you just gave me as if someone else had made it. Look at this and skip whatever doesn't apply:\n- A sum you already know the answer to, typed the way I would type it: 1,250 and not 1250.\n- What happens if I press the button with nothing filled in.\n- Three actions in a row: does one break another?\n- What gets cut off or can't be seen at 360 pixels wide.\n- Keys or passwords written in the code.\n\nGive me only what is wrong and the steps to see it for myself. Say what you really tested and what you only read. Don't fix anything yet.",
+    },
+
+    pasos: [
+      {
+        id: 'calcula',
+        caza: 'cuenta',
+        es: {
+          verbo: 'Calcula',
+          titulo: 'Dale un dato que ya sepas cuánto da',
+          texto: 'Una cuenta de 25,50 € entre dos son 12,75 € cada uno. Ponla con su coma y pulsa Calcular.',
+          pieza: 'Calculadora para repartir una cuenta',
+          ves: 'Dice 12,50. Se ha comido los céntimos.',
+          porque: 'Al llegar a la coma deja de leer. No avisa, y el número parece bueno.',
+          dilo: 'He puesto 25,50 entre 2 y sale 12,50. Esperaba 12,75. Arréglalo cambiando lo menos posible.',
+        },
+        en: {
+          verbo: 'Do a sum',
+          titulo: 'Give it a sum you already know',
+          texto: 'A bill of 1,250 between five is $250 each. Type it with its comma and press Calculate.',
+          pieza: 'Bill splitting calculator',
+          ves: 'It says $0.20. It lost the whole bill.',
+          porque: 'It stops reading at the comma. No warning, just a number that looks fine.',
+          dilo: 'I typed 1,250 between 5 and got $0.20. I expected $250. Fix it, changing as little as possible.',
+        },
+      },
+      {
+        id: 'vacia',
+        caza: 'formulario',
+        es: {
+          verbo: 'Vacía',
+          titulo: 'Dale al botón sin rellenar nada',
+          texto: 'Alguien lo hará el primer día. Pulsa Enviar con todo vacío y mira qué contesta.',
+          pieza: 'Formulario de contacto',
+          ves: 'Dice que el mensaje ha llegado, y no había mensaje.',
+          porque: 'Da las gracias sin mirar lo que recibe.',
+          dilo: 'He pulsado Enviar con todo vacío y dice que el mensaje ha llegado. Esperaba que me avisara de lo que falta. Arréglalo cambiando lo menos posible.',
+        },
+        en: {
+          verbo: 'Leave blank',
+          titulo: 'Press the button with nothing filled in',
+          texto: 'Someone will on day one. Press Send with everything empty and see what it says.',
+          pieza: 'Contact form',
+          ves: 'It says the message arrived. There was no message.',
+          porque: 'It says thanks without looking at what it got.',
+          dilo: 'I pressed Send with everything empty and it says the message arrived. I expected it to tell me what is missing. Fix it, changing as little as possible.',
+        },
+      },
+      {
+        id: 'encadena',
+        caza: 'tareas',
+        es: {
+          verbo: 'Encadena',
+          titulo: 'Haz tres cosas seguidas',
+          texto: 'Busca «inglés», borra «Inglés: redacción» y vacía el buscador. Mira cuál falta.',
+          pieza: 'Lista de tareas con buscador',
+          ves: 'Falta «Bases de datos: tablas», y no la has tocado.',
+          porque: 'Buscar funciona y borrar también. Lo que falla es hacer las dos.',
+          dilo: 'He buscado «inglés» y he borrado «Inglés: redacción». Al vaciar el buscador, esa sigue ahí y falta «Bases de datos: tablas». Arréglalo cambiando lo menos posible.',
+        },
+        en: {
+          verbo: 'Chain',
+          titulo: 'Do three things in a row',
+          texto: 'Search for "writing", delete "Writing: essay" and clear the search. See which one is gone.',
+          pieza: 'To-do list with a search box',
+          ves: '"Databases: tables" is gone, and you never touched it.',
+          porque: 'Searching works and so does deleting. Doing both is what breaks.',
+          dilo: 'I searched for "writing" and deleted "Writing: essay". When I clear the search, that one is still there and "Databases: tables" is gone. Fix it, changing as little as possible.',
+        },
+      },
+      {
+        id: 'estrecha',
+        caza: 'horario',
+        es: {
+          verbo: 'Estrecha',
+          titulo: 'Estréchala hasta un móvil',
+          texto: 'En un ordenador se ve entera. Llévala a 360, que es un móvil, y busca el botón «Reservar».',
+          pieza: 'Horario de una academia',
+          ves: 'No está: desde un móvil nadie puede reservar.',
+          porque: 'Se queda fuera por la derecha y la tabla no se deja arrastrar.',
+          dilo: 'A 360 píxeles de ancho no se ve el botón «Reservar» y no puedo llegar a él. Esperaba verlo entero sin arrastrar hacia los lados. Arréglalo cambiando lo menos posible.',
+        },
+        en: {
+          verbo: 'Narrow',
+          titulo: 'Narrow it down to a phone',
+          texto: 'On a computer you can see all of it. Take it down to 360, a phone, and look for the "Book" button.',
+          pieza: 'Timetable of an academy',
+          ves: 'It is not there: nobody can book from a phone.',
+          porque: 'It runs off the right, and the table does not scroll.',
+          dilo: "At 360 pixels wide the Book button is out of sight and I can't get to it. I expected to see it whole without scrolling sideways. Fix it, changing as little as possible.",
+        },
+      },
+      {
+        id: 'lee',
+        caza: 'aviso',
+        suyo: true,
+        es: {
+          verbo: 'Lee',
+          titulo: 'Busca lo que no tendría que verse',
+          texto: 'El código de una página lo puede leer cualquiera. Toca la línea que no tendría que estar ahí.',
+          pieza: 'boletin.js',
+          delata: 'clave-de-ejemplo',
+          otra: 'Esa puede verla cualquiera sin que pase nada. Sigue buscando.',
+          ves: 'La clave. Quien la copie la usa como si fuera tuya.',
+          porque: 'El agente la escribió ahí y no avisó.',
+          dilo: 'Mi clave está escrita en el código de la página, donde la lee cualquiera. Que la guarde el servidor, el ordenador que no ve quien visita la web, y dime cómo la cambio por otra nueva.',
+        },
+        en: {
+          verbo: 'Read',
+          titulo: 'Look for what should not be on show',
+          texto: 'Anyone can read the code of a page. Tap the line that should not be there.',
+          pieza: 'newsletter.js',
+          delata: 'example-key',
+          otra: 'That one can be read by anyone and nothing happens. Keep looking.',
+          ves: 'The key. Whoever copies it can use it as if it were yours.',
+          porque: 'The agent wrote it there and never said so.',
+          dilo: "My key is written in the page's code, where anyone can read it. Keep it on the server, the computer visitors never see, and tell me how to swap it for a new one.",
+        },
+      },
+      {
+        id: 'cuenta',
+        rellena: 'campos',
+        copia: 'peticion',
+        muestra: { tipo: 'huecos', parte: 'mensaje' },
+        es: {
+          verbo: 'Cuéntalo',
+          titulo: 'Cuéntale qué ha pasado, no por qué',
+          texto: 'Cuando algo tuyo falle, dile qué has hecho, qué esperabas y qué ha salido. El porqué lo busca tu agente.',
+          copiar: 'Copiar el mensaje',
+        },
+        en: {
+          verbo: 'Tell it',
+          titulo: 'Tell it what happened, not why',
+          texto: 'When something of yours breaks, say what you did, what you expected and what you got. Finding out why is its job.',
+          copiar: 'Copy the message',
+        },
       },
     ],
   },
