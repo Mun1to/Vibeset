@@ -35,6 +35,8 @@ import './GaleriaPaneles.css'
 export default function GaleriaPaneles({
   paneles,
   inicial = 0,
+  // Para una galería que se ve nada más entrar, `eager`: que no espere a nada.
+  carga = 'lazy',
   eje = 'horizontal',
   abrir = 'hover',
   alto = 18,
@@ -61,7 +63,7 @@ export default function GaleriaPaneles({
         const idCuerpo = `${base}-${i}`
         return (
           <section key={p.id ?? i} className={`gp-panel${abierto ? ' gp-abierto' : ''}`}>
-            {p.imagen && <img className="gp-imagen" src={p.imagen} alt="" loading="lazy" aria-hidden="true" />}
+            {p.imagen && <img className="gp-imagen" src={p.imagen} alt="" loading={carga} aria-hidden="true" />}
             <button
               type="button"
               className="gp-cabecera"
