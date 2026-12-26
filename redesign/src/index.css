@@ -298,7 +298,7 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   .titulo-ficha { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
   .cabeza-lista > p { max-width: 56ch; margin-top: .8rem; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.5; color: var(--v-tinta); text-wrap: pretty; }
   .colecciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
-  .colecciones button { min-height: 2.75rem; padding: .45rem 1.05rem; border: 1px solid var(--v-linea-viva); border-radius: 12px; font-size: 1rem; font-weight: 600; text-align: left; color: var(--v-tinta); cursor: pointer; transition: 160ms; }
+  .colecciones button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .45rem 1.05rem; border: 1px solid var(--v-linea-viva); border-radius: 12px; font-size: 1rem; font-weight: 600; text-align: left; color: var(--v-tinta); cursor: pointer; transition: 160ms; }
   .colecciones button:hover { border-color: var(--v-tinta); }
   .colecciones button[aria-pressed="true"] { background: var(--v-tinta); border-color: var(--v-tinta); color: var(--v-suelo); }
   .grupo + .grupo { margin-top: 2.8rem; }
@@ -342,7 +342,7 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   .falta-hace summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-base); font-weight: 600; color: var(--v-acento); cursor: pointer; }
   .falta-hace summary::after { content: ''; width: .5em; height: .5em; margin-left: .7em; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -.15em; transition: rotate 160ms; }
   .falta-hace[open] summary::after { rotate: 225deg; translate: 0 .1em; }
-  .acabada figure { height: 380px; border-radius: 16px; overflow: hidden; outline: 1px solid var(--v-linea-viva); box-shadow: 0 30px 60px -34px rgb(37 99 235 / .9); }
+  .acabada figure { border-radius: 16px; overflow: hidden; outline: 1px solid var(--v-linea-viva); box-shadow: 0 30px 60px -34px rgb(37 99 235 / .9); }
   .acabada > p { margin-top: .75rem; font-size: var(--text-sm); color: var(--v-tinta-suave); }
 
   .boton-1 { background: var(--color-blue-600); color: #fff; }

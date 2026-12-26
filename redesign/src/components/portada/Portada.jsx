@@ -118,10 +118,10 @@ export default function Portada({ t, lang, totals }) {
         <div className="po-rejilla">
           <Tarjeta de="components" n={totals.comps} Icono={Boxes}><img src={foto(lang, 'components-pintura-metal')} alt="" loading="lazy" /></Tarjeta>
           <Tarjeta de="concepts" n={totals.concepts} Icono={Sparkles}><img src={foto(lang, 'concepts-parallax')} alt="" loading="lazy" /></Tarjeta>
-          <Tarjeta de="skills" n={totals.skills} Icono={Terminal}><p className="po-orden"><b>/{skill.nombre}</b>{skill.que}</p></Tarjeta>
+          <Tarjeta de="skills" n={totals.skills} Icono={Terminal}><p className="po-orden"><b>/{skill.nombre}</b><span>{skill.que}</span></p></Tarjeta>
           <Tarjeta de="resources" n={totals.res} Icono={Wrench}>{Object.values(WEBS).map((u) => <img key={u} src={u} alt="" loading="lazy" />)}</Tarjeta>
           <Tarjeta de="consejos" n={totals.consejos} Icono={Lightbulb}><blockquote>{consejo.replaceAll('**', '')}</blockquote></Tarjeta>
-          <Tarjeta de="languages" n={totals.langs} Icono={Braces}><pre>{['Python', 'JavaScript', 'Rust'].map((n) => EJEMPLOS_PORTADA[n][lang].example).join('\n\n')}</pre></Tarjeta>
+          <Tarjeta de="languages" n={totals.langs} Icono={Braces}><pre>{['Python', 'JavaScript', 'Rust'].map((n) => <span key={n}>{EJEMPLOS_PORTADA[n][lang].example}</span>)}</pre></Tarjeta>
         </div>
       </section>
 

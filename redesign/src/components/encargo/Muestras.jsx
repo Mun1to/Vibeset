@@ -2,21 +2,33 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { animate } from 'framer-motion'
 import { Cota } from '../Plano'
 import { huecosDe, rellenar, trozosDePlantilla, valoresDe } from '../../lib/encargo'
-import { conAncho } from '../../lib/marco'
+import { conAncho, corteLimpio } from '../../lib/marco'
 import { useAncho, useEjemplo } from './ejemplos'
 
 // Lo que tiene que salir en cada paso de un encargo, al lado de lo que hay que hacer.
 
 // Una página a su ancho de verdad, reducida para que quepa. Sin guiones y sin poder
 // pulsarse: sus enlaces llevan a perfiles que no existen.
-export function Pagina({ html, titulo, ancho, alto, escala, onCarga }) {
+// Con `corta`, la página se enseña hasta ese alto como mucho, sin partir nada, y lo que sobra
+// se rellena con su propio fondo.
+export function Pagina({ html, titulo, ancho, alto, escala, onCarga, corta }) {
+  const alCargar = (e) => {
+    const marco = e.currentTarget
+    if (onCarga) conAncho(marco, ancho, onCarga)
+    if (corta) conAncho(marco, ancho, (doc) => {
+      const vista = doc.defaultView
+      const fondo = [doc.body, doc.documentElement].map((x) => vista.getComputedStyle(x).backgroundColor).find((c) => c !== 'rgba(0, 0, 0, 0)')
+      marco.style.clipPath = `inset(0 0 calc(100% - ${corteLimpio(doc, corta)}px) 0)`
+      ;(marco.closest('.gu-vista') ?? marco.parentElement).style.background = fondo ?? '#fff'
+    })
+  }
   return (
     <iframe
       srcDoc={html}
       title={titulo}
       tabIndex={-1}
       sandbox="allow-same-origin"
-      onLoad={(e) => onCarga && conAncho(e.currentTarget, ancho, onCarga)}
+      onLoad={alCargar}
       style={{ width: ancho, height: alto, transform: `scale(${escala})` }}
       className="absolute top-0 left-0 max-w-none border-0 bg-white origin-top-left pointer-events-none"
     />
@@ -425,14 +437,17 @@ function Panel({ muestra, usuario, destino, lang }) {
 }
 
 // La página ya publicada, con la dirección de quien la ha hecho.
-export function Navegador({ encargo, ejemplo, usuario, lang }) {
+export function Navegador({ encargo, ejemplo, usuario, lang, corta }) {
   const html = useEjemplo(encargo, lang, ejemplo)
   const [caja, w] = useAncho()
+  // Con `corta` se ve hasta el primer proyecto, a tres cuartos de su tamaño.
+  const escala = corta ? 0.75 : 1
+  const alto = corta ? (w < 400 ? 480 : 430) : 480
   return (
     <figure className="m-0 outline outline-1 outline-tinta">
       <p className="px-4 py-2.5 border-b border-tinta text-sm font-semibold text-tinta break-all">https://{usuario}.github.io</p>
-      <div ref={caja} className="relative overflow-hidden bg-white" style={{ height: 480 }}>
-        {html && w > 0 && <Pagina html={html} titulo={encargo[lang].nombre} ancho={w} alto={480} escala={1} />}
+      <div ref={caja} className="relative overflow-hidden bg-white" style={{ height: alto }}>
+        {html && w > 0 && <Pagina key={w} html={html} titulo={encargo[lang].nombre} ancho={w / escala} alto={corta ? 900 : alto} escala={escala} corta={corta && alto / escala - 12} />}
       </div>
     </figure>
   )

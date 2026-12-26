@@ -122,7 +122,7 @@ function Encargo({ encargo, lang, t }) {
       <Canal>
         {/* Lo que hace falta se dice antes de empezar y una sola vez: del segundo paso en
             adelante queda el nombre, y el sitio es para el paso. */}
-        <header className={empezado ? 'flex items-center gap-x-3 px-5 sm:px-9 py-1.5' : `grid grid-cols-1 lg:grid-cols-2 px-5 sm:px-9 pt-3 ${nada ? 'gap-y-3 pb-6' : 'gap-y-8 pb-12 lg:pb-16 lg:items-center'}`}>
+        <header className={empezado ? 'flex items-center gap-x-3 px-5 sm:px-9 py-1.5' : `grid grid-cols-1 lg:grid-cols-2 px-5 sm:px-9 pt-3 ${nada ? 'gap-y-3 pb-6' : 'gap-y-8 pb-12 lg:pb-16 lg:items-center min-h-[calc(100vh-7.5rem)] content-center'}`}>
           <div className={empezado ? 'contents' : ''}>
             <Link
               to={rutaDe('guia', null, lang)}
@@ -257,7 +257,7 @@ function Encargo({ encargo, lang, t }) {
 function Acabada({ encargo, usuario, lang, t }) {
   return (
     <div className="acabada" data-demo>
-      <Navegador encargo={encargo} ejemplo={encargo.acabada} usuario={usuario} lang={lang} />
+      <Navegador encargo={encargo} ejemplo={encargo.acabada} usuario={usuario} lang={lang} corta />
       <p>{t.encargoAcabaras}</p>
     </div>
   )

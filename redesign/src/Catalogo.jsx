@@ -291,7 +291,7 @@ export default function Catalogo({ lang }) {
         searchPh: t.conPh, query: conQuery, setQuery: setConQuery,
         categories: [{ key: 'all', label: t.all, count: CONCEPTS.reduce((n, g) => n + g.items.length, 0), dot: 'var(--tono-indigo)' },
           ...CONCEPTS.map((g) => ({ key: g.key, label: g.label[lang], count: g.items.length, dot: g.color }))],
-        activeCat: conFavOnly ? null : conCat,
+        activeCat: conFavOnly || coleccion ? null : conCat,
         setActiveCat: (k) => irACategoria('concepts', k),
         extraGroup: { showFavOnly: conFavOnly, onToggleFavOnly: () => setConFavOnly((v) => !v), favCount: conFavs.size },
       }
@@ -326,14 +326,14 @@ export default function Catalogo({ lang }) {
       categories: [{ key: 'all', label: t.all, count: COMPONENT_ITEMS.length },
         ...COMPONENT_GROUPS.map((g) => ({ key: g.key, label: g.label[lang],
           count: COMPONENT_ITEMS.filter((c) => c.group === g.key).length }))],
-      activeCat: compFavOnly ? null : compCat,
+      activeCat: compFavOnly || coleccion ? null : compCat,
       setActiveCat: (k) => irACategoria('components', k),
       extraGroup: { showFavOnly: compFavOnly, onToggleFavOnly: () => { setCompFavOnly((v) => !v); volverALista('components') }, favCount: compFavs.size },
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeNav, location.pathname, t, lang, query, filter, langFavOnly, langFavs, compareSet,
       resQuery, resCat, resFavOnly, resFavs, conQuery, conCat, conFavOnly, conFavs,
-      compQuery, compCat, compFavOnly, compFavs, skiQuery, skiCat, skiFavOnly, skiFavs,
+      coleccion, compQuery, compCat, compFavOnly, compFavs, skiQuery, skiCat, skiFavOnly, skiFavs,
       cjQuery, cjCat, cjFavOnly, cjFavs])
 
   return (
@@ -487,7 +487,7 @@ const URL_APORTAR = 'https://github.com/Mun1to/Vibeset/issues/new?template=conse
 // Las que más se entienden de un vistazo delante, luego las demás de la casa y al final las
 // de otros autores.
 const DELANTE = ['galeriaPaneles', 'curvasNivel', 'acordeonFaq', 'tarjetaHolo', 'menuRamas', 'pinturaMetal', 'marcaEstado', 'hazLaser', 'selectorGoma']
-const puesto = (c) => (DELANTE.includes(c.key) ? DELANTE.indexOf(c.key) : c.origin === 'propio' ? 50 : 99)
+const puesto = (c) => (DELANTE.includes(c.key) ? DELANTE.indexOf(c.key) : c.origin !== 'propio' ? 99 : c.key === 'matrioska' ? 60 : 50)
 // Lo mismo con los conceptos: primero lo que se entiende mirando la foto. Las cuatro del
 // scroll comparten receta en su demo, así que juntas parecían la misma ficha repetida.
 const ANTES = ['glassmorphism', 'aurora-mesh-gradient', 'noise-grain', 'parallax', 'scroll-snap', 'horizontal-scroll', 'marquee', 'page-transitions', 'sticky-pin']

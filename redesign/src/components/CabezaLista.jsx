@@ -1,4 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom'
+import { X } from 'lucide-react'
 import { COLECCIONES } from '../data/colecciones'
 
 // La cabeza de una lista: el nombre, una frase y, si las hay, las colecciones.
@@ -16,6 +17,7 @@ export default function CabezaLista({ titulo, sub, seccion, lang, t }) {
             <button key={c.key} type="button" aria-pressed={para === c.key}
               onClick={() => irA(para === c.key ? pathname : `${pathname}?para=${c.key}`, { replace: true })}>
               {c[lang]}
+              {para === c.key && <X size={17} aria-hidden="true" />}
             </button>
           ))}
         </div>

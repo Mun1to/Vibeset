@@ -28,19 +28,23 @@ function Texto({ texto }) {
   )
 }
 
-// Con qué se acaba el encargo, en pequeño: la página de verdad que contestó el agente.
-const ALTO_VISTA = 300
+// Con qué se acaba el encargo, en pequeño: la página de verdad que contestó el agente. La
+// calculadora va casi a su tamaño y las webs, a tamaño de ordenador; ninguna se corta a medias.
 function Vista({ encargo, lang, delante }) {
   const html = useEjemplo(encargo, lang, encargo.acabada)
   const [caja, w] = useAncho()
-  // Las pequeñas se ven enteras, sin cortar nada: la calculadora en su ancho y las webs a
-  // tamaño de ordenador.
+  // La de delante enseña hasta el primer proyecto, que en estrecho ocupa más renglones.
+  const h = delante ? (w < 400 ? 480 : 430) : 300
   const cabe = encargo.key === 'check'
-  const escala = delante ? Math.min(1.15, w / 390) : ALTO_VISTA / (cabe ? 440 : 900)
+  const escala = cabe ? Math.min(0.92, w / 360) : delante ? 0.75 : h / 900
   const ancho = cabe ? 360 : w / escala
   return (
-    <div ref={caja} className={cabe ? 'gu-vista gu-cabe' : 'gu-vista'} aria-hidden="true" data-demo>
-      {html && w > 0 && <Pagina html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={cabe ? 440 : 900} escala={escala} />}
+    <div ref={caja} className="gu-vista" style={{ height: h }} aria-hidden="true" data-demo>
+      {html && w > 0 && (
+        <div style={{ position: 'absolute', inset: 0, marginInline: 'auto', width: ancho * escala }}>
+          <Pagina key={ancho} html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={900} escala={escala} corta={h / escala - 12} />
+        </div>
+      )}
     </div>
   )
 }
