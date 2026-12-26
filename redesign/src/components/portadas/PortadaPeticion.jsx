@@ -194,7 +194,7 @@ export default function PortadaPeticion({ t, lang }) {
 
           <div className="p2-pedido">
             <p className="text-base lg:text-xl font-semibold leading-snug text-tinta text-balance">{entreComillas(q.base, lang)}</p>
-            <p className="mt-1.5 text-sm text-tinta-fuerte text-pretty">{ancho ? q.ayuda : q.ayudaMovil}</p>
+            <p className="mt-1.5 text-tinta-fuerte text-pretty">{ancho ? q.ayuda : q.ayudaMovil}</p>
           </div>
 
           <div className="p2-movil">

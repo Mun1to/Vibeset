@@ -14,7 +14,7 @@
 .p1-caja input::placeholder { color: var(--v-tinta-suave); opacity: 1; }
 .p1-borrar { grid-area: 2 / 3; display: grid; place-items: center; width: 3rem; height: 2.9rem; color: var(--v-tinta); cursor: pointer; }
 .p1-ejemplos { margin-top: .6rem; }
-.p1-ejemplos > p { font-size: var(--text-sm); color: var(--v-tinta-fuerte); }
+.p1-ejemplos > p { color: var(--v-tinta-fuerte); }
 .p1-ejemplos button {
   width: 100%;
   min-height: 2.75rem;
@@ -27,7 +27,7 @@
 }
 .p1-ejemplos button:hover { color: var(--v-acento); text-decoration-color: currentColor; }
 .p1-ejemplos li + li { border-top: 1px solid var(--v-linea); }
-.p1-pista { margin: .7rem 0 .8rem; color: var(--v-tinta-fuerte); font-size: var(--text-sm); text-wrap: balance; }
+.p1-pista { margin: .7rem 0 .8rem; color: var(--v-tinta-fuerte); line-height: 1.45; text-wrap: balance; }
 
 /* ---- La pared ---- */
 .pared { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }

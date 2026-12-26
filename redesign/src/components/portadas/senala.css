@@ -5,7 +5,7 @@
 /* ---- El plano: los nombres en el papel y su línea hasta la pieza ---- */
 .p3-plano { position: relative; width: 100%; }
 .p3-nombres { position: relative; height: var(--p3-nombres); }
-.p3-pista { color: var(--v-tinta); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; text-wrap: balance; }
+.p3-pista { color: var(--v-tinta); font-size: var(--text-base); font-weight: 600; line-height: 1.3; text-wrap: balance; }
 
 .p3-nombre {
   position: absolute;
@@ -145,6 +145,7 @@
     --p3-bajada: 3.5rem;
   }
   .p3-cabeza .bajada { margin-top: .5rem; font-size: var(--text-base); line-height: 1.4; }
+  .p3-pista { font-size: var(--text-sm); }
   .p3-dentro { grid-template-rows: auto minmax(10.9rem, 1fr) minmax(8.25rem, .8fr); gap: .6rem; min-height: calc(100svh - 57px - var(--p3-cabeza) - 2 * var(--p3-nombres) - .75rem); padding-block: .7rem .9rem; }
 }
 
@@ -155,7 +156,7 @@
   .p3-suyo { font-size: 1.65rem; }
   .p3-pide { font-size: var(--text-base); }
   .p3-tarjeta .boton-2 { min-height: 3rem; padding-inline: 1.15rem; font-size: 1rem; }
-  .p3-nombre, .p3-pista { font-size: 1rem; }
+  .p3-nombre { font-size: 1rem; }
   .p3-pista { max-width: 14.5rem; }
   .p3-sub { font-size: 1.2rem; }
   .p3-marca { font-size: 1.35rem; }

@@ -8,6 +8,7 @@
   max-width: 1680px;
   border-inline: 1px solid var(--v-linea);
   background: var(--v-suelo);
+  font-size: var(--text-base);
 }
 @media (width >= 1024px) { .lamina { width: calc(100% - 4rem); } }
 
@@ -30,6 +31,7 @@
 /* Debajo del titular: para quién es y qué es un agente. */
 .bajada { margin-top: .5rem; line-height: 1.375; color: var(--v-tinta-fuerte); text-wrap: pretty; }
 .bajada p + p { margin-top: .15rem; }
+@media (width < 1024px) { .bajada p { text-wrap: balance; } }
 @media (width >= 1024px) { .bajada { margin-top: .75rem; font-size: var(--text-lg); line-height: 1.5; } .bajada p + p { margin-top: 0; } }
 
 /* Lo que entra por primera vez (la tabla que se sale del móvil) aparece y ya. */
@@ -68,8 +70,8 @@
   width: 0;
   min-width: calc(100% + var(--s) * 250px);
   margin-top: .75rem;
-  font-size: var(--text-xs);
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  line-height: 1.45;
   color: var(--v-tinta-fuerte);
   text-wrap: pretty;
 }
@@ -142,6 +144,7 @@
 .fila-mal, .fila-frase-suya { display: block; line-height: 1.375; color: var(--v-tinta); text-wrap: balance; }
 @media (width < 1024px) { .fila-mal { font-weight: 600; } .fila-frase-suya { font-size: var(--text-sm); } }
 @media (width >= 1024px) { .fila-mal { font-size: var(--text-sm); color: var(--v-tinta-fuerte); } }
+@media (1024px <= width < 1400px) { .fila-frase-suya { font-size: 1rem; } }
 
 .interruptor {
   position: relative;
@@ -179,6 +182,6 @@
   .p2 { grid-template-rows: auto 1fr auto; }
   .p2-pedido { align-self: end; margin-bottom: 1.1rem; }
   .p2-pedido > :first-child { font-size: 1.7rem; }
-  .p2-pedido > :last-child, .fila-mal { font-size: 1rem; }
+  .fila-mal { font-size: 1rem; }
   .fila-frase { padding-block: 1.05rem; font-size: 1.12rem; }
 }

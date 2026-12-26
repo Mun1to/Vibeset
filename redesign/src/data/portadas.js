@@ -46,7 +46,7 @@ export const PORTADAS = {
       escribe: 'Escríbelo como te salga',
       porEjemplo: 'Por ejemplo:',
       ejemplos: ['que se vea bien en el móvil', 'unas preguntas frecuentes', 'que no parezca de plantilla'],
-      pista: 'Son piezas para tu web. Toca una, pruébala y copia lo que hay que pedirle a tu agente.',
+      pista: 'Piezas para tu web: toca una, pruébala y copia cómo pedírsela a tu agente.',
       copiar: 'Copiar para tu agente',
       borrar: 'Borrar lo escrito',
       buscando: 'Buscando…',
@@ -61,8 +61,8 @@ export const PORTADAS = {
     peticion: {
       base: 'Hazme una tabla para comparar los tres planes de mi academia.',
       archivo: 'Dámelo en un solo archivo HTML.',
-      ayuda: 'Así contestó un agente, con tres fallos. Añade la frase que arregla cada uno.',
-      ayudaMovil: 'Así contestó un agente, con tres fallos. Toca uno y verás la frase que lo arregla.',
+      ayuda: 'El agente dejó tres fallos. Añade la frase que arregla cada uno.',
+      ayudaMovil: 'El agente dejó tres fallos. Toca uno y verás la frase que lo arregla.',
       frases: [
         {
           clave: 'a',
@@ -87,11 +87,11 @@ export const PORTADAS = {
       abrir: 'Ver la respuesta entera',
       movil: 'Lo que contestó el agente, visto en un móvil',
       fuera: 'Se queda fuera',
-      sin: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 38 veces, 12 de ellas a un modelo más grande, y en ninguna caben los tres planes.',
-      con: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 24 veces con las tres frases: las 24 salieron bien.',
+      sin: 'Claude Haiku 5.5, 26 de diciembre de 2026. Lo pedimos 38 veces, 12 a un modelo más grande: nunca caben los tres.',
+      con: 'Claude Haiku 5.5, 26 de diciembre de 2026. Lo pedimos 24 veces con las tres frases: las 24 salieron bien.',
     },
     senala: {
-      pista: 'Web de ejemplo: señala una parte y verás cómo se llama.',
+      pista: 'Web de ejemplo: señala algo y verás su nombre.',
       toca: 'Lo de abajo es una web de ejemplo. Toca una parte y verás cómo se pide.',
       ejemplo: 'Web de ejemplo',
       dentro: 'Todo lo del ejemplo sale de aquí, con su código.',
@@ -171,7 +171,7 @@ export const PORTADAS = {
       escribe: 'Say it in your own words',
       porEjemplo: 'For example:',
       ejemplos: ['look good on a phone', 'a list of questions and answers', 'not look like a template'],
-      pista: 'These are pieces for your site. Touch one, try it and copy what to ask your agent for.',
+      pista: 'Pieces for your site: touch one, try it and copy how to ask your agent for it.',
       copiar: 'Copy for your agent',
       borrar: 'Clear what you typed',
       buscando: 'Searching…',
@@ -186,8 +186,8 @@ export const PORTADAS = {
     peticion: {
       base: 'Make me a table to compare the three plans at my language school.',
       archivo: 'Give it to me as a single HTML file.',
-      ayuda: 'An agent answered this, with three mistakes. Add the sentence that fixes each.',
-      ayudaMovil: 'An agent answered this, with three mistakes. Tap one to see what fixes it.',
+      ayuda: 'The agent left three mistakes. Add the sentence that fixes each.',
+      ayudaMovil: 'The agent left three mistakes. Tap one to see the sentence that fixes it.',
       frases: [
         {
           clave: 'a',
@@ -212,11 +212,11 @@ export const PORTADAS = {
       abrir: 'See the whole answer',
       movil: 'What the agent answered, seen on a phone',
       fuera: 'Cut off',
-      sin: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 38 times, 12 of them to a bigger model, and the three plans never fit.',
-      con: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 24 times with all three sentences: all 24 came out right.',
+      sin: 'Claude Haiku 5.5, 26 December 2026. We asked 38 times, 12 of them to a bigger model: the three plans never fit.',
+      con: 'Claude Haiku 5.5, 26 December 2026. We asked 24 times with all three sentences: all 24 came out right.',
     },
     senala: {
-      pista: 'Example site: point at a part to see what it is called.',
+      pista: 'Example site: point at anything to get its name.',
       toca: 'Below is an example site. Tap a part to see how to ask for it.',
       ejemplo: 'Example site',
       dentro: 'Everything in the example comes from here, code included.',

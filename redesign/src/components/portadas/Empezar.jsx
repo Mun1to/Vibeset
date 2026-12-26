@@ -20,7 +20,7 @@ export default function Empezar({ t, lang, gratis, className = '' }) {
       <Link ref={ref} to={rutaDe('guia', 'first-link', lang)} className="boton-1 max-lg:hidden px-6">
         {t.empezar} {t.empezarCon}
       </Link>
-      <p className="text-sm text-tinta-fuerte">{gratis}</p>
+      <p className="text-base text-tinta-fuerte">{gratis}</p>
     </div>
   )
 }
