@@ -5,6 +5,7 @@
 //   pnpm auditar -- --fichas  además todas las fichas y todos los pasos de los encargos
 //   pnpm auditar -- --anchos  además, que nada se salga por los lados de 360 a 1920
 //   pnpm auditar -- --fichas concepts   solo las direcciones que lleven esa palabra
+//   pnpm auditar -- "resources?cat=ai"  una dirección suelta, con lo que lleve detrás
 //
 // Entera (`--movil --fichas --anchos`) son casi ocho minutos: mientras se trabaja se pide
 // solo lo que se ha tocado, y entera se deja corriendo por detrás antes de cerrar.
@@ -80,7 +81,10 @@ const PASADAS = [
   ] : []),
 ]
 
-const RUTAS = rutas().filter((r) => !palabras.length || palabras.some((p) => r.includes(p)))
+const sueltas = palabras.filter((p) => p.includes('?'))
+const RUTAS = sueltas.length
+  ? sueltas.map((p) => `/${p}`)
+  : rutas().filter((r) => !palabras.length || palabras.some((p) => r.includes(p)))
 if (!RUTAS.length) {
   console.log(`  ninguna dirección lleva «${palabras.join('» ni «')}» (¿falta --fichas?)`)
   process.exit(1)
