@@ -1,21 +1,19 @@
 import AcordeonFaq from '../../propios/AcordeonFaq'
 import BotonCristal from '../../propios/BotonCristal'
-import CurvasNivel from '../../propios/CurvasNivel'
+import CintaLogos from '../../propios/CintaLogos'
 import GaleriaPaneles from '../../propios/GaleriaPaneles'
-import HeaderPildora from '../../propios/HeaderPildora'
+import TarjetaHolo from '../../propios/TarjetaHolo'
 import TextoDestello from '../../propios/TextoDestello'
-import { LogoVivo } from '../Trozos'
 
 // Las partes de la web de ejemplo: los componentes del catálogo, tal cual, con los textos y
 // los colores de una web que no es la nuestra. Es lo que haría quien se los lleva.
-const FOTOS = import.meta.glob('../../../assets/galeria/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
-const RUTAS = ['valle', 'cascada', 'prado', 'fiordo'].map((n) => FOTOS[`../../../assets/galeria/${n}.webp`])
+//
+// Es la página de quien acaba de terminar, la misma que se hace en el primer encargo. Los
+// cuatro proyectos son pantallas que hizo un agente (LICENSING.md dice cuál y cuándo).
+const FOTOS = import.meta.glob('../../../assets/senala/{es,en}/*.webp', { eager: true, query: '?url&no-inline', import: 'default' })
+const PROYECTOS = ['turnos', 'piso', 'cita', 'recetas']
 
-export function Menu({ w }) {
-  return <HeaderPildora items={w.menu} className="p3-menu" />
-}
-
-export function Titulo({ w }) {
+function Titulo({ w }) {
   return (
     <TextoDestello disparo="hover" color="#f6f1e7" destello="#f59e0b" ancho={0.2} velocidad={1.6} className="p3-titulo">
       {w.titulo[0]}<br />{w.titulo[1]}
@@ -23,36 +21,44 @@ export function Titulo({ w }) {
   )
 }
 
-export function Boton({ w }) {
-  return <BotonCristal className="p3-boton">{w.boton}</BotonCristal>
+function Boton({ w }) {
+  return <BotonCristal tono="#b45309" className="p3-boton">{w.boton}</BotonCristal>
 }
 
-export function Logo({ t }) {
-  return <LogoVivo t={t} color="#e9e4d8" className="p3-logo" />
+function Carne({ w, lang }) {
+  return <TarjetaHolo nombre={w.nombre} cargo={w.cargo} estado={w.estado} disposicion="horizontal" idioma={lang} className="p3-carne" />
 }
 
-export function Galeria({ w }) {
+function Galeria({ w, lang }) {
   return (
     <GaleriaPaneles
-      paneles={w.rutas.map((r, i) => ({ id: i, imagen: RUTAS[i], ...r }))}
-      rotulo={w.menu[0]}
+      paneles={w.proyectos.map((x, i) => ({ id: PROYECTOS[i], imagen: FOTOS[`../../../assets/senala/${lang}/${PROYECTOS[i]}.webp`], ...x }))}
+      rotulo={w.hecho}
       className="p3-galeria"
     />
   )
 }
 
-export function Preguntas({ w, abierta = null }) {
+function Preguntas({ w, abierta = null }) {
   return <AcordeonFaq items={w.preguntas} abiertaAlEmpezar={abierta} className="p3-acordeon" />
 }
 
-// El fondo de la web: el mapa se queda quieto hasta que lo señalas.
-export function Mapa({ vivo, children }) {
-  return (
-    <CurvasNivel
-      niveles={14} escala={1.5} grosor={1.1} relieve={0.42} velocidad={0.8}
-      color={vivo ? '#8fbf9f' : '#3c5a4a'} fondo="#0f1613" gain={vivo ? 1 : 0} className="p3-mapa"
-    >
-      {children}
-    </CurvasNivel>
-  )
+// La cinta está parada hasta que se señala: en la portada solo se mueve solo el logo.
+function Cinta({ w, lang }) {
+  return <CintaLogos items={w.sabe.map((nombre) => ({ nombre }))} rotulo={w.usa} idioma={lang} hueco={40} alPasar="sigue" botonPausa={false} className="p3-cinta" />
+}
+
+// Cada parte, con el nombre de la pieza del catálogo que es.
+const PARTES = {
+  galeriaPaneles: Galeria,
+  acordeonFaq: Preguntas,
+  tarjetaHolo: Carne,
+  cintaLogos: Cinta,
+  botonCristal: Boton,
+  textoDestello: Titulo,
+}
+
+export default function Parte({ id, ...resto }) {
+  const Suya = PARTES[id]
+  return <Suya {...resto} />
 }

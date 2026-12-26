@@ -123,10 +123,10 @@ export function Recursos({ lang }) {
   )
 }
 
-export function Consejos({ lang }) {
+export function Consejos({ lang, cuantos }) {
   return (
     <div className="tz-notas">
-      {TROZOS[lang].consejos.map((c) => (
+      {TROZOS[lang].consejos.slice(0, cuantos).map((c) => (
         <p key={c.id} className="cj-nota" data-grupo={c.grupo}><span><Texto texto={c.texto} /></span></p>
       ))}
     </div>

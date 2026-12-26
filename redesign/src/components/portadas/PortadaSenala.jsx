@@ -1,4 +1,4 @@
-import DentroIndice from './DentroIndice'
+import DentroRejilla from './DentroRejilla'
 import Dicho from './Dicho'
 import Empezar from './Empezar'
 import EnPila from './senala/EnPila'
@@ -13,7 +13,7 @@ import './senala.css'
 // una sale cómo se pide y dónde está su ficha. En el teléfono, cada parte es una fila.
 export default function PortadaSenala({ t, lang }) {
   const p = PORTADAS[lang]
-  const Web = useVentana().w >= 1024 ? EnPlano : EnPila
+  const Web = useVentana().desde(1024) ? EnPlano : EnPila
 
   return (
     <Web
@@ -26,7 +26,7 @@ export default function PortadaSenala({ t, lang }) {
         </header>
       )}
     >
-      <DentroIndice t={t} lang={lang} />
+      <DentroRejilla t={t} lang={lang} />
     </Web>
   )
 }
