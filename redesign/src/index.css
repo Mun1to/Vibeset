@@ -313,6 +313,11 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   .casilla:checked::before { transform: scale(1); }
   .casilla:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
 
+  /* La cámara del logo encuadra por el alto, así que en una caja más alta que ancha se salía
+     por los lados al girar. Se le da como mucho 1,18 veces su ancho. */
+  .logo-caja { position: absolute; inset: 0; display: grid; align-items: center; container-type: size; }
+  .logo-marco { position: relative; height: min(100cqh, 118cqw); }
+
   /* El primer instante del logo de la portada, en letras (`logoQuieto.js`). La pieza que
      gira reparte su caja en `--filas` de alto, así que aquí la letra mide una fila: las dos
      coinciden a cualquier alto. Va al doble y encogida a la mitad porque hay navegadores

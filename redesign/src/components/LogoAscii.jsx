@@ -145,24 +145,26 @@ export default function LogoAscii({ color, t }) {
   )
 
   return (
-    <div className="absolute inset-0">
-      {estado === 'respaldo' ? (
-        <Suspense fallback={quieto}>
-          <AsciiObject
-            {...OPCIONES}
-            autoRotate={!parado}
-            floatSpeed={parado ? 0 : 2}
-            src="/brand/logo-blanco.svg"
-            color={color}
-            style={{ position: 'absolute', inset: 0 }}
-          />
-        </Suspense>
-      ) : (
-        <>
-          {quieto}
-          <div ref={caja} className="absolute inset-0" />
-        </>
-      )}
+    <div className="logo-caja">
+      <div className="logo-marco">
+        {estado === 'respaldo' ? (
+          <Suspense fallback={quieto}>
+            <AsciiObject
+              {...OPCIONES}
+              autoRotate={!parado}
+              floatSpeed={parado ? 0 : 2}
+              src="/brand/logo-blanco.svg"
+              color={color}
+              style={{ position: 'absolute', inset: 0 }}
+            />
+          </Suspense>
+        ) : (
+          <>
+            {quieto}
+            <div ref={caja} className="absolute inset-0" />
+          </>
+        )}
+      </div>
       {estado !== 'cargando' && (
         <button
           type="button"
