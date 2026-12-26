@@ -25,6 +25,12 @@
   position: relative;
   display: flex;
   gap: 0.25rem;
+  /* En un móvil no caben todos: el menú se desliza con el dedo en vez de cortarse. */
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* El aro del foco sobresale 4px, y la caja que se desliza lo recortaría. */
+  padding: 4px;
 }
 
 /* La píldora vive DETRÁS de los enlaces y no participa del layout: si fuera un
