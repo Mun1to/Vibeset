@@ -1,0 +1,7 @@
+# Lo que lleva su huella o su versión en el nombre no cambia nunca: si el contenido
+# cambia, cambia el nombre. Así quien vuelve no lo descarga otra vez ni lo pregunta.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/letras/*
+  Cache-Control: public, max-age=31536000, immutable

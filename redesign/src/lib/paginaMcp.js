@@ -99,10 +99,10 @@ export function paginaMcp(lang = 'es') {
 <meta name="color-scheme" content="dark">
 <title>Vibeset · MCP</title>
 <meta name="description" content="${lang === 'es' ? 'El servidor MCP de Vibeset: componentes, skills, conceptos, ~4.400 componentes federados e iconos, para tu agente.' : 'The Vibeset MCP server: components, skills, concepts, ~4,400 federated components and icons, for your agent.'}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* Las mismas letras que la web, y del mismo sitio: aquí no se le pide nada a nadie de fuera. */
+  @font-face { font-family: 'Inter'; src: url('/letras/inter-latin-v21.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
+  @font-face { font-family: 'JetBrains Mono'; src: url('/letras/jetbrains-mono-latin-v24.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
   :root {
     --bg: #09090b; --panel: #18181b; --panel-2: #131316;
     --tinta: #fafafa; --tinta-fuerte: #e4e4e7; --tinta-suave: #a1a1aa;

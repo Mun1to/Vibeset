@@ -95,15 +95,16 @@
       [data-theme="dark"] #pre a { color: #93c5fd }
       #pre .sec { opacity: .7 }
       #pre header ul { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-bottom: 2rem }
-      #pre pre { overflow-x: auto; padding: .75rem; border-radius: .5rem; background: #f4f4f5 }
+      #pre pre { overflow-x: auto; padding: .75rem; background: #f4f4f5 }
       [data-theme="dark"] #pre pre { background: #18181b }
       #pre code { font: 13px/1.5 "JetBrains Mono", ui-monospace, monospace }
       #pre footer { margin-top: 2.5rem }
     </style>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- La letra sale de este dominio: pedirla fuera le daba a otra empresa la IP de cada
+         visita, y aquí se promete que nadie te sigue. Se adelanta solo la de leer; la de
+         código llega con la hoja de estilos (`@font-face` en src/index.css). -->
+    <link rel="preload" href="/letras/inter-latin-v21.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <!-- El contenido que cocina el build para los robots que no ejecutan

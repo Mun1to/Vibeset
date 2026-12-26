@@ -6,8 +6,47 @@
    prefers-color-scheme y el botón no podría cambiar nada. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* Las dos letras, servidas desde este dominio (`public/letras`, con su licencia al lado).
+   El nombre del archivo lleva la versión porque se guarda para siempre en el navegador de
+   quien entra (`public/_headers`): si se cambia la letra, se cambia el nombre.
+
+   Los «respaldo» son la letra del sistema estirada a la medida de la nuestra, así que cuando
+   llega la buena el texto cambia de forma pero no de sitio. Las medidas salen de comparar el
+   ancho de un mismo párrafo en las dos: la negrita del sistema ya es ancha y por eso lleva la
+   suya. */
+@font-face {
+  font-family: 'Inter';
+  src: url('/letras/inter-latin-v21.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/letras/jetbrains-mono-latin-v24.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter respaldo';
+  src: local('Arial');
+  font-weight: 400 500;
+  size-adjust: 106.3%;
+  ascent-override: 91.1%;
+  descent-override: 22.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter respaldo';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600 900;
+  size-adjust: 101.5%;
+  ascent-override: 95.4%;
+  descent-override: 23.8%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Inter respaldo', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
   /* La escala de texto, un escalón por encima de la de Tailwind.

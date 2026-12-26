@@ -143,6 +143,11 @@ in their projects, but **the MIT licence of this repository does not extend to t
 want to reuse one of those effects, take it from the author's own site and follow their terms, not
 these. Every third-party effect in Vibeset credits its source with a link on its page.
 
+The two typefaces in `redesign/public/letras/` are not ours either: **Inter**, by the Inter Project
+Authors, and **JetBrains Mono**, by the JetBrains Mono Project Authors, both under the SIL Open Font
+License 1.1. The full text of each licence travels next to the files. They are served from this
+domain so that reading the site does not hand your IP address to a font provider.
+
 **React Bits is not in this repository, and that is deliberate.** It does publish a licence, and it
 is restrictive: MIT with the Commons Clause, which lets you use its components in your own site or
 product but forbids selling, sublicensing or redistributing the components themselves, alone, in a
