@@ -4,8 +4,8 @@ import { PORTADAS } from '../../data/portadas'
 import { rutaDe } from '../../lib/rutas'
 import { useEsOscuro } from '../../lib/tema'
 
-// «Qué hay dentro» de la portada 2: tres franjas de dos, y la línea del medio cambia de
-// lado en cada una. Van juntas las que ocupan lo mismo de alto. Abajo del todo, el logo.
+// «Qué hay dentro» de la portada 2: tres franjas de dos, con la línea del medio siempre en
+// el mismo sitio. Van juntas las que ocupan lo mismo de alto. Abajo del todo, el logo.
 const FRANJAS = [
   [['concepts', Concepto], ['components', Componente]],
   [['skills', Skill], ['languages', Lenguaje]],
@@ -18,8 +18,8 @@ export default function DentroFranjas({ t, lang }) {
   return (
     <section className="d2">
       <h2 className="d2-titulo">{p.dentro.titulo}</h2>
-      {FRANJAS.map((franja, i) => (
-        <div key={franja[0][0]} className={`d2-franja ${i % 2 ? 'd2-vuelta' : ''}`}>
+      {FRANJAS.map((franja) => (
+        <div key={franja[0][0]} className="d2-franja">
           {franja.map(([seccion, Trozo]) => (
             <article key={seccion} className={`d2-lado d2-${seccion}`}>
               <Rotulo seccion={seccion} t={t} lang={lang} />

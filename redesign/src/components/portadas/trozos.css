@@ -49,7 +49,6 @@
 @media (width >= 64rem) {
   .d2-titulo { padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 0; }
   .d2-franja { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
-  .d2-vuelta { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
   .d2-lado { gap: 1.75rem; padding: 2rem clamp(1.5rem, 2.6vw, 3rem) 2.75rem; }
   .d2-lado + .d2-lado { border-top: 0; border-left: 1px solid var(--v-linea); }
   .d2 .tz-concepto { grid-template-rows: minmax(16rem, 1fr) auto; }

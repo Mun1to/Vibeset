@@ -20,8 +20,8 @@ const uno = (lista, casa, que) => {
   return x
 }
 
-// La primera frase de una petición: el resto se lee en su ficha.
-const primera = (texto) => texto.match(/^[\s\S]*?\.(?=\s|$)/)?.[0] ?? texto
+// Cómo empieza una petición, hasta los dos puntos: el resto se lee en su ficha.
+const primera = (texto) => (texto.match(/^[\s\S]*?\.(?=\s|$)/)?.[0] ?? texto).replace(/:\s[\s\S]*$/, '…')
 
 const CONCEPTO = 'Glassmorphism'
 const COMPONENTE = 'acordeonFaq'

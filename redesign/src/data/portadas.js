@@ -37,7 +37,7 @@ export const PORTADAS = {
       { q: '¿Quién lo hace?', a: 'Munir Torres, con los mismos agentes que aquí se aprende a manejar.' },
     ],
     cierre: {
-      frase: 'Esta web está hecha así: con agentes, y comprobando lo que dan.',
+      frase: 'Vibeset se hace así: con agentes, y comprobando lo que dan.',
       boton: 'Ver quién la hace y cómo',
     },
 
@@ -79,6 +79,7 @@ export const PORTADAS = {
       ayuda: 'Enciende la frase que arregla cada uno.',
       ayudaMovil: 'Toca uno para arreglarlo.',
       hecho: 'Cambia cada [corchete] por tu dato.',
+      hechoMovil: 'Ya puedes copiar la petición, aquí abajo.',
       frases: [
         {
           clave: 'a',
@@ -104,6 +105,7 @@ export const PORTADAS = {
       movil: 'Lo que contestó el agente, visto en un móvil',
       fuera: 'Los otros dos planes, fuera de la pantalla',
       sin: 'Respuestas de verdad de Claude Haiku 5.5, 26 de diciembre de 2026. Lo pedimos 26 veces y en el móvil nunca cupieron los tres planes.',
+      avisa: 'Que los precios son de ejemplo lo dice en pequeño, al pie de la tabla.',
       con: 'Respuestas de verdad de Claude Haiku 5.5, 26 de diciembre de 2026. Con las tres frases lo pedimos 24 veces y salió bien las 24.',
     },
     senala: {
@@ -197,7 +199,7 @@ export const PORTADAS = {
       { q: 'Who makes this?', a: 'Munir Torres, with the same agents you learn to work with here.' },
     ],
     cierre: {
-      frase: 'This site is made that way: with agents, and checking what they hand back.',
+      frase: 'Vibeset is made that way: with agents, and checking what they hand back.',
       boton: 'See who makes it and how',
     },
 
@@ -237,6 +239,7 @@ export const PORTADAS = {
       ayuda: 'Switch on the sentence that fixes each one.',
       ayudaMovil: 'Tap one to fix it.',
       hecho: 'Swap each [bracket] for your own details.',
+      hechoMovil: 'You can copy the request now, down here.',
       frases: [
         {
           clave: 'a',
@@ -262,6 +265,7 @@ export const PORTADAS = {
       movil: 'What the agent answered, seen on a phone',
       fuera: 'The other two plans, off the screen',
       sin: 'Real answers from Claude Haiku 5.5, 26 December 2026. We asked 26 times and the three plans never fit on a phone.',
+      avisa: 'It says the prices are examples in small print, under the table.',
       con: 'Real answers from Claude Haiku 5.5, 26 December 2026. With all three sentences we asked 24 times and it got it right every time.',
     },
     senala: {

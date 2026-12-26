@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Check, SquareArrowOutUpRight } from 'lucide-react'
+import { SquareArrowOutUpRight } from 'lucide-react'
 import Movil from './Movil'
 import Dicho from './Dicho'
 import Empezar from './Empezar'
@@ -55,14 +55,10 @@ function trazo({ fila, pantalla: p, zona: z }) {
   return `M${medio(fila.der)} ${medio(fila.y)}H${medio(p.x - 36)}V${y}H${izq}V${arr}H${der}V${aba}H${izq}V${y}`
 }
 
-// El número con el que se casan el fallo y su frase. Arreglado, es una marca.
-function Marca({ n, hecha, style }) {
-  return (
-    <span aria-hidden="true" className="marca" style={style}>
-      {hecha ? <Check size={15} strokeWidth={3} className="brinca" /> : n}
-    </span>
-  )
-}
+// El número con el que se casan el fallo y su frase. Arreglado, se queda en el contorno.
+const Marca = ({ n, hecha, style }) => (
+  <span aria-hidden="true" className={`marca ${hecha ? 'marca-hecha' : ''}`} style={style}>{n}</span>
+)
 
 // Cada fila dice el fallo y la frase que lo arregla. En el teléfono la frase sale al tocarlo;
 // lo que no se ve se sigue leyendo en voz alta.
@@ -106,7 +102,7 @@ export default function PortadaPeticion({ t, lang }) {
   // quepa de alto se corta; en el teléfono se enseña la tabla, que es donde están los fallos.
   const libre = v.h - 56 - (v.h < 800 ? 84 : 118)
   const s = ancho ? entre(0.94, libre / 800, 1.1) : suyo ? v.w / ANCHO : 1
-  const alto = Math.round(ancho ? Math.min(libre, 844 * s) : entre(196, v.h * 0.35, 330))
+  const alto = Math.round(ancho ? Math.min(libre, 844 * s) : entre(196, v.h * 0.28, 330))
   const roto = alto / s < 740
 
   const tablero = useRef(null)
@@ -211,7 +207,7 @@ export default function PortadaPeticion({ t, lang }) {
             <p className="p2-intro">{q.intro} <b>{entreComillas(q.base, lang)}</b></p>
             <div role="status">
               <h2 className="p2-quedan">{q.quedan[q.frases.length - puestas.length]}</h2>
-              <p className="text-tinta-fuerte">{todas ? q.hecho : ancho ? q.ayuda : q.ayudaMovil}</p>
+              <p className="text-tinta-fuerte">{todas ? (ancho ? q.hecho : q.hechoMovil) : ancho ? q.ayuda : q.ayudaMovil}</p>
             </div>
           </div>
 
@@ -233,7 +229,7 @@ export default function PortadaPeticion({ t, lang }) {
                       aria-hidden="true"
                       onClick={() => pulsar('a')}
                       className={`fuera ${geo.fuera > 0 ? '' : 'fuera-no'}`}
-                      style={{ top: cajaDe('a').top, height: cajaDe('a').height, '--sobra': `${Math.round((geo.tabla.der - geo.corte) * s)}px` }}
+                      style={{ top: Math.round(cajaDe('b').top + cajaDe('b').height / 2), '--sobra': `${Math.round((geo.tabla.der - geo.corte) * s)}px` }}
                     >
                       <span>{q.fuera}</span>
                     </span>
@@ -276,6 +272,7 @@ export default function PortadaPeticion({ t, lang }) {
               ))}
             </div>
 
+            {!ancho && puestas.includes('c') && <p className="mt-4 font-semibold text-tinta">{q.hecho}</p>}
             <CopiarAgente t={p.copia} texto={texto} etiqueta={q.copiar} clase="boton-2 max-sm:w-full" className="mt-4">
               <button type="button" onClick={abrir} disabled={!html} className="boton-2 max-sm:w-full">
                 <SquareArrowOutUpRight size={16} />
@@ -283,6 +280,7 @@ export default function PortadaPeticion({ t, lang }) {
               </button>
             </CopiarAgente>
             <p className="p2-dato">{todas ? q.con : q.sin}</p>
+            {!puestas.includes('c') && <p className="p2-dato">{q.avisa}</p>}
           </div>
         </section>
         <DentroFranjas t={t} lang={lang} />
