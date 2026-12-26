@@ -179,7 +179,7 @@ export default function ComponentDemo({ item, values, lang, compact = false, t }
         <HeaderPildora
           {...values}
           style={FILL}
-          items={[t.nav.languages, t.nav.resources, t.nav.concepts, t.nav.skills, t.nav.consejos]}
+          items={[t.nav.languages, t.nav.resources, t.nav.skills, t.nav.consejos]}
         />
       </Suspense>
     )
