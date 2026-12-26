@@ -15,7 +15,8 @@
     "registro": "node scripts/comprobar-registro.mjs",
     "mcp": "node scripts/comprobar-mcp.mjs",
     "auditar": "node scripts/auditar.mjs",
-    "humo": "node scripts/humo.mjs"
+    "humo": "node scripts/humo.mjs",
+    "buscador": "node scripts/probar-buscador.mjs"
   },
   "dependencies": {
     "framer-motion": "^13.0.0",

@@ -18,6 +18,8 @@ import { CONCEPTS } from '../src/data/concepts.js'
 import { FICHAS_CONCEPTO } from '../src/data/conceptosFicha.js'
 import { FICHAS_COMPONENTE } from '../src/data/componentesFicha.js'
 import { ENCARGOS } from '../src/data/encargos.js'
+import { GLOSARIO, PALABRAS } from '../src/data/glosario.js'
+import { I18N } from '../src/data/i18n.js'
 import { TEXTOS } from '../src/data/i18nDentro.js'
 import { PROMESAS } from '../src/data/quien.js'
 import { empaquetar } from '../src/lib/encargo.js'
@@ -109,15 +111,84 @@ grupo('mandos de una ficha', async ({ ir, ev, comprobar }) => {
   comprobar('línea de pensando: el botón tiene nombre y el anuncio va fuera', !!lp && !lp.dentro && lp.nombre && lp.anuncio, J(lp))
 })
 
-grupo('buscador', async ({ ir, ev, escribir, comprobar }) => {
-  await ir('/')
-  await ev(`[...document.querySelectorAll('button')].find(b => /Buscar|Search/i.test(b.textContent))?.click()`)
-  await esperar(900)
-  await escribir('input[type=text], input:not([type])', 'rust')
-  await esperar(700)
-  const resultados = await ev(`document.body.innerText.match(/Rust/g)?.length ?? 0`)
-  comprobar('encuentra «rust» tras cargar su índice', resultados > 0, `${resultados} apariciones`)
-})
+// La paleta. Lo que encuentra cada búsqueda lo mira `pnpm buscador`; aquí, que se abra, que
+// diga lo que tiene que decir y que lleve a la ficha.
+for (const lang of ['es', 'en']) {
+  grupo(`buscador (${lang})`, async ({ ir, ev, enviar, escribir, copiado, comprobar }) => {
+    const t = I18N[lang]
+    const casa = lang === 'en' ? '/en' : ''
+    const salen = () => ev(`[...document.querySelectorAll('[role=dialog] [role=option]')].map((o) => o.querySelector('span span').textContent)`)
+    const aviso = () => ev(`document.querySelector('[role=dialog] [role=status]').textContent`)
+    const abrirPaleta = async () => {
+      await ev(`document.querySelector('header button[aria-haspopup="dialog"]').click()`)
+      await esperar(200)
+    }
+    // El índice llega la primera vez que se abre, así que se insiste hasta que conteste.
+    const busca = async (texto, listo) => {
+      await escribir('[role=dialog] input', texto)
+      let ultimo
+      for (let i = 0; i < 40; i++) {
+        await esperar(75)
+        ultimo = await salen()
+        if (listo(ultimo)) break
+      }
+      return ultimo
+    }
+    const [despliega, ficha, nada, parecido, cercano, errata, buena] = lang === 'es'
+      ? ['eso que se despliega', 'Acordeón de preguntas', 'ruletas de premios', 'formulario de contacto', 'shadcn/ui', 'carrousel', 'carrusel']
+      : ['that thing that expands', 'FAQ accordion', 'prize wheel', 'contact form', 'shadcn/ui', 'carosel', 'carousel']
+
+    await ir(`${casa}/`)
+    await abrirPaleta()
+    const dichas = await busca(despliega, (s) => s.length > 0)
+    comprobar('entiende lo dicho con palabras de la calle', dichas[0] === ficha, J(dichas))
+
+    const cerca = await busca(parecido, (s) => s.includes(cercano))
+    comprobar('sin ficha exacta, dice que es lo más cercano', cerca.includes(cercano) && await aviso() === t.buscarCerca(''), J([cerca, await aviso()]))
+
+    await busca(errata, (s) => !s.includes(cercano) && s.length > 0)
+    comprobar('una errata se corrige y se dice', await aviso() === t.buscarCorregida(buena), await aviso())
+
+    const salidas = await busca(nada, (s) => s[0] === t.buscarPedir)
+    comprobar('sin nada, da tres salidas', J(salidas) === J([t.buscarPedir, t.buscarEmpezar, t.buscarFalta]), J(salidas))
+    await ev(`document.querySelector('[role=dialog] [role=option]').click()`)
+    await esperar(200)
+    comprobar('la petición se copia con lo que se buscaba', await copiado() === t.buscarPeticion(nada), await copiado())
+    comprobar('y dice dónde pegarla', (await ev(`document.querySelector('[role=dialog] [role=option]').innerText`)).includes(t.buscarPegar))
+
+    await busca(despliega, (s) => s[0] === ficha)
+    for (const tipo of ['rawKeyDown', 'keyUp']) await enviar('Input.dispatchKeyEvent', { type: tipo, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 })
+    await esperar(600)
+    comprobar('Enter abre la ficha señalada', await ev('location.pathname') === `${casa}/components/acordeon-faq`, await ev('location.pathname'))
+    comprobar('y la paleta se cierra', await ev(`!document.querySelector('[role=dialog]') && document.body.style.overflow !== 'hidden'`))
+  })
+}
+
+// El glosario: la palabra elegida va en la dirección, y en un móvil se despliega en su sitio.
+for (const lang of ['es', 'en']) {
+  grupo(`glosario (${lang})`, async ({ ir, ev, pantalla, comprobar }) => {
+    const base = `${lang === 'en' ? '/en' : ''}/start/glossary`
+    const [d] = PALABRAS.filter((p) => p.key === 'diff').map((p) => p[lang])
+    const pulsar = (palabra) => ev(`[...document.querySelectorAll('main li > button')].find((b) => b.innerText.startsWith(${J(palabra)})).click()`)
+    const enGrande = () => ev(`document.querySelector('main [aria-live] h3')?.textContent`)
+
+    await ir(base)
+    comprobar('están todas las palabras', await ev(`document.querySelectorAll('main li > button').length`) === PALABRAS.length)
+    comprobar('empieza con la primera abierta', await enGrande() === GLOSARIO.grupos[0].palabras[0][lang].palabra, await enGrande())
+    await pulsar(d.palabra)
+    await esperar(400)
+    comprobar('al pulsar otra, se ve en grande', await enGrande() === d.palabra, await enGrande())
+    comprobar('y lo dice la dirección', await ev('location.hash') === '#diff', await ev('location.hash'))
+
+    await pantalla(390, 844)
+    await ir('/')
+    await ir(`${base}#diff`)
+    await esperar(300)
+    const fila = await ev(`(() => { const f = document.getElementById('diff'); const { top } = f.getBoundingClientRect(); return { top: Math.round(top), abierta: f.querySelector('button').getAttribute('aria-expanded'), alto: f.querySelector('pre').getBoundingClientRect().height > 20, cerradas: document.querySelectorAll('main li [inert]').length } })()`)
+    comprobar('en el móvil, un enlace a una palabra la trae abierta y a la vista',
+      fila.abierta === 'true' && fila.alto && fila.top >= 0 && fila.top < 500 && fila.cerradas === PALABRAS.length - 1, J(fila))
+  })
+}
 
 // La guía: sus bloques, el nivel que viaja en la dirección, y el test dentro.
 grupo('guía', async ({ ir, ev, comprobar }) => {
