@@ -336,7 +336,7 @@ export default function Catalogo({ lang }) {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
           >
-        {fichaRota && <NoEncontrado t={t} onHome={() => irA(rutaDe('home', null, lang))} />}
+        {fichaRota && <NoEncontrado t={t} lang={lang} />}
         {vista === 'languages' && (
           lenguajeAbierto ? (
             <LanguageDetail

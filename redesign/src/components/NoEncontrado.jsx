@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { atajoBuscar, esMac } from '../lib/atajos'
+import { rutaDe } from '../lib/rutas'
 
 // Con enlaces de verdad hacen falta callejones sin salida de verdad: una
 // dirección equivocada tiene que decirlo, no dejar la portada como si nada.
-export default function NoEncontrado({ t }) {
+export default function NoEncontrado({ t, lang }) {
   // En un efecto y no al pintar: esta página también se cocina en el build, y
   // el HTML servido tiene que coincidir con el primer pintado del cliente.
   const [mac, setMac] = useState(false)
@@ -22,7 +23,7 @@ export default function NoEncontrado({ t }) {
       <p className="text-tinta-suave mt-3 leading-relaxed">{t.noHayTexto}</p>
 
       <Link
-        to="/"
+        to={rutaDe('home', null, lang)}
         className="grupo-cta pulsable alzable inline-flex items-center gap-1.5 mt-7 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold px-5 py-2.5 text-sm"
       >
         {t.noHayVolver}

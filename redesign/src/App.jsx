@@ -135,7 +135,7 @@ export default function App() {
                 transition={{ duration: 0.18, ease: 'easeOut' }}
               >
                 {rutaRota
-                  ? <NoEncontrado t={t} onHome={irAlInicio} />
+                  ? <NoEncontrado t={t} lang={lang} />
                   : enGuia
                     ? <Suspense fallback={null}><Guia lang={lang} /></Suspense>
                     : <LandingView t={t} lang={lang} totals={TOTALES} onQuiz={irALaGuia} />}
