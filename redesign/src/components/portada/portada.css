@@ -86,7 +86,7 @@
 .po-azul {
   --color-tinta: #fff; --color-tinta-fuerte: #eaf0ff; --color-tinta-suave: #dfe8ff; --v-tinta: #fff; --v-tinta-suave: #dfe8ff; --v-linea-viva: rgb(255 255 255 / .55);
   color: #fff;
-  background: radial-gradient(50rem 30rem at 85% 0%, #3b7bff, transparent 70%), linear-gradient(160deg, #1d4ed8, #1a43bd 60%, #1737a0);
+  background: radial-gradient(50rem 30rem at 85% 0%, #3b7bff, transparent 70%), linear-gradient(160deg, #1d4ed8, #1a43bd 60%, #1737a0) #1d4ed8;
 }
 .po-igual { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .po-blanco { margin-top: 1.7rem; min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.0625rem; background: #fff; color: #173a9e; }
