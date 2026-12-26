@@ -10,8 +10,6 @@ import { useTema } from './lib/tema'
 import { metaDePagina, useMeta } from './lib/meta'
 import { I18N } from './data/i18n'
 import { TOTALES } from './lib/totales'
-import { useOpcion } from './lib/opcion'
-import Cambiador from './components/portadas/Cambiador'
 
 // El catálogo entero, con sus seis secciones y sus datos, en su propio trozo.
 //
@@ -31,13 +29,7 @@ const Guia = lazy(() => import('./components/GuiaView'))
 const Encargo = lazy(() => import('./components/EncargoView'))
 const Glosario = lazy(() => import('./components/GlosarioView'))
 const Quien = lazy(() => import('./components/QuienView'))
-// PROVISIONAL: la portada de hoy y las tres entre las que se elige. Ver `lib/opcion.js`.
-const LandingView = lazy(() => import('./components/LandingView'))
-const PORTADAS_NUEVAS = {
-  1: lazy(() => import('./components/caras/Juguetes')),
-  2: lazy(() => import('./components/caras/Ola')),
-  3: lazy(() => import('./components/caras/Amigo')),
-}
+const Portada = lazy(() => import('./components/portada/Portada'))
 
 // Lo que ocupa el contenido mientras llega: la ventana entera. Si no, el pie se asoma un
 // instante y baja de golpe, que es el salto de página que mide Google (llegó a 0,32, y lo
@@ -66,8 +58,6 @@ export default function App() {
   const enGuia = seccion === 'guia'
   const enPaginaDeGuia = enGuia && ficha !== null
   const enQuien = seccion === 'about'
-  const opcion = useOpcion()
-  const Portada = PORTADAS_NUEVAS[opcion]
   const enCatalogo = !rutaRota && !enGuia && !enQuien && activeNav !== 'home'
 
   // Cada cambio de página empieza arriba, como en cualquier sitio con enlaces.
@@ -113,15 +103,14 @@ export default function App() {
     // (el 404, una búsqueda sin resultados) el pie baja al final en vez de
     // quedarse a media pantalla con el vacío debajo.
     <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-tinta">
-      {/* PROVISIONAL: las caras nuevas traen su propia barra. */}
-      {!(Portada && activeNav === 'home' && !rutaRota) && <TopBar
+      <TopBar
         t={t} lang={lang} onToggleLang={cambiarIdioma} activeNav={activeNav}
         totales={TOTALES}
         onLogoClick={irAlInicio}
         onAbrirResultado={abrirResultado}
         onQuizClick={irALaGuia}
-        nuevo={opcion > 0}
-      />}
+        nuevo
+      />
       <AvisoIdioma lang={lang} />
       <div className="flex flex-1">
         {enCatalogo ? (
@@ -152,9 +141,7 @@ export default function App() {
                 ? <NoEncontrado t={t} lang={lang} />
                 : enGuia
                   ? <Suspense fallback={HUECO}><Guia lang={lang} /></Suspense>
-                  : Portada
-                    ? <Suspense fallback={HUECO}><Portada t={t} lang={lang} totals={TOTALES} /></Suspense>
-                    : <Suspense fallback={HUECO}><LandingView t={t} lang={lang} totals={TOTALES} onQuiz={irALaGuia} /></Suspense>}
+                  : <Suspense fallback={HUECO}><Portada t={t} lang={lang} totals={TOTALES} /></Suspense>}
             </div>
           </main>
         )}
@@ -167,8 +154,6 @@ export default function App() {
           en algún lado, porque es la forma de cambiar de idioma cuando ya no hay
           aviso que lo ofrezca. */}
       <Pie t={t} lang={lang} onToggleLang={cambiarIdioma} />
-
-      {opcion !== null && <Cambiador opcion={opcion} />}
 
     </div>
   )

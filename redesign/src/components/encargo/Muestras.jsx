@@ -305,7 +305,7 @@ const alTitular = (doc) => {
 
 // Dos páginas en el mismo sitio y una raya que se arrastra: a la izquierda se ve la primera
 // y a la derecha, la segunda. Vale el dedo encima, el mando de debajo o sus dos nombres.
-function Compara({ encargo, muestra, paso, lang, t }) {
+export function Compara({ encargo, muestra, paso, lang, t }) {
   const antes = useEjemplo(encargo, lang, muestra.antes)
   const despues = useEjemplo(encargo, lang, muestra.ejemplo)
   const [caja, w] = useAncho()

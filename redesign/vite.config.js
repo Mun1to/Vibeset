@@ -186,7 +186,7 @@ function totalesEnBuild() {
 // cada sección hay que buscarlos dentro del catálogo, y la portada lo arrastraba
 // entero. Aquí se busca una vez, al compilar, y al navegador solo viaja lo encontrado.
 function datosDePortadaEnBuild() {
-  const DE_PORTADA = /[\\/]src[\\/]lib[\\/](portada|trozos|senaladas)\.js$/
+  const DE_PORTADA = /[\\/]src[\\/]lib[\\/](portada|trozos|senaladas|vitrina)\.js$/
   return {
     name: 'vibeset-portada-en-build',
     apply: 'build',
@@ -197,6 +197,7 @@ function datosDePortadaEnBuild() {
         portada: () => import('./src/lib/portada.js'),
         trozos: () => import('./src/lib/trozos.js'),
         senaladas: () => import('./src/lib/senaladas.js'),
+        vitrina: () => import('./src/lib/vitrina.js'),
       }[cual]()
       return [
         '// Generado en el build desde el catálogo. No se edita: ver',
