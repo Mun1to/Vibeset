@@ -152,7 +152,8 @@
     color: var(--v-tinta);
     animation: asoma 200ms ease both;
   }
-  .p3-franja.p3-pista { font-size: clamp(1.3rem, 1.6vw, 1.75rem); font-weight: 700; letter-spacing: -.015em; }
+  /* Sin nada señalado es una línea más de la web, no un cartel. */
+  .p3-franja.p3-pista { padding-inline: 0; border-block: 1px solid rgb(246 241 231 / .28); background: none; font-size: clamp(1.15rem, 1.35vw, 1.5rem); letter-spacing: -.01em; color: #f6f1e7; }
   /* El pico, en el borde que toca a la parte señalada. */
   .p3-franja:not(.p3-pista)::before { content: ''; position: absolute; width: 16px; height: 16px; background: inherit; rotate: 45deg; }
   .p3-de-botonCristal::before { top: -7px; left: 3.4rem; }
