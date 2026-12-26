@@ -132,8 +132,8 @@ export const CONCEPTS = [
      "use": "A site header, the index of an article or the header row of a long table."
     },
     "prompt": {
-     "es": "Deja esta columna pegada mientras la de al lado sigue subiendo, con position: sticky y top. Antes de dar por hecho que funciona, comprueba que ningún ancestro tiene overflow hidden, auto o scroll: es lo que lo rompe casi siempre, y encima no da ningún error.",
-     "en": "Pin this column while the one next to it keeps scrolling, using position: sticky and top. Before assuming it works, check that no ancestor has overflow hidden, auto or scroll: that is what usually breaks it, and it fails silently."
+     "es": "Deja esta barra pegada arriba mientras el resto de la página baja, con position: sticky y top: 0. Antes de dar por hecho que funciona, comprueba que ningún ancestro tiene overflow hidden, auto o scroll: es lo que lo rompe casi siempre, y encima no da ningún error.",
+     "en": "Keep this bar stuck to the top while the rest of the page scrolls, using position: sticky and top: 0. Before assuming it works, check that no ancestor has overflow hidden, auto or scroll: that is what usually breaks it, and it fails silently."
     },
     "vistoEn": {
      "sitio": "vercel.com",

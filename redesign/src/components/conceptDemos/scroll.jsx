@@ -95,16 +95,12 @@ export function SmoothScroll({ lang }) {
 
   useEffect(() => () => cancelAnimationFrame(anim.current), [])
 
-  const filas = [t.inicio, t.seccion, t.seccion, t.seccion, t.final]
-
   return (
     <div className="cd-box">
       <div ref={ref} className="cd-scroller">
         {/* el hueco de abajo deja sitio a la barra de botones, que va fija */}
         <div className="p-3 pb-11 flex flex-col gap-2">
-          {filas.map((f, i) => (
-            <div key={i} className="cd-card" style={{ opacity: 1 - i * 0.12 }}>{f} {i + 1}</div>
-          ))}
+          {t.pasos.map((x, i) => <div key={x} className="cd-card">{i + 1}. {x}</div>)}
         </div>
       </div>
       <div className="cd-barra">
@@ -152,8 +148,8 @@ export function ScrollSnap({ lang }) {
     <div className="cd-box">
       <div ref={ref} className="cd-scroller-x cd-snap-x cd-arrastrable">
         <div className="cd-snap">
-          {[t.uno, t.dos, t.tres, t.cuatro].map((x) => (
-            <div key={x} className="cd-card grid place-items-center h-[92px] font-bold text-blue-300">{x}</div>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <img key={n} src={`/demo/paisaje-${n}.jpg`} alt="" draggable="false" className="h-[104px] w-0 object-cover" />
           ))}
         </div>
       </div>
@@ -185,9 +181,7 @@ export function ScrollDriven({ lang }) {
       </div>
       <div ref={ref} className="cd-scroller pt-4">
         <div className="p-3 pb-14 flex flex-col gap-2">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="cd-card">{t.bloque} {i + 1}</div>
-          ))}
+          {t.pasos.map((x, i) => <div key={x} className="cd-card">{i + 1}. {x}</div>)}
         </div>
       </div>
       <div className="cd-barra cd-nota pointer-events-none">{nativo ? t.cssPuro : t.necesitaJs}</div>
@@ -213,16 +207,14 @@ export function ScrollReveal({ lang, roto = false }) {
   return (
     <div className="cd-box">
       <div ref={ref} className="cd-scroller">
-        <div className="p-3 flex flex-col gap-2">
+        <div className="p-3 pb-9 flex flex-col gap-2">
           <div className="cd-card text-zinc-400">{t.bajaParaVer}</div>
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="cd-card cd-reveal" style={{ transitionDelay: `${i * 40}ms` }}>
-              {t.apareceAlEntrar}
-            </div>
+          {t.pasos.map((x, i) => (
+            <div key={x} className="cd-card cd-reveal" style={{ transitionDelay: `${i * 40}ms` }}>{i + 1}. {x}</div>
           ))}
         </div>
       </div>
-      <span className="cd-hint">{t.scroll}</span>
+      <span className="cd-hint cd-hint-lista">{t.scroll}</span>
     </div>
   )
 }
@@ -235,13 +227,13 @@ export function StickyPin({ lang, roto = false }) {
     <div className="cd-box">
       <div className="cd-scroller">
         <div style={roto ? { overflow: 'hidden' } : undefined}>
-          <div className="cd-sticky-head">{t.meQuedoAqui}</div>
-          <div className="p-3 flex flex-col gap-2">
-            {[1, 2, 3, 4, 5].map((i) => <div key={i} className="cd-card">{t.contenido} {i}</div>)}
-          </div>
+          <div className="cd-sticky-head">{t.ingredientes}</div>
+          <ol className="p-3 pb-9 flex flex-col gap-2">
+            {t.pasos.map((x, i) => <li key={x} className="cd-card">{i + 1}. {x}</li>)}
+          </ol>
         </div>
       </div>
-      <span className="cd-hint">{t.scroll}</span>
+      <span className="cd-hint cd-hint-lista">{t.scroll}</span>
     </div>
   )
 }
@@ -252,11 +244,12 @@ export function HorizontalScroll({ lang }) {
   const p = useProgresoScroll(ref)
   return (
     <div className="cd-box">
-      <div className="absolute inset-0 grid place-items-center pointer-events-none">
-        <div className="flex gap-3" style={{ transform: `translateX(${(0.5 - p) * 260}px)` }}>
-          {['A', 'B', 'C', 'D', 'E'].map((x) => (
-            <div key={x} className="cd-card w-[74px] h-[74px] grid place-items-center font-bold text-blue-300 shrink-0">
-              {x}
+      {/* Empieza en el borde izquierdo y acaba en el derecho, mida lo que mida la caja. */}
+      <div className="absolute inset-x-3 inset-y-0 flex items-center pointer-events-none">
+        <div className="relative flex gap-3" style={{ left: `${p * 100}%`, transform: `translateX(${-p * 100}%)` }}>
+          {t.horas.map(([hora, que]) => (
+            <div key={hora} className="cd-card w-[74px] h-[74px] px-0 grid content-center justify-items-center gap-0.5 shrink-0">
+              <b className="text-[15px] text-blue-300 tabular-nums">{hora}</b>{que}
             </div>
           ))}
         </div>

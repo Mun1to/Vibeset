@@ -59,6 +59,13 @@
   text-shadow: 0 1px 6px rgba(0, 0, 0, .9);
   pointer-events: none;
 }
+/* Cuando debajo pasa una lista, la lista se apaga al llegar a la pista. */
+.cd-hint-lista {
+  left: 0; right: 0; bottom: 0;
+  padding: 24px 8px 7px;
+  text-align: right;
+  background: linear-gradient(transparent, #09090b 58%);
+}
 
 /* La letra pequeña que explica qué está pasando dentro de la caja. Iba a 9px en
    zinc-500, que sobre este fondo se queda en el filo de lo legible: es texto que
