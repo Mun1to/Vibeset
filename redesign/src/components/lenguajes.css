@@ -1,15 +1,5 @@
 /* Los diez lenguajes con el código que contestó el agente. */
 
-.lg-codigo { margin: 0; min-width: 0; background: #09090b; color: #e4e4e7; }
-.lg-codigo figcaption { padding: .6rem 1rem; border-bottom: 1px solid #27272a; font: 400 12px/1.4 var(--font-mono); color: #a1a1aa; }
-.lg-codigo pre { overflow-x: auto; padding-block: .8rem; font-size: 13px; line-height: 1.65; }
-.lg-codigo code { display: block; width: max-content; min-width: 100%; }
-.lg-linea { display: grid; grid-template-columns: 3rem auto; background: none; color: inherit; padding-right: 1rem; white-space: pre; }
-.lg-numero { padding-right: 1rem; text-align: right; color: #8b8b94; user-select: none; }
-/* La línea de la que habla la nota. */
-mark.lg-linea { background: rgb(37 99 235 / .34); box-shadow: inset 3px 0 0 #60a5fa; color: #fff; }
-mark .lg-numero { color: #dbeafe; }
-
 .lg-diez { display: grid; gap: 1rem; }
 .lg-uno { position: relative; display: grid; grid-template-rows: auto 1fr auto; min-width: 0; border: 1px solid var(--v-linea); background: var(--color-panel); transition: border-color 160ms ease; }
 .lg-uno:hover { border-color: var(--v-linea-viva); }
