@@ -74,7 +74,7 @@ export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida,
   const otras = fichas.filter((f) => f !== x)
   return (
     <Elegida x={x} p={p} lang={lang} estado={estado} acciones={acciones}>
-      {falta && x.id === 'pregunta' && <a href={FALTA + encodeURIComponent(q)} target="_blank" rel="noopener" className="el-enlace">{t.buscarFalta}</a>}
+      {falta && x.id === 'pregunta' && <a href={FALTA + encodeURIComponent(q)} target="_blank" rel="noopener" className="boton-2">{t.buscarFalta}</a>}
       {otras.length > 0 && (
         <div className="el-otras">
           <p>{falta ? w.cerca : w.noEsEsto}</p>

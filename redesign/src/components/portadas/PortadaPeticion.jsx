@@ -31,7 +31,7 @@ function useRespuestas(lang) {
 const entre = (min, v, max) => Math.max(min, Math.min(v, max))
 
 // Cuánto se queda a la vista lo que acaba de cambiar antes de pasar al siguiente fallo.
-const LEER = 2600
+const LEER = 1700
 
 // Al volver atrás o recargar se sigue por donde se iba. Dura lo que la pestaña.
 const CLAVE = 'vibeset-peticion'

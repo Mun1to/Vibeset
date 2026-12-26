@@ -11,8 +11,8 @@ const ficha = (seccion, clave, lang) => {
 }
 
 const deUnIdioma = (lang) => Object.fromEntries(Object.keys(PORTADAS[lang].senala.pide).map((clave) => {
-  const { nombre, ruta, peticion, luego } = ficha('components', clave, lang)
-  return [clave, { nombre, ruta, peticion, luego }]
+  const { nombre, ruta, peticion, luego, conRaton } = ficha('components', clave, lang)
+  return [clave, { nombre, ruta, peticion, luego, conRaton }]
 }))
 
 export const SENALADAS = { es: deUnIdioma('es'), en: deUnIdioma('en') }

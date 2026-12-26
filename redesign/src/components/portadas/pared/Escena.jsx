@@ -3,10 +3,11 @@ import { altoDe } from '../../../lib/escena'
 import { traerDemos } from './tocada'
 
 const DemoPieza = lazy(traerDemos)
+const TOPE = 1.7
 
 // La demo, montada en la caja para la que está compuesta y ampliada hasta llenar el sitio:
-// manda el lado que llega antes, y el otro se lo queda la demo. Las que van como en su página
-// (`entera`) nunca se encogen. Se enseña cuando ya ha pintado: hasta entonces se ve la foto,
+// manda el lado que llega antes, y el otro se lo queda la demo. Con un tope, para que en una
+// pantalla ancha su letra no sea más grande que el titular. Se enseña cuando ya ha pintado: hasta entonces se ve la foto,
 // que es ella misma quieta.
 function Viva({ x, lang, roto, tapada }) {
   const caja = useRef(null)
@@ -19,14 +20,14 @@ function Viva({ x, lang, roto, tapada }) {
     const medir = () => {
       const { clientWidth: w, clientHeight: h } = sitio
       if (!w || !h) return
-      const zoom = Math.max(Math.min(w / x.ancho, h / (x.alto ?? altoDe(x.ancho))), x.entera ? 1 : 0)
+      const zoom = Math.min(w / x.ancho, h / altoDe(x.ancho), TOPE)
       setMedida({ zoom, width: w / zoom, height: h / zoom })
     }
     medir()
     const mira = new ResizeObserver(medir)
     mira.observe(sitio)
     return () => mira.disconnect()
-  }, [x.ancho, x.alto, x.entera])
+  }, [x.ancho])
 
   useEffect(() => {
     const el = caja.current

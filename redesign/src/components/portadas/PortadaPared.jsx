@@ -2,34 +2,22 @@ import { Suspense, lazy, useCallback, useDeferredValue, useEffect, useRef, useSt
 import { useLocation } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
 import Dentro from './Dentro'
-import Elegida from './pared/Elegida'
 import { traerDemos, useTocada } from './pared/tocada'
 import { Nudos } from '../Plano'
+import { DE_LOS_EJEMPLOS } from '../../data/pared'
 import { PORTADAS, entreComillas } from '../../data/portadas'
-import { REPOSO } from '../../lib/pared'
 import { useVentana } from '../../lib/ventana'
 import './cara.css'
 import './pared.css'
 
-// Portada 1, «Escribe lo que quieres». La caja es lo grande, y debajo hay una sola pieza, con
-// su nombre y lo que se copia para el agente: de entrada, uno de los ejemplos ya contestado. Al
-// escribir, esa pieza pasa a ser la que sirve.
+// Portada 1, «Escribe lo que quieres». La caja es lo grande, y debajo, tres ejemplos con la foto
+// de lo que contestan. Al escribir o al pulsar uno sale una sola pieza, con su nombre y lo que
+// se copia para el agente.
 
-// La que se ve al entrar está en marcha desde el principio: es una lista de preguntas, que no
-// hace nada hasta que se pulsa una. Se monta cuando el navegador se queda libre.
-const EN_MARCHA = { id: REPOSO.es.id, viva: true, pulsada: true }
-const NADA = { tocar() {}, soltar() {}, pulsar() {} }
-const PARADA = { id: null }
-
-function useLibre() {
-  const [libre, setLibre] = useState(false)
-  useEffect(() => {
-    const [pedir, dejar] = window.requestIdleCallback ? [requestIdleCallback, cancelIdleCallback] : [(f) => setTimeout(f, 400), clearTimeout]
-    const id = pedir(() => setLibre(true), { timeout: 1500 })
-    return () => dejar(id)
-  }, [])
-  return libre
-}
+const FOTOS = import.meta.glob(
+  '../../assets/piezas/{es,en}/{concepts-responsive-mobile-first,components-acordeon-faq,components-galeria-paneles}.webp',
+  { eager: true, query: '?url&no-inline', import: 'default' },
+)
 
 const traerResultados = () => import('./pared/Resultados')
 const Resultados = lazy(traerResultados)
@@ -50,7 +38,6 @@ export default function PortadaPared({ t, lang }) {
   const v = useVentana()
   const { key } = useLocation()
   const [estado, acciones] = useTocada()
-  const libre = useLibre()
 
   const [escrito, setEscrito] = useState(enLaDireccion)
   const [deEjemplo, setDeEjemplo] = useState(false)
@@ -90,14 +77,24 @@ export default function PortadaPared({ t, lang }) {
     if (e.key === 'Enter' && !v.desde(1024)) campo.current.blur()
   }
 
-  const x = REPOSO[lang]
-  const reposo = <Elegida p={p} lang={lang} estado={libre ? EN_MARCHA : PARADA} acciones={NADA} x={{ ...x, clase: w.ejemploSeLlama(w.ejemplos[x.ejemplo]) }} />
+  const ejemplos = (
+    <ul aria-label={w.porEjemplo} className="c1-ejemplos">
+      {w.ejemplos.map((e, i) => (
+        <li key={e}>
+          <button type="button" onClick={() => poner(e, true)}>
+            <img src={FOTOS[`../../assets/piezas/${lang}/${DE_LOS_EJEMPLOS[i]}.webp`]} alt="" width="720" height="450" decoding="async" />
+            {entreComillas(e, lang)}
+          </button>
+        </li>
+      ))}
+    </ul>
+  )
 
   return (
     <div className="w-full papel-plano">
       <div className="lamina">
         <Nudos />
-        <section className="c1" onPointerEnter={() => { traerResultados(); traerDemos() }}>
+        <section className={`c1 ${busca ? '' : 'c1-reposo'}`} onPointerEnter={() => { traerResultados(); traerDemos() }}>
           <div className="cartel c1-dicho">
             <h1>{p.titular}</h1>
             <p className="cartel-para">{p.para} <br />{p.gratis}.</p>
@@ -121,21 +118,14 @@ export default function PortadaPared({ t, lang }) {
               />
               {escrito && <button type="button" onClick={borrar} aria-label={w.borrar} className="c1-borrar"><X size={26} /></button>}
             </div>
-            <div className="c1-bajo">
-              {!escrito && (
-                <ul aria-label={w.porEjemplo}>
-                  {w.ejemplos.map((e) => <li key={e}><button type="button" onClick={() => poner(e, true)}>{entreComillas(e, lang)}</button></li>)}
-                </ul>
-              )}
-              <p role="status">{busca ? cuenta || w.buscando : ''}</p>
-            </div>
+            <p role="status" className="c1-cuenta">{busca ? cuenta || w.buscando : ''}</p>
           </div>
 
           {busca ? (
-            <Suspense fallback={reposo}>
-              <Resultados q={q} t={t} p={p} lang={lang} estado={estado} acciones={acciones} enSeguida={deEjemplo} alContar={alContar} reposo={reposo} />
+            <Suspense fallback={ejemplos}>
+              <Resultados q={q} t={t} p={p} lang={lang} estado={estado} acciones={acciones} enSeguida={deEjemplo} alContar={alContar} reposo={ejemplos} />
             </Suspense>
-          ) : reposo}
+          ) : ejemplos}
         </section>
         <Dentro t={t} lang={lang} />
       </div>

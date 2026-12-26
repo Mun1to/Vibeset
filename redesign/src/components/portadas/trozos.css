@@ -21,9 +21,8 @@
 @media (width >= 64rem) {
   .dentro { position: relative; display: grid; grid-template-columns: 5fr 6fr; }
   .dentro > article { position: static; display: block; grid-column: 1; padding: 0; }
-  .dentro header { position: relative; padding: clamp(1.1rem, 2.6svh, 1.6rem) 2.5rem; }
-  .dentro h3 { font-size: 2.1rem; }
-  .dentro header p { font-size: 1.05rem; }
+  .dentro header { position: relative; padding: .95rem 2.5rem; }
+  .dentro h3 { font-size: 1.6rem; }
   .dn-vista h3 { color: var(--v-acento); }
   .dentro > article:not(.dn-vista) .dn-trozo { display: none; }
   .dn-trozo { position: absolute; inset: 0 0 0 auto; width: calc(100% * 6 / 11); animation: asoma 240ms ease both; }

@@ -11,12 +11,13 @@ import { rutaDe, slugClave, slugConcepto } from './rutas.js'
 // Una pieza del catálogo tal como la necesita la portada: cómo se llama, qué es en una
 // frase, con qué se monta viva, qué se lleva «Copiar para tu agente» y qué hay que
 // comprobar cuando el agente la dé hecha. `luego` es lo primero que se comprueba, y se elige
-// lo que se pueda hacer desde un móvil.
+// lo que se pueda hacer desde un móvil; `conRaton`, lo que solo se ve en un ordenador, si lo hay.
 const primeraFrase = (texto) => texto.split(/(?<=[.!?]) /)[0]
 
 const paraComprobar = ({ comprueba, roto }, lang) => ({
   comprueba: comprueba.map((c) => ({ texto: c[lang], solo: c.solo })),
   luego: (comprueba.find((c) => !c.solo) ?? comprueba[0])[lang],
+  conRaton: comprueba.find((c) => c.solo === 'ordenador')?.[lang],
   roto: roto?.[lang],
 })
 

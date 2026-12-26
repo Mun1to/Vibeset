@@ -1,6 +1,6 @@
-// Lo que enseña la portada 1 antes de buscar nada: uno de sus ejemplos, ya contestado. `ejemplo`
-// es cuál de los tres.
-export const EN_REPOSO = { seccion: 'components', clave: 'acordeonFaq', ejemplo: 1 }
+// La pieza que contesta a cada uno de los tres ejemplos de la portada 1, en su orden. Su foto
+// va con el ejemplo antes de pulsarlo, y `pnpm humo` comprueba que sea la que sale.
+export const DE_LOS_EJEMPLOS = ['components-galeria-paneles', 'concepts-responsive-mobile-first', 'components-acordeon-faq']
 
 // Las que llenan su foto de lado a lado: en una casilla de otra forma se recortan en vez de
 // dejar una franja a cada lado. Las demás van sobre su propio fondo, que es liso.

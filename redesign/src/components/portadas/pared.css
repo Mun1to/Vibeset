@@ -27,12 +27,20 @@
 .c1-borrar:hover { color: var(--v-tinta); }
 .c1-borrar:focus-visible { outline: 2px solid var(--v-acento); }
 
-.c1-bajo { min-height: 2.5rem; margin-top: .6rem; line-height: 1.45; color: var(--v-tinta-fuerte); }
-.c1-bajo ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
-.c1-bajo ul button { min-height: 2.5rem; text-align: left; cursor: pointer; }
-.c1-bajo ul button:hover { color: var(--v-acento); }
-.c1-bajo ul button:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
-.c1-bajo > p:not(:empty) { padding-top: .5rem; }
+.c1-cuenta { line-height: 1.45; color: var(--v-tinta-fuerte); }
+.c1-cuenta:not(:empty) { padding-top: .9rem; }
+
+/* Los tres ejemplos, sueltos: la foto de lo que contestan y su frase. */
+/* En el móvil, la primera a lo ancho y las otras dos debajo: en filas se confundía con la lista
+   de secciones que viene detrás. */
+.c1-ejemplos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; padding: 0 1.1rem 2.25rem; }
+.c1-ejemplos li:first-child { grid-column: 1 / -1; }
+.c1-ejemplos li:first-child img { aspect-ratio: 16 / 9; }
+.c1-ejemplos button { display: grid; align-content: start; gap: .7rem; width: 100%; font-size: 1.05rem; font-weight: 600; line-height: 1.3; text-align: left; text-wrap: balance; color: var(--v-tinta); cursor: pointer; }
+.c1-ejemplos img { width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; transition: opacity 200ms ease; }
+.c1-ejemplos button:hover { color: var(--v-acento); }
+.c1-ejemplos button:hover img { opacity: .86; }
+.c1-ejemplos button:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 5px; }
 
 /* La pieza, y al lado lo que hay que saber de ella. */
 .el { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--v-linea); }
@@ -55,7 +63,6 @@
 .pz-viva > div:has(> [data-demo]), .pz-viva > div > [data-demo], .pz-viva .cd-box { height: 100%; }
 
 .el-dice { display: grid; align-content: center; justify-items: start; gap: 1rem; padding: 1.35rem 1.1rem 1.9rem; line-height: 1.45; color: var(--v-tinta-fuerte); }
-.el-dice > div:first-child > p { text-wrap: balance; }
 .el-dice h2 { margin: .1rem 0 .4rem; font-size: 1.7rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; color: var(--v-tinta); }
 .el-dice h2 a:hover { color: var(--v-acento); }
 .el-dice h2 a:focus-visible, .el-enlace:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 3px; }
@@ -77,9 +84,9 @@
 }
 
 @media (width >= 64rem) {
-  .c1 { grid-template-rows: auto minmax(0, 1fr); min-height: clamp(42rem, 100svh - 57px, 72rem); }
-  .c1-dicho { padding: clamp(2.25rem, 6svh, 4.5rem) 2.5rem 1.1rem; }
-  /* En un solo renglón: así la pieza de debajo se queda con el sitio. */
+  .c1-reposo { align-content: center; min-height: clamp(36rem, 100svh - 57px, 72rem); }
+  .c1-dicho { padding: clamp(1.75rem, 5svh, 4rem) 2.5rem 1.35rem; }
+  /* En un solo renglón: así lo de debajo se queda con el sitio. */
   .c1-dicho h1 { font-size: clamp(2.4rem, min(3.95vw, 8.4svh), 4.45rem); }
   .c1-dicho .cartel-para { margin-top: 1rem; font-size: clamp(1.15rem, 1.2vw, 1.4rem); }
   .c1-dicho .cartel-para br { display: none; }
@@ -87,8 +94,13 @@
   .c1-busca input { height: 4.5rem; padding-left: 3.25rem; font-size: clamp(1.9rem, 2.4vw, 2.5rem); }
   .c1-busca > svg { width: 2.1rem; height: 2.1rem; }
   .c1-borrar { top: .75rem; }
-  .el { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-  .el-pieza { height: auto; min-height: 19rem; }
+  .c1-ejemplos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; padding: .5rem 2.5rem clamp(1.75rem, 5svh, 4rem); }
+  .c1-ejemplos li:first-child { grid-column: auto; }
+  .c1-ejemplos li:first-child img { aspect-ratio: 8 / 5; }
+  .c1-ejemplos button { gap: .9rem; font-size: clamp(1.15rem, 1.35vw, 1.5rem); }
+  .c1-ejemplos img { max-height: 34svh; }
+  .el { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); min-height: clamp(21rem, 48svh, 34rem); }
+  .el-pieza { height: auto; }
   .el .el-texto, .el .el-pregunta { min-height: 19rem; padding: 2.5rem; font-size: 1.9rem; }
   .el-dice { gap: .85rem; padding: 1.5rem 2.5rem; border-left: 1px solid var(--v-linea); }
   .el-dice h2 { font-size: clamp(2rem, 2.7vw, 2.9rem); }

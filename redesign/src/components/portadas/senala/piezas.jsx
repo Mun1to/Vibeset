@@ -18,7 +18,7 @@ function Titulo({ w }) {
 }
 
 function Boton({ w }) {
-  return <BotonCristal tono="#b4430e" brillo={0.7} tamano="lg">{w.boton}</BotonCristal>
+  return <BotonCristal tono="rgb(214 84 20 / .66)" brillo={0.7} tamano="lg" className="p3-boton">{w.boton}</BotonCristal>
 }
 
 function Menu({ w }) {

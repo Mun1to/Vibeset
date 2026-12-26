@@ -28,7 +28,7 @@ import { PROMESAS } from '../src/data/quien.js'
 import { empaquetar } from '../src/lib/encargo.js'
 import { nombreDe } from '../src/lib/nombreDe.js'
 import { slugClave, slugConcepto } from '../src/lib/rutas.js'
-import { REPOSO } from '../src/lib/pared.js'
+import { DE_LOS_EJEMPLOS } from '../src/data/pared.js'
 import { SENALADAS } from '../src/lib/senaladas.js'
 
 const GRUPOS = []
@@ -53,15 +53,20 @@ grupo('portada 1', async ({ ir, ev, escribir, copiado, comprobar }) => {
     await ir(`${lang === 'en' ? '/en' : '/'}?opcion=1`)
     const sale = () => ev(`document.querySelector('.el h2')?.textContent ?? ''`)
     const hasta = async (listo) => { let x; for (let i = 0; i < 50 && !listo(x = await sale()); i++) await esperar(100); return x }
-    const quieta = await sale()
-    comprobar(`${lang}: enseña una sola pieza`, await ev(`document.querySelectorAll('.c1 [data-pieza]').length`) === 1 && quieta === REPOSO[lang].nombre, quieta)
-    await ev(`document.querySelector('.c1-bajo li button').click()`)
-    const ejemplo = await hasta((x) => x !== quieta)
-    comprobar(`${lang}: un ejemplo la cambia por lo que sirve`, ejemplo !== quieta, ejemplo)
-    comprobar(`${lang}: y queda en la dirección`, await ev(`new URLSearchParams(location.search).get('q')`) === w.ejemplos[0])
-    await escribir('#c1-campo', w.ejemplos[1])
+    const fotos = await ev(`[...document.querySelectorAll('.c1-ejemplos img')].map((x) => x.complete && x.naturalWidth > 0 && x.currentSrc)`)
+    comprobar(`${lang}: al entrar, tres ejemplos con su foto y ninguna pieza`, fotos.length === 3 && fotos.every(Boolean) && await sale() === '', JSON.stringify(fotos))
+    for (const [i, id] of DE_LOS_EJEMPLOS.entries()) {
+      await ev(`document.querySelectorAll('.c1-ejemplos button')[${i}].click()`)
+      await hasta((x) => x !== '')
+      const pieza = await ev(`document.querySelector('[data-pieza]')?.dataset.pieza`)
+      comprobar(`${lang}: «${w.ejemplos[i]}» enseña lo de su foto`, pieza === id, pieza)
+      if (i === 0) comprobar(`${lang}: y queda en la dirección`, await ev(`new URLSearchParams(location.search).get('q')`) === w.ejemplos[0])
+      await ev(`document.querySelector('.c1-borrar').click()`)
+      await hasta((x) => x === '')
+    }
+    await escribir('#c1-campo', w.ejemplos[2])
     const faq = nombreDe(COMPONENT_ITEMS.find((x) => x.key === 'acordeonFaq'), lang)
-    comprobar(`${lang}: «${w.ejemplos[1]}» da el acordeón`, await hasta((x) => x === faq) === faq, await sale())
+    comprobar(`${lang}: «${w.ejemplos[2]}» da el acordeón`, await hasta((x) => x === faq) === faq, await sale())
     await ev(`document.querySelector('.el .c-negro').click()`)
     await esperar(200)
     comprobar(`${lang}: se copia para el agente`, (await copiado()).includes(faq), (await copiado()).slice(0, 80))
@@ -74,7 +79,7 @@ grupo('portada 1', async ({ ir, ev, escribir, copiado, comprobar }) => {
     comprobar(`${lang}: sin nada, se lleva la pregunta`, await copiado() === I18N[lang].buscarPeticion('xilofono'), await copiado())
     await ev(`document.querySelector('.c1-borrar').click()`)
     await esperar(600)
-    comprobar(`${lang}: al borrar vuelve la del principio`, await sale() === quieta && await ev(`!new URLSearchParams(location.search).has('q')`))
+    comprobar(`${lang}: al borrar vuelven los ejemplos`, await sale() === '' && await ev(`!new URLSearchParams(location.search).has('q')`))
   }
 })
 grupo('portada 2', async ({ ir, ev, enviar, copiado, comprobar }) => {
@@ -110,7 +115,6 @@ grupo('portada 3', async ({ ir, ev, enviar, copiado, comprobar }) => {
     await ir(`${lang === 'en' ? '/en' : '/'}?opcion=3`)
     comprobar(`${lang}: la web tiene cuatro partes`, await ev(`document.querySelectorAll('[data-parte]').length`) === 4)
     comprobar(`${lang}: al entrar no hay ninguna señalada`, await ev(`document.querySelectorAll('.c3-suyo').length`) === 0)
-    if (!movil) comprobar(`${lang}: y dice qué hacer`, (await ev(`document.querySelector('.c3-invita').textContent`)) === PORTADAS[lang].senala.invita)
     for (const [id, { nombre, ruta, peticion }] of Object.entries(SENALADAS[lang])) {
       await ev(`document.querySelector('[data-parte="${id}"]').click()`)
       await esperar(300)

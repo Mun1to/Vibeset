@@ -80,13 +80,15 @@
 
 @media (width >= 64rem) {
   .c2 {
-    grid-template: 'cabeza bloque' 1fr 'juego bloque' auto / minmax(0, 1fr) minmax(0, 1fr);
+    grid-template: '. bloque' 1fr 'cabeza bloque' auto 'juego bloque' auto '. bloque' 1fr / minmax(0, 1fr) minmax(0, 1fr);
     height: clamp(36rem, 100svh - 57px, 72rem);
   }
-  .c2-cabeza { grid-area: cabeza; padding: clamp(2.75rem, 8.5svh, 6.5rem) 2.5rem 1.5rem; }
+  .c2-cabeza { grid-area: cabeza; padding: 1.5rem 2.5rem clamp(2.5rem, 7svh, 5rem); }
+  /* En tres renglones: a lo grande no cabía y se iba a cuatro. */
+  .c2-cabeza h1 { font-size: clamp(2.6rem, min(4vw, 8.4svh), 4.7rem); }
   .c2-bloque { grid-area: bloque; height: auto; }
   .c2-pedido { height: 92px; font-size: 1.2rem; }
-  .c2-juego { grid-area: juego; min-height: 12.5rem; padding: 0 2.5rem clamp(2rem, 5svh, 3.5rem); }
+  .c2-juego { grid-area: juego; min-height: 12.5rem; padding: 0 2.5rem 1.5rem; }
   .c2-dice { margin-top: .15rem; font-size: clamp(1.9rem, 2.5vw, 2.6rem); }
   .c2-dice svg { width: 2.4rem; height: 2.4rem; }
   .c2-juego .c-negro { width: auto; }
