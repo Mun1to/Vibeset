@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { SquareArrowOutUpRight } from 'lucide-react'
-import Movil, { ANCHO } from './Movil'
+import { Check, SquareArrowOutUpRight } from 'lucide-react'
+import Movil from './Movil'
 import Dicho from './Dicho'
 import Empezar from './Empezar'
 import DentroFranjas from './DentroFranjas'
 import CopiarAgente from '../CopiarAgente'
 import { Nudos } from '../Plano'
+import { ANCHO, hastaDonde } from './respuesta'
 import { useVentana } from '../../lib/ventana'
 import { PORTADAS, entreComillas } from '../../data/portadas'
 import './portadas.css'
 
-// Portada 2, «Monta la petición». Una respuesta de verdad con tres fallos, y las tres
-// frases que los arreglan: al encender una, un cable va de la frase a lo que cambia.
+// Portada 2, «Monta la petición». Una respuesta de verdad con tres fallos, marcados con su
+// número como en un plano, y las tres frases que los arreglan. Al encender una, un trazo
+// sale de la frase y rodea lo que ha cambiado.
 
 const RESPUESTAS = {
   es: () => import('../../data/respuestas/es'),
@@ -29,61 +31,42 @@ function useRespuestas(lang) {
 }
 
 const entre = (min, v, max) => Math.max(min, Math.min(v, max))
+
+// Al volver atrás desde otra página, las frases siguen como se dejaron.
+let recordadas = []
 const medio = (v) => Math.round(v) + 0.5
 
-// En qué rectángulo de la respuesta está cada fallo, en píxeles de la página del agente.
-// El primero, con la tabla cortada, no está en ningún sitio: es lo que se queda fuera.
-function sitios(geo) {
-  const { tabla, precio, columnas, corte } = geo
+// En qué rectángulo de la respuesta está cada fallo, en píxeles de la página del agente: la
+// tabla entera, que no cabe; la primera casilla, que no se lee; y la fila de los precios.
+function sitios({ tabla, precio, columnas, corte }, hasta) {
   const der = Math.min(tabla.der, corte)
   return {
-    a: geo.fuera > 0
-      ? null
-      : { x: columnas[3].x, y: tabla.y, w: columnas[3].w, h: tabla.h },
+    a: { x: tabla.x, y: tabla.y, w: der - tabla.x, h: Math.min(tabla.aba, hasta) - tabla.y },
     b: { x: columnas[0].x, y: columnas[0].y, w: columnas[0].w, h: columnas[0].h },
     c: { x: tabla.x, y: precio.y, w: der - tabla.x, h: precio.h },
   }
 }
 
-// En ordenador, los tres cables salen del final de cada fila y suben por su propio carril:
-// la primera por el de dentro y la última por el de fuera, que es lo que hace que no se
-// crucen nunca. En el móvil las filas van debajo de la pieza y solo se dibuja el de la
-// última que has tocado, por el margen.
-function trazos({ filas, pantalla: p, geo, s, desde, ancho }) {
-  if (filas.some((f) => !f)) return {}
-  const donde = sitios(geo)
-  const y = (v) => medio(p.y + (v - desde) * s)
-  const x = (v) => p.x + v * s
-  const alto = (z) => y(z.y + z.h / 2)
-  const cab = y(geo.columnas[3].y + geo.columnas[3].h / 2)
-
-  if (!ancho) {
-    const [a, b, c] = filas.map((f) => medio(f.y))
-    const izq = medio(p.x - 14)
-    const der = medio(p.x + p.w + 14)
-    return {
-      a: `M${filas[0].der} ${a} H${der} V${cab} H${x(Math.min(geo.corte, geo.tabla.der))}`,
-      b: `M${filas[1].izq} ${b} H${izq} V${alto(donde.b)} H${x(donde.b.x)}`,
-      c: `M${filas[2].izq} ${c} H${izq} V${alto(donde.c)} H${x(donde.c.x)}`,
-    }
-  }
-
-  const izq = filas[0].der
-  const carril = (n) => medio(izq + ((p.x - izq - 9) * n) / 4)
-  const [a, b, c] = filas.map((f) => medio(f.y))
-  const punta = geo.fuera > 0
-    ? `H${medio(x(ANCHO) + ((geo.tabla.der - ANCHO) * s) / 2)} V${y(geo.tabla.y)}`
-    : `H${medio(p.x + p.w + 30)} V${cab} H${x(geo.columnas[3].der)}`
-  return {
-    a: `M${izq} ${a} H${carril(1)} V${medio(p.y - 34)} ${punta}`,
-    b: `M${izq} ${b} H${carril(2)} V${alto(donde.b)} H${x(donde.b.x)}`,
-    c: `M${izq} ${c} H${carril(3)} V${alto(donde.c)} H${x(donde.c.x)}`,
-  }
+// Sale del interruptor, sube por el hueco que queda antes del móvil y, sin levantar la mano,
+// rodea lo que ha cambiado.
+function trazo({ fila, pantalla: p, zona: z }) {
+  const [izq, der, arr, aba] = [z.left, z.left + z.width, z.top, z.top + z.height].map((v, i) => medio((i < 2 ? p.x : p.y) + v))
+  const y = medio(p.y + z.top + z.height / 2)
+  return `M${medio(fila.der)} ${medio(fila.y)}H${medio(p.x - 36)}V${y}H${izq}V${arr}H${der}V${aba}H${izq}V${y}`
 }
 
-// En ordenador cada fila enseña el fallo y su frase. En el móvil caben de uno en uno: el fallo
-// y, al tocarlo, la frase que lo arregla. Lo que no se ve se sigue leyendo en voz alta.
-function Fila({ f, lang, encendida, alPulsar, refFila }) {
+// El número con el que se casan el fallo y su frase. Arreglado, es una marca.
+function Marca({ n, hecha, style }) {
+  return (
+    <span aria-hidden="true" className="marca" style={style}>
+      {hecha ? <Check size={15} strokeWidth={3} className="brinca" /> : n}
+    </span>
+  )
+}
+
+// Cada fila dice el fallo y la frase que lo arregla. En el teléfono la frase sale al tocarlo;
+// lo que no se ve se sigue leyendo en voz alta.
+function Fila({ n, f, lang, encendida, alPulsar, alSenalar, refFila }) {
   return (
     <button
       ref={refFila}
@@ -91,13 +74,16 @@ function Fila({ f, lang, encendida, alPulsar, refFila }) {
       role="switch"
       aria-checked={encendida}
       onClick={alPulsar}
+      onPointerEnter={(e) => e.pointerType === 'mouse' && alSenalar(f.clave)}
+      onPointerLeave={() => alSenalar(null)}
       className="fila-frase"
     >
-      <span aria-hidden="true" className="interruptor"><span /></span>
+      <Marca n={n} hecha={encendida} />
       <span className="min-w-0">
-        <span className={`fila-mal ${encendida ? 'max-lg:sr-only' : ''}`}>{encendida ? f.bien : f.mal}</span>
-        <span className={`fila-frase-suya ${encendida ? 'font-semibold' : 'font-medium max-lg:sr-only'}`}>{entreComillas(f.frase, lang)}</span>
+        <span className="fila-mal">{encendida ? f.bien : f.mal}</span>
+        <span className={`fila-frase-suya ${encendida ? '' : 'max-lg:sr-only'}`}>{entreComillas(f.frase, lang)}</span>
       </span>
+      <span aria-hidden="true" className="interruptor"><span /></span>
     </button>
   )
 }
@@ -108,26 +94,34 @@ export default function PortadaPeticion({ t, lang }) {
   const respuestas = useRespuestas(lang)
   const v = useVentana()
   const ancho = v.w >= 1024
+  const suyo = v.w < 640
 
-  const [puestas, setPuestas] = useState([])
+  const [puestas, setPuestas] = useState(recordadas)
   const [ultima, setUltima] = useState(null)
+  const [senalada, setSenalada] = useState(null)
   const clave = q.frases.map((f) => f.clave).filter((k) => puestas.includes(k)).join('') || '0'
   const html = respuestas?.[clave]
 
-  // En ordenador el móvil se lleva el alto que deja la ventana, para verlo entero sin
-  // bajar. En el teléfono se corta por abajo: lo que se enseña está en lo de arriba.
-  const s = ancho
-    ? entre(0.6, Math.min((v.h - 56 - 178) / 690, (v.w * 0.21) / ANCHO), 1.04)
-    : (Math.min(v.w, 560) - 32 - 28 - 18) / ANCHO
-  const alto = Math.round(ancho ? 690 * s : entre(172, v.h * 0.26, 260))
+  // A tamaño real o casi, para que la letra de la respuesta se lea como en la mano. Lo que no
+  // quepa de alto se corta; en el teléfono se enseña la tabla, que es donde están los fallos.
+  const libre = v.h - 56 - (v.h < 800 ? 84 : 118)
+  const s = ancho ? entre(0.94, libre / 800, 1.1) : suyo ? v.w / ANCHO : 1
+  const alto = Math.round(ancho ? Math.min(libre, 844 * s) : entre(196, v.h * 0.35, 330))
+  const roto = alto / s < 740
 
   const tablero = useRef(null)
   const pantalla = useRef(null)
   const filas = useRef({})
   const [geo, setGeo] = useState(null)
   const [sitio, setSitio] = useState(null)
-  // En el teléfono se va derecho a la tabla, que es donde están los tres fallos.
-  const desdeDe = (g) => Math.max(0, ancho ? g.titulo.y - 34 : g.tabla.y - 16)
+  // Cuánto se salta por arriba para que lo último que cabe quede justo en el borde de abajo.
+  // En ordenador, como mucho el margen de la página; en el teléfono se puede empezar por la
+  // tabla, dejándole encima sitio a los números.
+  const desdeDe = (g) => {
+    const ver = alto / s
+    const tope = Math.max(0, ancho ? g.encima[0].y - 16 : g.tabla.y - 30)
+    return entre(0, hastaDonde(g, tope + ver) - ver, tope)
+  }
   const desde = geo ? desdeDe(geo) : 0
 
   const colocar = useCallback(() => {
@@ -135,11 +129,11 @@ export default function PortadaPeticion({ t, lang }) {
     const pan = pantalla.current?.getBoundingClientRect()
     if (!t0 || !pan) return
     setSitio({
-      pantalla: { x: pan.left - t0.left, y: pan.top - t0.top, w: pan.width, h: pan.height },
-      filas: q.frases.map((f) => {
-        const r = filas.current[f.clave]?.getBoundingClientRect()
-        return r && { izq: r.left - t0.left, der: r.right - t0.left, y: r.top - t0.top + r.height / 2 }
-      }),
+      pantalla: { x: pan.left - t0.left, y: pan.top - t0.top },
+      filas: Object.fromEntries(q.frases.map(({ clave: k }) => {
+        const r = filas.current[k]?.getBoundingClientRect()
+        return [k, r && { der: r.right - t0.left, y: r.top - t0.top + r.height / 2 }]
+      })),
     })
   }, [q])
 
@@ -151,15 +145,40 @@ export default function PortadaPeticion({ t, lang }) {
     return () => ro.disconnect()
   }, [colocar, s, alto, geo])
 
+  useEffect(() => { recordadas = puestas }, [puestas])
+
   const pulsar = (k) => {
     setUltima(k)
     setPuestas((x) => (x.includes(k) ? x.filter((y) => y !== k) : [...x, k]))
   }
 
-  const cables = sitio && geo ? trazos({ ...sitio, geo, s, desde, ancho }) : {}
-  const zonas = geo ? sitios(geo) : {}
+  // Los sitios, ya en píxeles del móvil dibujado.
+  const zonas = geo ? Object.entries(sitios(geo, hastaDonde(geo, desde + alto / s))).map(([k, z]) => ({
+    k, caja: { left: z.x * s, top: (z.y - desde) * s, width: z.w * s, height: z.h * s },
+  })) : []
+  const cajaDe = (k) => zonas.find((z) => z.k === k)?.caja
+  const numero = (k) => q.frases.findIndex((f) => f.clave === k) + 1
+
+  // En ordenador los números van sobre el borde del móvil, a la altura de lo que señalan. En
+  // el teléfono el borde es el de la pantalla, así que se ponen en los huecos de la tabla, y se
+  // quitan al arreglarlo: para entonces la tabla ocupa todo el ancho y taparían un dato.
+  const lado = 24
+  const enElBorde = ancho || !suyo
+  const marcaDe = (k) => {
+    const c = cajaDe(k)
+    if (enElBorde) {
+      const y = cajaDe(k === 'c' ? 'c' : 'b')
+      return { top: y.top + (y.height - lado) / 2, [k === 'a' ? 'right' : 'left']: -8 - lado / 2 }
+    }
+    if (k === 'c') return { top: c.top + (c.height - lado) / 2, right: 0 }
+    return { top: c.top - lado - 2, [k === 'a' ? 'right' : 'left']: Math.max(0, Math.round(c.left)) }
+  }
+
+  const activa = senalada ?? ultima
+  const zonaActiva = cajaDe(activa)
   const encendidas = q.frases.filter((f) => puestas.includes(f.clave)).map((f) => `- ${f.frase}`)
   const texto = [`${q.base} ${q.archivo}`, ...(encendidas.length ? ['', ...encendidas] : [])].join('\n')
+  const todas = puestas.length === q.frases.length
 
   const abrir = () => {
     const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
@@ -171,69 +190,87 @@ export default function PortadaPeticion({ t, lang }) {
     <div className="w-full papel-plano">
       <div className="lamina">
         <Nudos />
-        <div className="p2-alto">
         <section ref={tablero} className="p2" style={{ '--s': s }}>
-          <svg aria-hidden="true" className="cables">
-            {q.frases.map(({ clave: k }) => cables[k] && (ancho || (ultima === k && puestas.includes(k))) && (
-              <g key={k}>
-                {ancho && <path d={cables[k]} className="cable" />}
-                <path
-                  key={`${k}${clave}`}
-                  d={cables[k]}
-                  pathLength="1"
-                  className={`cable cable-vivo ${puestas.includes(k) ? 'dado' : ''} ${ultima === k ? 'corre' : ''}`}
-                />
-              </g>
-            ))}
-          </svg>
+          {ancho && sitio?.filas[activa] && zonaActiva && (
+            <svg aria-hidden="true" className="trazos">
+              <path
+                key={`${activa}${puestas.includes(activa)}${clave}`}
+                d={trazo({ fila: sitio.filas[activa], pantalla: sitio.pantalla, zona: zonaActiva })}
+                pathLength="1"
+                className={`trazo ${puestas.includes(activa) ? 'trazo-dado' : ''}`}
+              />
+            </svg>
+          )}
 
           <header className="p2-cabeza">
-            <Dicho p={p} />
+            <Dicho p={p} sinAgente />
             <Empezar t={t} lang={lang} gratis={p.gratis} className="mt-1 lg:mt-5" />
           </header>
 
           <div className="p2-pedido">
-            <p className="text-base lg:text-xl font-semibold leading-snug text-tinta text-balance">{entreComillas(q.base, lang)}</p>
-            <p className="mt-1.5 text-tinta-fuerte text-pretty">{ancho ? q.ayuda : q.ayudaMovil}</p>
+            <p className="p2-intro">{q.intro} <b>{entreComillas(q.base, lang)}</b></p>
+            <div role="status">
+              <h2 className="p2-quedan">{q.quedan[q.frases.length - puestas.length]}</h2>
+              <p className="text-tinta-fuerte">{todas ? q.hecho : ancho ? q.ayuda : q.ayudaMovil}</p>
+            </div>
           </div>
 
           <div className="p2-movil">
             <Movil
               html={html}
-              clave={clave}
               escala={s}
               alto={alto}
               desdeDe={desdeDe}
-              entero={ancho}
-              textos={q}
+              roto={roto}
+              suyo={suyo}
+              titulo={q.movil}
               alMedir={setGeo}
-              alTocarFuera={() => pulsar('a')}
               pantalla={pantalla}
+              alrededor={geo && (
+                <>
+                  {!suyo && (
+                    <span
+                      aria-hidden="true"
+                      onClick={() => pulsar('a')}
+                      className={`fuera ${geo.fuera > 0 ? '' : 'fuera-no'}`}
+                      style={{ top: cajaDe('a').top, height: cajaDe('a').height, '--sobra': `${Math.round((geo.tabla.der - geo.corte) * s)}px` }}
+                    >
+                      <span>{q.fuera}</span>
+                    </span>
+                  )}
+                  {zonas.filter(({ k }) => enElBorde || !puestas.includes(k)).map(({ k }) => (
+                    <Marca key={k} n={numero(k)} hecha={puestas.includes(k)} style={marcaDe(k)} />
+                  ))}
+                </>
+              )}
             >
               {/* También se toca el fallo mismo. Es otro camino a los interruptores de al lado,
                   que son los que se manejan con teclado y los que se leen en voz alta. */}
-              {Object.entries(zonas).map(([k, z]) => z && (
+              {zonas.map(({ k, caja }) => (
                 <span
                   key={k}
                   aria-hidden="true"
                   onClick={() => pulsar(k)}
-                  className={`zona ${puestas.includes(k) ? 'zona-dada' : ''}`}
-                  style={{ left: z.x * s, top: (z.y - desde) * s, width: z.w * s, height: z.h * s }}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && setSenalada(k)}
+                  onPointerLeave={() => setSenalada(null)}
+                  className={`zona ${!ancho && ultima === k && puestas.includes(k) ? 'zona-dada' : ''}`}
+                  style={caja}
                 />
               ))}
             </Movil>
-            {ancho && <p className="p2-dato" aria-live="polite">{puestas.length === 3 ? q.con : q.sin}</p>}
           </div>
 
           <div className="p2-frases">
             <div className="border-t border-linea">
-              {q.frases.map((f) => (
+              {q.frases.map((f, i) => (
                 <Fila
                   key={f.clave}
+                  n={i + 1}
                   f={f}
                   lang={lang}
                   encendida={puestas.includes(f.clave)}
                   alPulsar={() => pulsar(f.clave)}
+                  alSenalar={setSenalada}
                   refFila={(el) => { filas.current[f.clave] = el }}
                 />
               ))}
@@ -245,10 +282,9 @@ export default function PortadaPeticion({ t, lang }) {
                 {q.abrir}
               </button>
             </CopiarAgente>
-            {!ancho && <p className="mt-4 text-sm text-tinta-fuerte text-pretty">{puestas.length === 3 ? q.con : q.sin}</p>}
+            <p className="p2-dato">{todas ? q.con : q.sin}</p>
           </div>
         </section>
-        </div>
         <DentroFranjas t={t} lang={lang} />
       </div>
     </div>

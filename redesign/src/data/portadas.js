@@ -37,7 +37,7 @@ export const PORTADAS = {
       { q: '¿Quién lo hace?', a: 'Munir Torres, con los mismos agentes que aquí se aprende a manejar.' },
     ],
     cierre: {
-      frase: 'Esta web se hace igual: con agentes, y comprobando lo que dan.',
+      frase: 'Esta web está hecha así: con agentes, y comprobando lo que dan.',
       boton: 'Ver quién la hace y cómo',
     },
 
@@ -61,13 +61,17 @@ export const PORTADAS = {
     peticion: {
       base: 'Hazme una tabla para comparar los tres planes de mi academia.',
       archivo: 'Dámelo en un solo archivo HTML.',
-      ayuda: 'El agente dejó tres fallos. Añade la frase que arregla cada uno.',
-      ayudaMovil: 'El agente dejó tres fallos. Toca uno y verás la frase que lo arregla.',
+      intro: 'Le pedimos esto a un agente, una IA que además escribe los archivos:',
+      // Por cuántos fallos quedan, de ninguno a los tres.
+      quedan: ['Los tres, arreglados', 'Queda uno', 'Quedan dos', 'Dejó tres fallos'],
+      ayuda: 'Enciende la frase que arregla cada uno.',
+      ayudaMovil: 'Toca uno para arreglarlo.',
+      hecho: 'Cambia cada [corchete] por tu dato.',
       frases: [
         {
           clave: 'a',
-          mal: 'El tercer plan no se ve.',
-          bien: 'Ahora se ven los tres.',
+          mal: 'Solo cabe un plan.',
+          bien: 'Ahora caben los tres.',
           frase: 'Que los tres planes se vean a la vez en el móvil, sin deslizar de lado.',
         },
         {
@@ -78,17 +82,17 @@ export const PORTADAS = {
         },
         {
           clave: 'c',
-          mal: 'Los precios se los ha inventado.',
-          bien: 'Ahora te deja el hueco.',
+          mal: 'Los precios son inventados.',
+          bien: 'Ahora deja [corchetes] para tus datos.',
           frase: 'Nada inventado: pon [corchetes] en los precios y los datos que no te he dado.',
         },
       ],
       copiar: 'Copiar esta petición',
       abrir: 'Ver la respuesta entera',
       movil: 'Lo que contestó el agente, visto en un móvil',
-      fuera: 'Se queda fuera',
-      sin: 'Claude Haiku 5.5, 26 de diciembre de 2026. Lo pedimos 38 veces, 12 a un modelo más grande: nunca caben los tres.',
-      con: 'Claude Haiku 5.5, 26 de diciembre de 2026. Lo pedimos 24 veces con las tres frases: las 24 salieron bien.',
+      fuera: 'Los otros dos planes, fuera de la pantalla',
+      sin: 'Respuestas de verdad de Claude Haiku 5.5, 26 de diciembre de 2026. Lo pedimos 26 veces y en el móvil nunca cupieron los tres planes.',
+      con: 'Respuestas de verdad de Claude Haiku 5.5, 26 de diciembre de 2026. Con las tres frases lo pedimos 24 veces y salió bien las 24.',
     },
     senala: {
       pista: 'Web de ejemplo: señala algo y verás su nombre.',
@@ -162,7 +166,7 @@ export const PORTADAS = {
       { q: 'Who makes this?', a: 'Munir Torres, with the same agents you learn to work with here.' },
     ],
     cierre: {
-      frase: 'This site is made the same way: with agents, checking what they hand back.',
+      frase: 'This site is made that way: with agents, and checking what they hand back.',
       boton: 'See who makes it and how',
     },
 
@@ -186,34 +190,37 @@ export const PORTADAS = {
     peticion: {
       base: 'Make me a table to compare the three plans at my language school.',
       archivo: 'Give it to me as a single HTML file.',
-      ayuda: 'The agent left three mistakes. Add the sentence that fixes each.',
-      ayudaMovil: 'The agent left three mistakes. Tap one to see the sentence that fixes it.',
+      intro: 'We gave this to an agent, an AI that also writes the files:',
+      quedan: ['All three fixed', 'One left', 'Two left', 'It left three mistakes'],
+      ayuda: 'Switch on the sentence that fixes each one.',
+      ayudaMovil: 'Tap one to fix it.',
+      hecho: 'Swap each [bracket] for your own details.',
       frases: [
         {
           clave: 'a',
-          mal: 'You cannot see the third plan.',
-          bien: 'Now you can see all three.',
+          mal: 'Only one plan fits.',
+          bien: 'Now all three fit.',
           frase: 'All three plans must fit on a phone at once, with no sideways scrolling.',
         },
         {
           clave: 'b',
-          mal: 'You cannot read the first cell.',
+          mal: 'The first cell is unreadable.',
           bien: 'Now you can read it.',
           frase: 'Everything must be readable, including the first cell of the header.',
         },
         {
           clave: 'c',
-          mal: 'It made the prices up.',
-          bien: 'Now it leaves you the gap.',
+          mal: 'The prices are made up.',
+          bien: 'Now it leaves [brackets] for your details.',
           frase: 'Nothing made up: put [brackets] for any price or fact I have not given you.',
         },
       ],
       copiar: 'Copy this request',
       abrir: 'See the whole answer',
       movil: 'What the agent answered, seen on a phone',
-      fuera: 'Cut off',
-      sin: 'Claude Haiku 5.5, 26 December 2026. We asked 38 times, 12 of them to a bigger model: the three plans never fit.',
-      con: 'Claude Haiku 5.5, 26 December 2026. We asked 24 times with all three sentences: all 24 came out right.',
+      fuera: 'The other two plans, off the screen',
+      sin: 'Real answers from Claude Haiku 5.5, 26 December 2026. We asked 26 times and the three plans never fit on a phone.',
+      con: 'Real answers from Claude Haiku 5.5, 26 December 2026. With all three sentences we asked 24 times and it got it right every time.',
     },
     senala: {
       pista: 'Example site: point at anything to get its name.',

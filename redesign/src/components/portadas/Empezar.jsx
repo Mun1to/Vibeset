@@ -16,11 +16,11 @@ export default function Empezar({ t, lang, gratis, className = '' }) {
   }, [])
 
   return (
-    <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 max-lg:h-px max-lg:-mt-px ${className}`}>
       <Link ref={ref} to={rutaDe('guia', 'first-link', lang)} className="boton-1 max-lg:hidden px-6">
         {t.empezar} {t.empezarCon}
       </Link>
-      <p className="text-base text-tinta-fuerte">{gratis}</p>
+      <p className="max-lg:hidden text-base text-tinta-fuerte">{gratis}</p>
     </div>
   )
 }

@@ -143,7 +143,7 @@ export default function App() {
         ) : (
           // En un 404 la columna del contenido se vuelve flex para que el aviso
           // se centre en el hueco que deja la ventana. En el resto no cambia nada.
-          <main id="principal" className={`flex-1 min-w-0 overflow-hidden${rutaRota ? ' flex flex-col' : ''}`}>
+          <main id="principal" className={`flex-1 min-w-0 overflow-clip${rutaRota ? ' flex flex-col' : ''}`}>
             {/* La primera pantalla sale ya puesta; las siguientes, con un fundido corto. */}
             <div
               key={location.pathname}

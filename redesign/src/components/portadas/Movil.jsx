@@ -1,42 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { Cota } from '../Plano'
 import { conAncho } from '../../lib/marco'
-
-// El ancho de un móvil de los de ahora, en píxeles de CSS. La respuesta del agente se
-// pinta a ese ancho de verdad y luego se escala, para que falle igual que en la mano.
-export const ANCHO = 390
+import { ANCHO, hastaDonde, medir } from './respuesta'
 
 const FUNDIDO = 260
-
-const caja = (r) => ({ x: r.left, y: r.top, w: r.width, h: r.height, der: r.right, aba: r.bottom })
-
-// Dónde está cada cosa de la que se habla, en píxeles de la página del agente.
-function medir(doc) {
-  const tabla = doc.querySelector('table')
-  const [cabecera, precio] = tabla.querySelectorAll('tr')
-  const columnas = [...cabecera.children].map((c) => caja(c.getBoundingClientRect()))
-  let marco = tabla.parentElement
-  const recorta = (e) => /auto|scroll|hidden/.test(doc.defaultView.getComputedStyle(e).overflowX)
-  while (marco !== doc.body && !recorta(marco)) marco = marco.parentElement
-  const corte = marco === doc.body ? ANCHO : marco.getBoundingClientRect().right
-  return {
-    alto: Math.ceil(doc.body.getBoundingClientRect().bottom),
-    titulo: caja(doc.querySelector('h1').getBoundingClientRect()),
-    tabla: caja(tabla.getBoundingClientRect()),
-    precio: caja(precio.getBoundingClientRect()),
-    columnas,
-    corte,
-    // De la tercera columna, lo que asoma: es la que decide si caben los tres planes.
-    fuera: Math.max(0, Math.round(columnas[3].der - corte)),
-  }
-}
 
 // Una respuesta. Va en un marco sin permiso para ejecutar nada, con el alto entero de su
 // contenido: así, al pasar el dedo por encima, la página de fuera sigue bajando. Si es más
 // corta que la pantalla del móvil, `minimo` la alarga para que no quede un hueco debajo.
 function Hoja({ html, titulo, alCargar, visible, primera, desdeDe, minimo }) {
-  const [alto, setAlto] = useState(1000)
-  const [desde, setDesde] = useState(0)
+  const [geo, setGeo] = useState(null)
+  const desde = geo ? desdeDe(geo) : 0
   return (
     <iframe
       title={titulo}
@@ -45,13 +18,12 @@ function Hoja({ html, titulo, alCargar, visible, primera, desdeDe, minimo }) {
       tabIndex={-1}
       scrolling="no"
       onLoad={(e) => conAncho(e.currentTarget, ANCHO, (doc) => {
-        const geo = medir(doc)
-        setAlto(geo.alto)
-        setDesde(desdeDe(geo))
-        alCargar(geo)
+        const medida = medir(doc)
+        setGeo(medida)
+        alCargar(medida)
       })}
       style={{
-        width: ANCHO, height: Math.max(alto, minimo + desde),
+        width: ANCHO, height: Math.max(geo?.alto ?? 1000, minimo + desde),
         transform: `translateY(${-desde}px)`,
         opacity: visible ? 1 : 0,
         transition: primera ? undefined : `opacity ${FUNDIDO}ms ease`,
@@ -61,46 +33,14 @@ function Hoja({ html, titulo, alCargar, visible, primera, desdeDe, minimo }) {
   )
 }
 
-// Lo que se queda fuera del móvil: la misma tabla, sin recortar, en gris y a la derecha.
-const RADIOGRAFIA = '<style>html,body{width:390px;box-sizing:border-box;overflow:visible!important;background:none!important}body *{overflow:visible!important}</style>'
-
-function Sombra({ html, geo, s, alto, desde, alTocar }) {
-  const ancho = (geo.tabla.der - ANCHO) * s
-  return (
-    <div
-      aria-hidden="true"
-      onClick={alTocar}
-      className="absolute overflow-hidden border border-dashed border-tinta-suave border-l-0 cursor-pointer pointer-events-auto"
-      style={{
-        left: '100%', width: ancho,
-        top: (geo.tabla.y - desde) * s,
-        height: Math.min(geo.tabla.h * s, alto - (geo.tabla.y - desde) * s),
-      }}
-    >
-      <iframe
-        title=""
-        srcDoc={html.replace('</head>', `${RADIOGRAFIA}</head>`)}
-        sandbox=""
-        tabIndex={-1}
-        scrolling="no"
-        className="pointer-events-none absolute border-0 grayscale opacity-45"
-        style={{
-          width: 900, height: geo.alto,
-          transformOrigin: '0 0',
-          transform: `scale(${s}) translate(${-ANCHO}px, ${-geo.tabla.y}px)`,
-        }}
-      />
-    </div>
-  )
-}
-
 // El móvil dibujado, con la respuesta dentro.
 //
 // `escala` es a cuánto se ve, `alto` cuánto se enseña y `desdeDe` dice, de cada respuesta,
-// cuánto se salta por arriba. Si no va `entero`, se desvanece por abajo. `alMedir` avisa de
-// dónde ha quedado cada cosa cuando cambia la respuesta, y los hijos se pintan encima de la
-// pantalla.
-export default function Movil({ html, clave, escala: s, alto, desdeDe, entero, textos, alMedir, alTocarFuera, pantalla, children }) {
+// cuánto se salta por arriba. Si no se enseña entero (`roto`), abajo lleva la línea con la que
+// un plano corta una pieza larga. `suyo` es en el teléfono: la pantalla dibujada es la de
+// quien mira, de lado a lado. `alMedir` avisa de dónde ha quedado cada cosa cuando cambia la
+// respuesta; los hijos se pintan encima de la pantalla y `alrededor`, por fuera de ella.
+export default function Movil({ html, escala: s, alto, desdeDe, roto, suyo, titulo, alMedir, pantalla, alrededor, children }) {
   const [capas, setCapas] = useState([])
   const [geo, setGeo] = useState(null)
   const vista = useRef(0)
@@ -122,20 +62,24 @@ export default function Movil({ html, clave, escala: s, alto, desdeDe, entero, t
     setTimeout(() => { if (id === n.current) setCapas((v) => v.filter((c) => c.id === id)) }, FUNDIDO)
   }
 
-  const falta = geo?.fuera > 0
+  // Lo que se cortaría a media letra se tapa con el fondo de la propia página: por arriba, lo
+  // que no se ve entero antes de la tabla, y por abajo, la fila que no cabe.
   const desde = geo ? desdeDe(geo) : 0
-  const w = Math.round(ANCHO * s)
+  const limite = desde + alto / s
+  const cortado = geo?.encima.filter((e) => e.y < desde + 4 && e.aba > desde).at(-1)
+  const sobra = geo && geo.cortes.at(-1) > limite ? limite - hastaDonde(geo, limite) : 0
+  const tapas = { top: cortado ? (cortado.aba - desde) * s : 0, bottom: sobra * s }
 
   return (
-    <div className={`movil ${entero ? '' : 'movil-roto'}`}>
-      <div ref={pantalla} className="relative" style={{ width: w, height: alto }}>
+    <div className={`movil ${roto ? 'movil-roto' : ''} ${suyo ? 'movil-suyo' : ''}`}>
+      <div ref={pantalla} className="relative" style={{ width: suyo ? '100%' : Math.round(ANCHO * s), height: alto }}>
         <div className="absolute inset-0 overflow-hidden bg-white">
           <div style={{ transformOrigin: '0 0', transform: `scale(${s})` }}>
             {capas.map((c) => (
               <Hoja
                 key={c.id}
                 html={c.html}
-                titulo={textos.movil}
+                titulo={titulo}
                 visible={c.id <= (geo?.id ?? 0)}
                 primera={c.id === 1}
                 desdeDe={desdeDe}
@@ -144,24 +88,20 @@ export default function Movil({ html, clave, escala: s, alto, desdeDe, entero, t
               />
             ))}
           </div>
+          {Object.entries(tapas).map(([lado, h]) => h > 1 && (
+            <span key={lado} aria-hidden="true" className="absolute inset-x-0" style={{ [lado]: 0, height: h, background: geo.fondo }} />
+          ))}
           {children}
         </div>
-
-        {entero && falta && (
-          <div key={clave} className="asoma absolute inset-0 pointer-events-none">
-            <Sombra html={html} geo={geo} s={s} alto={alto} desde={desde} alTocar={alTocarFuera} />
-            <Cota
-              className="absolute"
-              style={{
-                left: '100%', width: (geo.tabla.der - ANCHO) * s,
-                top: Math.min(alto, (geo.tabla.aba - desde) * s) + 8,
-              }}
-            >
-              {textos.fuera}
-            </Cota>
-          </div>
-        )}
+        {alrededor}
       </div>
+      {roto && (
+        <span aria-hidden="true" className="rotura">
+          <i />
+          <svg width="30" height="16" viewBox="0 0 30 16"><path d="M0 8H7L11 1.5L19 14.5L23 8H30" /></svg>
+          <i />
+        </span>
+      )}
     </div>
   )
 }

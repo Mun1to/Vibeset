@@ -23,9 +23,6 @@
 @media (width >= 640px) { .titular { font-size: 2.1rem; } }
 @media (width >= 1024px) {
   .titular { font-size: clamp(1.95rem, min(2.95vw, 6.4svh), 3.9rem); }
-  /* El tamaño sale del ancho de su columna, para que quepa siempre en dos renglones. */
-  .p2-cabeza { container-type: inline-size; }
-  .p2-cabeza .titular { font-size: clamp(1.75rem, min(5.35cqi, 6.6svh), 3.9rem); }
 }
 
 /* Debajo del titular: para quién es y qué es un agente. */
@@ -34,49 +31,56 @@
 @media (width < 1024px) { .bajada p { text-wrap: balance; } }
 @media (width >= 1024px) { .bajada { margin-top: .75rem; font-size: var(--text-lg); line-height: 1.5; } .bajada p + p { margin-top: 0; } }
 
-/* Lo que entra por primera vez (la tabla que se sale del móvil) aparece y ya. */
-.asoma { animation: asoma 380ms cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes asoma { from { opacity: 0; } }
-
-/* ---- Portada 2: la petición, el móvil y los cables ---- */
+/* ---- Portada 2: la petición, los tres fallos y el móvil ---- */
 .p2 {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1.25rem 0 2rem;
 }
 @media (width < 1024px) {
-  .p2 { gap: .75rem; padding-top: 1rem; }
+  .p2 { padding: 1rem 0 2rem; }
   .p2-cabeza, .p2-pedido, .p2-frases { padding-inline: 1rem; }
-  .p2-movil { justify-self: center; }
+  .p2-pedido { margin-block: .8rem .7rem; }
+  /* El móvil se queda a la vista mientras se encienden las frases, que van debajo. */
+  .p2-movil { position: sticky; top: 56px; z-index: 3; margin-inline: calc(-1rem - 1px); background: var(--v-suelo); }
+  .p2-frases { margin-top: .85rem; }
 }
-@media (width >= 1024px) {
-  /* Llena la ventana y deja ver solo el borde de lo que viene debajo. */
-  .p2-alto { display: grid; align-content: center; min-height: min(100svh - 84px, 70rem); }
-  .p2 {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-rows: auto auto 1fr;
-    column-gap: clamp(3.5rem, 7vw, 8rem);
-    padding: clamp(2.4rem, 5.6svh, 5rem) clamp(1.5rem, 2.6vw, 3rem) clamp(1.25rem, 3svh, 3rem);
-  }
-  .p2-cabeza { grid-area: 1 / 1; margin-bottom: clamp(1.1rem, 3.4svh, 3rem); }
-  .p2-pedido { grid-area: 2 / 1; margin-bottom: .65rem; }
-  .p2-frases { grid-area: 3 / 1; }
-  /* A la derecha del móvil cabe lo que se sale de él, a la misma escala. */
-  .p2-movil { grid-area: 1 / 2 / 4; margin-right: calc(var(--s) * 250px + 1rem); }
-}
-.p2-dato {
-  width: 0;
-  min-width: calc(100% + var(--s) * 250px);
-  margin-top: .75rem;
-  font-size: var(--text-sm);
-  line-height: 1.45;
-  color: var(--v-tinta-fuerte);
-  text-wrap: pretty;
+@media (width < 1024px) and (height < 640px) { .p2-movil { position: static; } }
+@media (640px <= width < 1024px) {
+  .p2 { --fuera: calc((100vw - 2rem - 408px) / 2); }
+  .p2-movil { display: grid; justify-items: center; padding-top: .5rem; }
 }
 
-/* El móvil: el contorno, la ranura de arriba y la raya de abajo. */
+@media (width >= 1024px) {
+  .p2 {
+    --fuera: clamp(4rem, 11.5vw, 15rem);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(3.75rem, 6vw, 7rem);
+    min-height: min(100svh - 78px, 70rem);
+    padding: clamp(1.75rem, 5svh, 4rem) 0 clamp(1.5rem, 4svh, 3.5rem) clamp(1.5rem, 2.6vw, 3rem);
+  }
+  /* El tamaño del titular sale del ancho de su columna, para que los renglones sean enteros. */
+  .p2-cabeza { grid-area: 1 / 1; container-type: inline-size; }
+  .p2-cabeza .titular { font-size: clamp(1.75rem, min(5.35cqi, 6.6svh), 3.9rem); }
+  .p2-pedido { grid-area: 2 / 1; margin-top: clamp(1.4rem, 4.4svh, 3.6rem); }
+  .p2-frases { grid-area: 3 / 1; margin-top: .8rem; }
+  .p2-movil { grid-area: 1 / 2 / 4; margin-right: var(--fuera); }
+}
+@media (width >= 1280px) and (height >= 860px) {
+  .p2-cabeza .titular { font-size: clamp(2.6rem, min(7.3cqi, 5.7svh), 4.6rem); }
+}
+
+.p2-intro { line-height: 1.5; color: var(--v-tinta-fuerte); text-wrap: pretty; }
+.p2-intro b { font-weight: 600; color: var(--v-tinta); }
+.p2-quedan { margin-top: .6rem; font-size: var(--text-xl); font-weight: 700; letter-spacing: -.015em; line-height: 1.25; color: var(--v-tinta); }
+@media (width >= 1024px) {
+  .p2-quedan { margin-top: 1.1rem; font-size: clamp(1.5rem, 1.9vw, 2.1rem); }
+}
+.p2-dato { margin-top: .85rem; max-width: 62ch; font-size: var(--text-sm); line-height: 1.45; color: var(--v-tinta-fuerte); text-wrap: pretty; }
+
+/* El móvil: el contorno, la ranura de arriba y la raya de abajo. Si no cabe entero, en vez de
+   la raya lleva la línea de rotura, que es como un plano dice «aquí sigue». */
 .movil {
   position: relative;
   width: max-content;
@@ -96,44 +100,72 @@
 }
 .movil::before { top: 10px; }
 .movil::after { bottom: 10px; width: 92px; }
-
-/* En el teléfono no cabe entero: se desvanece por abajo, que dice «aquí sigue». */
-.movil-roto { padding: 15px 8px 0; border-bottom: 0; mask-image: linear-gradient(#000 calc(100% - 3.25rem), transparent); }
-.movil-roto::before { top: 7px; }
+.movil-roto { padding-bottom: 0; border-bottom: 0; }
 .movil-roto::after { content: none; }
+.rotura { position: absolute; inset: auto -1px -8px; z-index: 1; display: flex; align-items: center; }
+.rotura > i { flex: 1; height: 1px; background: var(--v-tinta); }
+.rotura > svg { flex: none; fill: none; stroke: var(--v-tinta); stroke-width: 1; }
 
-/* El sitio del que habla cada frase: a trazos mientras falla, en azul cuando se arregla. */
-.zona {
+/* En el teléfono, la pantalla dibujada es la de quien mira. */
+.movil-suyo { width: auto; padding: 15px 0 0; border-inline: 0; }
+.movil-suyo::before { top: 7px; }
+/* Ahí los números caen encima de la página del agente, que es clara siempre. */
+.movil-suyo .marca { background: var(--color-zinc-900); color: #fff; }
+
+/* El número de cada fallo: en la tabla y en su fila. Arreglado, es una marca. */
+.marca {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  background: var(--v-tinta);
+  color: var(--v-suelo);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.movil .marca { position: absolute; z-index: 2; pointer-events: none; transition: top 220ms ease; }
+
+/* Lo que no cabe en el móvil queda fuera, y se raya como el margen de la lámina. Al arreglarlo
+   se recoge hacia dentro. */
+.fuera {
   position: absolute;
+  left: calc(100% + 9px);
+  display: grid;
+  align-content: center;
+  width: min(var(--fuera), var(--sobra));
+  padding: .75rem;
+  border-block: 1px solid var(--v-linea-viva);
+  background: repeating-linear-gradient(315deg, var(--v-linea-viva) 0 1px, transparent 1px 7px);
   cursor: pointer;
-  outline: 1px dashed var(--color-zinc-500);
-  outline-offset: -1px;
+  transform-origin: 0 50%;
+  transition: scale 380ms cubic-bezier(.3, 0, .1, 1), opacity 200ms ease 200ms;
 }
-.zona-dada { outline: 2px solid var(--color-blue-600); outline-offset: -2px; animation: asoma 420ms ease 160ms both; }
+.fuera > span { justify-self: start; max-width: 9.75rem; padding: .35rem .5rem; background: var(--v-suelo); font-size: var(--text-sm); line-height: 1.35; color: var(--v-tinta); text-wrap: balance; transition: opacity 120ms ease; }
+.fuera-no { scale: 0 1; opacity: 0; pointer-events: none; }
+.fuera-no > span { opacity: 0; }
+@media (640px <= width < 760px) or (1024px <= width < 1360px) { .fuera > span { display: none; } }
 
-.cables {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-.cable { fill: none; stroke: var(--v-linea-viva); stroke-width: 1; }
-.cable-vivo { stroke: var(--v-acento); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
-.cable-vivo.dado { stroke-dashoffset: 0; }
-.cable-vivo.dado.corre { animation: corre 460ms cubic-bezier(.35, 0, .2, 1) both; }
+.zona { position: absolute; cursor: pointer; }
+.zona-dada { outline: 2px solid var(--color-blue-600); outline-offset: -2px; animation: asoma 420ms ease 160ms both; }
+@keyframes asoma { from { opacity: 0; } }
+
+.trazos { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.trazo { fill: none; stroke: var(--v-tinta); stroke-width: 1; }
+.trazo-dado { stroke: var(--v-acento); stroke-width: 2; stroke-dasharray: 1; animation: corre 620ms cubic-bezier(.35, 0, .2, 1) both; }
 @keyframes corre { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* Cada frase es un interruptor de punta a punta: se pulsa la fila, no el botoncito. */
 .fila-frase {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: .9rem;
+  gap: .8rem;
   width: 100%;
-  min-height: 3.5rem;
-  padding: .45rem 0;
+  min-height: 3.25rem;
+  padding: .4rem 0;
   border-bottom: 1px solid var(--v-linea);
   text-align: left;
   cursor: pointer;
@@ -141,10 +173,11 @@
 }
 .fila-frase:hover { background: color-mix(in oklab, var(--v-tinta) 4%, transparent); }
 .fila-frase:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
-.fila-mal, .fila-frase-suya { display: block; line-height: 1.375; color: var(--v-tinta); text-wrap: balance; }
-@media (width < 1024px) { .fila-mal { font-weight: 600; } .fila-frase-suya { font-size: var(--text-sm); } }
-@media (width >= 1024px) { .fila-mal { font-size: var(--text-sm); color: var(--v-tinta-fuerte); } }
-@media (1024px <= width < 1400px) { .fila-frase-suya { font-size: 1rem; } }
+.fila-mal, .fila-frase-suya { display: block; line-height: 1.375; text-wrap: pretty; }
+.fila-mal { font-weight: 600; color: var(--v-tinta); }
+.fila-frase-suya { font-size: var(--text-sm); color: var(--v-tinta-fuerte); }
+[aria-checked="true"] .fila-frase-suya { color: var(--v-tinta); }
+@media (width >= 1024px) { .fila-frase { gap: 1rem; min-height: 3.6rem; } }
 
 .interruptor {
   position: relative;
@@ -171,17 +204,21 @@
 
 /* Ventanas bajas: menos aire arriba, para que los dos botones queden a la vista. */
 @media (width >= 1024px) and (height < 800px) {
-  .p2 { padding-block: 1.5rem 1rem; }
-  .p2-cabeza { margin-bottom: 1.15rem; }
+  .p2 { padding-top: 1.5rem; }
   .p2-cabeza .bajada { margin-top: .5rem; font-size: var(--text-base); line-height: 1.45; }
+  .p2-pedido { margin-top: 1.4rem; }
+  .p2-quedan { margin-top: .8rem; }
+  .p2-frases { margin-top: .6rem; }
+  .fila-frase { min-height: 3.2rem; padding-block: .25rem; }
 }
 
 /* Pantallas altas: la petición y sus frases crecen y bajan hasta el pie del móvil, así la
    columna de la izquierda acaba donde acaba la de la derecha. */
-@media (width >= 1500px) and (height >= 900px) {
+@media (width >= 1500px) and (height >= 1000px) {
   .p2 { grid-template-rows: auto 1fr auto; }
-  .p2-pedido { align-self: end; margin-bottom: 1.1rem; }
-  .p2-pedido > :first-child { font-size: 1.7rem; }
-  .fila-mal { font-size: 1rem; }
-  .fila-frase { padding-block: 1.05rem; font-size: 1.12rem; }
+  .p2-cabeza .titular { font-size: min(8cqi, 5.9svh); }
+  .p2-pedido { align-self: end; }
+  .p2-intro { font-size: 1.2rem; }
+  .fila-frase { min-height: 5.25rem; font-size: 1.15rem; }
+  .fila-frase-suya { margin-top: .15rem; font-size: 1.05rem; }
 }
