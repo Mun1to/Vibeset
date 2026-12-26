@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-// Si el botón «Empieza tu primer encargo» de la página está a la vista. Lo dice la portada
+// Si el botón grande de «Haz tu primera web» de la página está a la vista. Lo dice la portada
 // y lo escucha la barra, que son dos ramas distintas del árbol: mientras se vea el grande,
 // el de la barra no sale.
 let aLaVista = false

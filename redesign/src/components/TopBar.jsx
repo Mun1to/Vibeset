@@ -160,7 +160,7 @@ function MenuMovil({ t, lang, activeNav, abierto, onCerrar, onQuizClick, onAbrir
         </nav>
 
         {nuevo ? (
-          <Link to={rutaDe('guia', 'first-link', lang)} onClick={onCerrar} className="boton-1 mt-6 w-full">{t.empezar}</Link>
+          <Link to={rutaDe('guia', 'first-link', lang)} onClick={onCerrar} className="boton-1 mt-6 w-full">{t.empezar} {t.empezarCon}</Link>
         ) : <button
           onClick={() => { onCerrar(); onQuizClick() }}
           className="grupo-cta pulsable inline-flex items-center gap-2 mt-5 font-bold text-[15px] text-blue-600 dark:text-blue-400 cursor-pointer"
