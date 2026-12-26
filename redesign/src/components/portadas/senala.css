@@ -275,6 +275,12 @@
   .p3-cajon-dentro .p3-pide { margin-top: .4rem; }
 }
 @media (width < 40rem) { .p3-cajon .p3-copiar, .p3-cajon .p3-ver { width: 100%; min-height: 3rem; } }
+/* Con la letra del navegador muy grande: lo que no cabe en un renglón baja al siguiente. */
+@media (width < 17rem) {
+  .p3-etiqueta { flex-wrap: wrap; padding-block: .5rem; }
+  .p3-galeria .gp-cuerpo { display: none; }
+  .p3-carne .th-contenido { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* ---- «Qué hay dentro»: seis casillas iguales ---- */
 .d3-titulo { padding: 1.5rem 1rem 0; font-size: var(--text-lg); font-weight: 600; color: var(--v-tinta); }
@@ -301,8 +307,8 @@
 [data-theme="dark"] .d3 :is(.tz-demo, .d3-casillas, .tz-skill, .lg-codigo) { border: 1px solid var(--v-linea); }
 .d3 .tz-webs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .8rem; align-content: start; }
 .d3 .tz-notas { display: grid; gap: .8rem; }
-.d3-cierre { display: grid; gap: 1rem; padding: 1.25rem 1rem 2rem; }
-.d3-logo { position: relative; width: 17rem; height: 13.5rem; }
+.d3-cierre { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem 1rem 2rem; }
+.d3-logo { position: relative; width: min(100%, 17rem); height: 13.5rem; }
 
 @media (width >= 48rem) { .d3-rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (width >= 64rem) {
