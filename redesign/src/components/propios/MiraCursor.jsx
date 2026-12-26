@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useGain } from './movimiento'
+import { aumento, useGain } from './movimiento'
 import './MiraCursor.css'
 
 // Una mira que sigue al puntero sobre una zona. Código PROPIO, escrito desde cero.
@@ -110,9 +110,12 @@ export default function MiraCursor({
   const alMover = (ev) => {
     if (ev.pointerType !== 'mouse' || !zona.current) return
     const z = zona.current.getBoundingClientRect()
+    const a = aumento(zona.current)
     const s = e.current
-    let tx = ev.clientX - z.left
-    let ty = ev.clientY - z.top
+    const px = (ev.clientX - z.left) / a
+    const py = (ev.clientY - z.top) / a
+    let tx = px
+    let ty = py
     let nombre = ''
     let caja = null
     // Punto 4: si el puntero pasa por un elemento marcado, la mira se centra en él.
@@ -120,7 +123,7 @@ export default function MiraCursor({
       const objetivo = ev.target.closest?.('[data-mira]')
       if (objetivo && zona.current.contains(objetivo)) {
         const r = objetivo.getBoundingClientRect()
-        caja = { x: r.left - z.left, y: r.top - z.top, w: r.width, h: r.height }
+        caja = { x: (r.left - z.left) / a, y: (r.top - z.top) / a, w: r.width / a, h: r.height / a }
         tx = caja.x + caja.w / 2
         ty = caja.y + caja.h / 2
         nombre = objetivo.getAttribute('data-mira')
@@ -131,7 +134,7 @@ export default function MiraCursor({
     s.nombre = nombre
     colocarMarco(caja)
     if (etiqueta.current) {
-      etiqueta.current.textContent = nombre || `x ${Math.round(ev.clientX - z.left)}  y ${Math.round(ev.clientY - z.top)}`
+      etiqueta.current.textContent = nombre || `x ${Math.round(px)}  y ${Math.round(py)}`
     }
     if (!s.hay) {
       // La primera vez la mira aparece donde está el puntero, sin viajar desde la esquina.
@@ -160,7 +163,8 @@ export default function MiraCursor({
   const alPulsar = (ev) => {
     if (!pulso || g === 0 || ev.pointerType !== 'mouse' || !zona.current) return
     const z = zona.current.getBoundingClientRect()
-    setGolpe({ n: (golpe?.n ?? 0) + 1, x: ev.clientX - z.left, y: ev.clientY - z.top })
+    const a = aumento(zona.current)
+    setGolpe({ n: (golpe?.n ?? 0) + 1, x: (ev.clientX - z.left) / a, y: (ev.clientY - z.top) / a })
   }
 
   // Si el trazo, el bloqueo o lo que sea cambia, lo que quedara en pantalla se retira.

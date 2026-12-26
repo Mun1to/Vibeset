@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
-import { useGain } from './movimiento'
+import { aumento, useGain } from './movimiento'
 import './TextoCae.css'
 
 // Texto cuyas palabras caen, rebotan y se apilan. Código PROPIO, escrito desde cero, con
@@ -159,18 +159,19 @@ export default function TextoCae({
     if (g === 0 || estado === 'cayendo' || !caja.current) return
     // El origen de las posiciones absolutas es el borde interior (sin el borde de la caja).
     const z = caja.current.getBoundingClientRect()
-    const ox = z.left + caja.current.clientLeft
-    const oy = z.top + caja.current.clientTop
+    const a = aumento(caja.current)
+    const ox = z.left + caja.current.clientLeft * a
+    const oy = z.top + caja.current.clientTop * a
     medidas.current = { ancho: caja.current.clientWidth, alto: caja.current.clientHeight }
     const els = [...caja.current.querySelectorAll('.tc-palabra')]
     cuerpos.current = els.map((el, i) => {
       const r = el.getBoundingClientRect()
       return {
         el,
-        x: r.left - ox,
-        y: r.top - oy,
-        w: r.width,
-        h: r.height,
+        x: (r.left - ox) / a,
+        y: (r.top - oy) / a,
+        w: r.width / a,
+        h: r.height / a,
         vx: (Math.sin(i * 12.9898) * 43758.5453 % 1) * 160 * g,
         vy: 0,
         rot: ((Math.sin(i * 78.233) * 43758.5453 % 1) * 6 * g),
@@ -228,10 +229,14 @@ export default function TextoCae({
     if (estado !== 'cayendo') return
     const b = cuerpos.current[i]
     const z = caja.current.getBoundingClientRect()
-    const zx = z.left + caja.current.clientLeft
-    const zy = z.top + caja.current.clientTop
-    const dx = ev.clientX - zx - b.x
-    const dy = ev.clientY - zy - b.y
+    const a = aumento(caja.current)
+    const donde = (e) => ({
+      x: (e.clientX - z.left) / a - caja.current.clientLeft,
+      y: (e.clientY - z.top) / a - caja.current.clientTop,
+    })
+    const agarre = donde(ev)
+    const dx = agarre.x - b.x
+    const dy = agarre.y - b.y
     b.fijo = true
     b.vx = 0
     b.vy = 0
@@ -241,8 +246,9 @@ export default function TextoCae({
     el.setPointerCapture(ev.pointerId)
     correr()
     const mover = (m) => {
-      const nx = Math.min(Math.max(m.clientX - zx - dx, 0), Math.max(medidas.current.ancho - b.w, 0))
-      const ny = Math.min(Math.max(m.clientY - zy - dy, 0), medidas.current.alto - b.h)
+      const p = donde(m)
+      const nx = Math.min(Math.max(p.x - dx, 0), Math.max(medidas.current.ancho - b.w, 0))
+      const ny = Math.min(Math.max(p.y - dy, 0), medidas.current.alto - b.h)
       const ahora = performance.now()
       const dt = Math.max((ahora - ult.t) / 1000, 0.001)
       b.vx = (nx - ult.x) / dt

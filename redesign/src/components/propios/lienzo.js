@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { aumento } from './movimiento'
 
 // Lo que comparten las piezas de lienzo (canvas 2D y WebGL): saber cuánto mide la caja, a
 // qué densidad de píxeles dibujar y si se está viendo.
@@ -20,7 +21,8 @@ export function useCaja(ref) {
       setCaja({
         w: Math.round(el.clientWidth),
         h: Math.round(el.clientHeight),
-        dpr: Math.min(window.devicePixelRatio || 1, 2),
+        // Ampliada con `zoom`, cada píxel de la caja ocupa más de uno en la pantalla.
+        dpr: Math.min((window.devicePixelRatio || 1) * aumento(el), 2),
       })
     medir()
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(medir) : null

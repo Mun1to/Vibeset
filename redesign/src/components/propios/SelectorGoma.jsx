@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useGain } from './movimiento'
+import { aumento, useGain } from './movimiento'
 import './SelectorGoma.css'
 
 // Control segmentado cuya pieza se estira como si fuera de goma. Código PROPIO,
@@ -153,12 +153,15 @@ export default function SelectorGoma({
     onCambio?.(o.valor)
   }
 
+  // Dónde está el puntero dentro de la caja, en los píxeles de la pieza.
+  const donde = (e) => (e.clientX - grupo.current.getBoundingClientRect().left) / aumento(grupo.current)
+
   // Punto 4: arrastrar y pulsar son lo mismo.
   const alBajar = (e) => {
     if (!arrastrable || e.button !== 0) return
     // La diferencia entre donde se agarra y el centro de la pieza se conserva al arrastrar,
     // para que la pieza no dé un salto hacia el puntero.
-    arrastre.current = { x0: e.clientX, mueve: false, offset: e.clientX - (grupo.current.getBoundingClientRect().left + m.current.x + m.current.w / 2) }
+    arrastre.current = { x0: e.clientX, mueve: false, offset: donde(e) - (m.current.x + m.current.w / 2) }
   }
 
   const alMover = (e) => {
@@ -169,14 +172,13 @@ export default function SelectorGoma({
     // de una pulsación sin arrastre llegaría al grupo y no al botón, y no elegiría nada.
     if (!a.mueve) grupo.current.setPointerCapture(e.pointerId)
     a.mueve = true
-    const caja = grupo.current.getBoundingClientRect()
     const s = m.current
     // La pieza se queda entre la primera opción y la última, no sobre el relleno de la caja.
     const primera = botones.current[0]
     const ultima = botones.current[botones.current.length - 1]
     const minimo = primera.offsetLeft
     const maximo = ultima.offsetLeft + ultima.offsetWidth - s.tw
-    s.tx = Math.min(Math.max(e.clientX - caja.left - a.offset - s.tw / 2, minimo), maximo)
+    s.tx = Math.min(Math.max(donde(e) - a.offset - s.tw / 2, minimo), maximo)
     if (g === 0) {
       s.x = s.tx
       pintar()

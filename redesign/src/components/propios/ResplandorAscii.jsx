@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useGain } from './movimiento'
+import { aumento, useGain } from './movimiento'
 import { useCaja } from './lienzo'
 import './ResplandorAscii.css'
 
@@ -185,16 +185,20 @@ export default function ResplandorAscii({
     return () => cancelAnimationFrame(id)
   }, [caja, visible, forma, caracteres, celda, color, velocidad, revuelto, g])
 
+  const donde = (e) => {
+    const r = raiz.current.getBoundingClientRect()
+    const z = aumento(raiz.current)
+    return { x: (e.clientX - r.left) / z, y: (e.clientY - r.top) / z }
+  }
+
   const alMover = (e) => {
     if (e.pointerType !== 'mouse') return
-    const r = raiz.current.getBoundingClientRect()
-    puntero.current = { x: e.clientX - r.left, y: e.clientY - r.top, hay: true }
+    puntero.current = { ...donde(e), hay: true }
   }
 
   const alPulsar = (e) => {
     if (!onda || g === 0 || e.pointerType !== 'mouse') return
-    const r = raiz.current.getBoundingClientRect()
-    ondas.current.push({ x: e.clientX - r.left, y: e.clientY - r.top, t0: performance.now() })
+    ondas.current.push({ ...donde(e), t0: performance.now() })
   }
 
   return (

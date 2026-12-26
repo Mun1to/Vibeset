@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useGain } from './movimiento'
+import { aumento, useGain } from './movimiento'
 import { useCaja } from './lienzo'
 import './OndasPuntos.css'
 
@@ -138,8 +138,9 @@ export default function OndasPuntos({
   const alMover = (e) => {
     if (!salpicadura || g === 0 || e.pointerType !== 'mouse') return
     const r = raiz.current.getBoundingClientRect()
-    const x = e.clientX - r.left
-    const y = e.clientY - r.top
+    const z = aumento(raiz.current)
+    const x = (e.clientX - r.left) / z
+    const y = (e.clientY - r.top) / z
     const u = ultima.current
     const ahora = performance.now()
     // Una onda cada tanto, no una por cada evento de movimiento.

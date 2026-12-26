@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import { useGain } from './movimiento'
+import { aumento, useGain } from './movimiento'
 import './DeslizaConfirma.css'
 
 // «Desliza para confirmar». Código PROPIO, escrito desde cero.
@@ -134,13 +134,13 @@ export default function DeslizaConfirma({
     if (fase !== 'reposo' || e.button !== 0) return
     e.currentTarget.setPointerCapture(e.pointerId)
     medir()
-    origen.current = e.clientX - x.current
+    origen.current = e.clientX / aumento(pista.current) - x.current
     setFase('arrastrando')
   }
 
   const alMover = (e) => {
     if (fase !== 'arrastrando') return
-    const nuevo = Math.min(Math.max(e.clientX - origen.current, 0), max.current)
+    const nuevo = Math.min(Math.max(e.clientX / aumento(pista.current) - origen.current, 0), max.current)
     pintar(nuevo)
     setPct(max.current > 0 ? Math.round((nuevo / max.current) * 100) : 0)
   }

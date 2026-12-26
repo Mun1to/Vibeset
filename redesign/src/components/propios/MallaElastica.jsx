@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { useGain } from './movimiento'
+import { aumento, useGain } from './movimiento'
 import { useCaja } from './lienzo'
 import './MallaElastica.css'
 
@@ -255,7 +255,8 @@ export default function MallaElastica({
   // El puntero: agarrar, arrastrar, soltar.
   const posicion = (e) => {
     const r = raiz.current.getBoundingClientRect()
-    return { x: e.clientX - r.left, y: e.clientY - r.top }
+    const z = aumento(raiz.current)
+    return { x: (e.clientX - r.left) / z, y: (e.clientY - r.top) / z }
   }
 
   const alBajar = (e) => {

@@ -10,7 +10,7 @@ import { useEffect, useState } from 'react'
 //
 // Está aparte de las piezas para no repetirlo veintiocho veces, pero es lo único
 // que comparten además del patrón: cada pieza se copia con su `.jsx` y su `.css`,
-// y quien se la lleve solo tiene que traer también este archivo de veinte líneas.
+// y quien se la lleve solo tiene que traer también este archivo tan corto.
 const CONSULTA = '(prefers-reduced-motion: reduce)'
 
 export function useGain(gain = 1) {
@@ -28,3 +28,11 @@ export function useGain(gain = 1) {
 
   return reducir ? Math.min(gain, 0.3) : gain
 }
+
+// Cuánto está ampliada la pieza con el `zoom` de CSS (1 si no lo está). El ratón llega en
+// píxeles de la pantalla y la pieza se coloca en los suyos: sin dividir por esto, en una
+// página ampliada lo que se arrastra se adelanta al dedo. Safari no dice cuánto es, y allí
+// sale de comparar lo que mide en pantalla con lo que cree medir.
+export const aumento = (el) => (
+  el?.currentCSSZoom ?? (el?.offsetWidth ? el.getBoundingClientRect().width / el.offsetWidth : 1)
+)
