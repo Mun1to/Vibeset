@@ -46,7 +46,7 @@
   .p2-frases { margin-top: .45rem; }
 }
 @media (width < 64rem) and (height < 40rem) { .p2-movil { position: static; } }
-@media (40rem <= width < 64rem) {
+@media (30rem <= width < 64rem) {
   .p2 { --fuera: calc((100vw - 2rem - 408px) / 2); }
   .p2-movil { display: grid; justify-items: center; padding-top: .5rem; }
 }
@@ -145,7 +145,7 @@
 .fuera > span { display: block; max-width: 9.75rem; font-size: var(--text-sm); line-height: 1.4; color: var(--v-tinta); text-wrap: balance; transition: opacity 120ms ease; }
 .fuera-no { scale: 0 1; opacity: 0; pointer-events: none; }
 .fuera-no > span { opacity: 0; }
-@media (40rem <= width < 47.5rem) or (64rem <= width < 85rem) { .fuera > span { display: none; } }
+@media (30rem <= width < 47.5rem) or (64rem <= width < 85rem) { .fuera > span { display: none; } }
 
 .zona { position: absolute; cursor: pointer; }
 .zona-dada { outline: 2px solid var(--color-blue-600); outline-offset: -2px; animation: asoma 420ms ease 160ms both; }

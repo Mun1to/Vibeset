@@ -32,8 +32,14 @@ function useRespuestas(lang) {
 
 const entre = (min, v, max) => Math.max(min, Math.min(v, max))
 
-// Al volver atrás desde otra página, las frases siguen como se dejaron.
-let recordadas = []
+// Al volver atrás o recargar, las frases siguen como se dejaron. Dura lo que la pestaña.
+const CLAVE = 'vibeset-peticion'
+const recordadas = () => {
+  try { return [...(sessionStorage.getItem(CLAVE) ?? '')].filter((k) => 'abc'.includes(k)) } catch { return [] }
+}
+const recordar = (puestas) => {
+  try { sessionStorage.setItem(CLAVE, puestas.join('')) } catch { /* sin almacenamiento */ }
+}
 const medio = (v) => Math.round(v) + 0.5
 
 // En qué rectángulo de la respuesta está cada fallo, en píxeles de la página del agente: la
@@ -90,7 +96,7 @@ export default function PortadaPeticion({ t, lang }) {
   const respuestas = useRespuestas(lang)
   const v = useVentana()
   const ancho = v.desde(1024)
-  const suyo = !v.desde(640)
+  const suyo = !v.desde(480)
 
   const [puestas, setPuestas] = useState(recordadas)
   const [ultima, setUltima] = useState(null)
@@ -141,7 +147,7 @@ export default function PortadaPeticion({ t, lang }) {
     return () => ro.disconnect()
   }, [colocar, s, alto, geo])
 
-  useEffect(() => { recordadas = puestas }, [puestas])
+  useEffect(() => recordar(puestas), [puestas])
 
   const pulsar = (k) => {
     setUltima(k)
