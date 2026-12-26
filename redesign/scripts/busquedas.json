@@ -49,6 +49,7 @@
     {"q": "chatbot para mi web", "sirve": ["components/lineaPensando"], "cerca": true},
     {"q": "una pregunta que se abre al pulsar", "sirve": ["components/acordeonFaq"]},
     {"q": "que mi web se vea bien en el móvil", "sirve": ["concepts/responsive-mobile-first"]},
+    {"q": "una pregunta que se abre", "sirve": ["components/acordeonFaq"]},
     {"q": "que no parezca de plantilla", "sirve": ["skills/frontlaxweb", "components/galeriaPaneles"], "nunca": ["resources/Flowbite"]},
     {"q": "que cargue rápido", "sirve": ["concepts/core-web-vitals"]},
     {"q": "ruletas de premios", "nada": true},
@@ -94,6 +95,9 @@
     {"q": "photo galery", "sirve": ["components/galeriaPaneles", "concepts/scroll-snap"], "corrige": "photo gallery"},
     {"q": "a question that opens when you click it", "sirve": ["components/acordeonFaq"]},
     {"q": "make my site look right on a phone", "sirve": ["concepts/responsive-mobile-first"]},
+    {"q": "look good on a phone", "sirve": ["concepts/responsive-mobile-first"], "nunca": ["skills/revisar-codigo"]},
+    {"q": "a question that opens", "sirve": ["components/acordeonFaq"]},
+    {"q": "not look like a template", "sirve": ["skills/frontlaxweb", "components/galeriaPaneles"], "nunca": ["resources/Flowbite"]},
     {"q": "make it not look like a template", "sirve": ["skills/frontlaxweb", "components/galeriaPaneles"], "nunca": ["resources/Flowbite", "components/corazonLatido"]},
     {"q": "make it load fast", "sirve": ["concepts/core-web-vitals"]},
     {"q": "prize wheel", "nada": true}

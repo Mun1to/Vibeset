@@ -245,14 +245,14 @@ const letraSuelta = (indice, letra) =>
   indice.filter((e) => e.seccion === 'languages' && e.entero === letra).map((e) => ({ e, puntos: 30 }))
 
 /**
- * Los resultados agrupados por sección, con la que mejor responde delante. `cerca` dice que
- * el catálogo no tiene lo que se ha pedido y eso es lo más parecido. `corregida`, que lo
- * escrito no existe y se ha buscado otra palabra.
+ * Los resultados agrupados por sección, con la que mejor responde delante, y en `lista` los
+ * mismos de mejor a peor. `cerca` dice que el catálogo no tiene lo que se ha pedido y eso es
+ * lo más parecido. `corregida`, que lo escrito no existe y se ha buscado otra palabra.
  */
 export function buscar(indice, consulta, { porSeccion = 4, tope = 14 } = {}) {
   const entero = limpiar(consulta).trim().replace(/\s+/g, ' ')
   const escritas = palabrasQueCuentan(entero)
-  if (!escritas.length) return { grupos: [], cerca: false, corregida: '' }
+  if (!escritas.length) return { grupos: [], lista: [], cerca: false, corregida: '' }
 
   let { salen, cerca, exacto } = entero.length === 1
     ? { salen: letraSuelta(indice, entero), cerca: false }
@@ -284,16 +284,16 @@ export function buscar(indice, consulta, { porSeccion = 4, tope = 14 } = {}) {
   // escrito un nombre entero: quien pone «go» no busca Google Fonts.
   const suelo = masAlto(salen) * (exacto ? 0.3 : 0.15)
   const grupos = new Map()
-  let total = 0
+  const lista = []
   for (const { e, puntos } of salen) {
-    if (total >= tope || puntos < suelo) break
+    if (lista.length >= tope || puntos < suelo) break
     const suyos = grupos.get(e.seccion) ?? []
     if (suyos.length >= porSeccion) continue
     suyos.push(e)
     grupos.set(e.seccion, suyos)
-    total++
+    lista.push(e)
   }
-  return { grupos: [...grupos].map(([seccion, items]) => ({ seccion, items })), cerca, corregida }
+  return { grupos: [...grupos].map(([seccion, items]) => ({ seccion, items })), lista, cerca, corregida }
 }
 
 // Las palabras que el buscador conoce, cada una con su tilde, para corregir una mal
