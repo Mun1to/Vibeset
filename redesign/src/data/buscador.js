@@ -65,6 +65,7 @@ export function construirIndice(lang) {
     meter({
       seccion: 'guia', clave: e.key, titulo: e[lang].nombre, sub: primeraFrase(e[lang].frase),
       ruta: rutaDe('guia', e.key, lang),
+      otros: e.busca,
       texto: [e[lang].metaTitulo, e[lang].metaDesc, ...e.pasos.map((p) => p[lang].titulo)].join(' '),
     })
   }

@@ -1,5 +1,5 @@
 {
-  "porNacer": ["guia/first-agent", "guia/check", "guia/not-a-template", "guia/your-rules", "guia/show-your-project", "guia/four-holes", "guia/what-is-mcp"],
+  "porNacer": ["guia/first-agent", "guia/not-a-template", "guia/your-rules", "guia/show-your-project", "guia/four-holes", "guia/what-is-mcp"],
   "es": [
     {"q": "desplegable", "sirve": ["components/acordeonFaq", "components/menuRamas"]},
     {"q": "menú desplegable", "sirve": ["components/menuRamas", "components/headerPildora"]},
@@ -21,6 +21,9 @@
     {"q": "portfolio", "sirve": ["guia/first-link", "guia/show-your-project"]},
     {"q": "entrevista", "sirve": ["guia/show-your-project", "guia/check"]},
     {"q": "revisar código", "sirve": ["skills/revisar-codigo", "guia/check"]},
+    {"q": "revisar mi web", "sirve": ["guia/check"]},
+    {"q": "comprobar lo que me da la ia", "sirve": ["guia/check"]},
+    {"q": "está bien lo que me ha dado", "sirve": ["guia/check"]},
     {"q": "error", "sirve": ["skills/depurar-de-raiz", "guia/check", "consejos/error-entero"]},
     {"q": "git", "sirve": ["skills/commit-limpio", "guia/glossary"], "nunca": ["languages/Verilog"]},
     {"q": "seguridad", "sirve": ["skills/securo", "guia/four-holes"]},
@@ -76,6 +79,9 @@
     {"q": "portfolio", "sirve": ["guia/first-link", "guia/show-your-project"]},
     {"q": "interview", "sirve": ["guia/show-your-project", "guia/check"]},
     {"q": "review code", "sirve": ["skills/revisar-codigo", "guia/check"]},
+    {"q": "review ai code", "sirve": ["guia/check", "skills/revisar-codigo"]},
+    {"q": "check what the agent wrote", "sirve": ["guia/check"]},
+    {"q": "is what the ai gave me ok", "sirve": ["guia/check"]},
     {"q": "error", "sirve": ["skills/depurar-de-raiz", "guia/check", "consejos/error-entero"]},
     {"q": "git", "sirve": ["skills/commit-limpio", "guia/glossary"], "nunca": ["languages/Verilog"]},
     {"q": "security", "sirve": ["skills/securo", "guia/four-holes"]},
