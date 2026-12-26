@@ -16,7 +16,7 @@ import { Nudos } from '../Plano'
 import './portada.css'
 
 const Seguro = lazy(() => import('./Seguro'))
-const PIEZAS = import.meta.glob('../../assets/piezas/{es,en}/{components-pintura-metal,concepts-parallax}.webp', { eager: true, query: '?url&no-inline', import: 'default' })
+const PIEZAS = import.meta.glob('../../assets/piezas/{es,en}/{components-pintura-metal,components-curvas-nivel,concepts-parallax}.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const WEBS = import.meta.glob('../../assets/recursos/gsap.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const foto = (lang, n) => PIEZAS[`../../assets/piezas/${lang}/${n}.webp`]
 
@@ -32,9 +32,13 @@ function Cerca({ children, className }) {
   return <div ref={caja} className={className}>{cerca && <Suspense fallback={null}>{children}</Suspense>}</div>
 }
 
-// La ventana con el producto de verdad: se cambia de pieza, se toca y se copia.
+// La ventana con el producto de verdad: se cambia de pieza, se toca y se copia. La primera es
+// una foto hasta que alguien pasa por encima: prepararla de entrada bloqueaba el móvil medio
+// segundo largo, y solo responde a quien la señala.
 function Vitrina({ p, lang, t }) {
   const [cual, setCual] = useState(0)
+  const [viva, setViva] = useState(false)
+  const despertar = () => setViva(true)
   const { piezas } = VITRINA[lang]
   const x = piezas[cual]
   const Demo = DEMOS_PROPIOS[x.clave]
@@ -42,11 +46,12 @@ function Vitrina({ p, lang, t }) {
     <div className="po-ventana">
       <div className="po-pestanas" role="group" aria-label={p.ventana}>
         {piezas.map((z, i) => (
-          <button key={z.clave} type="button" aria-pressed={i === cual} onClick={() => setCual(i)}>{z.nombre}</button>
+          <button key={z.clave} type="button" aria-pressed={i === cual} onClick={() => { setCual(i); despertar() }}>{z.nombre}</button>
         ))}
       </div>
-      <div className="po-escena" data-demo>
-        <Suspense fallback={null}><Demo key={x.clave} values={x.valores} lang={lang} t={t} /></Suspense>
+      <div className="po-escena" data-demo onPointerEnter={despertar} onPointerDown={despertar}>
+        {!viva && <img src={foto(lang, 'components-curvas-nivel')} alt="" className="po-quieta" />}
+        {viva && <Suspense fallback={null}><Demo key={x.clave} values={x.valores} lang={lang} t={t} /></Suspense>}
       </div>
       <div className="po-pie">
         <p><b>{x.nombre}.</b> {x.que}</p>
