@@ -19,7 +19,8 @@
 // que es mejor que la pantalla en blanco que había antes.
 
 import { LANGUAGES } from '../data/languages.js'
-import { RESOURCES } from '../data/resources.js'
+import { PRIMERAS, RESOURCES } from '../data/resources.js'
+import { DIEZ, PEDIDO } from '../data/diezLenguajes.js'
 import { CONCEPTS } from '../data/concepts.js'
 import { CONCEPT_EXAMPLES } from '../data/conceptExamples.js'
 import { CONCEPT_EXAMPLES_EN } from '../data/conceptExamplesEn.js'
@@ -32,6 +33,7 @@ import { NIVELES, PASOS } from '../data/guia.js'
 import { ENCARGOS } from '../data/encargos.js'
 import { GLOSARIO } from '../data/glosario.js'
 import { mensajeFalta, peticionEntera } from './encargo.js'
+import { REVISADOS, cuesta } from './dinero.js'
 import { fechaLarga } from './fecha.js'
 import { AUTOR, PROMESAS } from '../data/quien.js'
 import { rutaDe, slugClave, slugConcepto, slugLenguaje } from './rutas.js'
@@ -88,7 +90,11 @@ const home = (t, lang) => `
 
 const listaLenguajes = (t, lang) => `
   <h1>${esc(t.gridTitle)}</h1>
-  ${p(t.langsSub(LANGUAGES.length))}
+  ${p(t.diezSub)}
+  ${p(t.diezQuien(PEDIDO.modelos.join(t.y), fechaLarga(PEDIDO.fecha, lang)))}
+  ${DIEZ.map((d) => `<h2>${a(rutaDe('languages', slugLenguaje(d.nombre), lang), d.nombre)}</h2>
+  ${p(d.sirve[lang])}<pre><code>${esc(d.codigo[lang].texto)}</code></pre><p>${marcadoHtml(d.revisa[lang])} ${esc(t.diezVeces(d.veces[lang]))}</p>`).join('')}
+  <h2>${esc(t.diezResto(LANGUAGES.length - DIEZ.length))}</h2>
   ${ul(LANGUAGES.map((l) =>
     a(rutaDe('languages', slugLenguaje(l.name), lang), l.name) + nota(l[lang]?.desc)))}`
 
@@ -112,9 +118,10 @@ const fichaLenguaje = (l, t, lang) => {
 
 const listaRecursos = (t, lang) => `
   <h1>${esc(t.resTitle)}</h1>
-  ${p(t.resSub)}
+  ${p(`${t.resSub} ${t.resMirado(fechaLarga(REVISADOS, lang))}`)}
+  <h2>${esc(t.resPrimeras)}</h2>${ul(PRIMERAS.map((x) => `${esc(x.web)}: ${esc(x[lang])}`))}
   ${RESOURCES.map((g) => `<h2>${esc(g.label[lang])}</h2>${ul(g.items.map((i) =>
-    a(i.url, i.name) + nota(i[lang])))}`).join('')}`
+    `${a(i.url, i.name)}${nota(i[lang])} ${esc(cuesta(i, lang))}.`))}`).join('')}`
 
 const listaConceptos = (t, lang) => `
   <h1>${esc(t.conceptsTitle)}</h1>

@@ -5,6 +5,8 @@ import NoEncontrado from './components/NoEncontrado'
 import Sidebar from './components/Sidebar'
 import FiltrosMovil from './components/FiltrosMovil'
 import LanguagesHeader from './components/LanguagesHeader'
+import DiezLenguajes from './components/DiezLenguajes'
+import { DIEZ } from './data/diezLenguajes'
 import LanguageGrid from './components/LanguageGrid'
 import LanguageDetail from './components/LanguageDetail'
 import ResourcesView from './components/ResourcesView'
@@ -43,6 +45,8 @@ import { TEXTOS } from './data/i18nDentro'
 // Efecto secundario que conviene saber: al volver a la portada este componente
 // se DESMONTA, así que los filtros de texto se limpian solos. La categoría no,
 // porque esa vive en la dirección (`?cat=`), que es donde tiene que estar.
+const NOMBRES_DIEZ = new Set(DIEZ.map((d) => d.nombre))
+
 export default function Catalogo({ lang }) {
   const t = TEXTOS[lang]
   const location = useLocation()
@@ -178,7 +182,11 @@ export default function Catalogo({ lang }) {
 
   // Las cien fichas se pintaban de una vez: en un móvil eran 21,6 pantallas de
   // scroll seguido. Veinticuatro llenan la primera vista en cualquier ancho.
-  const { corte: corteLangs, quedan: quedanLangs, verMas: verMasLangs } = usePaginado(visible.length, 24)
+  // Sin buscar ni filtrar salen los diez que más vas a ver, y los otros noventa se piden.
+  const langsEntera = filter.type === 'all' && !query && !langFavOnly
+  const [otrosLangs, setOtrosLangs] = useState(false)
+  const langsLista = langsEntera ? visible.filter((l) => !NOMBRES_DIEZ.has(l.name)) : visible
+  const { corte: corteLangs, quedan: quedanLangs, verMas: verMasLangs } = usePaginado(langsLista.length, 24)
 
   const resGroups = useMemo(() => {
     const q = resQuery.trim().toLowerCase()
@@ -355,19 +363,30 @@ export default function Catalogo({ lang }) {
                   contando las fichas de la pantalla. */}
               <LanguagesHeader t={t} lang={lang} filter={filter}
                                onFiltrar={(k) => irACategoria('languages', k)}
-                               total={LANGUAGES.length} shown={corteLangs} />
-              <LanguageGrid
-                t={t} lang={lang} list={visible.slice(0, corteLangs)} total={LANGUAGES.length}
+                               total={LANGUAGES.length} shown={corteLangs} diez={langsEntera} />
+              {langsEntera && (
+                <section className="px-6 sm:px-10 pb-10">
+                  <DiezLenguajes t={t} lang={lang} />
+                  {!otrosLangs && (
+                    <button type="button" className="boton-2 mt-8 max-sm:w-full" onClick={() => setOtrosLangs(true)}>
+                      {t.diezResto(langsLista.length)}
+                    </button>
+                  )}
+                </section>
+              )}
+              {(!langsEntera || otrosLangs) && <LanguageGrid
+                t={t} lang={lang} list={langsLista.slice(0, corteLangs)} total={LANGUAGES.length}
                 favorites={langFavs} onToggleFav={toggleLangFav}
                 compareSet={new Set(compareSet)} onToggleCompare={toggleCompare}
                 quedan={quedanLangs} onVerMas={verMasLangs}
                 onClearFilters={() => { setFilter({ type: 'all' }); setQuery(''); setLangFavOnly(false) }}
-              />
+              />}
             </>
           )
         )}
         {vista === 'resources' && (
           <ResourcesView t={t} lang={lang} groups={resGroups} favorites={resFavs} onToggleFav={toggleResFav}
+            entera={resCat === 'all' && !resQuery && !resFavOnly}
             onClear={() => { setResQuery(''); setResCat('all'); setResFavOnly(false) }} />
         )}
         {vista === 'concepts' && (
@@ -386,7 +405,6 @@ export default function Catalogo({ lang }) {
           )
         )}
         {vista === 'components' && (
-            entera={resCat === 'all' && !resQuery && !resFavOnly}
           openComp ? (
             COMPONENT_ITEMS.find((c) => c.key === openComp).clase === 'referencia' ? (
               <ComponentRef

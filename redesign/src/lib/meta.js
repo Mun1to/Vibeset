@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { TOTALES } from './totales.js'
 import { traducirRuta } from './rutas.js'
 import { nombreDe } from './nombreDe.js'
 
@@ -102,7 +101,7 @@ export function metaDePagina({ vista, ficha, lang, t }) {
     // `langsSub` lleva la cuenta dentro, así que aquí es una función y no un
     // texto: sin llamarla, la descripción de la página saldría con el código
     // fuente de la flecha escrito en la pestaña y en Google.
-    languages: [t.gridTitle, t.langsSub(TOTALES.langs)], resources: [t.resTitle, t.resSub],
+    languages: [t.langsMeta, t.diezSub], resources: [t.resMeta, t.resSub],
     concepts: [t.conceptsTitle, t.conceptsSub], components: [t.compTitle, t.compSub],
     skills: [t.skillsTitle, t.skillsSub], consejos: [t.consejosTitle, t.consejosSub],
     guia: [t.guiaTitle, t.guiaSub], about: [t.quienMeta, t.quienFrase],

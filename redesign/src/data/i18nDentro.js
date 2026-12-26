@@ -58,6 +58,15 @@ const DENTRO = {
     ],
     verMas: (n) => `Ver ${n} más`,
     gridSub: (n, total) => `Mostrando ${n} de ${total}`,
+    y: ' y ',
+    langsMeta: 'Lenguajes de programación: para qué sirve cada uno',
+    diezSub: 'Pedimos el mismo programa pequeño en los diez que más vas a ver: sumar los gastos de un archivo. Aquí está lo que salió y qué hay que revisarle a cada uno.',
+    diezQuien: (modelos, fecha) => `Lo contestaron ${modelos} el ${fecha}, y ejecutamos las cuarenta respuestas.`,
+    diezVeces: ([a, b]) => {
+      const n = (x) => (x === 0 ? 'a la primera' : x === 1 ? 'con una corrección' : `con ${x} correcciones`)
+      return a === b ? `Con los dos modelos, ${n(a).replace('con ', 'tras ')}.` : `Haiku 5.5, ${n(a)}. Sonnet 5.6, ${n(b)}.`
+    },
+    diezResto: (n) => `Ver los otros ${n} lenguajes`,
     popularidad: 'Popularidad',
     ecosistema: 'Ecosistema',
     extensiones: 'Extensiones',
@@ -226,6 +235,9 @@ const DENTRO = {
     searchPh: 'Filter languages…',
     resPh: 'Filter tools…',
     deTotal: (n) => `${n} in total`,
+    resMeta: 'Web development resources, and what each one costs',
+    resPrimeras: 'Five to start with',
+    resMirado: (fecha) => `Checked on ${fecha}.`,
     conPh: 'Filter concepts…',
     compPh: 'Filter components…',
     skillsPh: 'Filter skills…',
@@ -235,9 +247,6 @@ const DENTRO = {
     filtros: 'Filters',
     categorias: 'Categories',
     tuSeleccion: 'Your selection',
-    resMeta: 'Web development resources, and what each one costs',
-    resPrimeras: 'Five to start with',
-    resMirado: (fecha) => `Checked on ${fecha}.`,
     favoritos: 'Favorites',
     comparar: 'Compare',
     quitar: 'Remove',
@@ -262,6 +271,15 @@ const DENTRO = {
     ],
     verMas: (n) => `Show ${n} more`,
     gridSub: (n, total) => `Showing ${n} of ${total}`,
+    y: ' and ',
+    langsMeta: 'Coding languages: what each one is for',
+    diezSub: 'We asked for the same small program in the ten you will see most: add up the expenses in a file. Here is what came back, and what to check in each one.',
+    diezQuien: (modelos, fecha) => `Answered by ${modelos} on ${fecha}. We ran all forty answers.`,
+    diezVeces: ([a, b]) => {
+      const n = (x) => (x === 0 ? 'right first time' : x === 1 ? 'after one fix' : `after ${x} fixes`)
+      return a === b ? `Both models, ${n(a)}.` : `Haiku 5.5, ${n(a)}. Sonnet 5.6, ${n(b)}.`
+    },
+    diezResto: (n) => `Show the other ${n} languages`,
     popularidad: 'Popularity',
     ecosistema: 'Ecosystem',
     extensiones: 'Extensions',
