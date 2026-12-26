@@ -307,6 +307,31 @@ body {
   .casilla:checked::before { transform: scale(1); }
   .casilla:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
 
+  /* El primer instante del logo de la portada, en letras (`logoQuieto.js`). La pieza que
+     gira reparte su caja en `--filas` de alto, así que aquí la letra mide una fila: las dos
+     coinciden a cualquier alto. Va al doble y encogida a la mitad porque hay navegadores
+     que no dejan bajar una letra de 10px. */
+  .logo-quieto {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+    pointer-events: none;
+    transition: opacity 400ms ease;
+  }
+  .logo-quieto::before {
+    content: attr(data-dibujo);
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    font: 600 calc(200cqh / var(--filas)) / 1 'JetBrains Mono', ui-monospace, Consolas, monospace;
+    font-variant-ligatures: none;
+    white-space: pre;
+    color: var(--v-tinta);
+    transform-origin: left bottom;
+    transform: scale(.5) translate(calc(var(--centro) * -.6em), calc(var(--abajo) * -1em));
+  }
+
   /* Un mando que se arrastra: la línea de 1px de siempre y un tope recto encima. Los
      44px de alto son para el dedo; lo que se ve es la mitad. */
   .deslizador {

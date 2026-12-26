@@ -113,7 +113,7 @@ export default function LandingView({ t, lang, onQuiz, totals }) {
                     habría visto nada, así que ahora se pinta en la tinta del
                     tema y el canvas va transparente. */}
                 <div className="relative h-[340px] sm:h-[400px]">
-                  <LogoAscii color={oscuro ? '#fafafa' : '#18181b'} cargando={t.compLoading} />
+                  <LogoAscii color={oscuro ? '#fafafa' : '#18181b'} t={t} />
                 </div>
                 <Link
                   to={rutaDe('components', 'ascii-object', lang)}

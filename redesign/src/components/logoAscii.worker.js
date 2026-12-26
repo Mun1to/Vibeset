@@ -7,18 +7,14 @@ import { LOGO_TRAZO } from './logoTrazo'
 //
 // `createAsciiObject` es la pieza de canvasui tal cual: lo que no existe en un worker se
 // le da aquí con lo mínimo, y lo que pasa en la página llega por mensajes desde `LogoAscii`.
-let movimientoReducido = false
 let alCambiarTamano = null
 let alCambiarVisibilidad = null
-const oyentesMovimiento = new Set()
 
 self.window = self
 self.document = { createElement: () => new OffscreenCanvas(1, 1) }
-self.matchMedia = () => ({
-  get matches() { return movimientoReducido },
-  addEventListener: (_, oyente) => oyentesMovimiento.add(oyente),
-  removeEventListener: (_, oyente) => oyentesMovimiento.delete(oyente),
-})
+// La pieza pregunta si hay que moverse menos; aquí eso ya lo decide `LogoAscii`, que es
+// quien sabe si el logo está parado.
+self.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
 self.ResizeObserver = class {
   constructor(aviso) { alCambiarTamano = aviso }
   observe() {}
@@ -69,27 +65,54 @@ let lienzo = null
 let documento = null
 let pieza = null
 
-async function iniciar({ lienzo: recibido, opciones, reducido, ...medida }) {
+// Parado, el logo no se dibuja: se queda el último fotograma y no gasta. Solo vuelve a
+// pintar mientras alguien lo gira con la mano y un momento cuando cambia algo que obliga
+// (ha cargado, el tamaño, el color del tema).
+const UN_MOMENTO = 400
+let visible = true
+let parado = false
+let girando = false
+let pintarHasta = 0
+let aviso = 0
+
+function revisar() {
+  const pinta = visible && (!parado || girando || performance.now() < pintarHasta)
+  alCambiarVisibilidad?.([{ isIntersecting: pinta }])
+}
+
+function pintarUnMomento() {
+  pintarHasta = performance.now() + UN_MOMENTO
+  clearTimeout(aviso)
+  aviso = setTimeout(revisar, UN_MOMENTO + 20)
+  revisar()
+}
+
+async function iniciar({ lienzo: recibido, opciones, ...medida }) {
   lienzo = recibido
   documento = new EventTarget()
-  movimientoReducido = reducido
   medir(lienzo, medida)
   comoElemento(lienzo, documento)
 
   pieza = createAsciiObject({ canvas: lienzo }, {
     ...opciones,
     src: await logoEnPng(),
-    onLoad: () => self.postMessage({ tipo: 'listo' }),
+    onLoad: () => {
+      pintarUnMomento()
+      self.postMessage({ tipo: 'listo' })
+    },
     onError: () => self.postMessage({ tipo: 'fallo' }),
   })
   if (!pieza) self.postMessage({ tipo: 'fallo' })
 }
 
 function puntero({ evento, datos }) {
+  if (evento === 'pointerdown') girando = true
+  else if (evento !== 'pointermove') girando = false
   const suceso = Object.assign(new Event(evento), datos)
   // Mientras se arrastra, OrbitControls escucha el movimiento y el final en el documento.
   const destino = evento === 'pointermove' || evento === 'pointerup' ? documento : lienzo
   destino?.dispatchEvent(suceso)
+  if (parado) pintarUnMomento()
 }
 
 self.onmessage = ({ data }) => {
@@ -98,13 +121,16 @@ self.onmessage = ({ data }) => {
   } else if (data.tipo === 'tamano' && lienzo) {
     medir(lienzo, data)
     alCambiarTamano?.()
+    pintarUnMomento()
   } else if (data.tipo === 'visible') {
-    alCambiarVisibilidad?.([{ isIntersecting: data.visible }])
-  } else if (data.tipo === 'movimiento') {
-    movimientoReducido = data.reducido
-    oyentesMovimiento.forEach((oyente) => oyente())
+    visible = data.visible
+    revisar()
+  } else if (data.tipo === 'pausa') {
+    parado = data.parado
+    revisar()
   } else if (data.tipo === 'opciones') {
     pieza?.setOptions(data.opciones)
+    pintarUnMomento()
   } else if (data.tipo === 'puntero') {
     puntero(data)
   }
