@@ -81,7 +81,7 @@
 .pz-viva > div:has(> [data-demo]), .pz-viva > div > [data-demo], .pz-viva .cd-box { height: 100%; }
 
 .pz-pie { position: relative; display: flex; flex-direction: column; flex: 1; padding: .7rem .85rem .8rem; }
-.pz-nombre { font-weight: 600; line-height: 1.3; text-wrap: balance; color: var(--v-tinta); }
+.pz-nombre { padding-block: .25rem; margin-block: -.25rem; font-weight: 600; line-height: 1.3; text-wrap: balance; color: var(--v-tinta); }
 .pz-nombre:hover, .mejor-enlace:hover { text-decoration: underline; text-decoration-color: var(--v-acento); text-underline-offset: .22em; }
 .pz-que { font-size: var(--text-sm); line-height: 1.5; color: var(--v-tinta-fuerte); text-wrap: pretty; }
 
