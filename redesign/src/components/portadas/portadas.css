@@ -103,7 +103,7 @@
 /* El sitio del que habla cada frase: a trazos mientras falla, en azul cuando se arregla. */
 .zona {
   position: absolute;
-  pointer-events: none;
+  cursor: pointer;
   outline: 1px dashed var(--color-zinc-500);
   outline-offset: -1px;
 }

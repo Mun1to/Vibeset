@@ -83,7 +83,7 @@ function trazos({ filas, pantalla: p, geo, s, desde, ancho }) {
 
 // En ordenador cada fila enseña el fallo y su frase. En el móvil caben de uno en uno: el fallo
 // y, al tocarlo, la frase que lo arregla. Lo que no se ve se sigue leyendo en voz alta.
-function Fila({ f, encendida, alPulsar, refFila }) {
+function Fila({ f, lang, encendida, alPulsar, refFila }) {
   return (
     <button
       ref={refFila}
@@ -96,7 +96,7 @@ function Fila({ f, encendida, alPulsar, refFila }) {
       <span aria-hidden="true" className="interruptor"><span /></span>
       <span className="min-w-0">
         <span className={`fila-mal ${encendida ? 'max-lg:sr-only' : ''}`}>{encendida ? f.bien : f.mal}</span>
-        <span className={`fila-frase-suya ${encendida ? 'font-semibold' : 'font-medium max-lg:sr-only'}`}>{f.frase}</span>
+        <span className={`fila-frase-suya ${encendida ? 'font-semibold' : 'font-medium max-lg:sr-only'}`}>{entreComillas(f.frase, lang)}</span>
       </span>
     </button>
   )
@@ -207,11 +207,16 @@ export default function PortadaPeticion({ t, lang }) {
               entero={ancho}
               textos={q}
               alMedir={setGeo}
+              alTocarFuera={() => pulsar('a')}
               pantalla={pantalla}
             >
+              {/* También se toca el fallo mismo. Es otro camino a los interruptores de al lado,
+                  que son los que se manejan con teclado y los que se leen en voz alta. */}
               {Object.entries(zonas).map(([k, z]) => z && (
                 <span
                   key={k}
+                  aria-hidden="true"
+                  onClick={() => pulsar(k)}
                   className={`zona ${puestas.includes(k) ? 'zona-dada' : ''}`}
                   style={{ left: z.x * s, top: (z.y - desde) * s, width: z.w * s, height: z.h * s }}
                 />
@@ -226,6 +231,7 @@ export default function PortadaPeticion({ t, lang }) {
                 <Fila
                   key={f.clave}
                   f={f}
+                  lang={lang}
                   encendida={puestas.includes(f.clave)}
                   alPulsar={() => pulsar(f.clave)}
                   refFila={(el) => { filas.current[f.clave] = el }}

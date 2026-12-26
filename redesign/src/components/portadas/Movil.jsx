@@ -63,12 +63,13 @@ function Hoja({ html, titulo, alCargar, visible, primera, desdeDe, minimo }) {
 // Lo que se queda fuera del móvil: la misma tabla, sin recortar, en gris y a la derecha.
 const RADIOGRAFIA = '<style>html,body{width:390px;box-sizing:border-box;overflow:visible!important;background:none!important}body *{overflow:visible!important}</style>'
 
-function Sombra({ html, geo, s, alto, desde }) {
+function Sombra({ html, geo, s, alto, desde, alTocar }) {
   const ancho = (geo.tabla.der - ANCHO) * s
   return (
     <div
       aria-hidden="true"
-      className="absolute overflow-hidden border border-dashed border-tinta-suave border-l-0"
+      onClick={alTocar}
+      className="absolute overflow-hidden border border-dashed border-tinta-suave border-l-0 cursor-pointer pointer-events-auto"
       style={{
         left: '100%', width: ancho,
         top: (geo.tabla.y - desde) * s,
@@ -98,7 +99,7 @@ function Sombra({ html, geo, s, alto, desde }) {
 // cuánto se salta por arriba. Si no va `entero`, se desvanece por abajo. `alMedir` avisa de
 // dónde ha quedado cada cosa cuando cambia la respuesta, y los hijos se pintan encima de la
 // pantalla.
-export default function Movil({ html, clave, escala: s, alto, desdeDe, entero, textos, alMedir, pantalla, children }) {
+export default function Movil({ html, clave, escala: s, alto, desdeDe, entero, textos, alMedir, alTocarFuera, pantalla, children }) {
   const [capas, setCapas] = useState([])
   const [geo, setGeo] = useState(null)
   const vista = useRef(0)
@@ -146,8 +147,8 @@ export default function Movil({ html, clave, escala: s, alto, desdeDe, entero, t
         </div>
 
         {entero && falta && (
-          <div key={clave} className="asoma absolute inset-0">
-            <Sombra html={html} geo={geo} s={s} alto={alto} desde={desde} />
+          <div key={clave} className="asoma absolute inset-0 pointer-events-none">
+            <Sombra html={html} geo={geo} s={s} alto={alto} desde={desde} alTocar={alTocarFuera} />
             <Cota
               className="absolute"
               style={{

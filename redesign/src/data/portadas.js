@@ -61,7 +61,7 @@ export const PORTADAS = {
     peticion: {
       base: 'Hazme una tabla para comparar los tres planes de mi academia.',
       archivo: 'Dámelo en un solo archivo HTML.',
-      ayuda: 'Así contestó un agente, con tres fallos. Activa una frase y mira qué arregla.',
+      ayuda: 'Así contestó un agente, con tres fallos. Añade la frase que arregla cada uno.',
       ayudaMovil: 'Así contestó un agente, con tres fallos. Toca uno y verás la frase que lo arregla.',
       frases: [
         {
@@ -87,7 +87,7 @@ export const PORTADAS = {
       abrir: 'Ver la respuesta entera',
       movil: 'Lo que contestó el agente, visto en un móvil',
       fuera: 'Se queda fuera',
-      sin: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 26 veces, y otras 12 a Claude Sonnet 5.6, más grande: en ninguna caben los tres planes.',
+      sin: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 38 veces, 12 de ellas a un modelo más grande, y en ninguna caben los tres planes.',
       con: 'Contestó Claude Haiku 5.5 el 26 de diciembre de 2026. Lo pedimos 24 veces con las tres frases: las 24 salieron bien.',
     },
     senala: {
@@ -186,7 +186,7 @@ export const PORTADAS = {
     peticion: {
       base: 'Make me a table to compare the three plans at my language school.',
       archivo: 'Give it to me as a single HTML file.',
-      ayuda: 'An agent answered this, with three mistakes. Turn on a sentence to fix one.',
+      ayuda: 'An agent answered this, with three mistakes. Add the sentence that fixes each.',
       ayudaMovil: 'An agent answered this, with three mistakes. Tap one to see what fixes it.',
       frases: [
         {
@@ -212,7 +212,7 @@ export const PORTADAS = {
       abrir: 'See the whole answer',
       movil: 'What the agent answered, seen on a phone',
       fuera: 'Cut off',
-      sin: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked it 26 times, and the bigger Claude Sonnet 5.6 another 12: the three plans never fit.',
+      sin: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 38 times, 12 of them to a bigger model, and the three plans never fit.',
       con: 'Answered by Claude Haiku 5.5 on 26 December 2026. We asked 24 times with all three sentences: all 24 came out right.',
     },
     senala: {
