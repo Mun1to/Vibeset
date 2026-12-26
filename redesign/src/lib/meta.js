@@ -42,12 +42,23 @@ export function useMeta({ titulo, descripcion, ruta, activo = true }) {
   }, [titulo, descripcion, ruta, activo])
 }
 
-// Corta por la última palabra entera: una descripción cortada a mitad de palabra
-// en un resultado de búsqueda queda peor que una frase más corta.
-export function recortar(texto, max = 155) {
-  if (!texto || texto.length <= max) return texto ?? ''
-  const trozo = texto.slice(0, max)
-  return trozo.slice(0, trozo.lastIndexOf(' ')) + '…'
+// Las frases enteras que caben, y ninguna a medias. Una descripción que acaba en
+// puntos suspensivos es media idea: en un resultado de búsqueda se lee como un
+// descuido, y quien duda entre dos enlaces pulsa el que termina de decir algo.
+//
+// Si ni la primera frase cabe, se cierra en su última pausa.
+export function entera(texto, max = 155) {
+  const frases = (texto ?? '').trim().split(/(?<=[.!?])\s+/)
+  let hasta = ''
+  for (const frase of frases) {
+    const con = hasta ? `${hasta} ${frase}` : frase
+    if (con.length > max) break
+    hasta = con
+  }
+  if (hasta) return hasta
+  const trozo = frases[0].slice(0, max - 1)
+  const pausa = Math.max(...[', ', '; ', ': ', ' ('].map((p) => trozo.lastIndexOf(p)))
+  return trozo.slice(0, pausa > 40 ? pausa : trozo.lastIndexOf(' ')) + '.'
 }
 
 // El título y la descripción de una página, calculados sin tocar el navegador.
@@ -74,9 +85,9 @@ export function metaDePagina({ vista, ficha, lang, t }) {
   }
 
   if (ficha) {
-    if (vista === 'languages') return { titulo: `${ficha.name} · ${marca}`, descripcion: recortar(ficha[lang].fullDesc) }
-    if (vista === 'components') return { titulo: `${nombreDe(ficha, lang)} · ${marca}`, descripcion: recortar(ficha.desc[lang]) }
-    if (vista === 'skills') return { titulo: `${ficha[lang].label} · ${marca}`, descripcion: recortar(ficha[lang].what) }
+    if (vista === 'languages') return { titulo: `${ficha.name} · ${marca}`, descripcion: entera(ficha[lang].fullDesc) }
+    if (vista === 'components') return { titulo: `${nombreDe(ficha, lang)} · ${marca}`, descripcion: entera(ficha.desc[lang]) }
+    if (vista === 'skills') return { titulo: `${ficha[lang].label} · ${marca}`, descripcion: entera(ficha[lang].what) }
   }
 
   const titulos = {
@@ -92,5 +103,5 @@ export function metaDePagina({ vista, ficha, lang, t }) {
   // «Componentes de Vibeset» ya lleva la marca dentro: añadirla otra vez dejaba
   // «Componentes de Vibeset · Vibeset» en la pestaña y en el buscador.
   const conMarca = titulo.includes(marca) ? titulo : `${titulo} · ${marca}`
-  return { titulo: conMarca, descripcion: recortar(sub) }
+  return { titulo: conMarca, descripcion: entera(sub) }
 }
