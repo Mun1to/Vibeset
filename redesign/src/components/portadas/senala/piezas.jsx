@@ -23,8 +23,9 @@ export function Titulo({ w }) {
   )
 }
 
+// De cristal de verdad: sin color propio, con el mapa pasando por detrás.
 export function Boton({ w }) {
-  return <BotonCristal tono="#9a3412" brillo={0.8}>{w.boton}</BotonCristal>
+  return <BotonCristal tono="rgb(255 255 255 / .1)" brillo={0.9} className="p3-boton">{w.boton}</BotonCristal>
 }
 
 export function Logo({ t }) {

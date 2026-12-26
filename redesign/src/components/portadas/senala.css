@@ -26,7 +26,9 @@
 .p3-lineas path { fill: none; stroke-width: 1; }
 .p3-lineas .p3-guia { stroke: var(--v-linea-viva); }
 .p3-lineas .p3-guia-web { stroke: rgb(255 255 255 / .4); }
+.p3-lineas .p3-llega { fill: #fff; opacity: .75; }
 .p3-lineas .p3-suya path { stroke: var(--v-acento); stroke-width: 1.5; }
+.p3-lineas .p3-suya .p3-llega { fill: #7cb2ff; opacity: 1; }
 .p3-lineas .p3-suya .p3-guia-web, .p3-lineas .p3-hilo { stroke: #7cb2ff; stroke-width: 1.5; }
 .p3-lineas .p3-hilo { stroke-dasharray: 1; animation: corre 420ms cubic-bezier(.35, 0, .2, 1) both; }
 
@@ -49,6 +51,9 @@
 .p3-menu .hp-barra { padding: 0; border: 0; background: none; }
 .p3-menu .hp-menu a { color: #d3cfc2; }
 .p3-menu .hp-pildora { background: #2b3a32; }
+/* La página en la que estás lleva la píldora hasta que señalas otra. */
+.p3-menu .hp-menu:not(.senalado) a:first-of-type { background: #2b3a32; color: #f6f1e7; }
+.p3-boton.bc { background-color: transparent; backdrop-filter: blur(3px); }
 .p3-galeria.gp { height: 100%; }
 /* Con tan poca altura el detalle cae donde la foto ya no está oscurecida. */
 .p3-galeria .gp-cabecera { background: linear-gradient(to top, rgb(14 15 17 / .92), rgb(14 15 17 / .55) 55%, transparent 92%); }
@@ -110,14 +115,29 @@
   .p3-barra > :last-child { justify-self: end; }
   .p3-medio { display: grid; grid-template-columns: minmax(0, 1fr) 25rem minmax(0, 1fr); align-items: center; column-gap: clamp(1.75rem, 3vw, 3.5rem); }
   .p3-texto { justify-self: start; }
+  .p3-texto .p3-zona { width: fit-content; }
   .p3-titulo { font-size: clamp(1.7rem, min(2.4vw, 4.6svh), 3.1rem); }
   .p3-sub { margin-top: .6rem; }
   /* Al copiar crece dos dedos: lo hace hacia los huecos de al lado, sin empujar a nadie. */
   .p3-tarjeta { margin-block: -1.5rem; }
   .p3-objeto { height: 100%; }
   .p3-abajo { display: grid; grid-template-columns: minmax(0, 3fr) auto minmax(0, 2fr); column-gap: clamp(1.4rem, 2vw, 2.25rem); }
-  .p3-punto { width: 7px; height: 7px; background: rgb(255 255 255 / .7); }
+  .p3-punto { width: 15px; height: 15px; margin-inline: -4px; }
   .p3-preguntas { align-self: center; }
+}
+
+/* En un portátil con la ventana baja, la web de ejemplo no puede encoger más: se aprieta lo
+   que lleva encima, para que los nombres de abajo también queden a la vista. */
+@media (width >= 1024px) and (height < 800px) {
+  .p3-plano {
+    --p3-titular: clamp(1.75rem, min(2.7vw, 4.7svh), 2.25rem);
+    --p3-arriba: 1rem;
+    --p3-abajo: .85rem;
+    --p3-nombres: 2.6rem;
+    --p3-bajada: 3.5rem;
+  }
+  .p3-cabeza .bajada { margin-top: .5rem; font-size: var(--text-base); line-height: 1.4; }
+  .p3-dentro { grid-template-rows: auto minmax(10.9rem, 1fr) minmax(8.25rem, .8fr); gap: .6rem; min-height: calc(100svh - 57px - var(--p3-cabeza) - 2 * var(--p3-nombres) - .75rem); padding-block: .7rem .9rem; }
 }
 
 /* En una pantalla grande todo crece a la vez, también las piezas. */

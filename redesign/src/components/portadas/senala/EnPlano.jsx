@@ -9,20 +9,24 @@ import { useVentana } from '../../../lib/ventana'
 
 // Dónde va el nombre de cada parte, por qué punto de su ancho baja la línea y de qué lado de
 // la tarjeta sale la suya. Están elegidos para que ninguna línea cruce otra ni pise un texto.
+// La del titular baja por su derecha y dobla hasta él, que encima tiene el nombre de la web.
+// `entra` es cuánto se mete en la caja de lo que señala: la del logo está vacía por arriba.
 const LINEAS = {
-  textoDestello: { fila: 'arriba', en: 1, lado: 'izquierda' },
+  textoDestello: { fila: 'arriba', dobla: 30, lado: 'izquierda' },
   headerPildora: { fila: 'arriba', en: 0.5, lado: 'arriba' },
-  asciiObject: { fila: 'arriba', en: 0.3, lado: 'derecha' },
+  asciiObject: { fila: 'arriba', en: 0.5, entra: 0.12, antes: true, lado: 'derecha' },
   botonCristal: { fila: 'arriba', en: 0.14, lado: 'arriba' },
   galeriaPaneles: { fila: 'abajo', en: 0.03, lado: 'abajo' },
-  curvasNivel: { fila: 'abajo', en: 0.5, lado: 'abajo' },
+  curvasNivel: { fila: 'abajo', en: 0.5, entra: 0.5, lado: 'abajo' },
   acordeonFaq: { fila: 'abajo', en: 0.32, lado: 'abajo' },
 }
-// En una ventana estrecha los dos nombres de la derecha no caben seguidos: uno va antes de su
-// línea y el otro después.
-const ESTRECHA = { ...LINEAS, asciiObject: { ...LINEAS.asciiObject, en: 0.42, antes: true } }
+// En una ventana estrecha la del logo y la del botón caen casi en el mismo sitio.
+const ESTRECHA = { ...LINEAS, asciiObject: { ...LINEAS.asciiObject, en: 0.42 } }
 
+const AIRE = 9
 const medio = (v) => Math.round(v) + 0.5
+// Por dónde baja una línea, que es también donde va su nombre.
+const baja = ({ en, dobla }, z, pista) => medio(dobla ? Math.max(z.der + dobla, (pista?.der ?? 0) + 18) : z.x + z.w * en)
 
 function Zona({ id, activa, senalar, nodo, className = '', children }) {
   const ref = useMemo(() => nodo(id), [nodo, id])
@@ -48,15 +52,15 @@ function Nombres({ fila, lineas, lang, activa, senalar, medidas, alTeclado, nodo
   return (
     <div ref={ref} className={`p3-nombres p3-${fila}`}>
       {children}
-      {Object.entries(lineas).filter(([, l]) => l.fila === fila).map(([id, { en, antes }]) => {
+      {Object.entries(lineas).filter(([, l]) => l.fila === fila).map(([id, l]) => {
         const z = medidas[id]
         return (
           <button
             key={id}
             type="button"
             aria-pressed={activa === id}
-            className={`p3-nombre ${antes ? 'p3-antes' : ''}`}
-            style={z && f ? { left: Math.round(z.x + z.w * en - f.x) } : { visibility: 'hidden' }}
+            className={`p3-nombre ${l.antes ? 'p3-antes' : ''}`}
+            style={z && f ? { left: Math.floor(baja(l, z, medidas.pista) - f.x) } : { visibility: 'hidden' }}
             onPointerMove={(e) => senalar.mover(id, e)}
             onPointerLeave={senalar.salir}
             onClick={(e) => { senalar.fijar(id); if (!e.detail) alTeclado() }}
@@ -83,6 +87,7 @@ export default function EnPlano({ t, lang, cabeza, children }) {
 
   const refWeb = useMemo(() => nodo('web'), [nodo])
   const refPunto = useMemo(() => nodo('curvasNivel'), [nodo])
+  const refPista = useMemo(() => nodo('pista'), [nodo])
   const refTarjeta = useMemo(() => {
     const suyo = nodo('tarjeta')
     return (el) => { respuesta.current = el; suyo(el) }
@@ -97,7 +102,7 @@ export default function EnPlano({ t, lang, cabeza, children }) {
       <div className="lamina">
         <Nudos />
         {cabeza}
-        <Nombres fila="arriba" {...nombres}><p className="p3-pista">{p.pista}</p></Nombres>
+        <Nombres fila="arriba" {...nombres}><p ref={refPista} className="p3-pista">{p.pista}</p></Nombres>
       </div>
 
       <section ref={refWeb} className="p3-web" aria-label={p.ejemplo}>
@@ -139,16 +144,20 @@ export default function EnPlano({ t, lang, cabeza, children }) {
       </div>
 
       <svg aria-hidden="true" className="p3-lineas">
-        {m.web && Object.entries(lineas).map(([id, { fila, en }]) => {
+        {m.web && Object.entries(lineas).map(([id, l]) => {
           const z = m[id]
-          const f = m[fila]
+          const f = m[l.fila]
           if (!z || !f) return null
-          const x = medio(z.x + z.w * en)
-          const [borde, nace, llega] = fila === 'arriba' ? [m.web.y, f.y + 12, z.y - 9] : [m.web.bajo, f.bajo - 12, z.bajo + 9]
+          const x = baja(l, z, m.pista)
+          const mete = l.entra ? z.h * l.entra : -AIRE
+          const [borde, nace, llega] = l.fila === 'arriba' ? [m.web.y, f.y + 12, z.y + mete] : [m.web.bajo, f.bajo - 12, z.bajo - mete]
+          // El titular tiene dos renglones: la suya acaba a la altura del primero.
+          const [fin, y] = l.dobla ? [z.der + AIRE, medio(z.y + z.h * 0.27)] : [x, llega]
           return (
             <g key={id} className={activa === id ? 'p3-suya' : ''}>
               <path d={`M${x} ${nace} V${borde}`} className="p3-guia" />
-              <path d={`M${x} ${borde} V${llega}`} className="p3-guia p3-guia-web" />
+              <path d={`M${x} ${borde} V${y} H${fin}`} className="p3-guia p3-guia-web" />
+              <circle cx={fin} cy={y} r="3" className="p3-llega" />
             </g>
           )
         })}
