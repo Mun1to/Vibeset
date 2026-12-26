@@ -20,6 +20,9 @@
 // tumba el script. Un registry ya verificado que se cae, o que deja de devolver
 // items, sí cuenta como error.
 import { promises as dns } from 'node:dns'
+import { readFileSync } from 'node:fs'
+import { COMPONENT_ITEMS } from '../src/data/components.js'
+import { archivosDe, peticionComponente } from '../src/lib/peticiones.js'
 import { indiceRegistro, itemRegistro } from '../src/lib/registro.js'
 import { REGISTRIES } from '../src/data/registries.js'
 
@@ -56,6 +59,26 @@ for (const it of indice.items) {
 const comps = indice.items.filter((i) => i.type === 'registry:component').length
 const skills = indice.items.filter((i) => i.type === 'registry:file').length
 console.log(`  ${indice.items.length} items: ${comps} componentes (sin código), ${skills} skills (con body)`)
+
+// Lo que se copia «para tu agente» lleva los enlaces a todos los archivos de la pieza. Si una
+// empieza a importar otro y nadie lo apunta, quien la copie se queda con media pieza.
+const PROPIOS = new URL('../src/components/propios/', import.meta.url)
+for (const item of COMPONENT_ITEMS) {
+  for (const lang of ['es', 'en']) {
+    if (/undefined|null/.test(peticionComponente(item, lang))) {
+      console.log(`  ✗ ${item.key}: a su petición en ${lang} le falta un dato`)
+      errores++
+    }
+  }
+  if (item.origin !== 'propio') continue
+  const codigo = readFileSync(new URL(`${item.component}.jsx`, PROPIOS), 'utf8')
+  const importa = [...codigo.matchAll(/(?:from|import) '\.\/([\w.]+)'/g)].map((m) => (m[1].includes('.') ? m[1] : `${m[1]}.js`))
+  const dice = archivosDe(item).slice(1)
+  if ([...importa].sort().join() !== [...dice].sort().join()) {
+    console.log(`  ✗ ${item.key}: importa ${importa.join(', ')} y la petición lleva ${dice.join(', ')}`)
+    errores++
+  }
+}
 
 // 3. ¿Siguen vivos los registries externos? Igual que pnpm catalogo: el DNS no lo
 // puede fingir un cortafuegos; un 401/403/429 es la web bloqueando robots, no un
