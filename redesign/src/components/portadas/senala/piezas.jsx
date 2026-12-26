@@ -26,7 +26,7 @@ function Boton({ w }) {
 }
 
 function Carne({ w, lang }) {
-  return <TarjetaHolo nombre={w.nombre} cargo={w.cargo} estado={w.estado} disposicion="horizontal" idioma={lang} className="p3-carne" />
+  return <TarjetaHolo nombre={w.nombre} cargo={w.cargo} usuario={w.con} estado={w.estado} disposicion="horizontal" idioma={lang} className="p3-carne" />
 }
 
 function Galeria({ w, lang }) {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 
 // Señalar con el ratón sin que se encienda todo lo que hay por el camino: cuenta cuando el
 // ratón se para encima o cuando lleva un rato dentro, y mientras va hacia la respuesta ese
@@ -39,37 +39,4 @@ export function useSenalar(alSenalar, respuesta) {
 
   useEffect(() => salir, [salir])
   return { mover, entrar, salir, fijar, callar }
-}
-
-// Dónde está cada cosa del plano, en píxeles desde su esquina. De aquí salen las líneas.
-export function useMedidas(depende) {
-  const plano = useRef(null)
-  const nodos = useRef(new Map())
-  const [medidas, setMedidas] = useState({})
-
-  const medir = useCallback(() => {
-    const p = plano.current?.getBoundingClientRect()
-    if (!p) return
-    setMedidas(Object.fromEntries([...nodos.current].map(([clave, el]) => {
-      const r = el.getBoundingClientRect()
-      return [clave, { x: r.left - p.left, y: r.top - p.top, h: r.height, bajo: r.bottom - p.top }]
-    })))
-  }, [])
-
-  const mira = useRef(null)
-  useLayoutEffect(() => {
-    medir()
-    mira.current = new ResizeObserver(medir)
-    mira.current.observe(plano.current)
-    for (const el of nodos.current.values()) mira.current.observe(el)
-    document.fonts?.ready.then(medir)
-    return () => mira.current.disconnect()
-  }, [medir, depende])
-
-  const nodo = useCallback((clave) => (el) => {
-    if (el) nodos.current.set(clave, el)
-    else nodos.current.delete(clave)
-  }, [])
-
-  return { plano, nodo, medidas }
 }

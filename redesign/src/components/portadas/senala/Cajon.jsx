@@ -7,12 +7,12 @@ import { SENALADAS } from '../../../lib/senaladas'
 // y qué hay que mirar cuando el agente la dé hecha.
 export default function Cajon({ t, p, lang, clave }) {
   const w = p.senala
-  const { nombre, ruta, peticion, luego } = SENALADAS[lang][clave]
+  const { nombre, ruta, peticion } = SENALADAS[lang][clave]
   return (
     <div className="p3-cajon-dentro">
       <p role="status" className="p3-suyo">{w.seLlama(nombre)}</p>
       <p className="p3-pide">{w.pidelo} {entreComillas(w.pide[clave], lang)}</p>
-      <p className="p3-pide text-tinta-fuerte">{p.pared.luego(luego)}</p>
+      <p className="p3-pide text-tinta-fuerte">{w.comprueba(w.mira[clave])}</p>
       <CopiarAgente
         t={{ ...t, ...p.copia }}
         texto={peticion}

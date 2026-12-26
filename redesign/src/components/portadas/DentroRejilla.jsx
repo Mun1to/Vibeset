@@ -66,11 +66,9 @@ export default function DentroRejilla({ t, lang }) {
         ))}
       </div>
       <div className="d3-cierre">
-        <div>
-          <p className="text-xl lg:text-2xl font-semibold leading-snug text-tinta text-balance">{p.cierre.frase}</p>
-          <Link to={rutaDe('about', null, lang)} className="boton-2 mt-5">{p.cierre.boton}</Link>
-        </div>
         <LogoVivo t={t} color={oscuro ? '#fafafa' : '#18181b'} className="d3-logo" />
+        <p className="text-xl lg:text-2xl font-semibold leading-snug text-tinta text-balance">{p.cierre.frase}</p>
+        <Link to={rutaDe('about', null, lang)} className="boton-2 justify-self-start">{p.cierre.boton}</Link>
       </div>
     </section>
   )
