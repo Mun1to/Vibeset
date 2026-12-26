@@ -16,8 +16,12 @@ export const PORTADA = {
       consejos: 'Frases cortas que ahorran tardes.',
       languages: 'Cómo es cada uno, con su código.',
     },
-    igual: ['La IA es la misma.', 'Cambia lo que le pides.'],
-    igualSub: 'Arrastra la raya.', igualBoton: 'Hacer la mía',
+    seguro: ['La IA dice «listo».', '¿Está bien?'], seguroSub: 'Aprende a comprobarlo antes de darlo por bueno.', seguroBoton: 'Cazar el fallo',
+    cuenta: {
+      nombre: 'Repartir una cuenta', lados: ['La que dio la IA', 'Arreglada'],
+      campos: { '#total': '25,50', '#personas': '2' }, boton: '#calcular',
+      dice: ['25,50 € entre dos son 12,75 €. Se ha comido los céntimos.', '12,75 € cada uno. Ahora sí.'],
+    },
   },
   en: {
     titulo: ['Learn to build', 'with AI agents.'],
@@ -35,8 +39,12 @@ export const PORTADA = {
       consejos: 'Short lines that save afternoons.',
       languages: 'What each one is like, with its code.',
     },
-    igual: ['The AI is the same.', 'What you ask for changes.'],
-    igualSub: 'Drag the line.', igualBoton: 'Make mine',
+    seguro: ['The AI says "done".', 'Is it right?'], seguroSub: 'Learn to check it before you trust it.', seguroBoton: 'Catch the bug',
+    cuenta: {
+      nombre: 'Split a bill', lados: ['The one the AI gave', 'Fixed'],
+      campos: { '#total': '1,250', '#people': '5' }, boton: '#calc',
+      dice: ['$1,250 between five is $250. It misread the comma.', '$250 each. Now it is right.'],
+    },
   },
 }
 export const AGENTES = ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'GitHub Copilot', 'Cline', 'Aider']

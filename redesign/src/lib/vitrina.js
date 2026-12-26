@@ -1,12 +1,11 @@
 import { piezaDe } from './piezas.js'
 import { SKILL_ITEMS } from '../data/skills.js'
 import { CONSEJOS } from '../data/consejos.js'
-import { LANGUAGES } from '../data/languages.js'
 
-// Lo que la portada enseña del catálogo: las piezas de su ventana, una skill, un consejo y
-// los lenguajes. Se resuelve en el BUILD, como `portada.js`: al navegador le llega esto y no
+// Lo que la portada enseña del catálogo: las piezas de su ventana, una skill y un
+// consejo. Se resuelve en el BUILD, como `portada.js`: al navegador le llega esto y no
 // el catálogo entero.
-const PIEZAS = ['curvasNivel', 'galeriaPaneles', 'tarjetaHolo', 'hazLaser', 'ondasPuntos', 'pinturaMetal']
+const PIEZAS = ['curvasNivel', 'lineaPensando', 'galeriaPaneles', 'hazLaser', 'menuRamas', 'pinturaMetal']
 const SKILL = 'revisar-responsive'
 const CONSEJO = 'deberia-funcionar'
 
@@ -25,4 +24,3 @@ const deUnIdioma = (lang) => ({
 })
 
 export const VITRINA = { es: deUnIdioma('es'), en: deUnIdioma('en') }
-export const LENGUAJES = LANGUAGES.map((l) => l.name)

@@ -4,18 +4,19 @@ import { ArrowRight, Boxes, Braces, Lightbulb, Sparkles, Terminal, Wrench } from
 import LogoAscii from '../LogoAscii'
 import CopiarAgente from '../CopiarAgente'
 import { DEMOS_PROPIOS } from '../propios/demos'
-import { VITRINA, LENGUAJES } from '../../lib/vitrina'
-import { PORTADA } from '../../data/portada'
+import { VITRINA } from '../../lib/vitrina'
+import { AGENTES, PORTADA } from '../../data/portada'
 import { TEXTOS } from '../../data/i18nDentro'
 import { rutaDe } from '../../lib/rutas'
 import { useEsOscuro } from '../../lib/tema'
 import { avisarPuerta } from '../../lib/puerta'
-import Cinta from './Cinta'
+import { EJEMPLOS_PORTADA } from '../../lib/portada'
+import { Nudos } from '../Plano'
 import './portada.css'
 
-const Comparador = lazy(() => import('./Comparador'))
-const PIEZAS = import.meta.glob('../../assets/piezas/{es,en}/{components-galeria-paneles,components-haz-laser,components-tarjeta-holo,concepts-aurora-mesh-gradient}.webp', { eager: true, query: '?url&no-inline', import: 'default' })
-const WEBS = import.meta.glob('../../assets/recursos/{gsap,lucide,coolors,shadcn-ui}.webp', { eager: true, query: '?url&no-inline', import: 'default' })
+const Seguro = lazy(() => import('./Seguro'))
+const PIEZAS = import.meta.glob('../../assets/piezas/{es,en}/{components-pintura-metal,concepts-parallax}.webp', { eager: true, query: '?url&no-inline', import: 'default' })
+const WEBS = import.meta.glob('../../assets/recursos/gsap.webp', { eager: true, query: '?url&no-inline', import: 'default' })
 const foto = (lang, n) => PIEZAS[`../../assets/piezas/${lang}/${n}.webp`]
 
 // Lo de debajo se monta al acercarse: la primera pantalla no paga lo que no se ve.
@@ -23,7 +24,7 @@ function Cerca({ children, className }) {
   const caja = useRef(null)
   const [cerca, setCerca] = useState(false)
   useEffect(() => {
-    const ojo = new IntersectionObserver((v) => { if (v.at(-1).isIntersecting) { setCerca(true); ojo.disconnect() } }, { rootMargin: '500px' })
+    const ojo = new IntersectionObserver((v) => { if (v.at(-1).isIntersecting) { setCerca(true); ojo.disconnect() } }, { rootMargin: '120px' })
     ojo.observe(caja.current)
     return () => ojo.disconnect()
   }, [])
@@ -69,21 +70,22 @@ export default function Portada({ t, lang, totals }) {
     return () => { ojo.disconnect(); avisarPuerta(false) }
   }, [])
 
-  const Tarjeta = ({ de, n, Icono, clase = '', children }) => (
-    <Link to={rutaDe(de, null, lang)} className={`po-tarjeta ${clase}`}>
+  const Tarjeta = ({ de, n, Icono, children }) => (
+    <Link to={rutaDe(de, null, lang)} className="po-tarjeta">
       <div className="po-rotulo">
         <Icono size={22} aria-hidden="true" />
         <h3>{t.nav[de]}</h3><span>{n}</span>
         <ArrowRight size={18} aria-hidden="true" className="po-flecha" />
       </div>
       <p>{p.secciones[de]}</p>
-      {children}
+      <div className="po-muestra" data-demo>{children}</div>
     </Link>
   )
 
   return (
     <div className="po">
-      <section className="po-hero">
+      <section className="po-hero papel-plano">
+        <div className="po-canal" aria-hidden="true"><Nudos /></div>
         <div className="po-cabeza">
           <div>
             <h1>{p.titulo.map((l) => <span key={l}>{l} </span>)}</h1>
@@ -102,41 +104,30 @@ export default function Portada({ t, lang, totals }) {
       <section className="po-lamina po-azul">
         <div className="po-igual">
           <div>
-            <h2>{p.igual.map((l) => <span key={l}>{l} </span>)}</h2>
-            <p className="po-sub">{p.igualSub}</p>
-            <Link to={rutaDe('guia', 'not-a-template', lang)} className="boton-1 po-blanco">{p.igualBoton}</Link>
+            <h2>{p.seguro.map((l) => <span key={l}>{l} </span>)}</h2>
+            <p className="po-sub">{p.seguroSub}</p>
+            <Link to={rutaDe('guia', 'check', lang)} className="boton-1 po-blanco">{p.seguroBoton}</Link>
           </div>
-          <Cerca className="po-compara"><Comparador lang={lang} t={dentro} /></Cerca>
+          <Cerca className="po-hueco"><Seguro p={p} lang={lang} /></Cerca>
         </div>
       </section>
 
       <section className="po-lamina po-papel">
         <h2 className="po-centro">{p.dentro}</h2>
         <div className="po-rejilla">
-          <Tarjeta de="components" n={totals.comps} Icono={Boxes} clase="po-4">
-            <div className="po-fotos">
-              {['galeria-paneles', 'haz-laser', 'tarjeta-holo'].map((n) => <img key={n} src={foto(lang, `components-${n}`)} alt="" loading="lazy" />)}
-            </div>
-          </Tarjeta>
-          <Tarjeta de="concepts" n={totals.concepts} Icono={Sparkles} clase="po-2">
-            <div className="po-fotos"><img src={foto(lang, 'concepts-aurora-mesh-gradient')} alt="" loading="lazy" /></div>
-          </Tarjeta>
-          <Tarjeta de="skills" n={totals.skills} Icono={Terminal} clase="po-2">
-            <div className="po-orden"><b>/{skill.nombre}</b>{skill.que}</div>
-          </Tarjeta>
-          <Tarjeta de="resources" n={totals.res} Icono={Wrench} clase="po-4">
-            <div className="po-fotos">{Object.values(WEBS).map((u) => <img key={u} src={u} alt="" loading="lazy" />)}</div>
-          </Tarjeta>
-          <Tarjeta de="consejos" n={totals.consejos} Icono={Lightbulb} clase="po-3">
-            <blockquote>{consejo.replaceAll('**', '')}</blockquote>
-          </Tarjeta>
-          <Tarjeta de="languages" n={totals.langs} Icono={Braces} clase="po-3">
-            <div className="po-nombres" aria-hidden="true">{LENGUAJES.slice(0, 40).join('  ')}</div>
-          </Tarjeta>
+          <Tarjeta de="components" n={totals.comps} Icono={Boxes}><img src={foto(lang, 'components-pintura-metal')} alt="" loading="lazy" /></Tarjeta>
+          <Tarjeta de="concepts" n={totals.concepts} Icono={Sparkles}><img src={foto(lang, 'concepts-parallax')} alt="" loading="lazy" /></Tarjeta>
+          <Tarjeta de="skills" n={totals.skills} Icono={Terminal}><p className="po-orden"><b>/{skill.nombre}</b>{skill.que}</p></Tarjeta>
+          <Tarjeta de="resources" n={totals.res} Icono={Wrench}>{Object.values(WEBS).map((u) => <img key={u} src={u} alt="" loading="lazy" />)}</Tarjeta>
+          <Tarjeta de="consejos" n={totals.consejos} Icono={Lightbulb}><blockquote>{consejo.replaceAll('**', '')}</blockquote></Tarjeta>
+          <Tarjeta de="languages" n={totals.langs} Icono={Braces}><pre>{['Python', 'JavaScript', 'Rust'].map((n) => EJEMPLOS_PORTADA[n][lang].example).join('\n\n')}</pre></Tarjeta>
         </div>
       </section>
 
-      <Cinta titulo={p.agentes} />
+      <section className="po-agentes">
+        <h2>{p.agentes}</h2>
+        <p>{AGENTES.map((a) => <span key={a}>{a}</span>)}</p>
+      </section>
     </div>
   )
 }

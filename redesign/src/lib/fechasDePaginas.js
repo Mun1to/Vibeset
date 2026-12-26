@@ -57,7 +57,7 @@ const SECCIONES = {
   about: ['src/data/quien.js'],
 }
 
-const PORTADA = ['src/data/i18n.js', 'src/components/LandingView.jsx']
+const PORTADA = ['src/data/portada.js', 'src/components/portada/Portada.jsx']
 
 const mayor = (...fechas) => fechas.filter(Boolean).sort().at(-1) ?? null
 

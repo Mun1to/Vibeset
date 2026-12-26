@@ -1,10 +1,10 @@
 import { LANGUAGES } from '../data/languages.js'
 import { codeFor } from '../data/codeEn.js'
 
-// Los cuatro lenguajes que enseña la ventana de código de la portada, ya
+// Los lenguajes que enseña la portada, ya
 // resueltos y con su ejemplo en los dos idiomas.
 //
-// **Por qué no se leen del catálogo en el navegador.** `CodeWindow` necesitaba
+// **Por qué no se leen del catálogo en el navegador.** La portada necesitaba
 // cuatro lenguajes y para tenerlos importaba `data/languages.js` entero, o sea
 // los cien, que son la mitad del peso de esta web. Como está en la portada, todo
 // el que entraba se bajaba el catálogo completo para ver una ventana con cuatro

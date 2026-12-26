@@ -29,7 +29,7 @@ const VistazoMenu = lazy(() => import('./VistazoMenu'))
 // (medido: desviación 0 px, y los dos grupos de enlaces a 16 px de la caja).
 const ORDEN_MENU = ['languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
 // PROVISIONAL: el orden que llevan las portadas nuevas. Primero lo que se copia para un
-// agente y al final los lenguajes, que son para consultar. Ver `lib/opcion.js`.
+// agente y al final los lenguajes, que son para consultar.
 const ORDEN_NUEVO = ['concepts', 'components', 'skills', 'resources', 'consejos', 'languages']
 
 // La escala de la barra, en un sitio y no repartida por doce clases sueltas.
