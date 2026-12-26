@@ -26,8 +26,9 @@ import './CurvasNivel.css'
 //      al conjunto: sin ellas son líneas todas iguales, y con ellas se ve el relieve.
 //   4. El color de fondo sube un poco con la altura, para que los valles y las cumbres se
 //      distingan aunque no se vean las líneas.
-//   5. El bucle para fuera de pantalla, y con el dial a cero se pinta un fotograma. Si el
-//      navegador no tiene WebGL, queda un degradado fijo, no un recuadro vacío.
+//   5. El bucle para fuera de pantalla y con el dial a cero, y para sin salto: la colina baja
+//      y el terreno se queda donde estaba, que es donde sigue al volver. Si el navegador no
+//      tiene WebGL, queda un degradado fijo, no un recuadro vacío.
 //
 // El dial (`gain`) multiplica la velocidad con que se desplaza el terreno.
 
@@ -107,6 +108,8 @@ export default function CurvasNivel({
   const lienzo = useRef(null)
   const pantalla = useRef(null)
   const puntero = useRef({ x: 0, y: 0, tx: 0, ty: 0, hay: 0, objetivo: 0 })
+  // Lo que lleva andado el terreno. Empieza en cero, así que arranca siempre en el mismo.
+  const andado = useRef(0)
   // Los parámetros viajan por una ref: mover un deslizador no debe rehacer el programa de la
   // tarjeta gráfica, solo cambiar lo que el bucle le manda en el siguiente fotograma.
   const par = useRef({})
@@ -147,7 +150,7 @@ export default function CurvasNivel({
     }
   }, [caja, reinicio])
 
-  const pintar = (t) => {
+  const pintar = () => {
     const p = pantalla.current
     if (!p) return
     const a = par.current
@@ -158,7 +161,7 @@ export default function CurvasNivel({
     pt.hay += (pt.objetivo - pt.hay) * 0.08
     p.poner({
       uRes: [lienzo.current.width, lienzo.current.height],
-      uT: t,
+      uT: andado.current,
       uPtr: [pt.x * (caja.w / caja.h), 1 - pt.y],
       uHay: pt.hay,
       uNiveles: a.niveles,
@@ -171,20 +174,24 @@ export default function CurvasNivel({
     p.dibujar()
   }
 
-  // Punto 5: el bucle solo corre si se ve, y con el dial a cero hay un fotograma.
+  // Punto 5: el bucle solo corre si se ve, y con el dial a cero dura lo que tarda la colina en
+  // bajar.
   useEffect(() => {
     if (fallo || !caja.w) return
-    if (g === 0 || !visible) {
-      pintar(0)
+    if (!visible) {
+      pintar()
       return
     }
+    const pt = puntero.current
+    if (g === 0) pt.objetivo = 0
     let id = 0
-    let inicio
+    let antes
     const bucle = (ms) => {
-      // Cuenta desde que se ve, y así arranca siempre en el mismo terreno.
-      inicio ??= ms
-      pintar(((ms - inicio) / 1000) * par.current.velocidad * par.current.g)
-      id = requestAnimationFrame(bucle)
+      andado.current += ((ms - (antes ?? ms)) / 1000) * par.current.velocidad * g
+      antes = ms
+      if (g === 0 && pt.hay < 0.01) pt.hay = 0
+      pintar()
+      if (g > 0 || pt.hay > 0) id = requestAnimationFrame(bucle)
     }
     id = requestAnimationFrame(bucle)
     return () => cancelAnimationFrame(id)
