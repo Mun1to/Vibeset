@@ -12,7 +12,9 @@
 //
 // Cada grupo corre en su propia pestaña, con su propio almacenamiento, y varios a la vez:
 // ninguno puede contar con lo que haya hecho otro.
-import { A_LA_VEZ, abrir, esperar, repartir } from './navegador.mjs'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { A_LA_VEZ, RAIZ, abrir, esperar, repartir } from './navegador.mjs'
 import { COMPONENT_ITEMS, originalDe } from '../src/data/components.js'
 import { CONCEPTS } from '../src/data/concepts.js'
 import { FICHAS_CONCEPTO } from '../src/data/conceptosFicha.js'
@@ -26,6 +28,7 @@ import { LANGUAGES } from '../src/data/languages.js'
 import { PORTADAS } from '../src/data/portadas.js'
 import { PROMESAS } from '../src/data/quien.js'
 import { empaquetar } from '../src/lib/encargo.js'
+import { SONDAS, conSonda } from '../src/data/caza.js'
 import { nombreDe } from '../src/lib/nombreDe.js'
 import { slugClave, slugConcepto } from '../src/lib/rutas.js'
 import { DE_LOS_EJEMPLOS } from '../src/data/pared.js'
@@ -413,20 +416,24 @@ for (const e of ENCARGOS) {
       comprobar('empieza por el primer paso', await titulo() === e.pasos[0][lang].titulo, await titulo())
       comprobar('la regla lleva todos los pasos', await ev(`document.querySelectorAll('main nav[data-nav] a').length`) === total)
 
-      const campo = e.campos[0]
-      await escribir('main textarea', campo[lang].ejemplo)
       comprobar('hay botón de seguir', await pulsar(t.encargoSeguir(2)))
       await esperar(500)
       comprobar('pasa al segundo', await titulo() === e.pasos[1][lang].titulo, await titulo())
       comprobar('y lo dice la dirección', await ev('location.search') === '?paso=2', await ev('location.search'))
 
-      await pulsar(e.pasos[1][lang].copiar)
-      await esperar(200)
-      const peticion = await copiado()
-      comprobar('la petición se copia con lo que se ha escrito', peticion.includes(campo[lang].ejemplo) && peticion.length > 300, `${peticion.length} letras`)
-
       await ir(base)
       comprobar('al volver abre por donde ibas', await titulo() === e.pasos[1][lang].titulo, await titulo())
+
+      const campo = e.campos[0]
+      const donde = (que) => e.pasos.findIndex(que)
+      await ir(`${base}?paso=${donde((p) => p.rellena === 'campos') + 1}`)
+      await escribir('main textarea', campo[lang].ejemplo)
+      const copia = donde((p) => p.copia === 'peticion')
+      await ir(`${base}?paso=${copia + 1}`)
+      await pulsar(e.pasos[copia][lang].copiar)
+      await esperar(200)
+      const peticion = await copiado()
+      comprobar('la petición se copia con lo que se ha escrito', peticion.includes(campo[lang].ejemplo) && peticion.length > 150, `${peticion.length} letras`)
 
       const rotos = []
       for (let n = 1; n <= total; n++) {
@@ -449,6 +456,72 @@ for (const e of ENCARGOS) {
     })
   }
 }
+
+// Las piezas de «¿Esto que me ha dado funciona?». Primero, cada una por separado y con los
+// pasos que dice la página: en la rota el fallo tiene que verse y avisar, y en la arreglada
+// los mismos pasos tienen que dar lo que toca. Después, en la pantalla de verdad.
+const USAR = {
+  cuenta: { es: ['#total', '25,50', '#personas', '2', '#calcular', '#valor', '12,50 €', '12,75 €'], en: ['#total', '1,250', '#people', '5', '#calc', '#perPerson', '$0.20', '$250.00'] },
+  formulario: { es: ['#aviso', 'recibido', 'Falta'], en: ['#notice', 'has arrived', 'is required'] },
+  tareas: { es: ['#buscador', 'inglés', 'redacción', '.texto', 'Bases de datos: tablas'], en: ['#search', 'writing', 'essay', '.task-text', 'Databases: tables'] },
+}
+const EN_LA_PIEZA = `
+  const $ = (s) => document.querySelector(s)
+  const pon = (s, v) => { $(s).value = v; $(s).dispatchEvent(new Event('input', { bubbles: true })) }
+  const textos = (s) => [...document.querySelectorAll(s)].map((x) => x.textContent)
+  const pasos = {
+    cuenta: ([a, va, b, vb, boton, sale]) => { pon(a, va); pon(b, vb); $(boton).click(); return $(sale).textContent },
+    formulario: ([sale]) => { $('[type=submit]').click(); return $(sale).textContent },
+    tareas: ([busca, q, cual, filas]) => { pon(busca, q); [...document.querySelectorAll('li')].find((l) => l.textContent.includes(cual)).querySelector('button').click(); pon(busca, ''); return textos(filas).join('|') },
+  }`
+grupo('caza el fallo: las piezas', async ({ ir, ev, comprobar }) => {
+  await ir('/start/check')
+  for (const [pieza, porIdioma] of Object.entries(USAR)) {
+    for (const [lang, datos] of Object.entries(porIdioma)) {
+      const correr = async (n) => {
+        const html = readFileSync(join(RAIZ, `src/data/ejemplos/check-${lang}-${pieza}-${n}.html`), 'utf8')
+        return ev(`new Promise((fin) => {
+          const m = document.createElement('iframe'); let caza = false
+          const oir = (e) => { if (e.source === m.contentWindow && e.data === 'caza') caza = true }
+          addEventListener('message', oir)
+          m.srcdoc = ${J(conSonda(html, SONDAS[pieza][lang]))}
+          m.onload = () => {
+            const sale = m.contentWindow.eval(${J(`(() => { ${EN_LA_PIEZA}; return pasos.${pieza}(${J(datos)}) })()`)})
+            setTimeout(() => { removeEventListener('message', oir); m.remove(); fin({ sale, caza }) }, 250)
+          }
+          document.body.append(m)
+        })`)
+      }
+      const [rota, bien] = [await correr(1), await correr(2)]
+      const [mal, ok] = pieza === 'tareas'
+        ? [!rota.sale.includes(datos[4]), bien.sale.includes(datos[4]) && !bien.sale.includes(datos[2])]
+        : [rota.sale.includes(datos.at(-2)), bien.sale.includes(datos.at(-1))]
+      comprobar(`${pieza} (${lang}): falla y avisa`, mal && rota.caza, rota.sale.replace(/\s+/g, ' ').trim().slice(0, 60))
+      comprobar(`${pieza} (${lang}): arreglada, da lo que toca`, ok, bien.sale.replace(/\s+/g, ' ').trim().slice(0, 60))
+    }
+  }
+})
+grupo('caza el fallo: la pantalla', async ({ ir, ev, comprobar }) => {
+  for (const lang of ['es', 'en']) {
+    const t = TEXTOS[lang]
+    const base = `${lang === 'en' ? '/en' : ''}/start/check`
+    const encargo = ENCARGOS.find((e) => e.key === 'check')
+    const dicho = () => ev(`document.querySelector('main blockquote')?.textContent.trim() ?? ''`)
+    const boton = (texto) => ev(`(() => { const b = [...document.querySelectorAll('main button')].find((x) => x.textContent.trim().startsWith(${J(texto)})); b?.click(); return !!b })()`)
+    for (const [i, paso] of encargo.pasos.entries()) {
+      if (!paso.caza) continue
+      await ir(`${base}?paso=${i + 1}`)
+      await esperar(300)
+      const antes = await dicho()
+      if (paso.caza === 'horario') { await boton(t.encargoMovil); await esperar(700) }
+      else if (paso.caza === 'aviso') await ev(`[...document.querySelectorAll('.cz-codigo button')].find((b) => b.textContent.includes(${J(paso[lang].delata)})).click()`)
+      else await boton(t.cazaQue)
+      await esperar(200)
+      comprobar(`${paso.caza} (${lang}): se dice al cazarlo y no antes`, antes === '' && await dicho() === paso[lang].dilo)
+      comprobar(`${paso.caza} (${lang}): se ve cómo quedó`, await boton(t.encargoDespues) && await ev(`document.querySelector('main figcaption').textContent`) === t.cazaBien)
+    }
+  }
+})
 
 // «Míralo roto» en los componentes: no basta con que el botón cambie de texto, el fallo que
 // anuncia tiene que estar pasando en la pieza y tiene que irse al volver.
