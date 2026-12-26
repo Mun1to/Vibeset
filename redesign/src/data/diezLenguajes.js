@@ -249,8 +249,8 @@ while (($row = fgetcsv($handle, null, ',', '"', '')) !== false) {
       en: 'For asking a database questions.',
     },
     revisa: {
-      es: 'Mira cómo están escritos tus datos: en las cuatro respuestas, «Comida» y «comida » salían como dos categorías hasta que lo pedimos.',
-      en: 'Check how your data is written: in all four answers "Food" and "food " came out as two categories until we asked.',
+      es: 'Mira cómo están escritos tus datos: en las cuatro respuestas, «Comida» y «comida\u00a0» salían como dos categorías hasta que lo pedimos.',
+      en: 'Check how your data is written: in all four answers "Food" and "food\u00a0" came out as two categories until we asked.',
     },
     codigo: {
       es: { archivo: 'gastos.sql', desde: 1, marca: [1], texto: `SELECT LOWER(TRIM(categoria)) AS categoria_normalizada, SUM(importe) AS total
