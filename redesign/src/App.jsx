@@ -39,6 +39,12 @@ const PORTADAS_NUEVAS = {
 }
 
 export default function App() {
+// Lo que ocupa el contenido mientras llega: la ventana entera. Si no, el pie se asoma un
+// instante y baja de golpe, que es el salto de página que mide Google (llegó a 0,32, y lo
+// bueno acaba en 0,1).
+const ESPERANDO = <main id="principal" className="flex-1 min-w-0 min-h-screen" />
+const HUECO = <div className="min-h-screen" />
+
   // Ya no devuelve nada: el tema sigue al sistema en vivo y no hay interruptor
   // que necesite su estado. Ver `lib/tema.js`.
   useTema()
@@ -120,15 +126,15 @@ export default function App() {
           // Sin nada mientras carga: el trozo pesa lo que pesa pero llega en un
           // parpadeo desde la caché del navegador, y una pantalla de «cargando»
           // que aparece y desaparece se lee peor que un instante en blanco.
-          <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
+          <Suspense fallback={ESPERANDO}>
             <Catalogo lang={lang} />
           </Suspense>
         ) : enPaginaDeGuia ? (
-          <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
+          <Suspense fallback={ESPERANDO}>
             {ficha === 'glossary' ? <Glosario lang={lang} /> : <Encargo lang={lang} slug={ficha} />}
           </Suspense>
         ) : enQuien ? (
-          <Suspense fallback={<main id="principal" className="flex-1 min-w-0" />}>
+          <Suspense fallback={ESPERANDO}>
             <Quien lang={lang} />
           </Suspense>
         ) : (
@@ -147,9 +153,9 @@ export default function App() {
                 {rutaRota
                   ? <NoEncontrado t={t} lang={lang} />
                   : enGuia
-                    ? <Suspense fallback={null}><Guia lang={lang} /></Suspense>
+                    ? <Suspense fallback={HUECO}><Guia lang={lang} /></Suspense>
                     : Portada
-                      ? <Suspense fallback={null}><Portada t={t} lang={lang} totals={TOTALES} /></Suspense>
+                      ? <Suspense fallback={HUECO}><Portada t={t} lang={lang} totals={TOTALES} /></Suspense>
                       : <LandingView t={t} lang={lang} totals={TOTALES} onQuiz={irALaGuia} />}
               </motion.div>
             </AnimatePresence>

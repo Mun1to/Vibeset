@@ -463,6 +463,22 @@ grupo('idioma desde el pie', async ({ ir, ev, comprobar }) => {
   comprobar('lleva a /en/languages', await ev('location.pathname') === '/en/languages', await ev('location.pathname'))
 })
 
+// Que nada salte al llegar el contenido. Lo que más salta es el pie: si lo de encima no guarda
+// su sitio mientras carga, se asoma y baja de golpe. Cada una en una pestaña nueva, porque con
+// el código ya en la caché no salta nunca.
+grupo('salto de página', async ({ otroAparato, comprobar }) => {
+  for (const ruta of ['/', '/skills', '/concepts/parallax', '/components/curvas-nivel', '/languages/python', '/start', '/start/first-link', '/about']) {
+    const p = await otroAparato()
+    await p.ir(ruta)
+    const salto = await p.ev(`new Promise((ok) => {
+      let suma = 0
+      new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) suma += e.value }).observe({ type: 'layout-shift', buffered: true })
+      setTimeout(() => ok(suma), 400)
+    })`)
+    comprobar(`${ruta} no salta al cargar`, salto < 0.05, salto.toFixed(3))
+  }
+})
+
 // ---------------------------------------------------------------- el programa
 
 // En una prueba nadie usa el portapapeles de verdad: es uno para todo el ordenador y se
