@@ -18,6 +18,7 @@
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { slugConcepto } from './rutas.js'
 
 const CLAVE_FICHA = /^ {4}key: '(.+)',$/
 
@@ -34,12 +35,19 @@ const FICHAS = {
     { archivo: 'src/data/componentsRef.js', inicio: CLAVE_FICHA },
   ],
   skills: [{ archivo: 'src/data/skills.js', inicio: CLAVE_FICHA }],
+  // El mismo concepto se llama por su nombre en unos archivos y por su dirección en
+  // el de las comprobaciones: `clavesDe` pregunta por las dos.
+  concepts: [
+    { archivo: 'src/data/concepts.js', inicio: /^ {4}"name": "(.+)",$/ },
+    { archivo: 'src/data/conceptExamples.js', inicio: /^ {2}'?(.+?)'?: (?:js|css|html|\[)/ },
+    { archivo: 'src/data/conceptExamplesEn.js', inicio: /^ {2}'?(.+?)'?: (?:js|css|html|\[)/ },
+    { archivo: 'src/data/conceptosFicha.js', inicio: /^ {2}'?([a-z0-9-]+)'?: \{$/ },
+  ],
 }
 
 // Las secciones que son una sola página, sin fichas propias.
 const SECCIONES = {
   resources: ['src/data/resources.js'],
-  concepts: ['src/data/concepts.js', 'src/data/conceptExamples.js', 'src/data/conceptExamplesEn.js'],
   consejos: ['src/data/consejos.js'],
   guia: ['src/data/guia.js'],
 }
@@ -47,6 +55,9 @@ const SECCIONES = {
 const PORTADA = ['src/data/i18n.js', 'src/components/LandingView.jsx']
 
 const mayor = (...fechas) => fechas.filter(Boolean).sort().at(-1) ?? null
+
+const clavesDe = (vista, ficha) =>
+  vista === 'concepts' ? [ficha.name, slugConcepto(ficha)] : [ficha.key ?? ficha.name]
 
 function trocear(texto, inicio) {
   const trozos = new Map()
@@ -151,7 +162,7 @@ export function fechasDeRutas(rutas, raiz) {
       ? [`src/components/propios/${ficha.component}.jsx`, `src/components/propios/${ficha.component}.css`, `src/components/propios/demos/${ficha.component}.jsx`]
       : []
     return mayor(
-      fichas[vista].get(ficha.key ?? ficha.name),
+      ...clavesDe(vista, ficha).map((clave) => fichas[vista].get(clave)),
       ficha.original && fichas[vista].get(ficha.original),
       deArchivos(propia),
     )

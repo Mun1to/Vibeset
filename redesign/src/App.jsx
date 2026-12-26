@@ -87,16 +87,16 @@ export default function App() {
   // del lenguaje, la del componente o la de la skill. Los recursos son enlaces a
   // sitios de fuera, así que se abren igual que en su propia sección.
   //
-  // Los conceptos y los consejos no tienen ficha propia, así que el término
-  // viaja en la dirección (`?q=`) y el catálogo lo recoge al montarse. Antes esto
-  // llamaba a un setter de dentro del catálogo, y ese hilo se cortó al separarlo;
-  // por la URL es además mejor, porque ese resultado se puede compartir.
+  // Los consejos no tienen ficha propia, así que el término viaja en la dirección
+  // (`?q=`) y el catálogo lo recoge al montarse. Antes esto llamaba a un setter de
+  // dentro del catálogo, y ese hilo se cortó al separarlo; por la URL es además
+  // mejor, porque ese resultado se puede compartir.
   const abrirResultado = (r) => {
     if (r.seccion === 'languages') return abrirLenguaje(r.clave)
     if (r.seccion === 'resources') return window.open(r.url, '_blank', 'noopener')
     if (r.seccion === 'components') return irA(rutaDe('components', slugClave(r.clave), lang))
     if (r.seccion === 'skills') return irA(rutaDe('skills', slugClave(r.clave), lang))
-    if (r.seccion === 'concepts') return irA(`${rutaDe('concepts', null, lang)}?q=${encodeURIComponent(r.clave)}`)
+    if (r.seccion === 'concepts') return irA(rutaDe('concepts', r.clave, lang))
     if (r.seccion === 'consejos') return irA(`${rutaDe('consejos', null, lang)}?q=${encodeURIComponent(r.texto ?? r.clave)}`)
   }
 

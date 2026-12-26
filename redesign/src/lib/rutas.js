@@ -57,6 +57,17 @@ export function slugLenguaje(nombre) {
     .replace(/^-+|-+$/g, '')
 }
 
+// Un concepto se llama igual en las dos mitades del sitio y su dirección va en
+// inglés, como la de las secciones: `/concepts/magnetic-hover` y no
+// `/concepts/hover-magnético`. Las tildes se quitan antes de cambiar lo demás por
+// guiones, o «Tipografía» acabaría en «tipograf-a».
+export const slugConcepto = (c) =>
+  (c.nameEn ?? c.name)
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+
 // Las claves internas de componentes y skills vienen en camelCase (asciiObject);
 // en la URL se leen mejor separadas (ascii-object).
 export const slugClave = (clave) =>

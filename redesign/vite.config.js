@@ -14,7 +14,8 @@ async function rutasDelSitio() {
   const { LANGUAGES } = await import('./src/data/languages.js')
   const { COMPONENT_ITEMS } = await import('./src/data/components.js')
   const { SKILL_ITEMS } = await import('./src/data/skills.js')
-  const { IDIOMAS, rutaDe, slugClave, slugLenguaje } = await import('./src/lib/rutas.js')
+  const { CONCEPTS } = await import('./src/data/concepts.js')
+  const { IDIOMAS, rutaDe, slugClave, slugConcepto, slugLenguaje } = await import('./src/lib/rutas.js')
 
   // Cada página existe en los dos idiomas y cada una es una dirección de verdad,
   // así que el sitio tiene el doble de direcciones. Se generan emparejadas: cada
@@ -36,6 +37,9 @@ async function rutasDelSitio() {
     })),
     ...SKILL_ITEMS.map((s) => ({
       ruta: rutaDe('skills', slugClave(s.key), lang), prioridad: '0.7', vista: 'skills', ficha: s, lang,
+    })),
+    ...CONCEPTS.flatMap((g) => g.items).map((c) => ({
+      ruta: rutaDe('concepts', slugConcepto(c), lang), prioridad: '0.7', vista: 'concepts', ficha: c, lang,
     })),
   ]
 

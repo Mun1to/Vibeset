@@ -70,7 +70,8 @@ export function entera(texto, max = 155) {
 // esto solo lo hiciera React, todas las direcciones compartirían tarjeta.
 //
 // `ficha` es la entrada ya resuelta cuando la ruta apunta a una: el lenguaje, el
-// componente o la skill. Sin ella, la vista es una sección entera.
+// componente, la skill, el concepto o el encargo de /start. Sin ella, la vista es
+// una sección entera.
 export function metaDePagina({ vista, ficha, lang, t }) {
   const marca = 'Vibeset'
 
@@ -88,6 +89,12 @@ export function metaDePagina({ vista, ficha, lang, t }) {
     if (vista === 'languages') return { titulo: `${ficha.name} · ${marca}`, descripcion: entera(ficha[lang].fullDesc) }
     if (vista === 'components') return { titulo: `${nombreDe(ficha, lang)} · ${marca}`, descripcion: entera(ficha.desc[lang]) }
     if (vista === 'skills') return { titulo: `${ficha[lang].label} · ${marca}`, descripcion: entera(ficha[lang].what) }
+    if (vista === 'concepts') {
+      return {
+        titulo: `${t.conceptMeta(nombreDe(ficha, lang))} · ${marca}`,
+        descripcion: entera(`${ficha[lang].what} ${t.conceptMetaCola}`),
+      }
+    }
   }
 
   const titulos = {

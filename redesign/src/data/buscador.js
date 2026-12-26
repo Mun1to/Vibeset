@@ -4,6 +4,7 @@ import { CONCEPTS } from './concepts'
 import { COMPONENT_ITEMS } from './components'
 import { SKILL_ITEMS } from './skills'
 import { CONSEJOS, CONSEJO_GRUPOS } from './consejos'
+import { slugConcepto } from '../lib/rutas'
 
 // Índice plano de todo lo que hay en la web, para el buscador del header. Cada
 // sección tiene su propio filtro en la barra lateral; esto es lo contrario:
@@ -48,8 +49,8 @@ export function construirIndice(lang) {
     for (const c of g.items) {
       entradas.push({
         seccion: 'concepts',
-        // La clave interna es siempre el nombre español, como en el resto de la web.
-        clave: c.name,
+        // Con la dirección de su ficha se abre, que es lo único para lo que sirve aquí.
+        clave: slugConcepto(c),
         titulo: (lang === 'en' && c.nameEn) || c.name,
         sub: recorta(c[lang].what),
         busca: [c.name, c.nameEn ?? '', c.tag, c[lang].what, c[lang].use, g.label[lang]]

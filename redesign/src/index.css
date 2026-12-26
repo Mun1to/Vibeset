@@ -87,6 +87,7 @@
   --v-panel: #fff;
   --v-acento: var(--color-blue-600);
   --v-papel: rgba(0, 0, 0, 0.055);
+  --v-suelo: var(--color-zinc-50);
 }
 
 [data-theme="dark"] {
@@ -98,6 +99,7 @@
   --v-panel: var(--color-zinc-900);
   --v-acento: var(--color-blue-400);
   --v-papel: rgba(255, 255, 255, 0.055);
+  --v-suelo: var(--color-zinc-950);
 }
 
 /* ---------------------------------------------------------------------------
@@ -203,6 +205,108 @@ body {
    misma pieza, que es lo que la hace parecer un objeto y no una imagen. */
 .alzable:hover { transform: translateY(-2px); }
 .alzable:active { transform: translateY(0) scale(.98); }
+
+/* ---------------------------------------------------------------------------
+   Los dos botones del sitio.
+
+   `boton-1` es LA acción de la pantalla, y el único sitio donde el azul rellena
+   algo. `boton-2` es la otra, del mismo alto, para que se lea como un botón y no
+   como una nota al pie. El rótulo no se parte en dos renglones, y en un aparato
+   que se toca miden 48px. Van en `components` para que una utilidad de Tailwind
+   (`w-full`, `mt-4`) les gane sin pelearse.
+   --------------------------------------------------------------------------- */
+@layer components {
+  .boton-1,
+  .boton-2 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .625rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease, transform 120ms cubic-bezier(.2, .8, .2, 1);
+  }
+  .boton-1 { background: var(--color-blue-600); color: #fff; }
+  .boton-1:hover { background: var(--color-blue-700); }
+  .boton-2 { border: 1px solid var(--v-linea-viva); color: var(--v-tinta); }
+  .boton-2:hover { border-color: var(--v-tinta); }
+  .boton-1:active,
+  .boton-2:active { transform: scale(.98); }
+  .boton-1:focus-visible,
+  .boton-2:focus-visible {
+    outline: 2px solid var(--v-acento);
+    outline-offset: 2px;
+  }
+
+  /* La casilla de «Comprueba que ha salido bien»: cuadrada como todo lo demás, que
+     la del navegador trae las esquinas redondas y un azul que aquí es de los botones. */
+  .casilla {
+    appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border: 1.5px solid var(--v-tinta-suave);
+    cursor: pointer;
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .casilla::before {
+    content: '';
+    width: .75rem;
+    height: .75rem;
+    background: var(--v-suelo);
+    clip-path: polygon(14% 44%, 0 60%, 42% 100%, 100% 18%, 84% 4%, 40% 68%);
+    transform: scale(0);
+    transition: transform 160ms cubic-bezier(.2, .8, .2, 1);
+  }
+  .casilla:checked { background: var(--v-tinta); border-color: var(--v-tinta); }
+  .casilla:checked::before { transform: scale(1); }
+  .casilla:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
+
+  /* Lo que solo tiene sentido con el aparato en la mano. */
+  .solo-tactil { display: none; }
+  @media (pointer: coarse) {
+    .solo-tactil { display: inline-flex; }
+    .boton-1, .boton-2 { min-height: 3rem; }
+  }
+
+  /* Lo plegado crece poco a poco donde el navegador sabe hacerlo, y donde no, se
+     abre de golpe, que es lo de siempre. */
+  .plegado { interpolate-size: allow-keywords; }
+  .plegado > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .plegado > summary::-webkit-details-marker { display: none; }
+  .plegado > summary::after {
+    content: '';
+    flex: none;
+    width: .875rem;
+    height: .875rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+    transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
+  }
+  .plegado[open] > summary::after { transform: rotate(45deg); }
+  .plegado > summary:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
+  .plegado::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 320ms cubic-bezier(.2, .8, .2, 1), content-visibility 320ms allow-discrete;
+  }
+  .plegado[open]::details-content { block-size: auto; }
+}
 
 /* La flecha que asoma al pasar por encima de una llamada a la acción. */
 .flecha-desliza { transition: transform 160ms cubic-bezier(.2, .8, .2, 1); }

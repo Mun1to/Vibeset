@@ -9,6 +9,7 @@ import LanguageGrid from './components/LanguageGrid'
 import LanguageDetail from './components/LanguageDetail'
 import ResourcesView from './components/ResourcesView'
 import ConceptsView from './components/ConceptsView'
+import ConceptDetail from './components/ConceptDetail'
 import ComponentsView from './components/ComponentsView'
 import ComponentDetail from './components/ComponentDetail'
 import ComponentRef from './components/ComponentRef'
@@ -18,7 +19,7 @@ import ConsejosView from './components/ConsejosView'
 import CompareTray from './components/CompareTray'
 import CompareModal from './components/CompareModal'
 import { usePaginado } from './lib/paginar'
-import { leerRuta, rutaDe, slugClave, slugLenguaje } from './lib/rutas'
+import { leerRuta, rutaDe, slugClave, slugConcepto, slugLenguaje } from './lib/rutas'
 import { metaDePagina, useMeta } from './lib/meta'
 import { LANGUAGES, CATEGORIES, matchesFilter } from './data/languages'
 import { RESOURCES } from './data/resources'
@@ -52,10 +53,11 @@ export default function Catalogo({ lang }) {
   const lenguajeAbierto = seccion === 'languages' && ficha ? LENGUAJE_POR_SLUG[ficha] : null
   const openComp = seccion === 'components' && ficha ? COMPONENTE_POR_SLUG[ficha] : null
   const openSkill = seccion === 'skills' && ficha ? SKILL_POR_SLUG[ficha] : null
+  const conceptoAbierto = seccion === 'concepts' && ficha ? CONCEPTO_POR_SLUG[ficha] : null
   // Una ficha que no existe es un 404, no la sección con la ficha ignorada. Lo
   // decide aquí y no en `App` porque saber si «rust» es un lenguaje de verdad
   // exige tener el catálogo delante, que es justo lo que la portada no carga.
-  const fichaRota = Boolean(ficha) && !lenguajeAbierto && !openComp && !openSkill
+  const fichaRota = Boolean(ficha) && !lenguajeAbierto && !openComp && !openSkill && !conceptoAbierto
   const vista = fichaRota ? '404' : activeNav
 
   // Filtrar o buscar desde una ficha abierta devuelve a su lista. Lee la ruta
@@ -109,9 +111,9 @@ export default function Catalogo({ lang }) {
     const abierta = lenguajeAbierto ? LANGUAGES.find((x) => x.name === lenguajeAbierto)
       : openComp ? COMPONENT_ITEMS.find((x) => x.key === openComp)
       : openSkill ? SKILL_ITEMS.find((x) => x.key === openSkill)
-      : null
+      : conceptoAbierto
     return metaDePagina({ vista, ficha: abierta, lang, t })
-  }, [vista, lenguajeAbierto, openComp, openSkill, lang, t])
+  }, [vista, lenguajeAbierto, openComp, openSkill, conceptoAbierto, lang, t])
   useMeta({ ...meta, ruta: location.pathname })
 
   const [filter, setFilter] = useState({ type: 'all' })
@@ -321,12 +323,12 @@ export default function Catalogo({ lang }) {
 
   return (
     <>
-      {!fichaRota && !lenguajeAbierto && !openComp && !openSkill && <Sidebar t={t} {...sidebarProps} />}
+      {!ficha && <Sidebar t={t} {...sidebarProps} />}
       {/* `overflow-clip` y no `-hidden`: recorta igual, pero `hidden` convierte a
           `main` en un contenedor de scroll y `position: sticky` deja de mirar a la
           ventana (el carril de las skills no podía quedarse a la vista). */}
       <main id="principal" className={`flex-1 min-w-0 overflow-clip${fichaRota ? ' flex flex-col' : ''}`}>
-        {!fichaRota && !lenguajeAbierto && !openComp && !openSkill && <FiltrosMovil t={t} {...sidebarProps} />}
+        {!ficha && <FiltrosMovil t={t} {...sidebarProps} />}
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
@@ -369,8 +371,19 @@ export default function Catalogo({ lang }) {
             onClear={() => { setResQuery(''); setResCat('all'); setResFavOnly(false) }} />
         )}
         {vista === 'concepts' && (
-          <ConceptsView t={t} lang={lang} groups={conGroups} favorites={conFavs} onToggleFav={toggleConFav}
-            onClear={() => { setConQuery(''); setConCat('all'); setConFavOnly(false) }} />
+          conceptoAbierto ? (
+            <ConceptDetail
+              key={ficha}
+              t={t} lang={lang} item={conceptoAbierto}
+              vecinos={(slug) => CONCEPTO_POR_SLUG[slug]}
+              piezas={(claves) => COMPONENT_ITEMS.filter((c) => claves.includes(c.key))}
+              fav={conFavs.has(conceptoAbierto.name)}
+              onToggleFav={() => toggleConFav(conceptoAbierto.name)}
+            />
+          ) : (
+            <ConceptsView t={t} lang={lang} groups={conGroups} favorites={conFavs} onToggleFav={toggleConFav}
+              onClear={() => { setConQuery(''); setConCat('all'); setConFavOnly(false) }} />
+          )
         )}
         {vista === 'components' && (
           openComp ? (
@@ -448,6 +461,7 @@ const URL_APORTAR = 'https://github.com/Mun1to/Vibeset/issues/new?template=conse
 const LENGUAJE_POR_SLUG = Object.fromEntries(LANGUAGES.map((l) => [slugLenguaje(l.name), l.name]))
 const COMPONENTE_POR_SLUG = Object.fromEntries(COMPONENT_ITEMS.map((c) => [slugClave(c.key), c.key]))
 const SKILL_POR_SLUG = Object.fromEntries(SKILL_ITEMS.map((s) => [slugClave(s.key), s.key]))
+const CONCEPTO_POR_SLUG = Object.fromEntries(CONCEPTS.flatMap((g) => g.items).map((c) => [slugConcepto(c), c]))
 
 // Los favoritos aguantan la recarga: guardar una estrella y perderla al refrescar
 // es peor que no tener el botón. Cada catálogo lleva su propia lista.

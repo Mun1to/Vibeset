@@ -21,12 +21,15 @@
 import { LANGUAGES } from '../data/languages.js'
 import { RESOURCES } from '../data/resources.js'
 import { CONCEPTS } from '../data/concepts.js'
+import { CONCEPT_EXAMPLES } from '../data/conceptExamples.js'
+import { CONCEPT_EXAMPLES_EN } from '../data/conceptExamplesEn.js'
+import { FICHAS_CONCEPTO } from '../data/conceptosFicha.js'
 import { COMPONENT_ITEMS, COMPONENT_GROUPS, nombreDe, formatoKb, originalDe, etiquetasDe } from '../data/components.js'
 import { SKILL_ITEMS } from '../data/skills.js'
 import { CONSEJOS, CONSEJO_GRUPOS } from '../data/consejos.js'
 import { trozosDe } from './marcado.js'
 import { NIVELES, PASOS } from '../data/guia.js'
-import { rutaDe, slugClave, slugLenguaje } from './rutas.js'
+import { rutaDe, slugClave, slugConcepto, slugLenguaje } from './rutas.js'
 
 const SECCIONES = ['languages', 'resources', 'concepts', 'components', 'skills', 'consejos']
 
@@ -54,13 +57,13 @@ const marcadoHtml = (texto) => trozosDe(texto).map((t) =>
     : esc(t.texto)).join('')
 
 function cabecera(t, vista, lang) {
-  const enlaces = SECCIONES
+  const enlaces = ['guia', ...SECCIONES]
     .filter((s) => s !== vista)
     .map((s) => a(rutaDe(s, null, lang), t.nav[s]))
   return `<header>${a(rutaDe('home', null, lang), 'Vibeset')}${ul(enlaces)}</header>`
 }
 
-const pie = () => `<footer>${a('https://github.com/Mun1to/Vibeset', 'Vibeset en GitHub')}</footer>`
+const pie = (t) => `<footer>${a('https://github.com/Mun1to/Vibeset', t.githubAria)}</footer>`
 
 // ---------------------------------------------------------------- las vistas
 
@@ -69,12 +72,12 @@ const home = (t, lang) => `
   ${p(`${t.heroTitle1} ${t.heroTitle2}`)}
   ${p(t.heroSub)}
   ${ul([
-    a(rutaDe('languages', null, lang), t.nav.languages) + nota(`${LANGUAGES.length} fichas. ${t.langsSub(LANGUAGES.length)}`),
-    a(rutaDe('resources', null, lang), t.nav.resources) + nota(`${RESOURCES.reduce((n, g) => n + g.items.length, 0)} recursos. ${t.resSub}`),
-    a(rutaDe('concepts', null, lang), t.nav.concepts) + nota(`${CONCEPTS.reduce((n, g) => n + g.items.length, 0)} técnicas. ${t.conceptsSub}`),
-    a(rutaDe('components', null, lang), t.nav.components) + nota(`${COMPONENT_ITEMS.length} componentes. ${t.compSub}`),
-    a(rutaDe('skills', null, lang), t.nav.skills) + nota(`${SKILL_ITEMS.length} skills. ${t.skillsSub}`),
-    a(rutaDe('consejos', null, lang), t.nav.consejos) + nota(`${CONSEJOS.length} consejos. ${t.consejosSub}`),
+    a(rutaDe('languages', null, lang), t.nav.languages) + nota(t.langsSub(LANGUAGES.length)),
+    a(rutaDe('resources', null, lang), t.nav.resources) + nota(t.resSub),
+    a(rutaDe('concepts', null, lang), t.nav.concepts) + nota(t.conceptsSub),
+    a(rutaDe('components', null, lang), t.nav.components) + nota(t.compSub),
+    a(rutaDe('skills', null, lang), t.nav.skills) + nota(t.skillsSub),
+    a(rutaDe('consejos', null, lang), t.nav.consejos) + nota(t.consejosSub),
   ])}`
 
 const listaLenguajes = (t, lang) => `
@@ -89,16 +92,16 @@ const fichaLenguaje = (l, t, lang) => {
   <h1>${esc(l.name)}</h1>
   ${p(d.fullDesc || d.desc)}
   ${ul([
-    l.creator ? `Creado por ${esc(l.creator)}` : '',
-    l.year ? `Año ${esc(l.year)}` : '',
-    d.paradigm ? `Paradigma: ${esc(d.paradigm)}` : '',
-    l.extensions?.length ? `Extensiones: ${esc(l.extensions.join(', '))}` : '',
+    l.creator ? `${esc(t.creador)}: ${esc(l.creator)}` : '',
+    l.year ? esc(t.aparicion(l.year)) : '',
+    d.paradigm ? `${esc(t.paradigma)}: ${esc(d.paradigm)}` : '',
+    l.extensions?.length ? `${esc(t.extensiones)}: ${esc(l.extensions.join(', '))}` : '',
   ].filter(Boolean))}
-  ${bloque('Para qué se usa', d.uses)}
-  ${bloque('A favor', d.pros)}
-  ${bloque('En contra', d.cons)}
-  ${l.eco?.length ? bloque('Ecosistema', l.eco) : ''}
-  ${l.example ? `<h2>Ejemplo</h2><pre><code>${esc(l.example)}</code></pre>` : ''}`
+  ${bloque(t.usos, d.uses)}
+  ${bloque(t.ventajas, d.pros)}
+  ${bloque(t.desventajas, d.cons)}
+  ${l.eco?.length ? bloque(t.ecosistema, l.eco) : ''}
+  ${l.example ? `<h2>${esc(t.conceptExample)}</h2><pre><code>${esc(l.example)}</code></pre>` : ''}`
 }
 
 const listaRecursos = (t, lang) => `
@@ -122,8 +125,39 @@ const listaConceptos = (t, lang) => `
     // ficha que alguien va a querer copiar tal cual, y quien pregunta «cómo le
     // pido a mi agente un scroll horizontal» está preguntando exactamente esto.
     const pedir = i.prompt?.[lang] ? ` ${esc(t.conceptPrompt)}: ${esc(i.prompt[lang])}` : ''
-    return `<b>${esc(i.name)}</b>${nota(i.tag)}${d?.what ? ` ${esc(d.what)}` : ''}${d?.use ? ` ${esc(d.use)}` : ''}${visto}${pedir}`
+    return `${a(rutaDe('concepts', slugConcepto(i), lang), nombreDe(i, lang))}${nota((lang === 'en' && i.tagEn) || i.tag)}${d?.what ? ` ${esc(d.what)}` : ''}${d?.use ? ` ${esc(d.use)}` : ''}${visto}${pedir}`
   }))}`).join('')}`
+
+// Los conceptos por su dirección, para resolver los enlaces entre fichas.
+const CONCEPTO = Object.fromEntries(CONCEPTS.flatMap((g) => g.items).map((c) => [slugConcepto(c), c]))
+const enlaceConcepto = (slug, lang) => a(rutaDe('concepts', slug, lang), nombreDe(CONCEPTO[slug], lang))
+
+// Las casillas de la pantalla, aquí como lista: el orden importa y lo que solo se
+// puede hacer en un ordenador lo dice igual.
+const comprobaciones = (pasos, t, lang) => `<ol>${pasos.map((c) =>
+  `<li>${esc(c[lang])}${c.solo === 'ordenador' ? nota(`(${t.compruebaSolo})`) : ''}</li>`).join('')}</ol>`
+
+const fichaConcepto = (c, t, lang) => {
+  const slug = slugConcepto(c)
+  const extra = FICHAS_CONCEPTO[slug]
+  const codigo = (lang === 'en' ? CONCEPT_EXAMPLES_EN : CONCEPT_EXAMPLES)[c.name] ?? []
+  const piezas = COMPONENT_ITEMS.filter((x) => extra.piezas.includes(x.key))
+  return `
+  <h1>${esc(nombreDe(c, lang))}</h1>
+  ${p(c[lang].what)}
+  <h2>${esc(t.agenteCopiar)}</h2>${p(c.prompt[lang])}
+  <h2>${esc(t.compruebaTitulo)}</h2>${comprobaciones(extra.comprueba, t, lang)}
+  <h2>${esc(t.fallaTitulo)}</h2><p>${marcadoHtml(extra.falla[lang])}</p>
+  <h2>${esc(t.funcionaTitulo)}</h2><p>${marcadoHtml(extra.como[lang])}</p>
+  <p><b>${esc(t.conceptUse)}.</b> ${esc(c[lang].use)}</p>
+  ${codigo.map(([, texto]) => `<pre><code>${esc(texto)}</code></pre>`).join('')}
+  ${c.vistoEn ? `<p>${esc(t.vistoEn)}: ${a(c.vistoEn.url, c.vistoEn.sitio)}, ${esc(c.vistoEn[lang])}.</p>` : ''}
+  <h2>${esc(t.sigueTitulo)}</h2>
+  <p>${enlaceConcepto(extra.sigue, lang)}${nota(CONCEPTO[extra.sigue][lang].what)}</p>
+  <h2>${esc(t.cercaTitulo)}</h2>${ul(extra.cerca.map((s) => enlaceConcepto(s, lang)))}
+  ${piezas.length ? `<h2>${esc(t.piezasTitulo)}</h2>${ul(piezas.map((x) =>
+    a(rutaDe('components', slugClave(x.key), lang), nombreDe(x, lang))))}` : ''}`
+}
 
 const listaComponentes = (t, lang) => `
   <h1>${esc(t.compTitle)}</h1>
@@ -185,7 +219,7 @@ const fichaSkill = (s, t, lang) => {
   return `
   <h1>${esc(d.label ?? s.name)}</h1>
   ${p(d.what)}
-  ${bloque('Cuándo se usa', d.when)}
+  ${bloque(t.skillWhen, d.when)}
   ${d.body ? `<h2>SKILL.md</h2><pre><code>${esc(d.body)}</code></pre>` : ''}`
 }
 
@@ -236,13 +270,18 @@ export function contenidoDePagina({ vista, ficha, lang, t }) {
     : vista === 'components' ? (ficha ? fichaComponente(ficha, t, lang) : listaComponentes(t, lang))
     : vista === 'skills' ? (ficha ? fichaSkill(ficha, t, lang) : listaSkills(t, lang))
     : vista === 'resources' ? listaRecursos(t, lang)
-    : vista === 'concepts' ? listaConceptos(t, lang)
+    : vista === 'concepts' ? (ficha ? fichaConcepto(ficha, t, lang) : listaConceptos(t, lang))
     : vista === 'consejos' ? listaConsejos(t, lang)
     : vista === 'guia' ? guia(t, lang)
     : home(t, lang)
 
-  return `${cabecera(t, vista, lang)}<main>${cuerpo}</main>${pie()}`
+  return `${cabecera(t, vista, lang)}<main>${cuerpo}</main>${pie(t)}`
 }
+
+// El nombre a secas, para las migas: el título de la página lleva detrás lo que se
+// busca («qué es y cómo pedírselo a tu IA») y ahí sobra.
+const nombreDeFicha = (vista, ficha, lang) =>
+  vista === 'skills' ? ficha[lang].label : nombreDe(ficha, lang)
 
 // Los datos estructurados de una dirección, ya en JSON.
 //
@@ -280,7 +319,7 @@ export function jsonLdDePagina({ vista, ficha, lang, t, base, url, titulo, descr
   const migas = [{ '@type': 'ListItem', position: 1, name: 'Vibeset', item: base + rutaDe('home', null, lang) }]
   if (vista !== '404') {
     migas.push({ '@type': 'ListItem', position: 2, name: t.nav[vista] ?? vista, item: base + rutaDe(vista, null, lang) })
-    if (ficha) migas.push({ '@type': 'ListItem', position: 3, name: titulo.split(' · ')[0], item: url })
+    if (ficha) migas.push({ '@type': 'ListItem', position: 3, name: nombreDeFicha(vista, ficha, lang), item: url })
   }
 
   const nodos = [organizacion, sitio, { '@type': 'BreadcrumbList', itemListElement: migas }]

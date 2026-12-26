@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import EmptyState from './EmptyState'
 import FavButton from './FavButton'
 import { CONCEPT_EXAMPLES } from '../data/conceptExamples'
@@ -10,6 +11,8 @@ import { Encuadre, Reticula } from './Plano'
 import VistoEn from './VistoEn'
 import PromptPieza from './PromptPieza'
 import { usePaginado, recortarGrupos } from '../lib/paginar'
+import { nombreDe } from '../lib/nombreDe'
+import { rutaDe, slugConcepto } from '../lib/rutas'
 
 export default function ConceptsView({ t, lang, groups, onClear, favorites, onToggleFav }) {
   const total = groups.reduce((n, g) => n + g.items.length, 0)
@@ -58,7 +61,12 @@ export default function ConceptsView({ t, lang, groups, onClear, favorites, onTo
                     <Encuadre suave />
                     <div className="flex items-center gap-2 mb-1.5">
                       <h3 className="font-bold text-sm text-tinta min-w-0 flex-1">
-                        {lang === 'en' && c.nameEn ? c.nameEn : c.name}
+                        <Link
+                          to={rutaDe('concepts', slugConcepto(c), lang)}
+                          className="inline-flex items-center min-h-6 hover:text-acento transition-colors"
+                        >
+                          {nombreDe(c, lang)}
+                        </Link>
                       </h3>
                       <span className="font-mono text-[12px] shrink-0" style={{ color: group.color }}>
                         {lang === 'en' && c.tagEn ? c.tagEn : c.tag}

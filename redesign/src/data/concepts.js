@@ -12,12 +12,12 @@ export const CONCEPTS = [
     "name": "Smooth scroll",
     "tag": "Lenis",
     "es": {
-     "what": "Scroll con inercia y suavizado que hace que la página se sienta fluida y premium.",
-     "use": "Cimiento de casi todo efecto de scroll; da esa sensación de mantequilla."
+     "what": "La página baja con un poco de inercia en vez de ir a golpes de rueda.",
+     "use": "Páginas que se recorren despacio, como un portfolio o la presentación de un producto."
     },
     "en": {
-     "what": "Scroll with inertia and easing that makes the page feel fluid and premium.",
-     "use": "Foundation of almost every scroll effect; gives that buttery feel."
+     "what": "The page glides a little as you scroll instead of moving in steps.",
+     "use": "Pages meant to be read slowly, like a portfolio or a product story."
     },
     "prompt": {
      "es": "Añade smooth scroll con Lenis a esta página. Instálalo, arráncalo en el punto de entrada y engancha su bucle a requestAnimationFrame. No toques el CSS de scroll-behavior ni rompas los enlaces de ancla: comprueba que un enlace a #seccion sigue llevando ahí. Respeta prefers-reduced-motion apagando la inercia.",
@@ -36,12 +36,12 @@ export const CONCEPTS = [
     "name": "Parallax",
     "tag": "CSS · JS",
     "es": {
-     "what": "Capas que se mueven a distinta velocidad al hacer scroll, creando sensación de profundidad.",
-     "use": "Heros inmersivos y storytelling visual."
+     "what": "El fondo se mueve más despacio que el texto al bajar, y eso da profundidad.",
+     "use": "La primera pantalla de una web con una foto grande, o una historia que se cuenta bajando."
     },
     "en": {
-     "what": "Layers moving at different speeds while scrolling, creating a sense of depth.",
-     "use": "Immersive heroes and visual storytelling."
+     "what": "The background moves slower than the text as you scroll, which gives depth.",
+     "use": "The opening screen of a site with a large photo, or a story told while scrolling."
     },
     "prompt": {
      "es": "Haz que el fondo de esta sección se mueva más lento que el contenido al hacer scroll. Usa transform: translate3d y nunca top ni background-position, que fuerzan recálculo. Que la amplitud sea de pocos píxeles, no de media pantalla, y que se apague con prefers-reduced-motion.",
@@ -52,12 +52,12 @@ export const CONCEPTS = [
     "name": "Scroll Snap",
     "tag": "CSS",
     "es": {
-     "what": "El scroll encaja automáticamente en cada sección o slide (scroll-snap-type).",
-     "use": "Presentaciones a pantalla completa, carruseles y secciones tipo diapositiva."
+     "what": "Al soltar el dedo, la página o la fila de fotos se coloca sola en la siguiente.",
+     "use": "Carruseles, galerías y presentaciones que se pasan pantalla a pantalla."
     },
     "en": {
-     "what": "Scrolling snaps automatically to each section or slide (scroll-snap-type).",
-     "use": "Full-screen presentations, carousels and slide-like sections."
+     "what": "When you let go, the page or the row of photos settles on the next one by itself.",
+     "use": "Carousels, galleries and slideshows you move through one screen at a time."
     },
     "prompt": {
      "es": "Convierte estas secciones en diapositivas que encajen al hacer scroll, con CSS puro: scroll-snap-type en el contenedor y scroll-snap-align en cada hija. Usa proximity y no mandatory si el contenido de una sección puede ser más alto que la pantalla, porque si no se queda gente sin poder leer el final.",
@@ -76,12 +76,12 @@ export const CONCEPTS = [
     "name": "Scroll-driven animations",
     "tag": "CSS scroll()/view()",
     "es": {
-     "what": "Animaciones atadas al progreso del scroll, ya nativas en CSS sin necesidad de JS.",
-     "use": "Barras de progreso, reveals y parallax ligero con 0 KB."
+     "what": "Una animación que avanza cuando bajas y retrocede cuando subes.",
+     "use": "La barra que enseña cuánto te queda de un artículo, o piezas que entran al bajar."
     },
     "en": {
-     "what": "Animations tied to scroll progress, now native in CSS with no JS needed.",
-     "use": "Progress bars, reveals and light parallax at 0 KB."
+     "what": "An animation that moves forward as you scroll down and back as you scroll up.",
+     "use": "The bar that shows how much of an article is left, or pieces that slide in as you scroll."
     },
     "prompt": {
      "es": "Ata esta animación al progreso del scroll con CSS nativo: animation-timeline con scroll() o view(), sin JavaScript. Deja una alternativa para los navegadores que no lo soportan con @supports (animation-timeline: view()), y que sin soporte el elemento se vea igual pero quieto.",
@@ -100,12 +100,12 @@ export const CONCEPTS = [
     "name": "Scroll reveal",
     "tag": "IntersectionObserver",
     "es": {
-     "what": "Elementos que aparecen o se animan al entrar en el viewport.",
-     "use": "Revelar secciones al bajar; con stagger (retardo escalonado) queda muy elegante."
+     "what": "Los bloques van apareciendo según llegas a ellos al bajar.",
+     "use": "Dar ritmo a una página larga. Con un par de sitios basta: si todo aparece, cansa."
     },
     "en": {
-     "what": "Elements that appear or animate as they enter the viewport.",
-     "use": "Reveal sections on scroll; with stagger it looks very elegant."
+     "what": "Blocks fade in as you reach them.",
+     "use": "Giving a long page some rhythm. A couple of places are enough: when everything fades in, it gets tiring."
     },
     "vistoEn": {
      "sitio": "awwwards.com",
@@ -124,12 +124,12 @@ export const CONCEPTS = [
     "name": "Sticky / Pin",
     "tag": "CSS · GSAP",
     "es": {
-     "what": "Un elemento se pega en pantalla mientras el resto del contenido sigue avanzando.",
-     "use": "Stacking cards (tarjetas que se apilan), demos fijas y capítulos."
+     "what": "Una parte se queda quieta en la pantalla mientras lo demás sigue bajando.",
+     "use": "La cabecera de una web, el índice de un artículo o el título de una tabla larga."
     },
     "en": {
-     "what": "An element sticks on screen while the rest of the content keeps moving.",
-     "use": "Stacking cards, pinned demos and chapters."
+     "what": "One part stays put on the screen while everything else keeps scrolling.",
+     "use": "A site header, the index of an article or the header row of a long table."
     },
     "prompt": {
      "es": "Deja esta columna pegada mientras la de al lado sigue subiendo, con position: sticky y top. Antes de dar por hecho que funciona, comprueba que ningún ancestro tiene overflow hidden, auto o scroll: es lo que rompe sticky el noventa por ciento de las veces, y encima no da ningún error.",
@@ -148,12 +148,12 @@ export const CONCEPTS = [
     "name": "Horizontal scroll",
     "tag": "GSAP",
     "es": {
-     "what": "Desplazamiento lateral controlado por el scroll vertical.",
-     "use": "Galerías, líneas de tiempo y portfolios."
+     "what": "Bajas con la rueda y el contenido avanza hacia un lado.",
+     "use": "Una línea de tiempo o una galería con pocas piezas. Para leer, mejor hacia abajo."
     },
     "en": {
-     "what": "Sideways movement driven by the vertical scroll.",
-     "use": "Galleries, timelines and portfolios."
+     "what": "You scroll down and the content moves sideways.",
+     "use": "A timeline or a gallery with a few pieces. For reading, stick to scrolling down."
     },
     "prompt": {
      "es": "Convierte esta sección en un desplazamiento lateral movido por el scroll vertical. Que el contenedor se quede pegado y las tarjetas se muevan con transform. Deja salida: cuando la tira se acaba, la página tiene que seguir bajando con normalidad, y en móvil vale más un carrusel con scroll-snap que secuestrar el scroll.",
@@ -164,12 +164,12 @@ export const CONCEPTS = [
     "name": "Marquee",
     "tag": "CSS · JS",
     "es": {
-     "what": "Cinta de texto o logos que se repite en bucle infinito.",
-     "use": "Tiras de logos de clientes y titulares en movimiento."
+     "what": "Una tira de logos o de texto que pasa sin parar, de un lado a otro.",
+     "use": "Logos de clientes o de las herramientas que usas. Nunca algo que haya que leer con calma."
     },
     "en": {
-     "what": "A strip of text or logos looping infinitely.",
-     "use": "Client logo strips and moving headlines."
+     "what": "A strip of logos or text that keeps sliding past.",
+     "use": "Client logos or the tools you use. Never something people need to read carefully."
     },
     "prompt": {
      "es": "Monta una cinta de logos que corra en bucle sin cortes. Duplica el contenido y anima el conjunto con transform: translateX en un @keyframes lineal, que es lo que hace que el salto no se vea. Que se pare al pasar el ratón por encima y con prefers-reduced-motion. Nada de la etiqueta marquee, que está muerta.",
@@ -188,12 +188,12 @@ export const CONCEPTS = [
     "name": "Scrollytelling",
     "tag": "JS",
     "es": {
-     "what": "Contar una historia guiada por el scroll, con texto y visuales sincronizados.",
-     "use": "Reportajes interactivos, secciones de 'cómo funciona', datos narrados."
+     "what": "Una historia que avanza al bajar: el texto cambia y el dibujo cambia con él.",
+     "use": "Explicar un proceso paso a paso o enseñar datos que necesitan contexto."
     },
     "en": {
-     "what": "Telling a story driven by scroll, with text and visuals in sync.",
-     "use": "Interactive features, 'how it works' sections, narrated data."
+     "what": "A story that moves as you scroll: the text changes and the picture changes with it.",
+     "use": "Explaining a process step by step, or showing data that needs context."
     },
     "prompt": {
      "es": "Monta una historia guiada por el scroll: una visual que se queda fija a un lado y pasos de texto al otro que la van cambiando. Detecta el paso activo con IntersectionObserver. Cada paso tiene que entenderse leído solo, sin la visual, porque es lo que va a ver quien llegue desde un buscador o con el JavaScript caído.",
@@ -204,12 +204,12 @@ export const CONCEPTS = [
     "name": "Page transitions",
     "tag": "View Transitions · barba.js",
     "es": {
-     "what": "Transición animada al navegar entre páginas o vistas.",
-     "use": "Que la navegación se sienta de app, sin recargas bruscas."
+     "what": "Al cambiar de página, una se convierte en la otra en vez de dar un corte.",
+     "use": "Webs donde se salta mucho entre pantallas parecidas, como un catálogo y sus fichas."
     },
     "en": {
-     "what": "Animated transition when navigating between pages or views.",
-     "use": "Make navigation feel app-like, without harsh reloads."
+     "what": "When you change page, one turns into the other instead of cutting.",
+     "use": "Sites where people jump a lot between similar screens, like a catalog and its pages."
     },
     "prompt": {
      "es": "Añade una transición al navegar entre páginas con la View Transitions API del navegador, no con una librería. Envuelve el cambio en document.startViewTransition y comprueba antes que existe. Sin soporte, la navegación tiene que seguir siendo instantánea y correcta: la transición es un extra, nunca un requisito.",
@@ -230,12 +230,12 @@ export const CONCEPTS = [
     "name": "Tilt 3D",
     "tag": "JS · CSS",
     "es": {
-     "what": "Un elemento se inclina en 3D siguiendo al ratón (perspective + rotateX/Y).",
-     "use": "Tarjetas de producto, avatares y elementos destacados."
+     "what": "La tarjeta se inclina hacia donde está el ratón, como si la sujetaras.",
+     "use": "Una pieza suelta que quieras destacar: un producto, una entrada, una foto de perfil."
     },
     "en": {
-     "what": "An element tilts in 3D following the mouse (perspective + rotateX/Y).",
-     "use": "Product cards, avatars and highlighted elements."
+     "what": "The card tilts toward the mouse, as if you were holding it.",
+     "use": "A single piece you want to stand out: a product, a ticket, a profile photo."
     },
     "prompt": {
      "es": "Haz que esta tarjeta se incline en 3D siguiendo al ratón. El contenedor lleva perspective y la tarjeta rotateX y rotateY calculados desde la posición del cursor dentro de ella. Suaviza el retorno al salir y limita el giro a unos 8 grados: más que eso marea y deforma el texto. En táctil no lo montes, que no hay cursor y el listener solo gasta.",
@@ -247,12 +247,12 @@ export const CONCEPTS = [
     "nameEn": "Magnetic hover",
     "tag": "JS",
     "es": {
-     "what": "Un botón atrae el cursor moviéndose ligeramente hacia él.",
-     "use": "CTAs y botones que invitan a pulsar."
+     "what": "El botón se mueve un poco hacia el ratón cuando te acercas.",
+     "use": "El botón principal de una página, y solo ese. En un móvil no existe."
     },
     "en": {
-     "what": "A button attracts the cursor by moving slightly toward it.",
-     "use": "CTAs and buttons that invite a click."
+     "what": "The button leans toward the mouse when you get close.",
+     "use": "The main button of a page, and only that one. It does not exist on a phone."
     },
     "prompt": {
      "es": "Haz que este botón se acerque un poco al cursor cuando el ratón ronda cerca. Calcula la distancia al centro y muévelo con transform, como mucho unos 10px, volviendo a su sitio al salir. El área de detección puede ser mayor que el botón, pero el ÁREA PULSABLE no se mueve con él: si el botón huye del dedo, no lo pulsa nadie.",
@@ -264,12 +264,12 @@ export const CONCEPTS = [
     "nameEn": "Custom cursor (lerp)",
     "tag": "JS",
     "es": {
-     "what": "Cursor a medida que sigue al ratón con suavizado (interpolación lineal).",
-     "use": "Marcas creativas y portfolios con personalidad."
+     "what": "Un círculo que sigue al ratón con un poco de retraso, en lugar de la flecha.",
+     "use": "Un portfolio con mucha personalidad. En una web de trabajo estorba."
     },
     "en": {
-     "what": "A custom cursor that follows the mouse with easing (linear interpolation).",
-     "use": "Creative brands and portfolios with personality."
+     "what": "A circle that follows the mouse with a slight delay, in place of the arrow.",
+     "use": "A portfolio with a lot of personality. On a working site it gets in the way."
     },
     "prompt": {
      "es": "Sustituye el cursor por un punto que lo sigue con retardo, interpolando su posición en cada frame con requestAnimationFrame. Ojo con tres cosas: esconder el cursor del sistema deja sin pistas a quien no ve bien, así que hazlo solo en punteros finos con @media (pointer: fine); no lo montes en táctil; y déjalo desactivado con prefers-reduced-motion.",
@@ -281,12 +281,12 @@ export const CONCEPTS = [
     "nameEn": "Micro-interactions",
     "tag": "CSS",
     "es": {
-     "what": "Pequeños feedbacks en hover, focus y click (escala, color, sombra).",
-     "use": "Hacen la interfaz viva y agradable; refuerzan cada acción."
+     "what": "Cada cosa que tocas te responde al momento: cambia de color, se hunde o avisa.",
+     "use": "Todos los botones, enlaces y campos de un formulario. Es lo que más se nota cuando falta."
     },
     "en": {
-     "what": "Tiny feedbacks on hover, focus and click (scale, color, shadow).",
-     "use": "They make the UI feel alive; they reinforce each action."
+     "what": "Everything you touch answers right away: it changes color, sinks or tells you.",
+     "use": "Every button, link and form field. It is the thing people notice most when it is missing."
     },
     "prompt": {
      "es": "Dale respuesta a estos controles al pasar por encima, al enfocarlos y al pulsarlos: un cambio pequeño de escala, color o sombra, con su propia curva de easing y no la de fábrica. Que el estado de FOCO se vea tanto como el de hover, porque quien navega con teclado solo tiene ese. Nada por encima de 200ms: una micro-interacción lenta se siente como lag.",
@@ -305,12 +305,12 @@ export const CONCEPTS = [
     "name": "Cursor blend",
     "tag": "mix-blend-mode",
     "es": {
-     "what": "Cursor o formas que invierten el color de lo que hay debajo.",
-     "use": "Efecto llamativo en portfolios y marcas creativas."
+     "what": "El cursor invierte los colores de lo que tiene debajo.",
+     "use": "Titulares grandes en blanco y negro. Sobre fotos o textos pequeños cuesta leer."
     },
     "en": {
-     "what": "A cursor or shapes that invert the color of what's underneath.",
-     "use": "Eye-catching effect in portfolios and creative brands."
+     "what": "The cursor inverts the colors of whatever is underneath.",
+     "use": "Big black and white headlines. Over photos or small text it is hard to read."
     },
     "prompt": {
      "es": "Haz que este cursor a medida invierta el color de lo que tiene debajo, con mix-blend-mode: difference. Comprueba antes que ningún ancestro tenga un backdrop-filter ni un filter, porque cualquiera de los dos crea un contexto de apilado y el blend deja de ver el fondo. Y mira que el texto siga legible por debajo, que es lo que se rompe con esto.",
@@ -321,12 +321,12 @@ export const CONCEPTS = [
     "name": "Spotlight / glow",
     "tag": "radial-gradient · JS",
     "es": {
-     "what": "Un resplandor que sigue al cursor dentro de una tarjeta o botón.",
-     "use": "Da vida a las cards (se usa en esta misma web al pasar el ratón)."
+     "what": "Una luz suave que sigue al ratón por dentro de una tarjeta.",
+     "use": "Tarjetas sobre fondo oscuro que se puedan pulsar."
     },
     "en": {
-     "what": "A glow that follows the cursor inside a card or button.",
-     "use": "Brings cards to life (used on this very site on hover)."
+     "what": "A soft light that follows the mouse inside a card.",
+     "use": "Cards on a dark background that can be clicked."
     },
     "prompt": {
      "es": "Que estas tarjetas enciendan un resplandor que sigue al cursor. Guarda la posición del ratón en dos variables CSS desde JavaScript y pinta el brillo con un radial-gradient que las use, así el trabajo por frame es escribir dos números y no recalcular estilos. Un solo listener en el contenedor, no uno por tarjeta. El brillo va detrás del contenido y con pointer-events: none.",
@@ -347,12 +347,12 @@ export const CONCEPTS = [
     "name": "Glassmorphism",
     "tag": "backdrop-filter",
     "es": {
-     "what": "Efecto de cristal esmerilado: fondo borroso y translúcido.",
-     "use": "Barras, tarjetas y menús flotantes modernos."
+     "what": "Un panel de cristal esmerilado: deja pasar el color de detrás, pero borroso.",
+     "use": "Barras y menús que flotan encima de una foto o de la propia página."
     },
     "en": {
-     "what": "Frosted-glass effect: blurred, translucent background.",
-     "use": "Modern floating bars, cards and menus."
+     "what": "A frosted glass panel: it lets the color behind through, but blurred.",
+     "use": "Bars and menus that float over a photo or over the page itself."
     },
     "prompt": {
      "es": "Dale a este panel aspecto de cristal esmerilado: fondo semitransparente y backdrop-filter con blur y algo de saturate. Dos avisos que cambian el resultado: backdrop-filter crea contexto de apilado, así que si dentro hay algo con position: fixed dejará de cubrir la pantalla; y el texto encima de un fondo que se mueve tiene que seguir cumpliendo 4,5:1, así que sube la opacidad hasta que lo cumpla.",
@@ -371,12 +371,12 @@ export const CONCEPTS = [
     "name": "Neumorphism",
     "tag": "box-shadow",
     "es": {
-     "what": "Superficies con sombras suaves que parecen relieve de plástico.",
-     "use": "Botones y controles con estilo táctil (ojo con el contraste)."
+     "what": "Botones que parecen moldeados en el propio fondo, con una sombra clara y otra oscura.",
+     "use": "Un mando suelto o un reproductor. En una página con texto se lee mal."
     },
     "en": {
-     "what": "Surfaces with soft shadows that look like extruded plastic.",
-     "use": "Buttons and controls with a tactile feel (watch the contrast)."
+     "what": "Buttons that look molded out of the background, with a light shadow and a dark one.",
+     "use": "A single control or a music player. On a page with text it reads badly."
     },
     "prompt": {
      "es": "Dale a estos controles el relieve de neumorfismo, con dos box-shadow (una clara arriba a la izquierda y una oscura abajo a la derecha) del MISMO color que el fondo. Antes de aceptarlo, mide el contraste: este estilo suele dejar los bordes por debajo de 3:1 y entonces no se ve dónde se puede pulsar. Si no llega, añade un borde o un cambio de fondo al enfocarlo.",
@@ -387,12 +387,12 @@ export const CONCEPTS = [
     "name": "Aurora / mesh gradient",
     "tag": "CSS",
     "es": {
-     "what": "Degradados orgánicos y difusos, a menudo animados, de fondo.",
-     "use": "Fondos vivos sin recargar (como el de esta misma web)."
+     "what": "Un fondo de manchas de color muy difusas que se mueven despacio.",
+     "use": "Detrás de un titular corto. Es de lo primero que pone una IA, así que úsalo con un motivo."
     },
     "en": {
-     "what": "Organic, diffuse gradients, often animated, used as background.",
-     "use": "Lively backgrounds without clutter (like this very site)."
+     "what": "A background of very soft color blobs that drift slowly.",
+     "use": "Behind a short headline. It is one of the first things an AI reaches for, so have a reason."
     },
     "prompt": {
      "es": "Monta un fondo de aurora: varios radial-gradient de colores superpuestos y desenfocados, animándose despacio. Hazlo con CSS y transform, sin canvas y sin imágenes. Anima solo transform y opacity, nunca background-position, que repinta toda la superficie. Que el ciclo dure decenas de segundos y se pare con prefers-reduced-motion.",
@@ -412,12 +412,12 @@ export const CONCEPTS = [
     "nameEn": "Clip-path and masks",
     "tag": "CSS",
     "es": {
-     "what": "Revelar o recortar contenido con formas (clip-path, mask).",
-     "use": "Reveals con estilo, texto que se descubre y transiciones de imagen."
+     "what": "Recortar una foto o un bloque con cualquier forma: un círculo, una flecha, una diagonal.",
+     "use": "Separar secciones con una diagonal o destapar una imagen al entrar."
     },
     "en": {
-     "what": "Reveal or crop content with shapes (clip-path, mask).",
-     "use": "Stylish reveals, uncovering text and image transitions."
+     "what": "Cutting a photo or a block into any shape: a circle, an arrow, a diagonal.",
+     "use": "Splitting sections with a diagonal or uncovering an image as it comes in."
     },
     "prompt": {
      "es": "Recorta esta sección con una forma usando clip-path, o difumina su borde con mask-image y un gradiente. Dos cosas: lo recortado sigue existiendo para un lector de pantalla, así que si sobra de verdad quítalo del DOM y no solo de la vista; y clip-path corta también el foco visible de los controles que queden en el borde, así que déjales margen.",
@@ -436,12 +436,12 @@ export const CONCEPTS = [
     "name": "View Transitions",
     "tag": "CSS/JS API",
     "es": {
-     "what": "Transición animada nativa entre dos estados o páginas.",
-     "use": "Cambios de tema y navegación suave (la usa el toggle de tema de aquí)."
+     "what": "Una pieza cambia de sitio y de tamaño a la vista, en vez de desaparecer y volver a salir.",
+     "use": "Abrir una foto desde una lista, o pasar de lista a cuadrícula."
     },
     "en": {
-     "what": "Native animated transition between two states or pages.",
-     "use": "Theme changes and smooth navigation (used by this site's theme toggle)."
+     "what": "A piece changes place and size in plain sight, instead of vanishing and coming back.",
+     "use": "Opening a photo from a list, or switching between list and grid."
     },
     "prompt": {
      "es": "Anima el cambio entre estos dos estados con la View Transitions API: envuelve la actualización del DOM en document.startViewTransition y comprueba antes que existe. Para que un elemento viaje de un estado a otro dale el mismo view-transition-name en los dos, y que ese nombre sea ÚNICO en la página: dos elementos con el mismo nombre a la vez cancelan la transición entera.",
@@ -460,12 +460,12 @@ export const CONCEPTS = [
     "name": "Skeleton loaders",
     "tag": "CSS",
     "es": {
-     "what": "Bloques con la forma de lo que va a venir, mientras carga el contenido real. Dos versiones: quieto o con un brillo que lo recorre.",
-     "use": "Percepción de rapidez; evitan la pantalla en blanco y el salto de maquetación al llegar."
+     "what": "Bloques grises con la forma de lo que va a llegar, mientras carga.",
+     "use": "Listas y fichas que tardan más de un segundo. Si tardan menos, solo parpadean."
     },
     "en": {
-     "what": "Blocks shaped like what is coming, shown while the real content loads. Two versions: still, or with a shimmer running across.",
-     "use": "Perceived speed; they avoid the blank screen and the layout jump on arrival."
+     "what": "Gray blocks in the shape of what is coming, while it loads.",
+     "use": "Lists and cards that take over a second. If they take less, it only flickers."
     },
     "prompt": {
      "es": "Mientras carga, enseña un esqueleto con la forma de lo que va a venir, no un spinner: bloques del tamaño real del título, del texto y de la imagen. Dame las dos versiones, la fija y la del brillo que recorre, y usa la fija cuando haya muchos bloques a la vez, porque cada uno animado es una capa que el navegador repinta sin parar. Que ocupe EXACTAMENTE el mismo espacio que el contenido final, porque si no el salto al llegar cuenta como CLS. Apaga el brillo en prefers-reduced-motion, y márcalo con aria-hidden más un aria-busy en el contenedor.",
@@ -485,12 +485,12 @@ export const CONCEPTS = [
     "nameEn": "Kinetic typography",
     "tag": "GSAP SplitText",
     "es": {
-     "what": "Animar el texto por letras o palabras (aparecer, deslizar, distorsionar).",
-     "use": "Titulares con impacto e intros de marca."
+     "what": "Un titular que entra letra a letra o palabra a palabra.",
+     "use": "Un titular corto, una vez, al entrar. En un párrafo solo estorba."
     },
     "en": {
-     "what": "Animate text by letters or words (appear, slide, distort).",
-     "use": "High-impact headlines and brand intros."
+     "what": "A headline that comes in letter by letter or word by word.",
+     "use": "One short headline, once, on arrival. In a paragraph it only gets in the way."
     },
     "vistoEn": {
      "sitio": "gsap.com",
@@ -509,12 +509,12 @@ export const CONCEPTS = [
     "name": "Noise / grain",
     "tag": "SVG · CSS",
     "es": {
-     "what": "Textura de grano sutil sobre fondos y degradados.",
-     "use": "Da un acabado cálido y analógico, menos plano."
+     "what": "Un grano muy fino por encima del color, como el de una foto antigua.",
+     "use": "Degradados grandes: tapa las rayas que se ven en algunas pantallas."
     },
     "en": {
-     "what": "Subtle grain texture over backgrounds and gradients.",
-     "use": "Gives a warm, analog finish, less flat."
+     "what": "A very fine grain over the color, like an old photo.",
+     "use": "Large gradients: it hides the bands you can see on some screens."
     },
     "prompt": {
      "es": "Añade una capa de grano sutil sobre este fondo para quitarle el aspecto plástico. Genera la textura con un SVG de feTurbulence embebido como data URI, no con una imagen que haya que descargar. Ponla en un pseudoelemento con pointer-events: none, opacidad muy baja (0.03 a 0.06) y por debajo del contenido: si el texto pierde nitidez, te has pasado.",
@@ -533,12 +533,12 @@ export const CONCEPTS = [
     "name": "Preloader",
     "tag": "JS",
     "es": {
-     "what": "Pantalla o barra de carga inicial mientras se prepara la web.",
-     "use": "Cubrir la carga de recursos pesados, con mesura (nunca eternos)."
+     "what": "Una pantalla que espera a que la web esté lista antes de enseñarla.",
+     "use": "Casi nunca. Solo cuando sin una pieza pesada, como un 3D o un juego, no hay nada que ver."
     },
     "en": {
-     "what": "An initial loading screen or bar while the site gets ready.",
-     "use": "Cover heavy resource loading, in moderation (never endless)."
+     "what": "A screen that waits for the site to be ready before showing it.",
+     "use": "Almost never. Only when there is nothing to see without a heavy piece, like a 3D scene or a game."
     },
     "prompt": {
      "es": "Monta una pantalla de carga inicial que se va cuando la página está lista. Y ponle un techo de tiempo: si a los dos segundos no ha terminado, se quita igual. Un preloader sin límite convierte cualquier fallo de red en una pantalla en blanco eterna. Que el contenido esté en el HTML detrás, no dentro del preloader, para que un buscador lo lea aunque el JavaScript no corra.",
@@ -560,12 +560,12 @@ export const CONCEPTS = [
     "nameEn": "Animate transform/opacity",
     "tag": "GPU",
     "es": {
-     "what": "Animar solo transform y opacity, nunca top/left/width/height.",
-     "use": "Es lo único que la GPU compone barato, dando 60fps sin tirones (jank)."
+     "what": "Mover y desvanecer las cosas de la forma que no frena la página.",
+     "use": "Cualquier animación. Es lo primero que hay que mirar si algo va a tirones."
     },
     "en": {
-     "what": "Animate only transform and opacity, never top/left/width/height.",
-     "use": "It's the only thing the GPU composes cheaply, giving 60fps with no jank."
+     "what": "Moving and fading things in the way that does not slow the page down.",
+     "use": "Any animation. It is the first thing to check when something stutters."
     },
     "prompt": {
      "es": "Revisa las animaciones de este archivo y pásalas a transform y opacity. Cualquier cosa que anime top, left, width, height o margin obliga al navegador a recalcular la maquetación en cada frame; el mismo movimiento con translate no toca la maquetación. Enséñame qué has cambiado y por qué, y comprueba en el panel de rendimiento que ya no hay recálculos por frame.",
@@ -584,12 +584,12 @@ export const CONCEPTS = [
     "name": "will-change",
     "tag": "CSS",
     "es": {
-     "what": "Avisa al navegador de qué propiedad va a cambiar para que prepare una capa.",
-     "use": "Úsalo con criterio: en exceso consume memoria."
+     "what": "Avisar al navegador de que algo se va a mover, para que lo prepare antes.",
+     "use": "Una animación que da un tirón solo al empezar. Puesto en todo, gasta memoria y va peor."
     },
     "en": {
-     "what": "Tells the browser which property will change so it prepares a layer.",
-     "use": "Use it sparingly: overusing it wastes memory."
+     "what": "Telling the browser that something is about to move, so it gets ready.",
+     "use": "An animation that only stutters at the start. Put on everything, it eats memory and makes things worse."
     },
     "prompt": {
      "es": "Avisa al navegador de lo que va a moverse en este elemento con will-change, y quítalo cuando la animación termine. La regla que se salta todo el mundo: will-change permanente en muchos elementos crea una capa de composición por cada uno y se come la memoria de vídeo, sobre todo en móvil. Es una pista para un momento concreto, no un atributo que se deja puesto.",
@@ -609,12 +609,12 @@ export const CONCEPTS = [
     "tag": "Métrica",
     "tagEn": "Metric",
     "es": {
-     "what": "LCP (<2,5s), INP (<200ms) y CLS (<0,1): las métricas de experiencia de Google.",
-     "use": "Si un efecto las empeora, baja su intensidad o pásalo a CSS nativo."
+     "what": "Las tres notas con las que Google mide si tu web es rápida y no da saltos.",
+     "use": "Antes de publicar y cada vez que añades algo pesado. Se miran gratis en PageSpeed Insights."
     },
     "en": {
-     "what": "LCP (<2.5s), INP (<200ms) and CLS (<0.1): Google's experience metrics.",
-     "use": "If an effect worsens them, lower its intensity or move it to native CSS."
+     "what": "The three scores Google uses to tell whether your site is fast and steady.",
+     "use": "Before you publish and every time you add something heavy. PageSpeed Insights shows them for free."
     },
     "prompt": {
      "es": "Mide los Core Web Vitals de esta página y arréglalos por orden de impacto. Para el LCP, encuentra qué elemento es el más grande de la primera pantalla y dale fetchpriority=\"high\", quitándole cualquier lazy loading. Para el CLS, reserva sitio con width y height o aspect-ratio en imágenes, iframes y anuncios. Dime los números antes y después, no solo lo que cambiaste.",
@@ -633,12 +633,12 @@ export const CONCEPTS = [
     "name": "prefers-reduced-motion",
     "tag": "CSS media",
     "es": {
-     "what": "Preferencia del sistema para reducir animaciones (accesibilidad).",
-     "use": "Respétala para no marear; o, si tu marca lo decide, ofrece una válvula para apagar el movimiento."
+     "what": "Respetar a quien ha pedido en su móvil u ordenador que las cosas se muevan menos.",
+     "use": "Siempre que haya animaciones: a algunas personas el movimiento las marea de verdad."
     },
     "en": {
-     "what": "System preference to reduce animations (accessibility).",
-     "use": "Respect it to avoid motion sickness; or, if your brand decides, offer a switch to turn motion off."
+     "what": "Respecting people who have asked their phone or computer for less movement.",
+     "use": "Whenever there are animations: movement makes some people properly dizzy."
     },
     "prompt": {
      "es": "Repasa este proyecto y respeta prefers-reduced-motion en todas las animaciones, las de CSS y las de JavaScript. Reducir NO es apagarlo todo y dejar la interfaz muerta: los cambios de opacidad y los fundidos cortos se quedan; lo que se quita es el desplazamiento grande, el parallax, el zoom y el giro, que son los que marean de verdad.",
@@ -658,12 +658,12 @@ export const CONCEPTS = [
     "tag": "Método",
     "tagEn": "Method",
     "es": {
-     "what": "Que el contenido funcione y se lea sin JS; el efecto va por encima.",
-     "use": "Robustez: si el JS falla, la web sigue siendo usable."
+     "what": "Primero lo que tiene que funcionar siempre, y encima lo bonito.",
+     "use": "Todo lo que no puede fallar: leer, pedir cita, comprar, enviar un formulario."
     },
     "en": {
-     "what": "Content works and reads without JS; the effect goes on top.",
-     "use": "Robustness: if JS fails, the site is still usable."
+     "what": "First what always has to work, and the nice part on top.",
+     "use": "Everything that cannot fail: reading, booking, buying, sending a form."
     },
     "prompt": {
      "es": "Comprueba qué queda de esta página con el JavaScript desactivado y arregla lo que se caiga. El contenido y la navegación tienen que funcionar sin JavaScript; los efectos van encima. En concreto: nada de texto que solo exista tras montar, los enlaces son etiquetas <a> con su href de verdad y los formularios tienen action y method. Dime qué se rompía antes de tocarlo.",
@@ -682,12 +682,12 @@ export const CONCEPTS = [
     "name": "Responsive / mobile-first",
     "tag": "CSS",
     "es": {
-     "what": "Diseñar primero para móvil y escalar hacia arriba.",
-     "use": "La mayoría del tráfico es móvil; los efectos deben ir a 60fps también ahí."
+     "what": "Una web que se coloca bien en cualquier pantalla, empezando por el móvil.",
+     "use": "Todas las webs: quien abra el enlace de tu currículum lo hará muchas veces desde el móvil."
     },
     "en": {
-     "what": "Design for mobile first and scale up.",
-     "use": "Most traffic is mobile; effects must run at 60fps there too."
+     "what": "A site that fits any screen, starting with the phone.",
+     "use": "Every site: whoever opens the link in your CV will often do it from a phone."
     },
     "prompt": {
      "es": "Pasa este CSS a mobile-first: los estilos base son los del móvil y las media queries solo añaden hacia arriba con min-width. Comprueba a 320px de ancho, que es donde se rompe todo, y que ningún bloque desborde en horizontal. Para las imágenes, srcset con varios tamaños y sizes: servir la de escritorio a un móvil es la forma más habitual de hundir el LCP.",
@@ -706,12 +706,12 @@ export const CONCEPTS = [
     "name": "Lazy loading",
     "tag": "loading=\"lazy\"",
     "es": {
-     "what": "Cargar imágenes y recursos solo cuando se acercan al viewport.",
-     "use": "Acelera la carga inicial y ahorra datos."
+     "what": "Las fotos se descargan cuando te acercas a ellas, en vez de todas al entrar.",
+     "use": "Páginas con muchas imágenes. La primera, la que se ve al entrar, nunca."
     },
     "en": {
-     "what": "Load images and resources only as they approach the viewport.",
-     "use": "Speeds up initial load and saves data."
+     "what": "Photos download as you get close to them, instead of all at once.",
+     "use": "Pages with many images. Never the first one, the one you see on arrival."
     },
     "prompt": {
      "es": "Pon loading=\"lazy\" en las imágenes y los iframes de esta página, pero NO en los de la primera pantalla: la imagen principal cargada de forma perezosa retrasa el LCP, que es justo lo contrario de lo que se busca. Añade width y height a todas para que reserven su sitio, y decoding=\"async\" a las que no sean críticas.",
@@ -731,12 +731,12 @@ export const CONCEPTS = [
     "nameEn": "Debounce and throttle",
     "tag": "JS",
     "es": {
-     "what": "Limitar cuántas veces se ejecuta una función en eventos frecuentes (scroll, resize, input).",
-     "use": "Evita trabajo de más y mantiene la fluidez."
+     "what": "Evitar que algo se ejecute cien veces mientras escribes o bajas por la página.",
+     "use": "Un buscador que pregunta a un servidor, o algo que depende del scroll."
     },
     "en": {
-     "what": "Limit how often a function runs on frequent events (scroll, resize, input).",
-     "use": "Avoids extra work and keeps things smooth."
+     "what": "Stopping something from running a hundred times while you type or scroll.",
+     "use": "A search box that asks a server, or anything that depends on scrolling."
     },
     "prompt": {
      "es": "Limita cuántas veces se ejecuta esto en un evento que dispara sin parar, y elige bien cuál de los dos: DEBOUNCE si solo importa el final (una búsqueda mientras se escribe, un resize); THROTTLE si hace falta ir viendo el progreso (scroll, movimiento del ratón). Y si es scroll o movimiento, lo que quieres casi seguro es requestAnimationFrame en vez de un temporizador.",
@@ -747,12 +747,12 @@ export const CONCEPTS = [
     "name": "requestAnimationFrame",
     "tag": "JS",
     "es": {
-     "what": "Sincronizar animaciones JS con el refresco de pantalla del navegador.",
-     "use": "Animaciones suaves a 60fps sin saturar el hilo principal."
+     "what": "Hacer que una animación de JavaScript vaya al mismo ritmo que la pantalla.",
+     "use": "Animaciones que calculas a mano, como algo que sigue al ratón. Para lo demás basta el CSS."
     },
     "en": {
-     "what": "Sync JS animations with the browser's screen refresh.",
-     "use": "Smooth 60fps animations without clogging the main thread."
+     "what": "Making a JavaScript animation move at the same pace as the screen.",
+     "use": "Animations you compute by hand, like something that follows the mouse. For the rest, CSS is enough."
     },
     "prompt": {
      "es": "Mueve esta animación a requestAnimationFrame, para que corra sincronizada con el refresco de la pantalla en vez de con un setInterval. Calcula el avance con el tiempo que llega en el callback y no con un incremento fijo, o irá al doble de velocidad en una pantalla de 120Hz. Cancela el bucle al desmontar con cancelAnimationFrame, que si no sigue corriendo invisible.",
@@ -781,12 +781,12 @@ export const CONCEPTS = [
     "name": "Container queries",
     "tag": "@container",
     "es": {
-     "what": "Estilos según el tamaño del contenedor, no de la ventana.",
-     "use": "Componentes de verdad reutilizables que se adaptan a su hueco."
+     "what": "Una pieza que se coloca según el hueco que tiene, aunque la pantalla sea la misma.",
+     "use": "Una tarjeta que a veces va en una columna estrecha y a veces a todo lo ancho."
     },
     "en": {
-     "what": "Styles based on the container's size, not the window's.",
-     "use": "Truly reusable components that adapt to their slot."
+     "what": "A piece that arranges itself by the space it has, even on the same screen.",
+     "use": "A card that sometimes sits in a narrow column and sometimes takes the full width."
     },
     "prompt": {
      "es": "Haz que este componente se adapte al ancho de SU CONTENEDOR y no al de la ventana, con container queries. Declara container-type: inline-size en el padre y usa @container en el hijo. Ojo con container-type: size, que exige alto explícito y colapsa el elemento; para casi todo lo que quieres, inline-size es el correcto.",
@@ -805,12 +805,12 @@ export const CONCEPTS = [
     "name": "Fluid typography",
     "tag": "clamp()",
     "es": {
-     "what": "Tamaños de fuente que escalan suavemente entre un mínimo y un máximo.",
-     "use": "Tipografía que luce bien de móvil a pantalla grande sin saltos."
+     "what": "La letra crece poco a poco con la pantalla, sin saltos.",
+     "use": "Titulares: el mismo tamaño no vale para un móvil y para un monitor."
     },
     "en": {
-     "what": "Font sizes that scale smoothly between a min and a max.",
-     "use": "Type that looks good from mobile to large screens with no jumps."
+     "what": "Text that grows little by little with the screen, with no jumps.",
+     "use": "Headlines: one size does not suit both a phone and a monitor."
     },
     "prompt": {
      "es": "Pasa esta escala tipográfica a tamaños fluidos con clamp(), para que crezca sola entre el móvil y el escritorio sin saltos por breakpoint. Usa una unidad relativa en la parte que escala (rem con vw) y no vw a secas, porque con vw puro el texto deja de responder al zoom del navegador y eso incumple accesibilidad. Comprueba que a 200% de zoom sigue creciendo.",
@@ -829,12 +829,12 @@ export const CONCEPTS = [
     "name": ":has()",
     "tag": "CSS",
     "es": {
-     "what": "El 'selector padre': estilar un elemento según lo que contiene.",
-     "use": "Lógica de estilos antes imposible sin JS."
+     "what": "Cambiar el aspecto de una caja según lo que lleva dentro.",
+     "use": "Una fila que se marca al tocar su casilla, o un formulario que avisa si falta algo."
     },
     "en": {
-     "what": "The 'parent selector': style an element based on what it contains.",
-     "use": "Styling logic previously impossible without JS."
+     "what": "Changing how a box looks depending on what is inside it.",
+     "use": "A row that lights up when you tick its box, or a form that shows something is missing."
     },
     "prompt": {
      "es": "Usa :has() para estilar este elemento según lo que contiene, en vez de añadir una clase desde JavaScript. Sirve para el padre de un input inválido, la tarjeta que lleva imagen o el formulario con un campo enfocado. Dos avisos: :has() no es perezoso y un selector muy amplio se evalúa mucho, así que acótalo; y comprueba que sin soporte la página sigue siendo usable.",
@@ -853,12 +853,12 @@ export const CONCEPTS = [
     "name": "Cascade layers",
     "tag": "@layer",
     "es": {
-     "what": "Organizar la prioridad del CSS en capas para evitar guerras de especificidad.",
-     "use": "Mantener el CSS ordenado en proyectos grandes."
+     "what": "Decidir qué reglas de CSS mandan sobre otras, por grupos y por escrito.",
+     "use": "Cuando el CSS ya es grande, o cuando mezclas el tuyo con el de una librería."
     },
     "en": {
-     "what": "Organize CSS priority into layers to avoid specificity wars.",
-     "use": "Keep CSS tidy in large projects."
+     "what": "Deciding which CSS rules win over others, in groups and in writing.",
+     "use": "When the CSS has grown large, or when you mix yours with a library's."
     },
     "prompt": {
      "es": "Organiza este CSS en capas con @layer para acabar con la guerra de especificidad. Declara el orden de las capas UNA vez y al principio (reset, base, componentes, utilidades), porque ese orden es lo que manda y no dónde esté escrita cada regla. Y ten claro que lo que queda FUERA de toda capa gana a todo lo que está dentro, que es justo al revés de lo que parece.",
@@ -877,12 +877,12 @@ export const CONCEPTS = [
     "name": "color-mix()",
     "tag": "CSS",
     "es": {
-     "what": "Mezclar dos colores directamente en CSS.",
-     "use": "Generar tonos, hovers y transparencias desde un color base (se usa mucho en esta web)."
+     "what": "Mezclar dos colores con una línea de CSS, sin abrir un programa de diseño.",
+     "use": "Sacar de tu color principal el tono del botón pulsado o el de un fondo suave."
     },
     "en": {
-     "what": "Mix two colors directly in CSS.",
-     "use": "Generate shades, hovers and transparencies from a base color (used a lot on this site)."
+     "what": "Mixing two colors with one line of CSS, without opening a design tool.",
+     "use": "Getting the pressed button shade or a soft background out of your main color."
     },
     "prompt": {
      "es": "Genera estos tonos con color-mix() en vez de escribir cada hex a mano: el hover, el borde y el estado desactivado salen del color base mezclado con el fondo o con transparent. Trabaja en oklch y no en srgb, que en srgb las mezclas pasan por grises sucios. Al terminar comprueba el contraste, que un tono derivado puede quedarse por debajo de 4,5:1 sin que se note.",
@@ -901,12 +901,12 @@ export const CONCEPTS = [
     "name": "Subgrid",
     "tag": "CSS grid",
     "es": {
-     "what": "Que un elemento hijo herede las líneas de la cuadrícula del padre.",
-     "use": "Alinear tarjetas y listas de forma perfecta."
+     "what": "Que las partes de varias tarjetas queden a la misma altura aunque unas lleven más texto.",
+     "use": "Una fila de tarjetas con título, texto y botón, como una tabla de precios."
     },
     "en": {
-     "what": "Let a child element inherit the parent's grid lines.",
-     "use": "Align cards and lists perfectly."
+     "what": "Lining up the parts of several cards even when some have more text.",
+     "use": "A row of cards with a title, text and a button, like a pricing table."
     },
     "prompt": {
      "es": "Alinea estas tarjetas entre sí con subgrid, para que sus títulos, textos y pies queden en la misma línea aunque tengan distinto contenido. La tarjeta declara grid-template-rows: subgrid y ocupa varias filas del padre con grid-row: span N. Es la forma de arreglarlo sin alturas fijas ni JavaScript midiendo, que es como se hacía antes y se rompía siempre.",
@@ -925,12 +925,12 @@ export const CONCEPTS = [
     "name": "Logical properties",
     "tag": "CSS",
     "es": {
-     "what": "Propiedades por eje lógico (inline/block) en vez de left/right/top/bottom.",
-     "use": "Soporte automático de idiomas de derecha a izquierda (RTL)."
+     "what": "Decir «al empezar la línea» en vez de «a la izquierda», para que valga en cualquier idioma.",
+     "use": "Una web que se va a traducir a idiomas que se escriben de derecha a izquierda, como el árabe."
     },
     "en": {
-     "what": "Properties by logical axis (inline/block) instead of left/right/top/bottom.",
-     "use": "Automatic support for right-to-left (RTL) languages."
+     "what": "Saying \"at the start of the line\" instead of \"on the left\", so it works in any language.",
+     "use": "A site that will be translated into languages written right to left, like Arabic."
     },
     "prompt": {
      "es": "Cambia en este CSS las propiedades físicas por las lógicas: margin-inline en vez de margin-left y margin-right, padding-block en vez de top y bottom, inset-inline-start en vez de left. Con eso la maquetación se da la vuelta sola en árabe o hebreo sin escribir una regla aparte. Empieza por los espaciados y los bordes, que es donde está el noventa por ciento.",
