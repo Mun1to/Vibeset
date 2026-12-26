@@ -28,11 +28,12 @@
   cursor: pointer;
 }
 .p1-ejemplos button:hover { color: var(--v-acento); text-decoration-color: currentColor; }
-.p1-ejemplos li + li { border-top: 1px solid var(--v-linea); }
+/* La primera es «Por ejemplo:», que en el teléfono no sale. */
+@media (width < 64rem) { .p1-ejemplos li + li + li { border-top: 1px solid var(--v-linea); } }
 .p1-pista { margin: .7rem 0 .8rem; color: var(--v-tinta-fuerte); line-height: 1.45; text-wrap: balance; }
 
 @media (width >= 64rem) {
-  .p1 { padding: clamp(1.75rem, 4svh, 4.5rem) clamp(1.5rem, 2.6vw, 3rem) 4rem; }
+  .p1 { padding: clamp(1.75rem, 4svh, 4.5rem) clamp(1.5rem, 2.6vw, 3rem) 2rem; }
   .p1-cabeza { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: end; }
   .p1-dicho .titular { font-size: clamp(1.75rem, min(4.9cqi, 6svh), 3.6rem); }
   .p1-empezar { flex-direction: column; align-items: flex-start; }
@@ -43,7 +44,7 @@
   .p1-caja input { grid-area: 1 / 3; height: 4.25rem; font-size: 1.5rem; }
   .p1-borrar { grid-area: 1 / 4; }
   .p1-ejemplos { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: .35rem; }
-  .p1-ejemplos li + li { border-top: 0; }
+  .p1-ejemplos li { align-content: center; }
   .p1-pista { margin: .85rem 0 1rem; }
 }
 /* En una pantalla baja, las dos maneras de empezar van en el mismo renglón, y así cabe entera
@@ -55,26 +56,19 @@
 }
 
 /* ---- La pared ---- */
-.pared { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
-.pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.pared { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem .75rem; }
+.pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem .75rem; }
 .pareja-abierta { grid-template-columns: minmax(0, 1fr); }
 .pz-delante { order: -1; }
 
-.pz {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: var(--v-panel);
-  border: 1px solid var(--v-linea);
-  scroll-margin: 4.5rem 0 1rem;
-  transition: border-color 160ms ease;
-}
-.pz-tocada { z-index: 3; border-color: var(--v-linea-viva); }
-.pz-escena { position: relative; flex: none; aspect-ratio: 8 / 5; overflow: hidden; background: #09090b; outline: none; }
+/* Cada pieza va suelta: la caja es solo la de su foto. */
+.pz { position: relative; display: flex; flex-direction: column; min-width: 0; scroll-margin: 4.5rem 0 1rem; }
+.pz-tocada { z-index: 3; }
+.pz-foto { position: relative; flex: none; }
+.pz-escena { position: relative; aspect-ratio: 8 / 5; overflow: hidden; background: #09090b; outline: none; }
+.pz .pz-escena { border: 1px solid var(--v-linea); }
 .pz-escena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .pz-web .pz-escena, .mejor-web { background: var(--v-panel); }
-.pz-web .pz-escena { border-bottom: 1px solid var(--v-linea); }
 .pz-web .pz-escena img, .mejor-web img { object-position: top; }
 .pz-sin { position: absolute; inset: 0; display: grid; place-content: center; padding: 1.5rem; text-align: center; font-size: 1.1rem; line-height: 1.45; color: #e4e4e7; text-wrap: balance; }
 .pz-tapa { position: absolute; inset: 0; cursor: pointer; }
@@ -85,19 +79,29 @@
 .pz-lista { opacity: 1; }
 .pz-viva > div:has(> [data-demo]), .pz-viva > div > [data-demo], .pz-viva .cd-box { height: 100%; }
 
-.pz-pie { position: relative; display: flex; flex-direction: column; flex: 1; padding: .7rem .85rem .8rem; }
-.pz-nombre { display: block; padding-block: .25rem; margin-block: -.25rem; font-weight: 600; line-height: 1.3; text-wrap: balance; color: var(--v-tinta); }
-.pz-nombre:hover, .mejor-enlace:hover { text-decoration: underline; text-decoration-color: var(--v-acento); text-underline-offset: .22em; }
-.pz-que { margin-top: .15rem; font-size: var(--text-sm); line-height: 1.5; color: var(--v-tinta-fuerte); text-wrap: pretty; }
+/* La primera son las preguntas mismas, sin foto: se reparten el alto que haya, y así no queda
+   nada vacío ni nada cortado. */
+.pz-preguntas { aspect-ratio: auto; }
+.pz-preguntas .af-marco { height: 100%; }
+.pz-preguntas .af-caja { max-width: none; padding: .45rem 1rem; }
+.pz-preguntas .af-item:last-child { border-bottom: 0; }
+.pz-preguntas .af-pregunta { min-height: 2.75rem; font-size: 1rem; }
+.pz-preguntas .af-cajon p { max-width: 33rem; font-size: var(--text-sm); line-height: 1.45; color: #cbd5e1; }
+
+.pz-pie { display: flex; flex-direction: column; flex: 1; padding-top: .65rem; }
+.pz-nombre { display: block; padding-block: .25rem; margin-block: -.25rem; font-weight: 600; line-height: 1.3; text-wrap: balance; color: var(--v-tinta); transition: color 160ms ease; }
+.pz-nombre:hover, .pz-tocada .pz-nombre { color: var(--v-acento); }
+.mejor-enlace:hover { text-decoration: underline; text-decoration-color: var(--v-acento); text-underline-offset: .22em; }
+.pz-que { display: grid; margin-top: .15rem; font-size: var(--text-sm); line-height: 1.5; color: var(--v-tinta-fuerte); text-wrap: pretty; }
 .pz-que b { font-weight: 600; color: var(--v-tinta); }
-.pz-que { display: grid; }
 .pz-que > span { grid-area: 1 / 1; }
 .pz-que:not(.pz-cambia) > span + span, .pz-cambia > span:first-child { visibility: hidden; }
+.pz-rota > div { margin-top: 0; }
 
-/* Lo que no se ve (una skill, un consejo) enseña lo que dice, y la ficha entera se pulsa. */
-.pz-cartel { padding: .85rem .85rem 0; font-size: 1.15rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; color: var(--v-tinta); text-wrap: pretty; }
+/* Lo que no se ve (una skill, un consejo) enseña lo que dice donde las demás su foto, y se
+   pulsa entero. */
+.pz-cartel { display: flex; align-items: flex-end; padding: 1rem; background: var(--v-panel); font-size: 1.15rem; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; color: var(--v-tinta); text-wrap: pretty; }
 .pz-texto .pz-nombre::after, .pz-web .pz-nombre::after { content: ''; position: absolute; inset: 0; }
-.pz-texto .pz-pie { position: static; }
 
 /* «Copiar para tu agente»: en tinta, que el azul es solo del primer encargo. */
 .pz-copiar, .mejor-boton {
@@ -115,6 +119,7 @@
   text-wrap: balance;
   cursor: pointer;
 }
+.pz-llevar { position: relative; margin-top: .7rem; }
 .pz-copiar { width: 100%; }
 .pz-copiar:focus-visible, .mejor-boton:focus-visible { outline: 2px solid var(--v-acento); outline-offset: 2px; }
 .pz-enlace { scroll-margin-bottom: 1.4rem; width: 100%; min-height: 3rem; align-items: center; justify-content: center; margin-top: .5rem; padding: .4rem .85rem; border: 1px solid var(--v-linea-viva); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; text-wrap: balance; color: var(--v-tinta); cursor: pointer; }
@@ -122,44 +127,47 @@
 @media (width < 40rem) {
   /* En el teléfono la que se toca ocupa todo el ancho y crece con lo que se copia. */
   .pareja .pz:not(.pz-tocada):not(.pz-delante) .pz-que, .pz:not(.pz-tocada) .pz-llevar { display: none; }
-  .pareja:not(.pareja-abierta) .pz-pie { padding-inline: .6rem; }
-  .pz-llevar { margin-top: .7rem; }
+  .pz-rota { margin-top: .7rem; }
   /* Los demás resultados van en renglones: la foto y lo que es. */
-  .pz-fila:not(.pz-tocada):not(.pz-texto) { display: grid; grid-template-columns: min(8.5rem, 34%) minmax(0, 1fr); align-items: start; column-gap: .85rem; padding: .7rem; }
+  .pz-fila:not(.pz-tocada):not(.pz-texto) { display: grid; grid-template-columns: min(8.5rem, 34%) minmax(0, 1fr); align-items: start; column-gap: .85rem; }
   .pz-fila:not(.pz-tocada):not(.pz-texto) .pz-pie { padding: 0; }
-  .pz-texto { flex-direction: column-reverse; justify-content: flex-end; }
-  .pz-texto .pz-pie { flex: none; padding-bottom: 0; }
-  .pz-cartel { padding: .4rem .85rem .85rem; font-size: var(--text-base); font-weight: 400; letter-spacing: 0; }
+  .pz-texto { flex-direction: column-reverse; justify-content: flex-end; padding-top: 1.1rem; border-top: 1px solid var(--v-linea); }
+  .pz-texto .pz-pie { flex: none; padding: 0; }
+  .pz .pz-cartel { aspect-ratio: auto; margin-top: .4rem; padding: 0; border: 0; background: none; font-size: var(--text-base); font-weight: 400; letter-spacing: 0; }
 }
 
 @media (width >= 40rem) {
-  .pared { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .pared { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; gap: 1.25rem 1rem; }
   .pareja { display: contents; }
   .pz-delante { order: 0; }
-  .pz-grande { grid-column: span 2; }
-  /* El botón tiene su sitio guardado debajo. En reposo lo que dice la ficha queda en medio del
-     pie, y al tocarla sube y se lo deja: no se tapa nada y ninguna otra se mueve. */
-  .pz-pie { --hueco: 3.4rem; padding: .8rem .95rem; }
-  .pz-dice { transition: translate 220ms cubic-bezier(.2, 0, .1, 1); }
-  .pz:not(.pz-tocada) .pz-dice { translate: 0 calc(var(--hueco) / 2); }
-  .pz-pie:not(:has(.pz-llevar)) { padding-bottom: calc(.8rem + var(--hueco)); }
-  .pz-llevar { margin-top: auto; padding-top: .65rem; transition: opacity 140ms ease; }
+  .pz-grande { grid-column: span 2; container-type: inline-size; }
+  /* El botón tiene su sitio en el aire que queda hasta la fila siguiente. */
+  .pz-llevar { margin-top: .6rem; transition: opacity 140ms ease; }
   .pz-copiar { min-height: 2.75rem; }
   .pz:not(.pz-tocada) .pz-llevar { opacity: 0; visibility: hidden; }
-  .pz-cartel { display: flex; align-items: flex-end; flex: 1; min-height: 9rem; padding-bottom: .2rem; }
-  .pz-texto .pz-pie { flex: none; }
-  /* La escena de las grandes, tan alta como la de las de al lado (`altoDe` en lib/escena.js). Y
-     como ahí el botón cabe a la derecha, la frase se queda en su sitio. */
-  .pz-grande { container-type: inline-size; }
-  .pz-grande .pz-escena { aspect-ratio: auto; height: calc((100cqw - 18px) / 2 * .625); }
-  .pz-grande .pz-pie { flex-direction: row; justify-content: space-between; gap: 1.25rem; }
-  .pz-grande .pz-dice { translate: 0 calc(var(--hueco) / 2); }
-  .pz-grande .pz-llevar { translate: 0 calc(var(--hueco) / 2 + .75rem); }
-  .pz-grande .pz-llevar { flex: none; width: 15rem; margin: 0; padding: 0; }
+  .pz-pie:not(:has(.pz-llevar)) { padding-bottom: 3.35rem; }
+  /* La escena de las grandes, tan alta como la de las de al lado (`altoDe` en lib/escena.js),
+     y lo que dicen, en la mitad que les toca. */
+  .pz-grande .pz-escena { aspect-ratio: auto; height: calc((100cqw - 1rem) / 2 * .625); }
+  .pz-grande .pz-pie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: 1rem; }
+  .pz-grande .pz-llevar { grid-area: 2 / 1; }
+  .pz-rota { grid-area: 1 / 2 / 3; padding-top: .15rem; }
+  .pz-preguntas .af-caja { height: 100%; padding: .25rem 1.5rem; }
+  .pz-preguntas :is(.af-caja, .af-item) { display: flex; flex-direction: column; }
+  .pz-preguntas .af-item { flex: 1 1 auto; }
+  .pz-preguntas .af-pregunta { flex: 1 1 auto; min-height: 0; padding-block: .3rem; }
 }
 
 @media (width >= 80rem) {
   .pared { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* El botón azul, en la misma columna que la última pieza. */
+  .p1-cabeza { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .p1-dicho { grid-column: span 3; }
+  .p1-empezar > a { width: 100%; padding-inline: .75rem; }
+}
+@media (width >= 100rem) and (height >= 56.25rem) {
+  .pz-preguntas .af-pregunta { font-size: 1.15rem; }
+  .pz-preguntas .af-cajon p { max-width: 38rem; font-size: 1.05rem; }
 }
 
 /* ---- Lo que sale al escribir ---- */
@@ -169,6 +177,10 @@
 /* La que mejor responde: se prueba, se copia y se comprueba. */
 .mejor { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--v-panel); border: 1px solid var(--v-linea-viva); scroll-margin: 4.5rem 0 1rem; }
 .mejor-pieza { min-width: 0; }
+/* Las preguntas se reparten el alto de la caja. */
+.mejor-pieza .af-caja { min-height: 100%; }
+.mejor-pieza :is(.af-caja, .af-item) { display: flex; flex-direction: column; }
+.mejor-pieza .af-item, .mejor-pieza .af-pregunta { flex: 1 1 auto; }
 .mejor-pieza .mejor-suya { aspect-ratio: auto; height: 21rem; }
 /* A su tamaño, la foto no casa con la pieza y se vería encoger: sale solo si la pieza tarda. */
 .mejor-suya > :is(img, .pz-sin) { animation: asoma 300ms ease 1.2s both; }

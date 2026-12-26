@@ -10,10 +10,10 @@ const ficha = (seccion, clave, lang) => {
   return x
 }
 
-const deUnIdioma = (lang) => EN_LA_PARED.map(({ seccion, clave, grande, sola, [lang]: suyo }) => {
+const deUnIdioma = (lang) => EN_LA_PARED.map(({ seccion, clave, grande, sola, rota, [lang]: suyo }) => {
   // Lo de los resultados se queda aquí: en la portada no se usa y pesaría.
-  const { comprueba: _comprueba, roto: _roto, luego: _luego, que: _que, ...x } = ficha(seccion, clave, lang)
-  return { ...x, grande, sola, ...suyo }
+  const { comprueba: _comprueba, roto, luego: _luego, que: _que, ...x } = ficha(seccion, clave, lang)
+  return { ...x, grande, sola, rota: rota && roto, ...suyo }
 })
 
 export const PARED = { es: deUnIdioma('es'), en: deUnIdioma('en') }

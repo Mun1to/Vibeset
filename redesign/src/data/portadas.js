@@ -47,6 +47,13 @@ export const PORTADAS = {
       porEjemplo: 'Por ejemplo:',
       ejemplos: ['que se vea bien en el móvil', 'unas preguntas frecuentes', 'que no parezca de plantilla'],
       pista: 'O toca una pieza: pruébala y cópiala para tu agente.',
+      // Las de la primera pieza. La que sale abierta tiene que ocupar dos renglones a cualquier
+      // ancho, que es lo que se ve cortado al estropearla.
+      preguntas: [
+        { q: '¿Aprendo o solo copio?', a: 'Copias la petición y compruebas tú lo que te dan, con dos o tres pruebas que vienen al lado. Lo segundo es lo que se aprende.' },
+        { q: '¿Cuesta algo?', a: 'No. Ni cuenta, ni plan de pago, ni nadie siguiéndote.' },
+        { q: '¿Tengo que instalar algo?', a: 'Para tu primera web, no: basta con un asistente en el navegador.' },
+      ],
       pistaMovil: 'Toca una y copia cómo pedírsela a un agente, la IA que escribe los archivos.',
       seLlama: 'Se llama',
       copiar: 'Copiar para tu agente',
@@ -220,6 +227,11 @@ export const PORTADAS = {
       porEjemplo: 'For example:',
       ejemplos: ['look good on a phone', 'a list of questions and answers', 'not look like a template'],
       pista: 'Or touch a piece: try it and copy it for your agent.',
+      preguntas: [
+        { q: 'Will I learn or just copy?', a: 'You copy the request, then check what you got yourself, with two or three tests that come next to it. The second part is what you learn.' },
+        { q: 'Does it cost anything?', a: 'No. No account, no paid plan and nobody tracking you.' },
+        { q: 'Do I have to install anything?', a: 'Not for your first site: an assistant in your browser is enough.' },
+      ],
       pistaMovil: 'Tap one and copy how to ask an agent for it: the AI that writes the files.',
       seLlama: 'It is called',
       copiar: 'Copy for your agent',

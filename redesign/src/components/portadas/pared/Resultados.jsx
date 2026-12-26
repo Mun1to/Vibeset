@@ -93,7 +93,7 @@ export default function Resultados({ q, t, p, lang, estado, acciones, enSeguida,
       // «Eso que hace»: todavía no ha dicho qué busca.
       if (noDiceNada(q)) return { fichas: [], falta: false, aviso: w.masPalabras }
       const algo = !suelto && lista.length > 0
-      return { fichas: algo ? lista.map((r) => fichaDe(r, lang, w)) : [], falta: true, aviso: algo ? w.parecido : w.nada }
+      return { fichas: algo ? lista.slice(0, 2).map((r) => fichaDe(r, lang, w)) : [], falta: true, aviso: algo ? w.parecido : w.nada }
     }
     return {
       fichas: conLaQueSeVeDelante(lista.map((r) => fichaDe(r, lang, w))),

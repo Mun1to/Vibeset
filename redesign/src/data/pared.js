@@ -5,23 +5,19 @@
 // su casilla caben dos renglones.
 //
 // `grande` son dos columnas, y el número es el ancho en píxeles para el que se compone la pieza
-// ahí. `sola` es que en un móvil va a todo lo ancho, porque lo que enseña es texto; las demás
-// van de dos en dos y solo con el título, así que tiene que entenderse solo.
+// ahí. `sola` es que en un móvil va a todo lo ancho; las demás van de dos en dos y solo con el
+// título, así que tiene que entenderse solo. `rota` lleva a la vista el botón que la estropea.
+// Con cuatro columnas suman tres filas enteras: si se añade una, que sigan sin huecos.
 export const EN_LA_PARED = [
   {
-    seccion: 'components', clave: 'lineaPensando', sola: true,
-    es: { titulo: 'Un agente, mientras trabaja', llama: 'indicador de progreso', mira: 'Comprueba que los pasos son reales.' },
-    en: { titulo: 'An agent while it works', llama: 'a progress indicator', mira: 'Check that the steps are real.' },
-  },
-  {
-    seccion: 'components', clave: 'acordeonFaq', sola: true,
+    seccion: 'components', clave: 'acordeonFaq', grande: 640, rota: true,
     es: { titulo: 'Preguntas que se despliegan', llama: 'acordeón', mira: 'Comprueba que no corta el texto.' },
     en: { titulo: 'Questions that unfold', llama: 'an accordion', mira: 'Check that it never cuts the text.' },
   },
   {
-    seccion: 'components', clave: 'galeriaPaneles', grande: 640,
-    es: { titulo: 'Fotos que se abren al tocarlas', llama: 'galería de paneles', mira: 'Comprueba que al abrir una se cierra la de antes.' },
-    en: { titulo: 'Photos that open when you touch them', llama: 'a panel gallery', mira: 'Check that opening one closes the one before.' },
+    seccion: 'components', clave: 'galeriaPaneles', sola: true,
+    es: { titulo: 'Fotos que se abren al tocarlas', llama: 'galería de paneles', mira: 'Comprueba que solo hay una abierta.' },
+    en: { titulo: 'Photos that open when touched', llama: 'a panel gallery', mira: 'Check that only one is open at a time.' },
   },
   {
     seccion: 'components', clave: 'notaAsoma',
@@ -29,14 +25,19 @@ export const EN_LA_PARED = [
     en: { titulo: 'Stars to rate something', llama: 'a star rating', mira: 'Check that the score stays.' },
   },
   {
-    seccion: 'components', clave: 'deslizaConfirma',
-    es: { titulo: 'Arrastra para confirmar', llama: 'slide to confirm', mira: 'Comprueba que a medias no confirma.' },
-    en: { titulo: 'Drag to confirm', llama: 'slide to confirm', mira: 'Check that halfway it confirms nothing.' },
-  },
-  {
     seccion: 'components', clave: 'codigoCasillas',
     es: { titulo: 'El código que llega por SMS', llama: 'código OTP', mira: 'Comprueba que se pega entero.' },
     en: { titulo: 'The code you get by text', llama: 'an OTP input', mira: 'Check that it pastes all at once.' },
+  },
+  {
+    seccion: 'components', clave: 'hazLaser', grande: 640,
+    es: { titulo: 'Un rayo de luz sobre tu botón', llama: 'haz de luz', mira: 'Comprueba que acaba en lo que quieres que se pulse.' },
+    en: { titulo: 'A beam of light on your button', llama: 'a light beam', mira: 'Check that it lands on what you want pressed.' },
+  },
+  {
+    seccion: 'components', clave: 'deslizaConfirma',
+    es: { titulo: 'Arrastra para confirmar', llama: 'slide to confirm', mira: 'Comprueba que a medias no confirma.' },
+    en: { titulo: 'Drag to confirm', llama: 'slide to confirm', mira: 'Check that halfway it confirms nothing.' },
   },
   {
     seccion: 'concepts', clave: 'neumorphism',
@@ -44,9 +45,9 @@ export const EN_LA_PARED = [
     en: { titulo: 'A button that sticks out', llama: 'neumorphism', mira: 'Check that it shows on a dim screen.' },
   },
   {
-    seccion: 'components', clave: 'hazLaser', grande: 640,
-    es: { titulo: 'Un rayo de luz sobre tu botón', llama: 'haz de luz', mira: 'Comprueba que acaba en lo que quieres que se pulse.' },
-    en: { titulo: 'A beam of light on your button', llama: 'a light beam', mira: 'Check that it lands on what you want pressed.' },
+    seccion: 'components', clave: 'lineaPensando', sola: true,
+    es: { titulo: 'Un agente, mientras trabaja', llama: 'indicador de progreso', mira: 'Comprueba que los segundos se paran al acabar.' },
+    en: { titulo: 'An agent while it works', llama: 'a progress indicator', mira: 'Check that the seconds stop when it finishes.' },
   },
   {
     seccion: 'components', clave: 'colorDepth',

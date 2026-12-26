@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, Copy } from 'lucide-react'
 import Escena from './Escena'
+import Preguntas from './Preguntas'
+import MiraloRoto from '../../MiraloRoto'
 import { Encuadre } from '../../Plano'
+import { I18N } from '../../../data/i18n'
 import { useCopiar } from '../../../lib/copiar'
 import { seMueve } from './tocada'
 
@@ -28,16 +31,18 @@ export const Nombre = ({ x, className = 'pz-nombre' }) => (x.url
   ? <a href={x.url} target="_blank" rel="noopener" className={className}>{x.nombre} <ArrowUpRight size={16} className="inline text-tinta-suave" /></a>
   : <Link to={x.ruta} className={className}>{x.titulo ?? x.nombre}</Link>)
 
-// Una ficha de la pared: su foto, que cobra vida al tocarla, su nombre, que lleva a su página,
-// cómo se llama y qué se comprueba. Al tocarla sale debajo lo que se copia para el agente, en
-// un sitio que ya tenía guardado, y al copiarlo la frase dice dónde se pega. Lo que no se ve
-// (una skill, un consejo) enseña su frase en grande, y toda la ficha lleva a su página.
+// Una pieza de la pared, suelta: su foto, que cobra vida al tocarla, su nombre, que lleva a su
+// página, cómo se llama y qué se comprueba. Al tocarla sale lo que se copia para el agente en
+// el aire que hay hasta la fila siguiente, así que nada se mueve ni se tapa, y al copiarlo la
+// frase dice dónde se pega. La primera lleva además a la vista el botón que la estropea. Lo que
+// no se ve (una skill, un consejo) enseña su frase en grande, y todo ello lleva a su página.
 export default function Pieza({ x, p, lang, estado, acciones, prisa = false, className = '' }) {
   const w = p.pared
   const caja = useRef(null)
   const tocada = estado.id === x.id
   const [salio, copiar] = useCopiar()
   const [copiado, setCopiado] = useState(false)
+  const [roto, setRoto] = useState(false)
   useEffect(() => { if (!tocada) setCopiado(false) }, [tocada])
 
   const alMover = (e) => { if (seMueve(e)) acciones.tocar(x.id, true) }
@@ -62,9 +67,14 @@ export default function Pieza({ x, p, lang, estado, acciones, prisa = false, cla
       onFocus={() => acciones.tocar(x.id, false, 0)}
       onBlur={alPerderElFoco}
     >
-      {x.tipo === 'texto'
-        ? <p className="pz-cartel">{x.que}</p>
-        : <Escena x={x} p={p} lang={lang} estado={estado} acciones={acciones} prisa={prisa} alPulsar={alPulsar} />}
+      <div className="pz-foto">
+        {x.tipo === 'texto'
+          ? <p className="pz-escena pz-cartel">{x.que}</p>
+          : x.rota
+            ? <Preguntas items={w.preguntas} roto={roto} alPulsar={() => { if (!tocada) { acciones.pulsar(x.id); alPulsar() } }} />
+            : <Escena x={x} p={p} lang={lang} estado={estado} acciones={acciones} prisa={prisa} alPulsar={alPulsar} />}
+        {tocada && <Encuadre />}
+      </div>
       <div className="pz-pie">
         <div className="pz-dice">
           <Nombre x={x} />
@@ -73,6 +83,11 @@ export default function Pieza({ x, p, lang, estado, acciones, prisa = false, cla
             {x.peticion && <span>{salio === 'fallo' ? w.noCopia : tras}</span>}
           </p>
         </div>
+        {x.rota && (
+          <div className="pz-rota">
+            <MiraloRoto roto={roto} poner={(si) => { setRoto(si); acciones.pulsar(x.id); alPulsar() }} texto={x.rota} t={I18N[lang]} />
+          </div>
+        )}
         {x.peticion && (
           <div className="pz-llevar">
             <button type="button" className="pz-copiar" onClick={async () => { if (await copiar(x.peticion)) setCopiado(true) }}>
@@ -84,7 +99,6 @@ export default function Pieza({ x, p, lang, estado, acciones, prisa = false, cla
           </div>
         )}
       </div>
-      {tocada && <Encuadre />}
     </article>
   )
 }

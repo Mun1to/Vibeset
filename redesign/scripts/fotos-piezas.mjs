@@ -52,13 +52,14 @@ const sueltas = ['es', 'en'].flatMap((lang) => [
   })),
 ])
 
-// La que en la pared ocupa dos columnas lleva además otra foto, compuesta para ese sitio.
+// La que en la pared ocupa dos columnas lleva además otra foto, compuesta para ese sitio. La que
+// se puede estropear ahí mismo no lleva ninguna: va ella.
 const piezas = sueltas.flatMap((p) => {
   const ancho = escenaDe(p.clave)
-  const { grande } = EN_LA_PARED.find((x) => x.clave === p.clave) ?? {}
+  const { grande, rota } = EN_LA_PARED.find((x) => x.clave === p.clave) ?? {}
   return [
     { ...p, ancho, alto: altoDe(ancho), detalle: 720 / ancho },
-    ...(grande ? [{ ...p, ancho: grande, alto: Math.round(altoDe(grande, true)), detalle: 1440 / grande, nombre: `${p.nombre}-grande` }] : []),
+    ...(grande && !rota ? [{ ...p, ancho: grande, alto: Math.round(altoDe(grande, true)), detalle: 1440 / grande, nombre: `${p.nombre}-grande` }] : []),
   ]
 }).map((p) => ({ ...p, archivo: join(CARPETA, p.lang, `${p.tipo}-${p.nombre}.webp`) }))
   .filter((p) => (palabras.length ? palabras.some((x) => p.archivo.includes(x)) : todas || !existsSync(p.archivo)))

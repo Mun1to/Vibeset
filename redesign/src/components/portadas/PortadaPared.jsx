@@ -18,7 +18,7 @@ import './pared.css'
 // quietas hasta que se tocan, y al escribir la pared se queda con lo que sirve.
 
 const FOTOS = import.meta.glob(
-  '../../assets/piezas/{es,en}/{components-galeria-paneles,components-galeria-paneles-grande,components-acordeon-faq,components-nota-asoma,concepts-glassmorphism,components-desliza-confirma,components-codigo-casillas,concepts-neumorphism,components-haz-laser,components-haz-laser-grande,components-color-depth,components-linea-pensando}.webp',
+  '../../assets/piezas/{es,en}/{components-galeria-paneles,components-nota-asoma,concepts-glassmorphism,components-desliza-confirma,components-codigo-casillas,concepts-neumorphism,components-haz-laser,components-haz-laser-grande,components-color-depth,components-linea-pensando}.webp',
   { eager: true, query: '?url&no-inline', import: 'default' },
 )
 
@@ -180,6 +180,7 @@ export default function PortadaPared({ t, lang }) {
             <div className="p1-bajo">
               {!escrito && (
                 <ul aria-label={w.porEjemplo} className="p1-ejemplos">
+                  <li aria-hidden="true" className="max-lg:hidden">{w.porEjemplo}</li>
                   {w.ejemplos.map((e) => (
                     <li key={e}><button type="button" onClick={() => poner(e, true)}>{entreComillas(e, lang)}</button></li>
                   ))}

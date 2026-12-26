@@ -22,7 +22,7 @@ const TEXTO = {
     rotulo: 'Photos from a trip',
     fotos: {
       valle: ['The valley', 'A road between the hills.'],
-      cascada: ['The waterfall', 'You hear it before you see it.'],
+      cascada: ['The waterfall', 'You hear it first.'],
       canal: ['The canal', 'Houses with their feet in the water.'],
       prado: ['The meadow', 'The last light of the day.'],
       fiordo: ['The fjord', 'The sea, a long way down.'],

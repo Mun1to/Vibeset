@@ -216,8 +216,8 @@ export const FICHAS_COMPONENTE = {
       { solo: 'ordenador', es: 'Llega a una pregunta con el tabulador y pulsa Intro: se abre.', en: 'Reach a question with the tab key and press Enter: it opens.' },
     ],
     roto: {
-      es: 'La respuesta tiene un alto puesto a ojo. La primera es más larga que ese hueco y se corta a mitad de renglón.',
-      en: 'The answer has a height somebody guessed. The first one is longer than that gap and gets cut halfway through a line.',
+      es: 'Aquí la respuesta tiene un alto fijo: las largas no caben y se cortan a media línea.',
+      en: 'Here the answer has a fixed height: long ones do not fit and get cut halfway through a line.',
     },
   },
   matrioska: {
