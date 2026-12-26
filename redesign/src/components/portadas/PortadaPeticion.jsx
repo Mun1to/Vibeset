@@ -175,8 +175,8 @@ export default function PortadaPeticion({ t, lang }) {
   const numero = (k) => q.frases.findIndex((f) => f.clave === k) + 1
 
   // En ordenador los números van sobre el borde del móvil, a la altura de lo que señalan. En
-  // el teléfono el borde es el de la pantalla, así que se ponen en los huecos de la tabla, y se
-  // quitan al arreglarlo: para entonces la tabla ocupa todo el ancho y taparían un dato.
+  // el teléfono el borde es el de la pantalla, así que se ponen en los huecos de la tabla. Al
+  // arreglar un fallo su número se quita, que ya no hay nada que señalar.
   const lado = 24
   const enElBorde = ancho || !suyo
   const marcaDe = (k) => {
@@ -251,11 +251,10 @@ export default function PortadaPeticion({ t, lang }) {
                       <span>{q.fuera}</span>
                     </span>
                   )}
-                  {zonas.filter(({ k }) => enElBorde || !puestas.includes(k)).map(({ k }) => (
+                  {zonas.filter(({ k }) => !puestas.includes(k)).map(({ k }) => (
                     <Marca
                       key={k}
                       n={numero(k)}
-                      hecha={puestas.includes(k)}
                       style={marcaDe(k)}
                       onClick={() => pulsar(k)}
                       onPointerEnter={(e) => e.pointerType === 'mouse' && setSenalada(k)}

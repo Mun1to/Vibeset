@@ -127,7 +127,6 @@
   font-variant-numeric: tabular-nums;
 }
 .marca-hecha { background: none; color: var(--v-tinta); }
-.movil .marca-hecha { background: var(--v-suelo); }
 .movil .marca { position: absolute; z-index: 2; cursor: pointer; transition: top 220ms ease; }
 /* Se pulsa como la fila, con sitio para un dedo. */
 .movil .marca::after { content: ''; position: absolute; inset: -10px; }
@@ -157,7 +156,7 @@
 .trazos { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .trazo { fill: none; stroke: var(--v-tinta); stroke-width: 1; }
 .trazo-dado { stroke: var(--v-acento); stroke-width: 2; stroke-dasharray: 1; }
-.trazo-dado .cable { animation: corre 420ms cubic-bezier(.4, 0, .6, 1) both, apaga 450ms ease 1500ms forwards; }
+.trazo-dado .cable { animation: corre 420ms cubic-bezier(.4, 0, .6, 1) both, apaga 300ms ease 850ms forwards; }
 .trazo-dado .cerco { animation: corre 380ms cubic-bezier(.3, 0, .2, 1) 400ms both; }
 @keyframes corre { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes apaga { to { opacity: 0; } }
