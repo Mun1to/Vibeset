@@ -46,8 +46,8 @@ export const EN_LA_PARED = [
   },
   {
     seccion: 'components', clave: 'lineaPensando', sola: true,
-    es: { titulo: 'Un agente, mientras trabaja', llama: 'indicador de progreso', mira: 'Comprueba que los segundos se paran al acabar.' },
-    en: { titulo: 'An agent while it works', llama: 'a progress indicator', mira: 'Check that the seconds stop when it finishes.' },
+    es: { titulo: 'Un agente, mientras trabaja', llama: 'indicador de progreso', mira: 'Comprueba que se para al acabar.' },
+    en: { titulo: 'An agent while it works', llama: 'a progress indicator', mira: 'Check that it stops when it is done.' },
   },
   {
     seccion: 'components', clave: 'colorDepth',

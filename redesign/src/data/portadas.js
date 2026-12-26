@@ -52,7 +52,6 @@ export const PORTADAS = {
       preguntas: [
         { q: '¿Aprendo o solo copio?', a: 'Copias la petición y compruebas tú lo que te dan, con dos o tres pruebas que vienen al lado. Lo segundo es lo que se aprende.' },
         { q: '¿Cuesta algo?', a: 'No. Ni cuenta, ni plan de pago, ni nadie siguiéndote.' },
-        { q: '¿Tengo que instalar algo?', a: 'Para tu primera web, no: basta con un asistente en el navegador.' },
       ],
       pistaMovil: 'Toca una y copia cómo pedírsela a un agente, la IA que escribe los archivos.',
       seLlama: 'Se llama',
@@ -115,7 +114,7 @@ export const PORTADAS = {
       dato: 'Son respuestas de verdad de Claude Haiku 5.5, del 26 de diciembre de 2026.',
     },
     senala: {
-      pista: 'Señala cualquier parte de abajo y te digo cómo se llama.',
+      pista: 'Señala cualquier parte de esta web y aquí te digo cómo se llama.',
       toca: 'Debajo hay una web de ejemplo. Toca una parte y te digo cómo se llama.',
       ejemplo: 'Web de ejemplo',
       marca: 'web de ejemplo',
@@ -230,7 +229,6 @@ export const PORTADAS = {
       preguntas: [
         { q: 'Will I learn or just copy?', a: 'You copy the request, then check what you got with two or three tests. The checking is the part you learn.' },
         { q: 'Does it cost anything?', a: 'No. No account, no paid plan and nobody tracking you.' },
-        { q: 'Do I have to install anything?', a: 'Not for your first site: an assistant in your browser is enough.' },
       ],
       pistaMovil: 'Tap one and copy how to ask an agent for it: the AI that writes the files.',
       seLlama: 'It is called',
@@ -291,7 +289,7 @@ export const PORTADAS = {
       dato: 'These are real answers from Claude Haiku 5.5, 26 December 2026.',
     },
     senala: {
-      pista: 'Point at any part below and I will name it.',
+      pista: 'Point at any part of this site and I will name it here.',
       toca: 'Below is an example site. Tap a part and I will tell you what it is called.',
       ejemplo: 'Example site',
       marca: 'example site',
