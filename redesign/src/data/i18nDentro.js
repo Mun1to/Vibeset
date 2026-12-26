@@ -44,7 +44,7 @@ const DENTRO = {
     // cómo queda con texto de verdad, que es lo que se va a copiar.
     demoFaqTitulo: 'Preguntas frecuentes',
     demoFaq: [
-      { q: '¿Hay que registrarse?', a: 'No. Ni cuenta, ni correo, ni cookies de rastreo.' },
+      { q: '¿Hay que registrarse?', a: 'No. Ni cuenta, ni correo, ni cookies de rastreo. Lo que marcas como favorito se queda en tu navegador y no sale de ahí, así que en otro ordenador empiezas de cero.' },
       { q: '¿Puedo usar el código?', a: 'Sí, es MIT: cógelo, cámbialo y véndelo si quieres.' },
       { q: '¿Cómo aporto algo?', a: 'Con un formulario, sin tocar código ni abrir una pull request.' },
     ],
@@ -245,7 +245,7 @@ const DENTRO = {
     demoUnder: 'The catalog is underneath.',
     demoFaqTitulo: 'Frequently asked questions',
     demoFaq: [
-      { q: 'Do I need an account?', a: 'No. No sign-up, no email, no tracking cookies.' },
+      { q: 'Do I need an account?', a: 'No. No sign-up, no email, no tracking cookies. What you mark as a favorite stays in your browser and never leaves it, so on another computer you start from scratch.' },
       { q: 'Can I use the code?', a: 'Yes, it is MIT: take it, change it, sell it if you want.' },
       { q: 'How do I contribute?', a: 'Through a form, with no code and no pull request.' },
     ],

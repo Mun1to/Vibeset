@@ -8,6 +8,7 @@ import Comprueba from './Comprueba'
 import CodeSample from './CodeSample'
 import CopiarEnlace from './CopiarEnlace'
 import FavButton from './FavButton'
+import MiraloRoto from './MiraloRoto'
 import VistoEn from './VistoEn'
 import Texto from './Texto'
 import { FICHAS_CONCEPTO } from '../data/conceptosFicha'
@@ -67,16 +68,7 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
               <ConceptDemo nombre={item.name} lang={lang} grande roto={roto} />
             </div>
 
-            {extra.roto && (
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3">
-                <button type="button" aria-pressed={roto} onClick={() => setRoto((v) => !v)} className="boton-2">
-                  {roto ? t.rotoVolver : t.rotoVer}
-                </button>
-                <p role="status" className="text-sm text-tinta flex-1 min-w-[14rem] text-pretty">
-                  {roto && <Texto texto={extra.roto[lang]} />}
-                </p>
-              </div>
-            )}
+            {extra.roto && <MiraloRoto roto={roto} poner={setRoto} texto={extra.roto[lang]} t={t} />}
           </div>
 
           <details className="plegado order-5 mt-8 border-y border-linea">

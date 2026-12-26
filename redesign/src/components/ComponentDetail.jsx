@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
@@ -6,15 +7,20 @@ import ControlPanel from './ControlPanel'
 import CodeBlock from './CodeBlock'
 import FavButton from './FavButton'
 import CopiarEnlace from './CopiarEnlace'
+import MiraloRoto from './MiraloRoto'
 import useHtmlInCanvas from '../hooks/useHtmlInCanvas'
 import { Bloque } from './ComponentRef'
 import { usageSnippet, nombreDe, originalDe, etiquetasDe } from '../data/components'
+import { FICHAS_COMPONENTE } from '../data/componentesFicha'
 import { rutaDe } from '../lib/rutas'
+import './propios/demos/roto.css'
 
 export default function ComponentDetail({ t, lang, item, values, onChange, onReset, fav, onToggleFav }) {
   const htmlInCanvas = useHtmlInCanvas()
   const needsHtmlInCanvas = item.labels?.includes('html-in-canvas')
   const original = originalDe(item)
+  const { roto: textoRoto } = FICHAS_COMPONENTE[item.key] ?? {}
+  const [roto, setRoto] = useState(false)
 
   return (
     <motion.section
@@ -71,9 +77,16 @@ export default function ComponentDetail({ t, lang, item, values, onChange, onRes
 
           {/* `data-demo`: el escenario es contenido del catálogo y no interfaz de Vibeset, como en la
               tarjeta de la sección; el auditor lo salta (src/kitchen/medir.js). */}
-          <div data-demo className="relative h-[420px] min-[1500px]:h-[540px] overflow-hidden bg-zinc-950 border border-linea mt-8">
-            <ComponentDemo item={item} values={values} lang={lang} t={t} />
+          <div
+            data-demo
+            data-roto={roto ? item.key : undefined}
+            className="relative h-[420px] min-[1500px]:h-[540px] overflow-hidden bg-zinc-950 border border-linea mt-8"
+          >
+            {/* Al estropearla o arreglarla la demo empieza de cero, que es como se ve el cambio
+                en las que se mueven solas. */}
+            <ComponentDemo key={roto ? 'roto' : 'sano'} item={item} values={values} lang={lang} t={t} />
           </div>
+          {textoRoto && <MiraloRoto roto={roto} poner={setRoto} texto={textoRoto[lang]} t={t} />}
           {needsHtmlInCanvas && !htmlInCanvas && (
             <p className="text-xs text-tinta-suave mt-2.5 leading-relaxed max-w-2xl">{t.compHicWarn}</p>
           )}

@@ -23,9 +23,9 @@ import './AcordeonFaq.css'
 // Aquí sería declararle a un buscador unas preguntas frecuentes que no son de
 // esta página, y en este sitio solo se declara lo que se ve.
 
-export default function AcordeonFaq({ duracion = 400, items, titulo, style, className = '' }) {
+export default function AcordeonFaq({ duracion = 400, abiertaAlEmpezar = null, items, titulo, style, className = '' }) {
   // Un solo índice: es lo que hace que solo haya una abierta.
-  const [abierta, setAbierta] = useState(null)
+  const [abierta, setAbierta] = useState(abiertaAlEmpezar)
 
   return (
     <div style={style} className={`af-marco ${className}`}>

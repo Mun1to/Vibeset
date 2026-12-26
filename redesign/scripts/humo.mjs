@@ -16,6 +16,7 @@ import { A_LA_VEZ, abrir, esperar, repartir } from './navegador.mjs'
 import { COMPONENT_ITEMS, originalDe } from '../src/data/components.js'
 import { CONCEPTS } from '../src/data/concepts.js'
 import { FICHAS_CONCEPTO } from '../src/data/conceptosFicha.js'
+import { FICHAS_COMPONENTE } from '../src/data/componentesFicha.js'
 import { ENCARGOS } from '../src/data/encargos.js'
 import { TEXTOS } from '../src/data/i18nDentro.js'
 import { PROMESAS } from '../src/data/quien.js'
@@ -201,6 +202,30 @@ for (const e of ENCARGOS) {
     })
   }
 }
+
+// «Míralo roto» en los componentes: no basta con que el botón cambie de texto, el fallo que
+// anuncia tiene que estar pasando en la pieza y tiene que irse al volver.
+const FALLOS = {
+  headerPildora: `getComputedStyle(document.querySelector('.hp-pildora')).display === 'none'`,
+  acordeonFaq: `(() => { const p = document.querySelector('.af-cajon[data-abierta] p'); return p.scrollHeight > p.clientHeight + 4 })()`,
+  selectorGoma: `getComputedStyle(document.querySelector('.sg-pieza')).backgroundColor === getComputedStyle(document.querySelector('.sg-opcion[aria-checked=true]')).color`,
+  contadorSube: `getComputedStyle(document.querySelector('.cs-final')).display === 'none'`,
+  cintaLogos: `getComputedStyle(document.querySelectorAll('.ct-copia')[1]).visibility === 'hidden'`,
+}
+grupo('componentes que se estropean', async ({ ir, ev, comprobar }) => {
+  for (const [clave, extra] of Object.entries(FICHAS_COMPONENTE).filter(([, x]) => x.roto)) {
+    await ir(`/components/${slugClave(clave)}`)
+    const pulsar = async () => { await ev(`document.querySelector('main button[aria-pressed]').click()`); await esperar(700) }
+    await esperar(500)
+    const sano = await ev(FALLOS[clave])
+    await pulsar()
+    const mal = await ev(FALLOS[clave])
+    const dicho = await ev(`document.querySelector('main button[aria-pressed]').nextElementSibling.textContent.trim()`)
+    await pulsar()
+    const vuelta = await ev(FALLOS[clave])
+    comprobar(`${clave}: se estropea y vuelve`, sano === false && mal === true && vuelta === false && dicho === extra.roto.es, J({ sano, mal, vuelta, dicho: dicho.slice(0, 40) }))
+  }
+})
 
 // La ficha de un concepto: la demo arranca, la petición se copia, lo comprobado se recuerda y,
 // en las que lo tienen, «míralo roto» estropea la pieza y la devuelve.

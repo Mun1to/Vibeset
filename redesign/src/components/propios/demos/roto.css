@@ -1,0 +1,22 @@
+/* «Míralo roto»: el fallo de cada pieza, puesto desde fuera. Lo que se copia de la ficha
+   es la pieza sana, así que aquí se le quita lo que la sostiene y su código no se toca.
+   Qué se ve y cómo buscarlo lo cuenta `src/data/componentesFicha.js`. */
+
+/* Un fondo por enlace en lugar de una sola píldora que viaja. */
+[data-roto='headerPildora'] .hp-pildora { display: none }
+[data-roto='headerPildora'] .hp-menu a { transition: background-color 0.9s ease, color 0.16s ease }
+[data-roto='headerPildora'] .hp-menu a:hover,
+[data-roto='headerPildora'] .hp-menu a:focus-visible { background: #3a3e45; transition-duration: 0.05s, 0.16s }
+
+/* Un alto máximo puesto a ojo. */
+[data-roto='acordeonFaq'] .af-cajon p { max-height: 2.1rem }
+
+/* Blanco sobre blanco. */
+[data-roto='selectorGoma'] .sg-pieza { background: #fff; border-color: #fff }
+
+/* Cifras de ancho desigual, y sin la capa que guarda el sitio del número entero. */
+[data-roto='contadorSube'] .cs { font-variant-numeric: proportional-nums }
+[data-roto='contadorSube'] .cs-final { display: none }
+
+/* Una sola copia de la lista. */
+[data-roto='cintaLogos'] .ct-copia:not(:first-child) { visibility: hidden }

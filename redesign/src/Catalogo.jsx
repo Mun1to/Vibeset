@@ -396,6 +396,7 @@ export default function Catalogo({ lang }) {
               />
             ) : (
               <ComponentDetail
+                key={openComp}
                 t={t} lang={lang}
                 item={COMPONENT_ITEMS.find((c) => c.key === openComp)}
                 values={compValues[openComp]}

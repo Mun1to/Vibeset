@@ -192,6 +192,7 @@ export default function ComponentDemo({ item, values, lang, compact = false, t }
           {...values}
           style={FILL}
           titulo={compact ? null : t.demoFaqTitulo}
+          abiertaAlEmpezar={compact ? null : 0}
           items={t.demoFaq}
         />
       </Suspense>
