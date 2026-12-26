@@ -53,7 +53,7 @@
   bottom: 7px;
   z-index: 5;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: .04em;
   color: #a1a1aa;
   text-shadow: 0 1px 6px rgba(0, 0, 0, .9);
@@ -65,7 +65,7 @@
    lleva la explicación, así que sube de tamaño y de contraste. */
 .cd-nota {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.45;
   color: #a1a1aa;
 }
@@ -81,7 +81,7 @@
    estos botones medían 19px de alto. */
 .cd-btn {
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #bfdbfe;
   background: none;

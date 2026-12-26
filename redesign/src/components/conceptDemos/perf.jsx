@@ -28,13 +28,13 @@ function useFps(activo = true) {
 export function AnimarTransform({ lang }) {
   const t = textoDe(lang)
   return (
-    <div className="cd-box p-3 flex flex-col justify-center gap-4">
+    <div className="cd-box p-3 flex flex-col justify-center gap-2">
       <div>
-        <div className="font-mono text-[10px] text-emerald-400 mb-1.5">{t.transformGpu}</div>
+        <div className="font-mono text-[12px] text-emerald-400 mb-1.5">{t.transformGpu}</div>
         <div className="cd-good w-8 h-5 bg-emerald-500" />
       </div>
       <div>
-        <div className="font-mono text-[10px] text-rose-400 mb-1.5">{t.marginRecalcula}</div>
+        <div className="font-mono text-[12px] text-rose-400 mb-1.5">{t.marginRecalcula}</div>
         <div className="cd-bad w-8 h-5 bg-rose-500" />
       </div>
       <div className="cd-nota">{t.mismoMovimiento}</div>
@@ -74,7 +74,7 @@ export function WillChange({ lang }) {
           will-change: {on ? 'transform' : 'auto'}
         </button>
         <button className="cd-btn" onClick={() => setCorriendo(true)}>{t.animar}</button>
-        <span className="font-mono text-[10px] text-zinc-400 ml-auto">{corriendo ? `${fps} fps` : ''}</span>
+        <span className="font-mono text-[12px] text-zinc-400 ml-auto">{corriendo ? `${fps} fps` : ''}</span>
       </div>
     </div>
   )
@@ -111,14 +111,14 @@ export function CoreWebVitals({ lang }) {
     <div className="cd-box p-3 flex flex-col justify-center gap-2.5">
       <div className="cd-nota">{t.medidoAhora}</div>
       <div className="flex items-baseline gap-2">
-        <span className="font-mono text-[11px] text-zinc-400 w-9">LCP</span>
+        <span className="font-mono text-[12px] text-zinc-400 w-9">LCP</span>
         <span className={`font-mono text-lg font-bold ${bien(m.lcp, 2500)}`}>
           {m.lcp == null ? t.midiendo : `${(m.lcp / 1000).toFixed(2)} s`}
         </span>
         <span className="cd-nota">{t.buenoLcp}</span>
       </div>
       <div className="flex items-baseline gap-2">
-        <span className="font-mono text-[11px] text-zinc-400 w-9">CLS</span>
+        <span className="font-mono text-[12px] text-zinc-400 w-9">CLS</span>
         <span className={`font-mono text-lg font-bold ${bien(m.cls, 0.1)}`}>{m.cls.toFixed(3)}</span>
         <span className="cd-nota">{t.buenoCls}</span>
       </div>
@@ -170,15 +170,15 @@ export function ProgressiveEnhancement({ lang }) {
   }, [])
 
   return (
-    <div className="cd-box p-3 flex flex-col justify-center gap-1">
-      <div className="cd-nota mb-1">{t.tuNavegadorTrae}</div>
+    <div className="cd-box p-3 flex flex-col justify-center">
+      <div className="cd-nota mb-0.5">{t.tuNavegadorTrae}</div>
       {soporte.map(([n, ok]) => (
-        <div key={n} className="flex items-center gap-2 font-mono text-[10px]">
-          <span className={ok ? 'text-emerald-400' : 'text-zinc-600'}>{ok ? '✓' : '·'}</span>
-          <span className={ok ? 'text-zinc-300' : 'text-zinc-600'}>{n}</span>
+        <div key={n} className="flex items-center gap-2 font-mono text-[12px] leading-snug">
+          <span className={ok ? 'text-emerald-400' : 'text-zinc-400'}>{ok ? '✓' : '·'}</span>
+          <span className={ok ? 'text-zinc-300' : 'text-zinc-400'}>{n}</span>
         </div>
       ))}
-      <div className="cd-nota mt-1">{t.seDegrada}</div>
+      <div className="cd-nota mt-0.5">{t.seDegrada}</div>
     </div>
   )
 }
@@ -288,7 +288,7 @@ export function DebounceThrottle({ lang }) {
         placeholder={t.escribeDeprisa}
         className="w-full bg-zinc-900 border border-zinc-700 px-2 py-1.5 text-xs text-zinc-100 outline-none focus:border-blue-500"
       />
-      <div className="flex gap-4 font-mono text-[10px]">
+      <div className="flex gap-4 font-mono text-[12px]">
         <span className="text-rose-400">{t.bruto} {n.bruto}</span>
         <span className="text-emerald-400">debounce {n.deb}</span>
         <span className="text-cyan-400">throttle {n.thr}</span>

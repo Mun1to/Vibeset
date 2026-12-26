@@ -157,7 +157,7 @@ export function CursorLerp({ lang }) {
 
   return (
     <div ref={ref} className="cd-box cd-puntero grid justify-items-center pt-9 !content-start cursor-none">
-      <span className="font-mono text-[11px] text-zinc-400">{t.circuloTarde}</span>
+      <span className="font-mono text-[12px] text-zinc-400">{t.circuloTarde}</span>
       <div ref={estelaRef} className="cd-dot left-0 top-0" style={{ width: 34, height: 34, border: '1px solid #60a5fa' }} />
       <div ref={puntoRef} className="cd-dot left-0 top-0" style={{ background: '#60a5fa' }} />
     </div>

@@ -331,7 +331,7 @@ export function PageTransitions({ lang }) {
           {t.cambiarVista}
         </button>
       </div>
-      <div className="absolute left-3 bottom-2 font-mono text-[10px] text-white/80 pointer-events-none">
+      <div className="absolute left-3 bottom-2 font-mono text-[12px] text-white/80 pointer-events-none">
         {typeof document !== 'undefined' && document.startViewTransition ? t.conViewTransitions : t.sinSoporteNativo}
       </div>
     </div>

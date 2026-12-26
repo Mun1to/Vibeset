@@ -71,7 +71,7 @@ function Cabecera({ compact, t }) {
       <span className={`font-extrabold tracking-tight text-white ${compact ? 'text-sm' : 'text-xl'}`}>Vibeset</span>
       {/* En la rejilla, la estrella de favorito flota sobre la esquina derecha de
           la tarjeta: el texto se aparta para no quedar debajo. */}
-      <span className={`font-mono text-zinc-400 shrink-0 ${compact ? 'text-[9px] pr-9' : 'text-xs'}`}>
+      <span className={`font-mono text-zinc-400 shrink-0 ${compact ? 'text-[12px] pr-9' : 'text-xs'}`}>
         {compact ? t.demoLineCorta(TOTALES) : t.demoLine(TOTALES)}
       </span>
     </div>
@@ -91,8 +91,8 @@ function Catalogo({ compact, filas = 3, estirar = false }) {
         const tinta = tintaSobre(f.color)
         return (
           <div key={f.name} style={{ background: f.color, color: tinta }} className={compact ? 'p-1.5' : 'p-3'}>
-            <div className={`font-bold leading-tight ${compact ? 'text-[10px]' : 'text-sm'}`}>{f.name}</div>
-            <div className={`font-mono ${compact ? 'text-[9px]' : 'text-[11px]'}`}>{f.year}</div>
+            <div className={`font-bold leading-tight ${compact ? 'text-[12px]' : 'text-sm'}`}>{f.name}</div>
+            <div className={`font-mono ${compact ? 'text-[12px]' : 'text-[12px]'}`}>{f.year}</div>
           </div>
         )
       })}
@@ -104,7 +104,7 @@ function Codigo({ compact }) {
   return (
     <div className={compact ? 'p-3' : 'p-6'} style={{ background: '#0a0a0b' }}>
       {CODIGO.map((linea, i) => (
-        <div key={i} className={`font-mono leading-relaxed ${compact ? 'text-[10px]' : 'text-sm'}`}>
+        <div key={i} className={`font-mono leading-relaxed ${compact ? 'text-[12px]' : 'text-sm'}`}>
           {linea.length === 0 ? ' ' : linea.map(([texto, color], j) => (
             <span key={j} style={{ color }}>{texto}</span>
           ))}
@@ -129,7 +129,7 @@ function Terminal({ compact }) {
   return (
     <div className={compact ? 'p-3' : 'p-6'} style={{ background: '#0a0a0b' }}>
       {lineas.map(([texto, color], i) => (
-        <div key={i} className={`font-mono leading-relaxed ${compact ? 'text-[10px]' : 'text-sm'}`} style={{ color }}>
+        <div key={i} className={`font-mono leading-relaxed ${compact ? 'text-[12px]' : 'text-sm'}`} style={{ color }}>
           {texto || ' '}
         </div>
       ))}
@@ -144,7 +144,7 @@ function Titular({ compact, t }) {
       <div className={`font-extrabold tracking-tight text-white leading-[1.05] ${compact ? 'text-xl' : 'text-5xl'}`}>
         Vibeset
       </div>
-      <div className={`font-mono text-white/80 mt-1 ${compact ? 'text-[10px]' : 'text-sm'}`}>{t.demoLine(TOTALES)}</div>
+      <div className={`font-mono text-white/80 mt-1 ${compact ? 'text-[12px]' : 'text-sm'}`}>{t.demoLine(TOTALES)}</div>
     </div>
   )
 }
@@ -195,14 +195,14 @@ export function SuperficieAlta({ compact, t }) {
                 quedaba en 2,9:1 y «Python» en 4,1. */}
             <span className={`flex items-center ${compact ? 'gap-1.5' : 'gap-2.5'}`}>
               <span className={`shrink-0 ${compact ? 'w-1 h-3' : 'w-1 h-4'}`} style={{ background: f.color }} />
-              <span className={`font-bold text-zinc-50 ${compact ? 'text-[11px]' : 'text-base'}`}>{f.name}</span>
+              <span className={`font-bold text-zinc-50 ${compact ? 'text-[12px]' : 'text-base'}`}>{f.name}</span>
             </span>
-            <span className={`font-mono text-zinc-400 ${compact ? 'text-[9px]' : 'text-xs'}`}>{f.year}</span>
+            <span className={`font-mono text-zinc-400 ${compact ? 'text-[12px]' : 'text-xs'}`}>{f.year}</span>
           </div>
         ))}
       </div>
       <Codigo compact={compact} />
-      <div className={`font-mono text-zinc-400 ${compact ? 'text-[9px] px-3 pb-3' : 'text-xs px-6 pb-6'}`}>
+      <div className={`font-mono text-zinc-400 ${compact ? 'text-[12px] px-3 pb-3' : 'text-xs px-6 pb-6'}`}>
         {t.demoLine(TOTALES)}
       </div>
     </div>

@@ -58,7 +58,7 @@
 
 .mp-rotulo {
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   /* Montado sobre la linea de arriba, como el rotulo de un plano. */

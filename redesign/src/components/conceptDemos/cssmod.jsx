@@ -72,14 +72,14 @@ export function Has({ lang }) {
 export function CascadeLayers({ lang }) {
   const t = textoDe(lang)
   return (
-    <div className="cd-box p-3 flex flex-col justify-center gap-2">
-      <div className="font-mono text-[10px] text-zinc-400">@layer cd-base, cd-comp, cd-util;</div>
-      <div className="font-mono text-[10px] leading-relaxed text-zinc-600">
+    <div className="cd-box p-3 flex flex-col justify-center gap-1">
+      <div className="font-mono text-[12px] text-zinc-400">@layer cd-base, cd-comp, cd-util;</div>
+      <div className="font-mono text-[12px] leading-snug text-zinc-400">
         <div>cd-base  →  {t.colorGris}</div>
         <div>cd-comp  →  {t.colorAzul}</div>
         <div>cd-util  →  {t.colorVerde}</div>
       </div>
-      <div className="cd-layer-demo font-extrabold text-lg">{t.ganaUltima}</div>
+      <div className="cd-layer-demo font-extrabold text-lg leading-tight">{t.ganaUltima}</div>
       <div className="cd-nota">{t.mismaEspecificidad}</div>
     </div>
   )
@@ -112,8 +112,8 @@ export function Subgrid({ lang }) {
       <div className="grid grid-cols-3 gap-1.5" style={{ gridTemplateRows: 'auto auto auto' }}>
         {t.subgridCortas.map((c) => (
           <div key={c.t} className={on ? 'cd-subgrid' : 'flex flex-col gap-1'}>
-            <div className="font-bold text-[10px] text-zinc-100 leading-tight">{c.t}</div>
-            <div className="text-[9px] text-zinc-400 leading-tight">{c.d}</div>
+            <div className="font-bold text-[12px] text-zinc-100 leading-tight">{c.t}</div>
+            <div className="text-[12px] text-zinc-400 leading-tight">{c.d}</div>
             <div className="h-4 bg-blue-500/70 self-end" />
           </div>
         ))}

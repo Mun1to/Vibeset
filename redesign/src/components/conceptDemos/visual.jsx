@@ -11,7 +11,7 @@ export function Glassmorphism({ lang }) {
     <div className="cd-box grid place-items-center" style={{ background: `url(${FOTO}) center/cover` }}>
       <div className="cd-glass px-6 py-4 text-center">
         <div className="font-extrabold text-white">{t.cristal}</div>
-        <div className="text-[10px] text-white/80 mt-0.5">{t.desenfoca}</div>
+        <div className="text-[12px] text-white/80 mt-0.5">{t.desenfoca}</div>
       </div>
     </div>
   )
@@ -29,7 +29,7 @@ export function Neumorphism({ lang }) {
       >
         {pulsado ? t.hundido : t.enRelieve}
       </button>
-      <span className="font-mono text-[10px]" style={{ color: "#6b7784" }}>{t.pulsaHundir}</span>
+      <span className="font-mono text-[12px]" style={{ color: "#6b7784" }}>{t.pulsaHundir}</span>
     </div>
   )
 }
@@ -116,8 +116,8 @@ function FichaEsqueleto({ cargado, relleno, rotulo, t, roto }) {
         <div className="flex-1 min-w-0 flex flex-col gap-1.5">
           {cargado ? (
             <>
-              <div className="font-bold text-[11px] text-zinc-100 truncate">Munir Torres</div>
-              <div className="text-[10px] text-zinc-400 truncate">{t.bioPerfil}</div>
+              <div className="font-bold text-[12px] text-zinc-100 truncate">Munir Torres</div>
+              <div className="text-[12px] text-zinc-400 truncate">{t.bioPerfil}</div>
             </>
           ) : (
             <>
