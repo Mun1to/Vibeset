@@ -108,7 +108,7 @@ export const PORTADAS = {
     },
     senala: {
       pista: 'Web de ejemplo: señala una parte y verás cómo se llama.',
-      pistaSub: 'Con la frase para pedírsela a tu agente y lo que hay que mirar cuando te la dé.',
+      pistaSub: 'Con la frase para pedírsela a tu agente y lo que mirar después.',
       toca: 'Abajo hay una web de ejemplo. Toca una parte y verás cómo se llama y cómo se pide.',
       ejemplo: 'Web de ejemplo',
       dentro: 'Las piezas del ejemplo salen de aquí, con su código.',
@@ -266,7 +266,7 @@ export const PORTADAS = {
     },
     senala: {
       pista: 'Example site: point at any part to find out what it is called.',
-      pistaSub: 'With the line to ask your agent for it, and what to check when you get it back.',
+      pistaSub: 'With the line to ask your agent for it, and what to check after.',
       toca: 'Below is an example site. Tap a part to see what it is called and how to ask for it.',
       ejemplo: 'Example site',
       dentro: 'The pieces in the example come from here, code included.',
