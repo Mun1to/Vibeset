@@ -426,9 +426,10 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
   .plegado::details-content {
     block-size: 0;
     overflow: clip;
-    transition: block-size 320ms cubic-bezier(.2, .8, .2, 1), content-visibility 320ms allow-discrete;
+    visibility: hidden;
+    transition: block-size 320ms cubic-bezier(.2, .8, .2, 1), visibility 320ms, content-visibility 320ms allow-discrete;
   }
-  .plegado[open]::details-content { block-size: auto; }
+  .plegado[open]::details-content { block-size: auto; visibility: visible; }
 }
 
 /* La flecha que asoma al pasar por encima de una llamada a la acción. */
