@@ -30,6 +30,23 @@ function useNearViewport(ref) {
   return near
 }
 
+// El nombre es el enlace de verdad de la tarjeta: la demo de arriba tiene que recibir el
+// ratón, así que no puede ser ella el enlace. La estrella va en esta línea y no encima de la
+// demo, donde tapaba lo que cada pieza enseña en su esquina.
+function Pie({ ruta, nombre, linea, fav, onToggleFav, t }) {
+  return (
+    <div className="flex items-center gap-2 mt-1.5 px-0.5">
+      <Link to={ruta} className="flex items-baseline gap-3 min-h-7 py-0.5 min-w-0 flex-1 group/nombre">
+        <h2 className="font-bold text-sm text-tinta group-hover/nombre:text-blue-600 dark:group-hover/nombre:text-blue-400 transition-colors shrink-0">
+          {nombre}
+        </h2>
+        <span className="font-mono text-[12px] text-tinta-suave truncate">{linea}</span>
+      </Link>
+      <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} />
+    </div>
+  )
+}
+
 function Card({ t, lang, item, values, fav, onToggleFav }) {
   const ref = useRef(null)
   const live = useNearViewport(ref)
@@ -43,7 +60,6 @@ function Card({ t, lang, item, values, fav, onToggleFav }) {
   // tela), eso no cuenta como clic.
   const onPointerDown = (e) => { press.current = { x: e.clientX, y: e.clientY } }
   const onClick = (e) => {
-    if (e.target.closest('[data-no-open]')) return
     const p = press.current
     if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 6) return
     onOpen()
@@ -68,19 +84,9 @@ function Card({ t, lang, item, values, fav, onToggleFav }) {
           className="group relative h-56 overflow-hidden bg-zinc-950 border border-zinc-800 cursor-pointer hover:border-zinc-600 focus-visible:border-blue-500 outline-none transition-colors"
         >
           {live && <ComponentDemo item={item} values={values} lang={lang} compact t={t} />}
-          <div className="absolute top-2 right-2 z-20" data-no-open>
-            <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} floating />
-          </div>
         </div>
       </div>
-      {/* El nombre es el enlace de verdad de la tarjeta: la demo de arriba tiene
-          que recibir el ratón, así que no puede ser ella el enlace. */}
-      <Link to={ruta} className="flex items-baseline gap-3 min-h-6 py-0.5 mt-2 px-0.5 group/nombre">
-        <h2 className="font-bold text-sm text-tinta group-hover/nombre:text-blue-600 dark:group-hover/nombre:text-blue-400 transition-colors shrink-0">
-          {nombreDe(item, lang)}
-        </h2>
-        <span className="font-mono text-[12px] text-tinta-suave truncate">{item.tag[lang]}</span>
-      </Link>
+      <Pie ruta={ruta} nombre={nombreDe(item, lang)} linea={item.tag[lang]} fav={fav} onToggleFav={onToggleFav} t={t} />
     </div>
   )
 }
@@ -97,7 +103,6 @@ function CardRef({ t, lang, item, fav, onToggleFav }) {
 
   const onPointerDown = (e) => { press.current = { x: e.clientX, y: e.clientY } }
   const onClick = (e) => {
-    if (e.target.closest('[data-no-open]')) return
     const p = press.current
     if (p && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 6) return
     onOpen()
@@ -116,22 +121,14 @@ function CardRef({ t, lang, item, fav, onToggleFav }) {
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen() } }}
           className="relative h-56 overflow-hidden bg-zinc-950 border border-zinc-800 cursor-pointer hover:border-zinc-600 focus-visible:border-blue-500 outline-none transition-colors p-5 flex flex-col justify-between"
         >
-          <div className="font-mono text-[12px] text-zinc-400 pr-10">{item.labels.join(' · ')}</div>
+          <div className="font-mono text-[12px] text-zinc-400">{item.labels.join(' · ')}</div>
           <p className="text-2xl font-bold leading-snug text-zinc-100 max-w-[28ch]">{item.tag[lang]}</p>
           <p className="font-mono text-[12px] text-zinc-400">
             {formatoKb(item.kb, lang)} · {item.deps.length ? item.deps.join(', ') : t.compSinDeps}
           </p>
-          <div className="absolute top-2 right-2 z-20" data-no-open>
-            <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} floating />
-          </div>
         </div>
       </div>
-      <Link to={ruta} className="flex items-baseline gap-3 min-h-6 py-0.5 mt-2 px-0.5 group/nombre">
-        <h2 className="font-bold text-sm text-tinta group-hover/nombre:text-blue-600 dark:group-hover/nombre:text-blue-400 transition-colors shrink-0">
-          {nombreDe(item, lang)}
-        </h2>
-        <span className="font-mono text-[12px] text-tinta-suave truncate">{t.compRefDe}</span>
-      </Link>
+      <Pie ruta={ruta} nombre={nombreDe(item, lang)} linea={t.compRefDe} fav={fav} onToggleFav={onToggleFav} t={t} />
     </div>
   )
 }
