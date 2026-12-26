@@ -68,7 +68,7 @@ function Enlaces({ t, lang, claves, activeNav, onAsomar, onCerrar }) {
           // pulsa, la página cambia debajo y lo que se sigue viendo es el mismo
           // panel, así que parece que el enlace no ha hecho nada.
           onClick={onCerrar}
-          className={`${ALTO} relative inline-flex items-center px-3 text-sm whitespace-nowrap transition-colors ${
+          className={`${ALTO} relative inline-flex items-center px-3 xl:max-[1360px]:px-2 text-sm whitespace-nowrap transition-colors ${
             activeNav === key
               ? 'text-tinta font-semibold'
               : 'text-tinta-suave hover:text-tinta hover:bg-zinc-100 dark:hover:bg-zinc-900'
@@ -291,7 +291,9 @@ export default function TopBar({
             {!menu && <Buscador t={t} lang={lang} onAbrir={onAbrirResultado} />}
           </div>
 
-          <div className="shrink-0 lg:flex-1 lg:basis-0 min-w-0 flex items-center justify-between gap-6">
+          {/* Entre 1280 y 1360 se aprieta el aire, no los controles: en español los seis
+              enlaces, el buscador y los dos botones miden 30px más de lo que hay. */}
+          <div className="shrink-0 lg:flex-1 lg:basis-0 min-w-0 flex items-center justify-between gap-6 xl:max-[1360px]:gap-3">
             <Enlaces t={t} lang={lang} claves={DERECHA} activeNav={activeNav} onAsomar={asomar} onCerrar={cerrarYa} />
             <div className="flex items-center gap-2 shrink-0 ml-auto">
               <BotonGitHub t={t} />
