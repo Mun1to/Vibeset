@@ -269,6 +269,9 @@ export default function TopBar({
         // Se cierra al salir del header entero y no de cada enlace: así el
         // puntero puede bajar del enlace al panel sin cruzar tierra de nadie.
         onMouseLeave={cerrarAsomo}
+        // Y con el teclado, al salir el foco de la barra: como nadie mueve el ratón, sin
+        // esto el panel se quedaba abierto encima de la página.
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) cerrarYa() }}
       >
         {/* Los dos flancos van con flex-1 basis-0: reparten a partes iguales lo que
             sobra, así que el buscador cae en el centro exacto de la ventana. Con un

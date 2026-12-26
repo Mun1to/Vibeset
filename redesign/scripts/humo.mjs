@@ -463,6 +463,23 @@ grupo('idioma desde el pie', async ({ ir, ev, comprobar }) => {
   comprobar('lleva a /en/languages', await ev('location.pathname') === '/en/languages', await ev('location.pathname'))
 })
 
+// El panel que se asoma desde la barra, con el tabulador: se abre al llegar a una sección y se
+// cierra al salir de la barra. Sin lo segundo se queda abierto tapando la página.
+grupo('panel de la barra', async ({ ir, ev, enviar, comprobar }) => {
+  const abierto = `!!document.querySelector('header a[href*="?cat="]')`
+  const tabulador = async () => {
+    for (const type of ['rawKeyDown', 'keyUp']) await enviar('Input.dispatchKeyEvent', { type, key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 })
+  }
+  await ir('/languages/python')
+  await ev(`document.querySelector('header nav a').focus()`)
+  await esperar(700)
+  comprobar('se abre al llegar con el teclado', await ev(abierto))
+  await ev(`[...document.querySelectorAll('header a')].at(-1).focus()`)
+  await tabulador()
+  await esperar(500)
+  comprobar('se cierra al salir de la barra', await ev(`!document.querySelector('header').contains(document.activeElement) && !(${abierto})`), await ev('document.activeElement.outerHTML.slice(0, 80)'))
+})
+
 // Que nada salte al llegar el contenido. Lo que más salta es el pie: si lo de encima no guarda
 // su sitio mientras carga, se asoma y baja de golpe. Cada una en una pestaña nueva, porque con
 // el código ya en la caché no salta nunca.
