@@ -105,7 +105,7 @@ function Encargo({ encargo, lang, t }) {
           <div className={empezado ? 'contents' : ''}>
             <Link
               to={rutaDe('guia', null, lang)}
-              className="inline-flex items-center gap-1.5 min-h-11 text-sm text-tinta-suave hover:text-tinta transition-colors"
+              className="inline-flex items-center gap-1.5 min-h-11 min-w-11 text-sm text-tinta-suave hover:text-tinta transition-colors"
             >
               <ArrowLeft size={14} />
               <span className={empezado ? 'max-sm:sr-only' : ''}>{t.encargoVolver}</span>

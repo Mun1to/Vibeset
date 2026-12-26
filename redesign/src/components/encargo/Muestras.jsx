@@ -88,7 +88,7 @@ function Peticion({ encargo, campos, lang }) {
           <li
             key={p.id}
             onMouseEnter={() => setCual(p.id)}
-            className="grid sm:grid-cols-[minmax(0,1fr)_11rem] gap-x-5 pb-5"
+            className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_11rem] gap-x-5 pb-5"
           >
             <div className={`max-sm:order-last sm:border-r pl-0 sm:pr-5 transition-colors ${activa ? 'border-tinta' : 'border-linea-viva'}`}>
               <p data-copiar className="text-sm text-tinta whitespace-pre-line text-pretty">
@@ -327,7 +327,7 @@ const Baja = () => (
 function Mando({ fila, valor, destino }) {
   if (fila.tipo === 'boton') {
     return (
-      <a href={destino} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-10 px-4 text-sm font-semibold text-white bg-[#1f883d] hover:bg-[#1a7f37]">
+      <a href={destino} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-10 px-4 text-sm font-semibold text-white bg-[#1a7f37] hover:bg-[#116329]">
         {valor}
       </a>
     )
@@ -359,11 +359,11 @@ function Panel({ muestra, usuario, destino, lang }) {
   return (
     <figure className="m-0">
       <ol className="flex flex-col">
-        <li className="grid sm:grid-cols-[minmax(0,1fr)_12.5rem]">
+        <li className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_12.5rem]">
           <p className="px-5 py-3 border border-b-0 border-linea-viva text-sm font-bold text-tinta break-all">{poner(muestra.titulo)}</p>
         </li>
         {muestra.filas.map((f, i) => (
-          <li key={i} className="grid sm:grid-cols-[minmax(0,1fr)_12.5rem]">
+          <li key={i} className="grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_12.5rem]">
             <div className={`px-5 py-4 border-x border-t border-linea-viva max-sm:pb-2 ${i === muestra.filas.length - 1 ? 'sm:border-b' : ''}`}>
               <Mando fila={f} valor={poner(f.valor)} destino={destino} />
             </div>

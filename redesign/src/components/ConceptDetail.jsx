@@ -52,8 +52,10 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
       <div className="flex flex-col xl:grid xl:grid-cols-[minmax(0,1fr)_30rem] xl:gap-x-14 xl:items-start mt-2">
         <div className="contents xl:block xl:min-w-0">
           <div className="order-1">
-            <div className="flex items-start justify-between gap-4">
-              <h1 className="text-3xl font-extrabold tracking-tight text-balance">{nombreDe(item, lang)}</h1>
+            {/* Hay nombres que son una sola palabra larguísima (`requestAnimationFrame`): en un
+                móvil el título baja un escalón y, si no cabe al lado, los botones van debajo. */}
+            <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">{nombreDe(item, lang)}</h1>
               <div className="flex items-center gap-2 shrink-0">
                 <CopiarEnlace t={t} />
                 <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} grande />
