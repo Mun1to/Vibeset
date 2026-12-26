@@ -187,7 +187,7 @@ export function ProgressiveEnhancement({ lang }) {
 // lo miró quien lo hizo; por eso empieza en el móvil.
 export function MobileFirst({ lang, roto = false }) {
   const t = textoDe(lang)
-  const [ancho, setAncho] = useState(roto ? 0 : 1)
+  const [ancho, setAncho] = useState(0)
   const anchos = [
     { n: t.movil, px: 124, cols: 1 },
     { n: t.tableta, px: 190, cols: 2 },
@@ -206,7 +206,7 @@ export function MobileFirst({ lang, roto = false }) {
         }}
       >
         {t.apartados.map((x) => (
-          <div key={x} className="h-6 px-2 flex items-center bg-blue-600 text-white font-semibold whitespace-nowrap">{x}</div>
+          <div key={x} className="h-6 px-2 flex items-center bg-zinc-200 text-zinc-900 font-semibold whitespace-nowrap">{x}</div>
         ))}
       </div>
       <div className="flex gap-3">
