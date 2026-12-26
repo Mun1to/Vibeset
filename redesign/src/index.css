@@ -199,6 +199,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* El código, letra a letra: esta tipografía junta `</` y `=>` en un solo dibujo, y quien
+   está empezando copia un símbolo que no existe en su teclado. */
+pre, code, kbd, .font-mono { font-variant-ligatures: none; }
+
 ::selection {
   background: color-mix(in srgb, theme(colors.blue.500) 35%, transparent);
 }
