@@ -77,7 +77,7 @@ export default function SkillDetail({ t, lang, item, fav, onToggleFav }) {
       <div className="mt-2 grid grid-cols-1 items-start gap-x-14 gap-y-7 lg:grid-cols-[minmax(0,1fr)_25rem]">
         <div>
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">{d.label}</h1>
+            <h1 className="titulo-ficha">{d.label}</h1>
             <div className="flex items-center gap-2 shrink-0">
               <CopiarEnlace t={t} />
               <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} grande />

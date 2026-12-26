@@ -1,0 +1,54 @@
+/* La puerta de /start. */
+.gu { --ancho: min(1160px, 100% - 2 * clamp(1.1rem, 4vw, 3rem)); }
+.gu-puerta { position: relative; padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6rem); }
+.gu-canal { position: absolute; inset: 0 0 1.5rem; margin-inline: auto; width: calc(var(--ancho) + 5rem); border: 1px solid var(--color-linea-viva); border-top: 0; background: radial-gradient(56rem 30rem at 50% 46%, rgb(37 99 235 / .16), transparent 72%), var(--v-suelo); }
+[data-theme="dark"] .gu-canal { background: radial-gradient(56rem 30rem at 50% 46%, rgb(37 99 235 / .42), transparent 72%), var(--v-suelo); }
+.gu-ancho { position: relative; width: var(--ancho); margin-inline: auto; text-align: center; }
+.gu h1 { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 800; line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+.gu-sub { max-width: 46ch; margin: 1.1rem auto 0; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+.gu-niveles { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2.2rem; }
+.gu-niveles button { min-height: 2.9rem; padding: .5rem 1.1rem; border: 1px solid var(--color-linea-viva); border-radius: 12px; background: var(--v-suelo); font-size: 1rem; font-weight: 600; color: var(--color-tinta-fuerte); cursor: pointer; transition: 160ms; }
+.gu-niveles button:hover { border-color: var(--color-tinta); color: var(--color-tinta); }
+.gu-niveles button[aria-pressed="true"] { background: var(--color-tinta); border-color: var(--color-tinta); color: var(--v-suelo); }
+.gu-dice { min-height: 3.2em; max-width: 52ch; margin: 1.2rem auto 1.4rem; font-size: 1.0625rem; color: var(--color-tinta-fuerte); text-wrap: balance; }
+
+.gu-encargo { display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; padding: 1.6rem 1.6rem 0; border: 1px solid var(--color-linea-viva); border-radius: 24px; overflow: hidden; background: var(--v-panel); text-align: left; }
+.gu-encargo h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+.gu-encargo > div > p { margin-top: .6rem; max-width: 42ch; font-size: 1rem; line-height: 1.5; color: var(--color-tinta-fuerte); text-wrap: pretty; }
+.gu-pie { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.2rem; font-size: .9375rem; color: var(--color-tinta-fuerte); }
+.gu-vista { position: relative; height: 220px; border-radius: 14px 14px 0 0; overflow: hidden; background: #fff; }
+.gu-delante { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.4rem, 3vw, 2.6rem) clamp(1.4rem, 3vw, 2.6rem) 0; background: #1d4ed8 radial-gradient(40rem 26rem at 85% 0%, #3b82f6, transparent 70%); border: 0; color: #fff; box-shadow: 0 40px 80px -44px rgb(37 99 235 / .9); }
+.gu-delante > div:first-child { padding-bottom: clamp(1.4rem, 3vw, 2.6rem); }
+.gu-delante h2 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.06; letter-spacing: -.035em; }
+.gu-delante > div > p { font-size: 1.125rem; color: #fff; }
+.gu-delante .gu-pie { color: #fff; }
+.gu-delante .boton-1 { min-height: 3.25rem; padding-inline: 1.5rem; background: #fff; border-color: #fff; color: #1d3fae; font-size: 1.0625rem; }
+.gu-delante .boton-1:hover { background: #e4ecff; }
+.gu-delante .gu-vista { align-self: end; height: 330px; border-radius: 18px 18px 0 0; }
+.gu-otros { margin: 2.6rem 0 1rem; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; }
+.gu-mas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.1rem; }
+
+.gu-leer { width: min(860px, 100% - 2 * clamp(1.1rem, 4vw, 3rem)); margin: 1rem auto clamp(4rem, 7vw, 6rem); }
+.gu-leer > h2 { margin-bottom: 1.2rem; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -.035em; }
+.gu-leer li:has(> details) { border-bottom: 1px solid var(--color-linea-viva); }
+.gu-leer summary { display: flex; align-items: center; gap: 1rem; min-height: 4rem; padding-block: .8rem; cursor: pointer; list-style: none; }
+.gu-leer summary::-webkit-details-marker { display: none; }
+.gu-leer summary h3 { flex: 1; font-size: 1.1875rem; font-weight: 650; line-height: 1.3; }
+.gu-leer summary:hover h3 { color: var(--v-acento); }
+.gu-leer summary span { font-size: .9375rem; color: var(--color-tinta-suave); }
+.gu-leer summary svg { flex: none; transition: rotate 200ms; }
+.gu-leer details[open] summary svg { rotate: 45deg; }
+.gu-dentro { padding: .3rem 0 2rem; }
+.gu-test { margin: 0 0 1.2rem; padding: 1.3rem 1.4rem; }
+@media (max-width: 54rem) {
+  .gu-delante { grid-template-columns: minmax(0, 1fr); }
+  .gu-delante > div:first-child { padding-bottom: 0; }
+  .gu-delante .gu-vista { height: 240px; }
+}
+@media (max-width: 40rem) {
+  .gu-canal { width: 100%; }
+  .gu-niveles { flex-direction: column; }
+  .gu-leer summary { flex-wrap: wrap; gap: .2rem 1rem; }
+  .gu-leer summary h3 { flex-basis: 75%; }
+  .gu-leer summary span { order: 3; flex-basis: 100%; }
+}

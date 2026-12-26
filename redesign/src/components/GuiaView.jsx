@@ -1,15 +1,19 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
-import { NIVELES, NIVEL_POR_DEFECTO, PASOS } from '../data/guia'
+import { ArrowUpRight, Plus } from 'lucide-react'
+import { NIVELES, NIVEL_POR_DEFECTO, PASOS, leToca } from '../data/guia'
 import { ENCARGOS } from '../data/encargos'
 import { TEXTOS } from '../data/i18nDentro'
+import { leerAvance } from '../lib/encargo'
 import { trozosDe } from '../lib/marcado'
 import { rutaDe, slugLenguaje } from '../lib/rutas'
-import { Encuadre } from './Plano'
+import { Nudos } from './Plano'
+import { Pagina } from './encargo/Muestras'
+import { useAncho, useEjemplo } from './encargo/ejemplos'
+import './guia.css'
 
-// La guía de orientación. No es un curso: es un mapa de «estás aquí» que termina
-// cada bloque mandándote a la parte del catálogo que resuelve eso.
+// La puerta: dices cómo llegas y sale delante el encargo que más te sirve, enseñando con
+// qué se acaba. Lo que se lee va debajo y plegado, para cuando haga falta.
 //
 // El test de lenguajes vive DENTRO, en el bloque que habla de con qué escribir,
 // que es el único sitio donde su respuesta significa algo. Suelto en la barra
@@ -19,8 +23,42 @@ const Quiz = lazy(() => import('./Quiz'))
 function Texto({ texto }) {
   return trozosDe(texto).map((t, i) =>
     t.tipo === 'fuerte' ? <b key={i} className="font-semibold text-tinta-fuerte">{t.texto}</b>
-      : t.tipo === 'codigo' ? <code key={i} className="font-mono text-[0.92em] bg-zinc-200/60 dark:bg-zinc-800 px-1.5 py-0.5">{t.texto}</code>
+      : t.tipo === 'codigo' ? <code key={i} className="font-mono text-[0.92em] rounded-[6px] bg-zinc-200/60 dark:bg-zinc-800 px-1.5 py-0.5">{t.texto}</code>
       : <span key={i}>{t.texto}</span>
+  )
+}
+
+// Con qué se acaba el encargo, en pequeño: la página de verdad que contestó el agente.
+function Vista({ encargo, lang }) {
+  const html = useEjemplo(encargo, lang, encargo.acabada)
+  const [caja, w] = useAncho()
+  const ancho = encargo.key === 'check' ? 360 : Math.max(w / 1.15, 390)
+  return (
+    <div ref={caja} className="gu-vista" aria-hidden="true" data-demo>
+      {html && w > 0 && <Pagina html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={900} escala={w / ancho} />}
+    </div>
+  )
+}
+
+function Encargo({ encargo, lang, t, delante }) {
+  const [hechos, setHechos] = useState(0)
+  useEffect(() => setHechos(leerAvance(encargo.key).hechos.length), [encargo.key])
+  const total = encargo.pasos.length
+  const d = encargo[lang]
+  return (
+    <article className={delante ? 'gu-encargo gu-delante' : 'gu-encargo'}>
+      <div>
+        <h2>{d.nombre}</h2>
+        <p>{d.frase}</p>
+        <div className="gu-pie">
+          <Link to={rutaDe('guia', encargo.key, lang)} className={delante ? 'boton-1' : 'boton-2'} aria-label={`${t.encargoEmpezar}: ${d.nombre}`}>
+            {!hechos ? t.encargoEmpezar : hechos < total ? t.encargoPorDonde(hechos + 1) : t.encargoVerlo}
+          </Link>
+          <span>{t.encargoCuantos(total)}</span>
+        </div>
+      </div>
+      {encargo.acabada && <Vista encargo={encargo} lang={lang} />}
+    </article>
   )
 }
 
@@ -46,81 +84,51 @@ export default function GuiaView({ lang }) {
 
   const verFicha = (name) => irA(rutaDe('languages', slugLenguaje(name), lang))
 
-  return (
-    <section className="px-6 sm:px-10 py-12 max-w-[900px] mx-auto">
-      <div className="flex flex-wrap items-baseline justify-between gap-4 mb-2">
-        <h1 className="text-3xl font-extrabold tracking-tight">{t.guiaTitle}</h1>
-        <span className="font-mono text-xs text-tinta-suave shrink-0 ml-auto">{t.guiaMinutos}</span>
-      </div>
-      <p className="text-tinta-suave mb-8 max-w-2xl">{t.guiaSub}</p>
+  const delante = ENCARGOS.find((e) => e.key === elNivel.encargo)
 
-      <section className="border-t border-linea pt-5 pb-10">
-        <h2 className="text-sm text-tinta-suave">{t.encargosTitulo}</h2>
-        {ENCARGOS.map((e) => (
-          <div key={e.key} className="mt-2 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-            <div>
-              <p className="text-xl font-extrabold tracking-tight text-balance">{e[lang].nombre}</p>
-              <p className="mt-1 text-sm text-tinta max-w-[52ch] text-pretty">{e[lang].frase}</p>
-            </div>
-            <Link to={rutaDe('guia', e.key, lang)} className="boton-1">{t.encargoEmpezar}</Link>
+  return (
+    <div className="gu">
+      <section className="gu-puerta papel-plano">
+        <div className="gu-canal" aria-hidden="true"><Nudos /></div>
+        <div className="gu-ancho">
+          <h1>{t.guiaTitle}</h1>
+          <p className="gu-sub">{t.guiaSub}</p>
+          <div className="gu-niveles" role="group" aria-label={t.guiaNivelRotulo} data-nav>
+            {NIVELES.map((n) => (
+              <button key={n.key} type="button" onClick={() => cambiarNivel(n.key)} aria-pressed={n.key === nivel}>{n[lang].nombre}</button>
+            ))}
           </div>
-        ))}
+          <p className="gu-dice" role="status">{elNivel[lang].pie}</p>
+          <Encargo key={delante.key} encargo={delante} lang={lang} t={t} delante />
+          <p className="gu-otros">{t.encargosOtros}</p>
+          <div className="gu-mas">
+            {ENCARGOS.filter((e) => e !== delante).map((e) => <Encargo key={e.key} encargo={e} lang={lang} t={t} />)}
+          </div>
+        </div>
       </section>
 
-      {/* El selector de nivel es navegación, así que lleva su marca y va sin una
-          gota de color: lo que separa las tres opciones es el peso y la línea de
-          debajo, no un fondo de tono. */}
-      <div data-nav className="pt-5 border-t border-linea">
-        <div className="font-mono text-[12px] uppercase tracking-wider text-tinta-suave mb-3">
-          {t.guiaNivelRotulo}
-        </div>
-        <div className="flex flex-wrap items-center gap-5">
-          {NIVELES.map((n) => {
-            const activo = n.key === nivel
-            return (
-              <button
-                key={n.key}
-                onClick={() => cambiarNivel(n.key)}
-                aria-pressed={activo}
-                className={`pulsable text-sm pb-1 border-b-2 cursor-pointer transition-colors ${
-                  activo
-                    ? 'font-bold text-tinta border-tinta'
-                    : 'font-medium text-tinta-suave border-transparent hover:text-tinta-fuerte hover:border-linea-viva'
-                }`}
-              >
-                {n[lang].nombre}
-              </button>
-            )
-          })}
-        </div>
-        <p className="text-sm text-tinta-suave mt-4 max-w-2xl">{elNivel[lang].pie}</p>
-      </div>
-
-      <ol className="mt-10 flex flex-col gap-px">
+      <section className="gu-leer">
+        <h2>{t.guiaLeer}</h2>
+        <ol>
         {PASOS.map((paso) => {
           const d = paso[lang] ?? paso.es
-          const tuyo = paso.para.includes(nivel)
           return (
-            <li key={paso.key} className="relative border-t border-linea pt-7 pb-9">
-              <div className="flex items-baseline gap-4 mb-3">
-                <h2 className="text-xl font-bold tracking-tight">{d.titulo}</h2>
-                {/* Lo que no es de tu nivel no se esconde, se marca. Esconderlo
-                    castiga a quien elige mal el nivel: se pierde cosas y ni
-                    siquiera sabe que existen. */}
-                {!tuyo && (
-                  <span className="ml-auto font-mono text-[12px] text-tinta-suave shrink-0">
-                    {t.guiaSaltable}
-                  </span>
-                )}
-              </div>
-
-              <div className={tuyo ? '' : 'opacity-60'}>
-                <p className="text-[15px] leading-relaxed text-tinta max-w-[68ch] mb-4">
+            <li key={paso.key}>
+              {/* Lo que no es de tu nivel no se esconde, se marca. Esconderlo castiga a
+                  quien elige mal el nivel: se pierde cosas y ni siquiera sabe que existen. */}
+              <details>
+                <summary>
+                  <h3>{d.titulo}</h3>
+                  {!leToca(paso, nivel) && <span>{t.guiaSaltable}</span>}
+                  <Plus size={20} aria-hidden="true" />
+                </summary>
+              <div className="gu-dentro">
+                <p className="text-base text-tinta max-w-[62ch] mb-4">
                   <Texto texto={d.texto} />
                 </p>
 
                 {d.texto2 && (
-                  <p className="text-[15px] leading-relaxed text-tinta max-w-[68ch] mb-4">
+                  <p className="text-base text-tinta max-w-[62ch] mb-4">
                     <Texto texto={d.texto2} />
                   </p>
                 )}
@@ -139,7 +147,7 @@ export default function GuiaView({ lang }) {
                 {d.lista && (
                   <ul className="mb-4 max-w-[68ch] flex flex-col">
                     {d.lista.map((x, j) => (
-                      <li key={j} className="text-sm text-tinta-suave border-t border-linea py-2.5 leading-relaxed">
+                      <li key={j} className="text-base text-tinta border-t border-linea py-3">
                         <Texto texto={x} />
                       </li>
                     ))}
@@ -153,13 +161,12 @@ export default function GuiaView({ lang }) {
                 )}
 
                 {paso.test && (
-                  <div className="relative border border-linea bg-panel p-5 mb-4 max-w-[68ch]">
-                    <Encuadre suave />
-                    <p className="text-sm font-semibold mb-1">{t.guiaTestTitulo}</p>
+                  <div className="lamina gu-test">
+                    <p className="text-base font-semibold mb-1">{t.guiaTestTitulo}</p>
                     <p className="text-sm text-tinta-suave mb-4">{t.guiaTestSub}</p>
                     <button
                       onClick={() => setQuizOpen(true)}
-                      className="pulsable inline-flex items-center min-h-6 text-sm font-semibold text-tinta-fuerte border-b border-linea-viva hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer pb-0.5"
+                      className="boton-2"
                     >
                       {t.guiaTestBtn}
                     </button>
@@ -182,26 +189,18 @@ export default function GuiaView({ lang }) {
                   </ul>
                 )}
               </div>
+              </details>
             </li>
           )
         })}
-      </ol>
-
-      <div className="border-t border-linea pt-7">
-        <p className="text-sm text-tinta-suave mb-4 max-w-[68ch]">{t.guiaFinal}</p>
-        <Link
-          to={rutaDe('languages', null, lang)}
-          className="grupo-cta pulsable alzable inline-flex items-center gap-1.5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold px-6 py-3 text-sm"
-        >
-          {t.exploreBtn}
-        </Link>
-      </div>
+        </ol>
+      </section>
 
       {quizOpen && (
         <Suspense fallback={null}>
           <Quiz t={t} lang={lang} open onClose={() => setQuizOpen(false)} onSeeLanguage={verFicha} />
         </Suspense>
       )}
-    </section>
+    </div>
   )
 }

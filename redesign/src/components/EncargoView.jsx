@@ -128,7 +128,7 @@ function Encargo({ encargo, lang, t }) {
               <ArrowLeft size={14} />
               <span className={empezado ? 'max-sm:sr-only' : ''}>{t.encargoVolver}</span>
             </Link>
-            <h1 className={empezado ? 'sm:ml-auto text-sm font-semibold text-tinta' : 'mt-2 text-3xl font-extrabold tracking-tight leading-[1.12] text-balance'}>
+            <h1 className={empezado ? 'sm:ml-auto text-sm font-semibold text-tinta' : 'mt-2 titulo-seccion'}>
               {d.nombre}
             </h1>
             {!empezado && !nada && (

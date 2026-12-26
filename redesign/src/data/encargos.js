@@ -387,6 +387,7 @@ export const ENCARGOS = [
   // el mensaje tal cual se le mandó, y la pieza arreglada es lo que contestó.
   {
     key: 'check',
+    acabada: 'cuenta-1',
     fecha: '2026-12-26',
     revisado: '2026-12-26',
     probado: ['Claude Haiku 5.5'],
@@ -618,6 +619,7 @@ export const ENCARGOS = [
   // del mismo modelo, el mismo día, con la petición de esta página.
   {
     key: 'not-a-template',
+    acabada: 2,
     fecha: '2026-12-26',
     revisado: '2026-12-26',
     probado: ['Claude Haiku 5.5', 'Claude Sonnet 5.6'],

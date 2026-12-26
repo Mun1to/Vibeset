@@ -291,7 +291,48 @@ pre, code, kbd, .font-mono { font-variant-ligatures: none; }
     backdrop-filter: blur(14px);
     box-shadow: 0 10px 30px -18px rgb(0 0 0 / .45);
   }
-/* Los encargos de /start: el avance en una línea, y cada mitad en su lámina. */
+/* Las listas del catálogo: cabeza grande, colecciones y tarjetas con su foto. */
+  .lista { width: 100%; max-width: 1500px; margin-inline: auto; padding: clamp(1.8rem, 3.5vw, 3.2rem) clamp(1.1rem, 3vw, 2.8rem) clamp(3.5rem, 6vw, 5.5rem); }
+  .cabeza-lista { margin-bottom: clamp(1.8rem, 3vw, 2.6rem); }
+  .cabeza-lista h1, .titulo-seccion { font-size: clamp(2.2rem, 4.2vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+  .titulo-ficha { font-size: clamp(1.75rem, 3.4vw, 2.75rem); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+  .cabeza-lista > p { max-width: 56ch; margin-top: .8rem; font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.5; color: var(--v-tinta); text-wrap: pretty; }
+  .colecciones { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+  .colecciones button { min-height: 2.75rem; padding: .45rem 1.05rem; border: 1px solid var(--v-linea-viva); border-radius: 12px; font-size: 1rem; font-weight: 600; text-align: left; color: var(--v-tinta); cursor: pointer; transition: 160ms; }
+  .colecciones button:hover { border-color: var(--v-tinta); }
+  .colecciones button[aria-pressed="true"] { background: var(--v-tinta); border-color: var(--v-tinta); color: var(--v-suelo); }
+  .grupo + .grupo { margin-top: 2.8rem; }
+  .grupo > h2 { margin-bottom: 1.1rem; font-size: 1.5rem; font-weight: 700; letter-spacing: -.025em; }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .tarjeta { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; overflow: hidden; border: 1px solid var(--v-linea-viva); border-radius: 18px; background: var(--v-panel); transition: border-color 160ms, translate 160ms; }
+  .tarjeta:hover { border-color: var(--v-acento); }
+  .tarjeta > :is(img, .escena) { grid-column: 1 / -1; width: 100%; height: 13.5rem; }
+  .tarjeta > img { object-fit: cover; background: #09090b; border-bottom: 1px solid var(--v-linea); }
+  .escena { position: relative; overflow: hidden; background: #09090b; border-bottom: 1px solid var(--v-linea); cursor: pointer; outline-offset: -3px; }
+  .tarjeta > div:not(.escena) { padding: 1rem 0 1.25rem 1.2rem; }
+  .tarjeta > button { z-index: 1; margin: .85rem .8rem 0 .4rem; align-self: start; }
+  .tarjeta h3 { font-size: 1.125rem; font-weight: 700; line-height: 1.3; letter-spacing: -.015em; }
+  .tarjeta h3 a { display: inline-flex; align-items: center; min-height: 1.75rem; }
+  .tarjeta:not(.tarjeta-viva) h3 a::after { content: ''; position: absolute; inset: 0; }
+  .tarjeta h3 a:focus-visible::after { outline: 2px solid var(--v-acento); outline-offset: -3px; border-radius: 18px; }
+  .tarjeta p { margin-top: .25rem; font-size: 1rem; line-height: 1.5; color: var(--v-tinta); text-wrap: pretty; }
+  .tarjeta .de { margin-top: .7rem; font-size: .875rem; color: var(--v-tinta-suave); }
+  .instalar { margin-bottom: 2rem; }
+  .instalar ol { display: grid; gap: 1.2rem; max-width: 40rem; padding-top: .6rem; }
+  @media (min-width: 44rem) {
+    .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rejilla > :last-child:nth-child(2n+1) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 80rem) {
+    .rejilla { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .rejilla > *, .rejilla > :last-child:nth-child(2n+1) { grid-column: span 2; }
+    .rejilla > :nth-last-child(2):nth-child(3n+1), .rejilla > :nth-last-child(2):nth-child(3n+1) + * { grid-column: span 3; }
+    .rejilla > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+    .rejilla > :last-child:nth-child(3n+1):has(> :is(img, .escena)) { grid-template-columns: 1.5fr 1fr auto; }
+    .rejilla > :last-child:nth-child(3n+1) > :is(img, .escena) { grid-column: 1; border: 0; }
+  }
+
+  /* Los encargos de /start: el avance en una línea, y cada mitad en su lámina. */
   .tramo { display: flex; align-items: center; min-height: 3rem; }
   .tramo span { width: 100%; height: 7px; border-radius: 9px; transition: height 160ms; }
   .tramo:hover span, .tramo[aria-current] span { height: 11px; }

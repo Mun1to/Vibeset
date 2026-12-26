@@ -14,22 +14,34 @@ import { palabrasDelGrupo } from './glosario.js'
 export const NIVELES = [
   {
     key: 'cero',
-    es: { nombre: 'No he programado nunca', pie: 'Vas a construir algo esta semana sin entender todo lo que pasa por dentro, y está bien: eso se aprende después, construyendo.' },
-    en: { nombre: 'I have never written code', pie: 'You are going to build something this week without understanding everything under the hood, and that is fine: you learn that part later, by building.' },
+    encargo: 'first-link',
+    es: { nombre: 'No he programado nunca', pie: 'Vas a tener algo tuyo publicado antes de entender todo lo que pasa por dentro. Lo demás se aprende construyendo.' },
+    en: { nombre: 'I have never written code', pie: 'You will have something of yours online before you understand everything under the hood. The rest you learn by building.' },
+  },
+  {
+    key: 'recien',
+    encargo: 'first-link',
+    es: { nombre: 'Acabo de terminar DAW, DAM, la carrera o un bootcamp', pie: 'Sabes programar, pero nadie te ha enseñado a trabajar con una IA. Sal de aquí con una web tuya para el currículum.' },
+    en: { nombre: 'I just finished a degree or a bootcamp', pie: 'You can code, but nobody taught you to work with an AI. Leave here with a site of your own for your CV.' },
   },
   {
     key: 'algo',
-    es: { nombre: 'He tocado algo', pie: 'Sabes moverte por archivos y has copiado código de internet. Lo que te falta no es sintaxis, es el bucle de trabajo con un agente.' },
-    en: { nombre: 'I have dabbled', pie: 'You can find your way around files and you have copied code off the internet. What you are missing is not syntax, it is the working loop with an agent.' },
+    encargo: 'not-a-template',
+    es: { nombre: 'He tocado algo', pie: 'Ya has copiado código de internet. Ahora toca decidir tú y que la IA lo escriba.' },
+    en: { nombre: 'I have dabbled', pie: 'You have copied code off the internet. Now you make the decisions and the AI writes it.' },
   },
   {
     key: 'pro',
-    es: { nombre: 'Ya programo', pie: 'Lo que cambia no es el código, es tu trabajo: pasas de escribirlo a decidirlo, revisarlo y probarlo. Salta lo básico y quédate con el bucle y con dónde se rompe.' },
-    en: { nombre: 'I already code', pie: 'What changes is not the code, it is your job: you go from writing it to deciding it, reviewing it and testing it. Skip the basics and stay for the loop and where it breaks.' },
+    encargo: 'check',
+    es: { nombre: 'Ya programo', pie: 'Tu trabajo pasa a ser decidir, revisar y probar. Empieza cazando fallos en lo que da una IA.' },
+    en: { nombre: 'I already code', pie: 'Your job becomes deciding, reviewing and testing. Start by catching bugs in what an AI hands you.' },
   },
 ]
 
-export const NIVEL_POR_DEFECTO = 'algo'
+export const NIVEL_POR_DEFECTO = 'recien'
+
+// Quien acaba de estudiar se salta lo mismo que quien ha tocado algo.
+export const leToca = (paso, nivel) => paso.para.includes(nivel === 'recien' ? 'algo' : nivel)
 
 export const PASOS = [
   {

@@ -8,7 +8,7 @@ export default function VerMas({ quedan, onMas, etiqueta }) {
     <div className="flex justify-center pt-8">
       <button
         onClick={onMas}
-        className="pulsable alzable inline-flex items-center gap-2 min-h-11 px-5 border border-linea bg-panel text-sm font-semibold text-tinta-fuerte hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
+        className="pulsable alzable inline-flex items-center gap-2 min-h-11 px-6 rounded-[12px] border border-linea-viva bg-panel text-sm font-semibold text-tinta-fuerte hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
       >
         {etiqueta(quedan)}
         <ChevronDown size={15} />

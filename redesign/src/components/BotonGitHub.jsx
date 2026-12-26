@@ -81,7 +81,7 @@ export default function BotonGitHub({ t, conTexto = false }) {
         // etiqueta que aparece al pasar el ratón no existe para quien no usa
         // ratón, y el número tampoco se lee solo.
         aria-label={etiqueta}
-        className="peer pulsable inline-flex items-center gap-2 h-9 px-3 border border-linea hover:border-linea-viva text-tinta-fuerte hover:text-tinta transition-colors"
+        className="peer pulsable inline-flex items-center gap-2 h-9 px-3 rounded-[10px] border border-linea hover:border-linea-viva text-tinta-fuerte hover:text-tinta transition-colors"
       >
         <LogoGitHub />
         {cuenta}

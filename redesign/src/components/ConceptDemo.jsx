@@ -130,7 +130,7 @@ export default function ConceptDemo({ nombre, etiqueta, lang, grande = false, su
   return (
     <div className={grande || suelta ? undefined : 'mt-3'}>
       {etiqueta && (
-        <div className="font-mono text-[12px] uppercase tracking-wider text-tinta-suave mb-1.5">{etiqueta}</div>
+        <div className="text-sm font-semibold text-tinta mb-1.5">{etiqueta}</div>
       )}
       {/* `data-demo` marca dónde acaba la interfaz de Vibeset y empieza el
           contenido del catálogo. Lo que hay dentro es la pieza que se enseña,

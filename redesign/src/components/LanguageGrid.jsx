@@ -5,7 +5,7 @@ import EmptyState from './EmptyState'
 import FavButton from './FavButton'
 import { rutaDe, slugLenguaje } from '../lib/rutas'
 import VerMas from './VerMas'
-import { Encuadre, Reticula } from './Plano'
+import { Reticula } from './Plano'
 
 // Cada tarjeta es un enlace de verdad, no un div que escucha clics: se abre en
 // otra pestaña con el botón central, se copia con el derecho y los buscadores
@@ -33,9 +33,8 @@ export default function LanguageGrid({ t, lang, list, favorites, onToggleFav, co
             // miden lo mismo, así que si el pie va detrás del texto queda a una
             // altura distinta en cada una y la fila se lee torcida aunque las
             // cajas estén alineadas.
-            className="group relative flex flex-col bg-panel border border-linea hover:border-linea-viva transition-colors"
+            className="group relative flex flex-col rounded-[16px] overflow-hidden bg-panel border border-linea hover:border-linea-viva transition-colors"
           >
-            <Encuadre suave />
             <Link to={rutaDe('languages', slugLenguaje(l.name), lang)} className="pulsable pulsable-suave block p-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500">
               {/* El color del lenguaje se queda en una barra fina: identifica
                   igual que la cabecera de degradado y no se come la tarjeta. */}

@@ -30,6 +30,7 @@ import { COMPONENT_GROUPS, COMPONENT_ITEMS } from './data/components'
 import { SKILL_GROUPS, SKILL_ITEMS } from './data/skills'
 import { CONSEJO_GRUPOS, CONSEJOS } from './data/consejos'
 import { TEXTOS } from './data/i18nDentro'
+import { COLECCIONES } from './data/colecciones'
 
 // Las seis secciones del catálogo, con su estado de filtros y sus datos.
 //
@@ -93,6 +94,7 @@ export default function Catalogo({ lang }) {
   // hilo se cortó al separar la portada del catálogo. Ganamos de paso que ese
   // filtro se pueda compartir, como el de categoría.
   const qUrl = params.get('q') ?? ''
+  const coleccion = COLECCIONES.find((c) => c.key === params.get('para'))
   const irACategoria = (sec, k) =>
     irA(k === 'all' ? rutaDe(sec, null, lang) : `${rutaDe(sec, null, lang)}?cat=${k}`, { replace: true })
 
@@ -200,26 +202,31 @@ export default function Catalogo({ lang }) {
 
   const conGroups = useMemo(() => {
     const q = conQuery.trim().toLowerCase()
-    return CONCEPTS.filter((g) => conCat === 'all' || g.key === conCat)
+    const grupos = CONCEPTS.filter((g) => conCat === 'all' || g.key === conCat)
       .map((g) => ({ ...g, items: g.items.filter((c) => {
         if (conFavOnly && !conFavs.has(c.name)) return false
+        if (coleccion && !coleccion.concepts.includes(slugConcepto(c))) return false
         return !q || [c.name, c.nameEn ?? '', c[lang].what].join(' ').toLowerCase().includes(q)
       })}))
       .filter((g) => g.items.length > 0)
-  }, [conQuery, conCat, lang, conFavOnly, conFavs])
+    // Una colección son siete u ocho fichas de grupos distintos: con un título por grupo
+    // quedaban casi todas solas en su fila.
+    return coleccion && grupos.length ? [{ key: coleccion.key, items: grupos.flatMap((g) => g.items) }] : grupos
+  }, [conQuery, conCat, lang, conFavOnly, conFavs, coleccion])
 
   const compItems = useMemo(() => {
     const q = compQuery.trim().toLowerCase()
-    return COMPONENT_ITEMS.filter((c) => {
+    return COMPONENTES_EN_ORDEN.filter((c) => {
       if (compFavOnly && !compFavs.has(c.key)) return false
+      if (coleccion && !coleccion.components.includes(c.key)) return false
       if (compCat !== 'all' && c.group !== compCat) return false
       return !q || c.name.toLowerCase().includes(q)
     })
-  }, [compQuery, compCat, compFavOnly, compFavs])
+  }, [compQuery, compCat, compFavOnly, compFavs, coleccion])
 
   // Con las fichas de análisis son más de cuarenta: se paginan igual que los
   // lenguajes, para que el pie se pueda alcanzar.
-  const { corte: corteComps, quedan: quedanComps, verMas: verMasComps } = usePaginado(compItems.length, 24)
+  const { corte: corteComps, quedan: quedanComps, verMas: verMasComps } = usePaginado(compItems.length, 18)
 
   // Mezcla estable: con la misma semilla sale el mismo orden, así que filtrar o
   // marcar un favorito no reordena el muro entero bajo el dedo.
@@ -426,7 +433,7 @@ export default function Catalogo({ lang }) {
               />
             )
           ) : (
-            <ComponentsView t={t} lang={lang} items={compItems.slice(0, corteComps)} total={compItems.length}
+            <ComponentsView t={t} lang={lang} items={compItems.slice(0, corteComps)}
               quedan={quedanComps} onVerMas={verMasComps}
               favorites={compFavs} onToggleFav={toggleCompFav}
               values={compValues}
@@ -476,6 +483,12 @@ export default function Catalogo({ lang }) {
 // aporta es un formulario del navegador y para nosotros llega con los campos ya
 // separados. El de la pull request sigue existiendo, en APORTAR.md.
 const URL_APORTAR = 'https://github.com/Mun1to/Vibeset/issues/new?template=consejo.yml'
+
+// Las que más se entienden de un vistazo delante, luego las demás de la casa y al final las
+// de otros autores.
+const DELANTE = ['galeriaPaneles', 'curvasNivel', 'acordeonFaq', 'tarjetaHolo', 'menuRamas', 'pinturaMetal', 'marcaEstado', 'hazLaser', 'selectorGoma']
+const puesto = (c) => (DELANTE.includes(c.key) ? DELANTE.indexOf(c.key) : c.origin === 'propio' ? 50 : 99)
+const COMPONENTES_EN_ORDEN = COMPONENT_ITEMS.toSorted((a, b) => puesto(a) - puesto(b))
 
 // Vuelta de la URL a la clave interna. Se arman una vez, no en cada pintado.
 const LENGUAJE_POR_SLUG = Object.fromEntries(LANGUAGES.map((l) => [slugLenguaje(l.name), l.name]))

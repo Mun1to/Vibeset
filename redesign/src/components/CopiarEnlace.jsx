@@ -12,7 +12,7 @@ export default function CopiarEnlace({ t }) {
       onClick={() => copiar(window.location.href)}
       title={t.enlaceCopiar}
       aria-label={copiado ? t.enlaceCopiado : t.enlaceCopiar}
-      className="pulsable inline-flex items-center justify-center gap-1.5 h-9 pointer-coarse:h-11 pointer-coarse:min-w-11 px-2.5 border border-linea text-xs font-medium text-tinta-suave hover:text-tinta hover:border-linea-viva cursor-pointer"
+      className="pulsable inline-flex items-center justify-center gap-1.5 h-9 pointer-coarse:h-11 pointer-coarse:min-w-11 px-3 rounded-[10px] border border-linea text-sm font-medium text-tinta-suave hover:text-tinta hover:border-linea-viva cursor-pointer"
     >
       {copiado ? <Check size={13} className="text-esmeralda brinca" /> : <Link2 size={13} />}
       <span className="hidden sm:inline">{copiado ? t.enlaceCopiado : t.enlaceCopiar}</span>

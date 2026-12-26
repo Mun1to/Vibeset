@@ -17,7 +17,7 @@ import { rutaDe } from '../lib/rutas'
 export function Bloque({ titulo, children, nota }) {
   return (
     <section className="border-t border-linea pt-4">
-      <h2 className="text-[12px] font-bold uppercase tracking-wider text-tinta-suave mb-2">{titulo}</h2>
+      <h2 className="text-base font-bold text-tinta mb-2">{titulo}</h2>
       <p className="text-[15px] leading-relaxed text-tinta max-w-[68ch]">{children}</p>
       {nota && <p className="text-sm text-tinta-suave mt-2 max-w-[68ch]">{nota}</p>}
     </section>
@@ -56,7 +56,7 @@ export default function ComponentRef({ t, lang, item, fav, onToggleFav }) {
       <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_30rem] xl:gap-x-14 xl:items-start">
         <div className="min-w-0">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="text-3xl font-extrabold tracking-tight">{nombreDe(item, lang)}</h1>
+            <h1 className="titulo-ficha">{nombreDe(item, lang)}</h1>
             <div className="flex items-center gap-2 shrink-0">
               <CopiarEnlace t={t} />
               <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} />
@@ -91,7 +91,7 @@ export default function ComponentRef({ t, lang, item, fav, onToggleFav }) {
 
         <div className="min-w-0 mt-10 xl:mt-0 flex flex-col gap-6">
           <div>
-            <h2 className="text-[12px] font-bold uppercase tracking-wider text-tinta-suave pb-2 border-b border-linea">
+            <h2 className="text-base font-bold text-tinta pb-2 border-b border-linea">
               {t.compFicha}
             </h2>
             <dl>

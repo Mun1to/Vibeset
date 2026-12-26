@@ -16,7 +16,7 @@ export default function CodeBlock({ t, title, code, copia = code }) {
   }
 
   return (
-    <div className="border border-linea overflow-hidden bg-panel">
+    <div className="rounded-[14px] border border-linea overflow-hidden bg-panel">
       <div className="flex items-center justify-between gap-3 px-3.5 py-2 border-b border-linea">
         <span className="font-mono text-xs text-tinta-suave">{title}</span>
         <button

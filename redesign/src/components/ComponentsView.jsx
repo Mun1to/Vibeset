@@ -4,9 +4,10 @@ import EmptyState from './EmptyState'
 import FavButton from './FavButton'
 import ComponentDemo from './ComponentDemo'
 import VerMas from './VerMas'
-import { Encuadre } from './Plano'
+import CabezaLista from './CabezaLista'
 import { rutaDe, slugClave } from '../lib/rutas'
 import { nombreDe, formatoKb } from '../data/components'
+import { FICHAS_COMPONENTE } from '../data/componentesFicha'
 
 // Cada demo se monta al acercarse a la pantalla y se suelta al alejarse:
 // así se ven todas vivas sin tener seis contextos WebGL abiertos a la vez.
@@ -31,19 +32,16 @@ function useNearViewport(ref) {
 }
 
 // El nombre es el enlace de verdad de la tarjeta: la demo de arriba tiene que recibir el
-// ratón, así que no puede ser ella el enlace. La estrella va en esta línea y no encima de la
-// demo, donde tapaba lo que cada pieza enseña en su esquina.
+// ratón, así que no puede ser ella el enlace.
 function Pie({ ruta, nombre, linea, fav, onToggleFav, t }) {
   return (
-    <div className="flex items-center gap-2 mt-1.5 px-0.5">
-      <Link to={ruta} className="flex max-[22rem]:flex-wrap items-baseline gap-x-3 min-h-7 py-0.5 min-w-0 flex-1 group/nombre">
-        <h2 className="font-bold text-sm text-tinta group-hover/nombre:text-blue-600 dark:group-hover/nombre:text-blue-400 transition-colors shrink-0 max-[22rem]:shrink">
-          {nombre}
-        </h2>
-        <span className="font-mono text-[12px] text-tinta-suave truncate">{linea}</span>
-      </Link>
+    <>
+      <div>
+        <h3><Link to={ruta}>{nombre}</Link></h3>
+        <p>{linea}</p>
+      </div>
       <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} />
-    </div>
+    </>
   )
 }
 
@@ -66,12 +64,7 @@ function Card({ t, lang, item, values, fav, onToggleFav }) {
   }
 
   return (
-    <div className="scroll-mt-20">
-      {/* La marca cuelga de un envoltorio propio y no de la tarjeta: la tarjeta
-          recorta lo que se salga (`overflow-hidden`) para que la demo no se
-          desborde, y las cuatro esquinas van justo en el filo. */}
-      <div className="relative">
-        <Encuadre suave tono="border-zinc-400" />
+    <article className="tarjeta tarjeta-viva">
         <div
           ref={ref}
           onPointerDown={onPointerDown}
@@ -81,13 +74,12 @@ function Card({ t, lang, item, values, fav, onToggleFav }) {
           aria-label={nombreDe(item, lang)}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen() } }}
           data-demo
-          className="group relative h-56 overflow-hidden bg-zinc-950 border border-zinc-800 cursor-pointer hover:border-zinc-600 focus-visible:border-blue-500 outline-none transition-colors"
+          className="escena"
         >
           {live && <ComponentDemo item={item} values={values} lang={lang} compact t={t} />}
         </div>
-      </div>
-      <Pie ruta={ruta} nombre={nombreDe(item, lang)} linea={item.tag[lang]} fav={fav} onToggleFav={onToggleFav} t={t} />
-    </div>
+      <Pie ruta={ruta} nombre={nombreDe(item, lang)} linea={FICHAS_COMPONENTE[item.key]?.que[lang] ?? item.tag[lang]} fav={fav} onToggleFav={onToggleFav} t={t} />
+    </article>
   )
 }
 
@@ -109,9 +101,7 @@ function CardRef({ t, lang, item, fav, onToggleFav }) {
   }
 
   return (
-    <div className="scroll-mt-20">
-      <div className="relative">
-        <Encuadre suave tono="border-zinc-400" />
+    <article className="tarjeta tarjeta-viva">
         <div
           onPointerDown={onPointerDown}
           onClick={onClick}
@@ -119,7 +109,7 @@ function CardRef({ t, lang, item, fav, onToggleFav }) {
           tabIndex={0}
           aria-label={nombreDe(item, lang)}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen() } }}
-          className="relative h-56 overflow-hidden bg-zinc-950 border border-zinc-800 cursor-pointer hover:border-zinc-600 focus-visible:border-blue-500 outline-none transition-colors p-5 flex flex-col justify-between"
+          className="escena p-5 flex flex-col justify-between"
         >
           <div className="font-mono text-[12px] text-zinc-400">{item.labels.join(' · ')}</div>
           <p className="text-2xl font-bold leading-snug text-zinc-100 max-w-[28ch]">{item.tag[lang]}</p>
@@ -127,26 +117,21 @@ function CardRef({ t, lang, item, fav, onToggleFav }) {
             {formatoKb(item.kb, lang)} · {item.deps.length ? item.deps.join(', ') : t.compSinDeps}
           </p>
         </div>
-      </div>
       <Pie ruta={ruta} nombre={nombreDe(item, lang)} linea={t.compRefDe} fav={fav} onToggleFav={onToggleFav} t={t} />
-    </div>
+    </article>
   )
 }
 
-export default function ComponentsView({ t, lang, items, total, quedan = 0, onVerMas, onClear, favorites, onToggleFav, values }) {
+export default function ComponentsView({ t, lang, items, quedan = 0, onVerMas, onClear, favorites, onToggleFav, values }) {
   return (
-    <section className="px-6 sm:px-10 py-12 max-w-[1800px] mx-auto">
-      <div className="flex flex-wrap items-baseline justify-between gap-4 mb-2">
-        <h1 className="text-3xl font-extrabold tracking-tight">{t.compTitle}</h1>
-        <span className="font-mono text-xs text-tinta-suave shrink-0 ml-auto">{t.deTotal(total ?? items.length)}</span>
-      </div>
-      <p className="text-tinta-suave mb-10 max-w-2xl">{t.compSub}</p>
+    <section className="lista">
+      <CabezaLista titulo={t.compTitle} sub={t.compSub} seccion="components" lang={lang} t={t} />
 
       {items.length === 0 ? (
         <EmptyState t={t} onClear={onClear} />
       ) : (
         <>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="rejilla">
             {items.map((c) => (c.clase === 'referencia' ? (
               <CardRef
                 key={c.key}

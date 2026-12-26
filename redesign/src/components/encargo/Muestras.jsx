@@ -9,7 +9,7 @@ import { useAncho, useEjemplo } from './ejemplos'
 
 // Una página a su ancho de verdad, reducida para que quepa. Sin guiones y sin poder
 // pulsarse: sus enlaces llevan a perfiles que no existen.
-function Pagina({ html, titulo, ancho, alto, escala, onCarga }) {
+export function Pagina({ html, titulo, ancho, alto, escala, onCarga }) {
   return (
     <iframe
       srcDoc={html}

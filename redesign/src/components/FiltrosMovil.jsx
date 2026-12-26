@@ -30,7 +30,7 @@ export default function FiltrosMovil({ t, ...props }) {
       <div className="px-6 pt-5">
         <button
           onClick={() => setAbierto(true)}
-          className="pulsable inline-flex items-center gap-2 h-9 px-3.5 border border-linea bg-panel text-sm font-semibold text-tinta-fuerte cursor-pointer"
+          className="pulsable inline-flex items-center gap-2 h-11 px-4 rounded-[12px] border border-linea bg-panel text-sm font-semibold text-tinta-fuerte cursor-pointer"
         >
           <SlidersHorizontal size={14} />
           {t.filtros}

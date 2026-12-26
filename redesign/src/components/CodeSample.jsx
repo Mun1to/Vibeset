@@ -63,8 +63,8 @@ export default function CodeSample({ t, etiqueta, bloques }) {
   if (!bloques?.length) return null
   return (
     <div className="mt-3">
-      <div className="font-mono text-[12px] uppercase tracking-wider text-tinta-suave mb-1.5">{etiqueta}</div>
-      <div className="overflow-hidden bg-zinc-50 dark:bg-zinc-950 border border-linea">
+      <div className="text-sm font-semibold text-tinta mb-1.5">{etiqueta}</div>
+      <div className="overflow-hidden rounded-[14px] bg-zinc-50 dark:bg-zinc-950 border border-linea">
         {bloques.map(([lenguaje, codigo], i) => (
           <Bloque key={i} t={t} lenguaje={lenguaje} codigo={codigo} primero={i === 0} />
         ))}

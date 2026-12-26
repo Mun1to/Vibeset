@@ -20,6 +20,7 @@ import { CONCEPTS } from '../src/data/concepts.js'
 import { FICHAS_CONCEPTO } from '../src/data/conceptosFicha.js'
 import { FICHAS_COMPONENTE } from '../src/data/componentesFicha.js'
 import { DIEZ } from '../src/data/diezLenguajes.js'
+import { COLECCIONES } from '../src/data/colecciones.js'
 import { ENCARGOS } from '../src/data/encargos.js'
 import { GLOSARIO, PALABRAS } from '../src/data/glosario.js'
 import { I18N } from '../src/data/i18n.js'
@@ -105,9 +106,9 @@ grupo('lenguajes', async ({ ir, ev, comprobar }) => {
 grupo('secciones', async ({ ir, ev, comprobar }) => {
   for (const [ruta, sel, min] of [
     ['/resources', 'main a[target="_blank"]', 20],
-    ['/concepts', 'main .relative.bg-panel', 5],
+    ['/concepts', 'main .tarjeta', 18],
     ['/components', 'main a[href*="/components/"]', 5],
-    ['/skills', 'main .cursor-pointer', 18],
+    ['/skills', 'main .tarjeta', 18],
     ['/tips', 'main .cursor-pointer, main .consejo, main figure', 3],
   ]) {
     await ir(ruta)
@@ -127,7 +128,7 @@ grupo('lo que no existe', async ({ ir, ev, comprobar }) => {
       const s = document.querySelector('#principal section'); const p = document.querySelector('footer')
       if (!s || !p) return null
       const a = s.getBoundingClientRect(); const b = p.getBoundingClientRect()
-      return { texto: s.innerText.includes('404'), descentrado: Math.round(Math.abs(a.left + a.width / 2 - document.documentElement.clientWidth / 2)), pieSobra: Math.round(Math.abs(b.bottom - innerHeight)) }
+      return { texto: [${J(TEXTOS.es.noHayTitulo)}, ${J(TEXTOS.en.noHayTitulo)}].includes(s.querySelector('h1').textContent), descentrado: Math.round(Math.abs(a.left + a.width / 2 - document.documentElement.clientWidth / 2)), pieSobra: Math.max(0, Math.round(innerHeight - b.bottom)) }
     })()`)
     comprobar(`${ruta} es un 404 centrado y con el pie al final`, !!g && g.texto && g.descentrado <= 2 && g.pieSobra <= 2, J(g))
   }
@@ -249,7 +250,9 @@ grupo('guía', async ({ ir, ev, comprobar }) => {
   comprobar('pinta sus bloques', bloques === 10, `${bloques} bloques`)
   const enlaces = await ev(`document.querySelectorAll('main ol a').length`)
   comprobar('cada bloque manda a alguna parte', enlaces >= 10, `${enlaces} enlaces`)
-  comprobar('el nivel por defecto es el de en medio', await nivel() === 'He tocado algo', await nivel())
+  comprobar('por defecto, el de quien acaba de terminar', (await nivel())?.startsWith('Acabo de terminar'), await nivel())
+  comprobar('y su encargo delante', await ev(`document.querySelector('.gu-delante a')?.getAttribute('href')`) === '/start/first-link')
+  comprobar('los otros encargos también están', await ev(`document.querySelectorAll('.gu-mas a').length`) === ENCARGOS.length - 1)
 
   await ir('/start?nivel=cero')
   comprobar('el nivel se lee de la dirección', await nivel() === 'No he programado nunca', await nivel())
@@ -266,6 +269,7 @@ grupo('guía', async ({ ir, ev, comprobar }) => {
   // Los dos siguen en la página: el diseño MARCA lo que no es tuyo, no lo esconde, que es
   // además lo que deja que el HTML cocinado diga lo mismo que la pantalla.
   await ir('/start?nivel=pro')
+  comprobar('cambiar de nivel cambia el encargo de delante', await ev(`document.querySelector('.gu-delante a')?.getAttribute('href')`) === '/start/check')
   const basicas = await ev(`(() => { const li = [...document.querySelectorAll('main ol > li')].find(l => l.querySelector('dl')); return li ? li.textContent.includes('te lo puedes saltar') : false })()`)
   comprobar('al que ya programa, las palabras básicas le salen marcadas', basicas === true)
 
@@ -511,15 +515,14 @@ for (const lang of ['es', 'en']) {
 // siempre porque su observador miraba un nodo que React ya había soltado.
 grupo('concepto filtrado', async ({ ir, ev, comprobar }) => {
   await ir('/concepts?q=marquee')
-  const hijos = await ev(`document.querySelector('[data-demo]')?.querySelectorAll('*').length ?? 0`)
-  comprobar('la demo arranca en la ficha que deja el filtro', hijos > 5, `${hijos} elementos dentro`)
-  comprobar('el prompt sale en la ficha', await ev(`document.body.innerText.includes('PÍDESELO A TU AGENTE') || document.body.innerText.includes('ASK YOUR AGENT')`))
+  const g = await ev(`[...document.querySelectorAll('main .tarjeta')].map((x) => ({ a: x.querySelector('h3 a').getAttribute('href'), foto: x.querySelector('img')?.naturalWidth ?? 0 }))`)
+  comprobar('deja su ficha, con la foto cargada y el enlace a su página', g.length === 1 && g[0].a === '/concepts/marquee' && g[0].foto > 0, J(g))
 })
 
 grupo('componentes', async ({ ir, ev, comprobar }) => {
   const tarjetas = () => ev(`document.querySelectorAll('main a[href*="/components/"]').length`)
   await ir('/components')
-  comprobar('se pagina, 24 de entrada', await tarjetas() === 24, `${await tarjetas()} tarjetas`)
+  comprobar('se pagina, 18 de entrada', await tarjetas() === 18, `${await tarjetas()} tarjetas`)
   comprobar('el botón dice cuántas quedan', await ev(`/Ver \\d+ más/.test(document.body.innerText)`))
   await ir('/components?cat=micro')
   comprobar('el grupo de micro trae sus 10 fichas', await tarjetas() === 10, `${await tarjetas()} fichas`)
@@ -562,6 +565,29 @@ enTrozos(COMPONENT_ITEMS.filter((x) => x.origin === 'propio' && x.clase === 'pie
       await ev(`document.querySelector('main').textContent.includes(${J(`Y el original de React Bits: ${o.name}`)}) && [...document.querySelectorAll('main pre')].some((p) => p.textContent.includes(${J(o.install)}))`))
   }
 }))
+
+// Las tres colecciones filtran por la dirección, y volver a pulsar la quita.
+grupo('colecciones', async ({ ir, ev, comprobar }) => {
+  for (const [seccion, campo] of [['concepts', 'concepts'], ['components', 'components']]) {
+    for (const c of COLECCIONES) {
+      await ir(`/${seccion}?para=${c.key}`)
+      const n = await ev(`document.querySelectorAll('main .tarjeta').length`)
+      comprobar(`${seccion}: ${c.key} enseña solo las suyas`, n === c[campo].length, `${n} de ${c[campo].length}`)
+    }
+    await ev(`document.querySelector('.colecciones [aria-pressed="true"]').click()`)
+    await esperar(400)
+    comprobar(`${seccion}: volver a pulsarla enseña todas`, await ev(`location.search === '' && document.querySelectorAll('main .tarjeta').length === 18`))
+  }
+})
+
+// La ficha de un componente se lleva la petición entera, con el enlace a su código.
+grupo('petición de un componente', async ({ ir, ev, copiado, comprobar }) => {
+  await ir('/components/curvas-nivel')
+  await ev(`[...document.querySelectorAll('main button')].find((b) => b.textContent.trim() === ${J(TEXTOS.es.agenteCopiar)}).click()`)
+  await esperar(200)
+  const texto = await copiado()
+  comprobar('se copia con su código y su licencia', texto.includes('CurvasNivel.jsx') && texto.includes('MIT'), `${texto.length} letras`)
+})
 
 grupo('quién lo hace', async ({ ir, ev, comprobar }) => {
   await ir('/')

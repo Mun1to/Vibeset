@@ -71,7 +71,7 @@ export default function Quiz({ t, lang, open, onClose, onSeeLanguage }) {
                 <button
                   key={o.label}
                   onClick={() => pick(o)}
-                  className="pulsable text-left border border-linea bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3.5 text-sm font-medium cursor-pointer hover:border-blue-500 hover:bg-blue-500/5"
+                  className="pulsable text-left rounded-[12px] border border-linea bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3.5 text-sm font-medium cursor-pointer hover:border-blue-500 hover:bg-blue-500/5"
                 >
                   {o.label}
                 </button>

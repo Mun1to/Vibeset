@@ -80,7 +80,7 @@ export default function GlosarioView({ lang }) {
             </Link>
             <div className="mt-2 flex flex-wrap items-end justify-between gap-x-9 gap-y-6">
               <div>
-                <h1 className="text-3xl sm:text-[2.75rem] font-extrabold tracking-tight leading-[1.1] text-balance">{d.nombre}</h1>
+                <h1 className="titulo-seccion">{d.nombre}</h1>
                 <p className="mt-3 text-base text-tinta max-xl:max-w-[52ch] text-pretty">{d.frase}</p>
               </div>
               <Link to={rutaDe('guia', 'first-link', lang)} className="boton-1 w-full sm:w-auto">{t.quienEmpezar}</Link>
@@ -177,7 +177,7 @@ function Definicion({ p, lang }) {
   return (
     <>
       <p className="xl:mt-5 text-base xl:text-lg xl:leading-relaxed text-tinta max-w-[60ch] text-pretty">{d.def}</p>
-      <figure className="mt-5 xl:mt-7 max-w-[42rem] border border-linea bg-zinc-50 dark:bg-zinc-950">
+      <figure className="mt-5 xl:mt-7 max-w-[42rem] overflow-hidden rounded-[16px] border border-linea bg-zinc-50 dark:bg-zinc-950">
         <figcaption className="px-4 xl:px-5 py-2.5 border-b border-linea text-sm text-tinta-fuerte text-pretty">{d.donde}</figcaption>
         <pre className="px-4 xl:px-5 py-3.5 xl:py-5 font-mono text-sm xl:text-base leading-relaxed text-tinta whitespace-pre-wrap [overflow-wrap:anywhere]">
           {d.asi.split('\n').map((linea, i) => (

@@ -16,7 +16,7 @@ import { rutaDe } from '../lib/rutas'
 function Dato({ titulo, children, mono = false, className = '' }) {
   return (
     <div className={`border-t border-linea pt-3 ${className}`}>
-      <div className="text-[12px] font-bold uppercase tracking-wider text-tinta-suave mb-1">{titulo}</div>
+      <div className="text-base font-bold text-tinta mb-1">{titulo}</div>
       <div className={`text-sm text-tinta-fuerte leading-relaxed ${mono ? 'font-mono' : ''}`}>
         {children}
       </div>
@@ -47,7 +47,7 @@ export default function LanguageDetail({ t, lang, nombre, fav, onToggleFav, enCo
 
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-3xl font-extrabold tracking-tight flex items-center gap-3">
+          <h1 className="titulo-ficha flex items-center gap-3">
             <span className="w-1.5 h-7 shrink-0" style={{ background: l.color[0] }} />
             {l.name}
           </h1>
@@ -79,7 +79,7 @@ export default function LanguageDetail({ t, lang, nombre, fav, onToggleFav, enCo
 
       {/* El ejemplo de código es lo primero que la gente mira: cómo se ve de
           verdad el lenguaje, no cómo se lo cuentan. */}
-      <div className="mt-8 overflow-hidden border border-linea bg-zinc-950">
+      <div className="mt-8 overflow-hidden rounded-[16px] border border-linea bg-zinc-950">
         {/* El nombre del archivo hace de rotulo, sin los tres puntos de
             macOS: la barra de color del lenguaje ya identifica la ficha. */}
         <div className="flex items-center gap-2.5 px-3.5 py-3 border-b border-zinc-800">

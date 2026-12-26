@@ -56,15 +56,15 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
             {/* Hay nombres que son una sola palabra larguísima (`requestAnimationFrame`): en un
                 móvil el título baja un escalón y, si no cabe al lado, los botones van debajo. */}
             <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-balance">{nombreDe(item, lang)}</h1>
+              <h1 className="titulo-ficha">{nombreDe(item, lang)}</h1>
               <div className="flex items-center gap-2 shrink-0">
                 <CopiarEnlace t={t} />
                 <FavButton active={fav} onClick={onToggleFav} label={t.favoritos} grande />
               </div>
             </div>
-            <p className="mt-3 text-base text-tinta max-w-[62ch] text-pretty">{item[lang].what}</p>
+            <p className="mt-3 text-lg text-tinta max-w-[54ch] text-pretty">{item[lang].what}</p>
 
-            <div className="relative border border-linea mt-6">
+            <div className="relative overflow-hidden rounded-[20px] border border-linea-viva mt-6">
               <ConceptDemo nombre={item.name} lang={lang} grande roto={roto} />
             </div>
 
@@ -86,7 +86,7 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
           {/* Una sola ficha destacada, con su demo en marcha: es lo siguiente que hay
               que mirar, no un escaparate. Lo demás va al pie, en una línea. */}
           <section className="order-6 mt-10 grid grid-cols-1 sm:grid-cols-[20rem_minmax(0,1fr)] gap-x-7 gap-y-4 sm:items-center">
-            <div className="border border-linea sm:order-first order-last">
+            <div className="overflow-hidden rounded-[16px] border border-linea-viva sm:order-first order-last">
               <ConceptDemo key={extra.sigue} nombre={sigue.name} lang={lang} suelta />
             </div>
             <div>
@@ -102,7 +102,7 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
         <div className="contents xl:block xl:min-w-0">
           <div className="order-2 mt-8 xl:mt-0">
             <CopiarAgente t={t} texto={item.prompt[lang]} />
-            <p data-copiar className="mt-4 text-sm text-tinta text-pretty">{item.prompt[lang]}</p>
+            <p data-copiar className="mt-4 text-base text-tinta text-pretty">{item.prompt[lang]}</p>
           </div>
 
           <Comprueba
@@ -113,7 +113,7 @@ export default function ConceptDetail({ t, lang, item, vecinos, piezas, fav, onT
 
           <div className="order-4 mt-9">
             <h2 className="text-lg font-bold tracking-tight">{t.fallaTitulo}</h2>
-            <p className="mt-2 text-sm text-tinta text-pretty"><Texto texto={extra.falla[lang]} /></p>
+            <p className="mt-2 text-base text-tinta text-pretty"><Texto texto={extra.falla[lang]} /></p>
           </div>
         </div>
       </div>

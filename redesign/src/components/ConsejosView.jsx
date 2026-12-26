@@ -52,7 +52,7 @@ export default function ConsejosView({
     <section className="px-6 sm:px-10 py-12 max-w-[1800px] mx-auto">
       <div className="flex flex-wrap items-baseline justify-between gap-4 mb-2">
         <div className="flex items-baseline gap-3 min-w-0">
-          <h1 className="text-3xl font-extrabold tracking-tight">{t.consejosTitle}</h1>
+          <h1 className="titulo-seccion">{t.consejosTitle}</h1>
           {/* En pruebas: se dice con una palabra, no con una pegatina */}
           <span className="font-mono text-[12px] uppercase tracking-widest text-ambar">
             {t.beta}

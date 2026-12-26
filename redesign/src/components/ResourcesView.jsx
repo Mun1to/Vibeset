@@ -42,7 +42,7 @@ export default function ResourcesView({ t, lang, groups, onClear, favorites, onT
   return (
     <section className="px-6 sm:px-10 py-12 max-w-[1800px] mx-auto">
       <div className="flex flex-wrap items-baseline justify-between gap-4 mb-2">
-        <h1 className="text-3xl font-extrabold tracking-tight">{t.resTitle}</h1>
+        <h1 className="titulo-seccion">{t.resTitle}</h1>
         <span className="font-mono text-xs text-tinta-suave shrink-0 ml-auto">{t.deTotal(total)}</span>
       </div>
       <p className="text-tinta-fuerte mb-8 max-w-[62ch] text-pretty">{t.resSub} {t.resMirado(fechaLarga(REVISADOS, lang))}</p>
