@@ -516,7 +516,7 @@ const ITEMS_EN_VIVO = [
     origin: 'propio',
     clase: 'pieza',
     component: 'HeaderPildora',
-    name: 'Header de píldora deslizante',
+    name: 'Menú de píldora deslizante',
     nameEn: 'Sliding pill header',
     url: null,
     install: null,

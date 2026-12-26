@@ -1,4 +1,4 @@
-// El nombre de una pieza de la casa sí se traduce: «Header de píldora deslizante»
+// El nombre de una pieza de la casa sí se traduce: «Menú de píldora deslizante»
 // en inglés no dice nada. Los de canvasui y arlan no tienen `nameEn` porque son
 // nombres propios (Bubble, Cloth) y esos no se traducen.
 //
