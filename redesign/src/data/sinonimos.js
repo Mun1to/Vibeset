@@ -13,7 +13,7 @@
 export const SINONIMOS = [
   // Piezas de una página
   {
-    dicen: ['desplegable', 'eso que se despliega', 'que se abre y se cierra', 'plegable', 'acordeón', 'preguntas frecuentes', 'preguntas y respuestas', 'dropdown', 'collapsible', 'expandable', 'faq', 'accordion', 'questions and answers', 'show more'],
+    dicen: ['desplegable', 'eso que se despliega', 'que se abre y se cierra', 'plegable', 'acordeón', 'pregunta que se abre al pulsar', 'preguntas frecuentes', 'preguntas y respuestas', 'dropdown', 'collapsible', 'expandable', 'faq', 'accordion', 'question that opens when you click', 'questions and answers', 'show more'],
     lleva: ['components/acordeonFaq', 'components/menuRamas'],
   },
   {
@@ -177,7 +177,7 @@ export const SINONIMOS = [
     lleva: ['concepts/responsive-mobile-first', 'skills/revisar-responsive', 'concepts/container-queries'],
   },
   {
-    dicen: ['va lento', 'va lenta', 'tarda en cargar', 'velocidad', 'rendimiento', 'optimizar', 'que cargue más rápido', 'imágenes que tardan', 'slow', 'performance', 'speed', 'faster', 'slow images', 'optimize'],
+    dicen: ['va lento', 'va lenta', 'tarda en cargar', 'velocidad', 'rendimiento', 'optimizar', 'que cargue más rápido', 'imágenes que tardan', 'slow', 'performance', 'speed', 'faster', 'load fast', 'slow images', 'optimize'],
     lleva: ['concepts/core-web-vitals', 'concepts/lazy-loading', 'concepts/animate-transform-opacity'],
   },
   {
@@ -219,8 +219,8 @@ export const SINONIMOS = [
     lleva: ['resources/HyperUI', 'resources/Flowbite', 'resources/Cruip', 'resources/shadcn blocks'],
   },
   {
-    dicen: ['que no parezca hecha con ia', 'que no parezca de plantilla', 'parece genérica', 'se ve cutre', 'mejorar el diseño', 'does not look ai made', 'looks generic', 'make it look better', 'better design'],
-    lleva: ['guia/not-a-template', 'skills/frontlaxweb', 'resources/Saaspo'],
+    dicen: ['que no parezca hecha con ia', 'que no parezca de plantilla', 'parece genérica', 'se ve cutre', 'mejorar el diseño', 'does not look ai made', 'does not look like a template', 'looks generic', 'make it look better', 'better design'],
+    lleva: ['guia/not-a-template', 'skills/frontlaxweb', 'components/galeriaPaneles', 'concepts/parallax', 'components/cartaMetal', 'components/textoDestello', 'concepts/kinetic-typography', 'resources/Saaspo'],
   },
 
   // Tareas

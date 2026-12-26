@@ -174,12 +174,18 @@ function puntosDeFrase(escritas, frase) {
   return parte.every(Boolean) ? A_MEDIAS * Math.min(1, suma(escritas) / suma(frase)) * media(parte) : 0
 }
 
+const estaEntera = (escritas, frase) => frase.every((f) => escritas.some((e) => parecido(e, f) > 0.9))
+
 function porComoSeDice(escritas) {
   const puntos = new Map()
   let mejor = 0
   let falta = false
+  // «Que no parezca de plantilla» lleva dentro «plantilla», que pide justo lo contrario: lo
+  // que ya está en una frase más larga no cuenta otra vez por su cuenta.
+  const largas = DICEN.flatMap((g) => g.frases).filter((f) => f.length > 1 && estaEntera(escritas, f))
+  const yaDicha = (frase) => largas.some((f) => f.length > frase.length && estaEntera(f, frase))
   for (const grupo of DICEN) {
-    const suyos = Math.max(...grupo.frases.map((f) => puntosDeFrase(escritas, f)))
+    const suyos = Math.max(0, ...grupo.frases.filter((f) => !yaDicha(f)).map((f) => puntosDeFrase(escritas, f)))
     if (!suyos) continue
     // A media palabra todavía no se sabe qué busca, así que no se dice que falta.
     if (suyos > mejor) { mejor = suyos; falta = grupo.falta && suyos > A_MEDIAS }
