@@ -386,7 +386,7 @@ const Baja = () => (
 function Mando({ fila, valor, destino }) {
   if (fila.tipo === 'boton') {
     return (
-      <a href={destino} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-10 px-4 text-sm font-semibold text-white bg-[#1a7f37] hover:bg-[#116329]">
+      <a href={destino} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-10 px-4 text-sm font-semibold text-white hover:brightness-90" style={{ background: fila.color ?? '#1a7f37' }}>
         {valor}
       </a>
     )

@@ -1286,8 +1286,8 @@ export const ENCARGOS = [
           tipo: 'panel',
           titulo: 'Download VS Code',
           filas: [
-            { tipo: 'campo', rotulo: 'Windows', valor: 'Windows', es: 'Pulsa el botón de Windows, abre lo descargado y di que sí a todo', en: 'Press the Windows button, open the download and accept each screen' },
-            { tipo: 'campo', rotulo: 'Mac', valor: 'Mac', es: 'Arrastra el programa a la carpeta Aplicaciones', en: 'Drag the program into the Applications folder' },
+            { tipo: 'boton', color: '#0067b8', valor: 'Windows', es: 'Pulsa Windows, abre lo que se descarga y sigue los pasos', en: 'Press Windows, open the download and follow the steps' },
+            { tipo: 'boton', color: '#0067b8', valor: 'Mac', es: 'Pulsa Mac y arrastra el programa a la carpeta Aplicaciones', en: 'Press Mac and drag the program into the Applications folder' },
           ],
         },
         es: {

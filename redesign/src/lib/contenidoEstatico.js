@@ -285,6 +285,8 @@ const guia = (t, lang) => `
   ${p(t.guiaSub)}
   <h2>${esc(t.encargosTitulo)}</h2>
   ${ul(ENCARGOS.map((e) => a(rutaDe('guia', e.key, lang), e[lang].nombre) + nota(e[lang].frase)))}
+  <h2>${esc(t.guiaCasos)}</h2>
+  ${ul(CASOS.map((c) => a(rutaDe('guia', c.key, lang), c[lang].nombre) + nota(c[lang].frase)))}
   <h2>${esc(t.guiaNivelRotulo)}</h2>
   ${ul(NIVELES.map((n) => `<b>${esc(n[lang].nombre)}</b>${nota(n[lang].pie)}`))}
   ${PASOS.map((paso) => {

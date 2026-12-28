@@ -2,11 +2,14 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { ArrowUpRight, Plus } from 'lucide-react'
 import { NIVELES, NIVEL_POR_DEFECTO, PASOS, leToca } from '../data/guia'
+import { CASOS } from '../data/casos'
 import { ENCARGOS } from '../data/encargos'
 import { TEXTOS } from '../data/i18nDentro'
 import { leerAvance } from '../lib/encargo'
 import { trozosDe } from '../lib/marcado'
 import { rutaDe, slugLenguaje } from '../lib/rutas'
+import vscodeEs from '../assets/vscode-es.webp'
+import vscodeEn from '../assets/vscode-en.webp'
 import { Nudos } from './Plano'
 import { Pagina } from './encargo/Muestras'
 import { useAncho, useEjemplo } from './encargo/ejemplos'
@@ -49,6 +52,25 @@ function Vista({ encargo, lang, delante }) {
   )
 }
 
+// Los dos encargos que no acaban en una página enseñan otra cosa: el archivo de normas que te
+// llevas y el editor en el que estrenas agente.
+const NORMAS = {
+  es: ['Los textos, en español.', 'No añadas librerías sin preguntarme.', 'Pruébala en el móvil antes de decir que está.'],
+  en: ['Keep every text in English.', 'Ask me before adding a library.', 'Try it on a phone before you say it is done.'],
+}
+
+function Otra({ cual, lang }) {
+  if (cual === 'first-agent') {
+    return <img className="gu-vista gu-editor" src={lang === 'es' ? vscodeEs : vscodeEn} width="1000" height="640" alt="" loading="lazy" data-demo />
+  }
+  return (
+    <div className="gu-vista gu-normas" aria-hidden="true" data-demo>
+      <b>AGENTS.md</b>
+      <ul>{NORMAS[lang].map((x) => <li key={x}>{x}</li>)}</ul>
+    </div>
+  )
+}
+
 function Encargo({ encargo, lang, t, delante }) {
   const [hechos, setHechos] = useState(0)
   useEffect(() => setHechos(leerAvance(encargo.key).hechos.length), [encargo.key])
@@ -66,7 +88,7 @@ function Encargo({ encargo, lang, t, delante }) {
           <span>{t.encargoCuantos(total)}</span>
         </div>
       </div>
-      {encargo.acabada && <Vista encargo={encargo} lang={lang} delante={delante} />}
+      {encargo.acabada ? <Vista encargo={encargo} lang={lang} delante={delante} /> : <Otra cual={encargo.key} lang={lang} />}
     </article>
   )
 }
@@ -114,6 +136,20 @@ export default function GuiaView({ lang }) {
             {ENCARGOS.filter((e) => e !== delante).map((e) => <Encargo key={e.key} encargo={e} lang={lang} t={t} />)}
           </div>
         </div>
+      </section>
+
+      <section className="gu-casos">
+        <h2>{t.guiaCasos}</h2>
+        <ul>
+          {CASOS.map((c) => (
+            <li key={c.key}>
+              <Link to={rutaDe('guia', c.key, lang)}>
+                <h3>{c[lang].nombre}</h3>
+                <p>{c[lang].frase}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="gu-leer">
