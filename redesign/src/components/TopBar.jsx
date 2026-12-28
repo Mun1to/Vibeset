@@ -7,7 +7,7 @@ import Logo from './Logo'
 import Buscador from './Buscador'
 import BotonGitHub from './BotonGitHub'
 import { rutaDe } from '../lib/rutas'
-import { usePuertaALaVista } from '../lib/puerta'
+import { useEmpezada, usePuertaALaVista } from '../lib/puerta'
 
 // El panel que se asoma al pasar por una sección cuenta cuántas fichas tiene
 // cada grupo, así que su módulo (`lib/vistazo.js`) importa el catálogo entero.
@@ -191,6 +191,7 @@ export default function TopBar({
   const [menu, setMenu] = useState(false)
   const orden = nuevo ? ORDEN_NUEVO : ORDEN_MENU
   const t = nuevo ? { ...textos, nav: { ...textos.nav, concepts: textos.conceptos } } : textos
+  const empezada = useEmpezada(activeNav)
 
   // Una sola acción azul por pantalla. En la portada, la barra lleva el botón solo mientras
   // el grande no se ve (en el móvil, siempre: allí el grande no existe). En las demás
@@ -320,7 +321,7 @@ export default function TopBar({
                   onClick={() => setMenu(false)}
                   className={`${enPortada ? 'boton-1 max-sm:order-1 max-sm:ml-auto' : 'boton-2 max-xl:hidden'} boton-barra asoma`}
                 >
-                  {t.empezar}
+                  {empezada ? t.seguirWeb : t.empezar}
                 </Link>
               )}
               {/* Entra en `xl` (1280) desde el 2026-08-23. Estuvo en 1620 por una

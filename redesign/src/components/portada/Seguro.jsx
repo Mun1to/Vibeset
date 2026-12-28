@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useEjemplo } from '../encargo/ejemplos'
 
 // La calculadora de `/start/check`, ya usada: la que dio la IA y la arreglada, con la misma
-// cuenta hecha. Va aislada, sin acceso a esta página, y se puede tocar.
+// cuenta hecha. Va aislada, sin acceso a esta página, y se puede tocar. Delante de la mala se
+// pregunta y no se cuenta: el botón de al lado invita a cazar justo ese fallo.
 const pieza = { key: 'check' }
 export default function Seguro({ p, lang }) {
   const [bien, setBien] = useState(false)
@@ -17,7 +18,7 @@ export default function Seguro({ p, lang }) {
       <div className="po-calcula" data-demo>
         {usada && <iframe key={String(bien)} title={p.cuenta.nombre} srcDoc={usada} sandbox="allow-scripts allow-forms" />}
       </div>
-      <p role="status" className={bien ? 'po-bien' : 'po-mal'}>{p.cuenta.dice[Number(bien)]}</p>
+      <p role="status" className={bien ? 'po-bien' : undefined}>{p.cuenta.dice[Number(bien)]}</p>
     </div>
   )
 }

@@ -8,7 +8,7 @@ export const PORTADA = {
     ventana: 'Piezas del catálogo', copiar: 'Copiar para tu agente', ficha: 'Ver su ficha',
     agentes: '¿Ya usas un agente?', agentesSub: 'Pega esta orden y buscará él las piezas aquí mientras construyes.',
     pregunta: 'busca un acordeón accesible en Vibeset', respuesta: ['Buscando en el catálogo…', 'Encontrado: Acordeón de preguntas', 'Licencia MIT, funciona con el teclado'],
-    copiarOrden: 'Copiar la orden', otros: 'En Codex, Cursor y los demás',
+    copiarOrden: 'Copiar la orden', pegarOrden: 'Pégala en la terminal y pulsa Intro.', otros: 'En Codex, Cursor y los demás',
     dudas: 'Lo que pregunta todo el mundo',
     faq: [
       { q: '¿Tengo que saber programar?', a: 'No. Empiezas pidiéndole la web a una IA desde el navegador. Cada palabra rara se explica la primera vez que sale.' },
@@ -30,7 +30,7 @@ export const PORTADA = {
     cuenta: {
       nombre: 'Repartir una cuenta', lados: ['La que dio la IA', 'Arreglada'],
       campos: { '#total': '25,50', '#personas': '2' }, boton: '#calcular',
-      dice: ['25,50 € entre dos son 12,75 €. Se ha comido los céntimos.', '12,75 € cada uno. Ahora sí.'],
+      dice: ['25,50 € entre dos. ¿Te cuadra?', 'Eran 12,75 €. Se había comido los céntimos.'],
     },
   },
   en: {
@@ -41,7 +41,7 @@ export const PORTADA = {
     ventana: 'Pieces from the catalog', copiar: 'Copy for your agent', ficha: 'See its page',
     agentes: 'Already using an agent?', agentesSub: 'Paste this command and it will look for pieces here while you build.',
     pregunta: 'find an accessible accordion on Vibeset', respuesta: ['Searching the catalog…', 'Found: FAQ accordion', 'MIT licence, works with the keyboard'],
-    copiarOrden: 'Copy the command', otros: 'In Codex, Cursor and the rest',
+    copiarOrden: 'Copy the command', pegarOrden: 'Paste it in your terminal and press Enter.', otros: 'In Codex, Cursor and the rest',
     dudas: 'What everybody asks',
     faq: [
       { q: 'Do I need to know how to code?', a: 'No. You start by asking an AI for the website from your browser. Every odd word is explained the first time it shows up.' },
@@ -63,7 +63,7 @@ export const PORTADA = {
     cuenta: {
       nombre: 'Split a bill', lados: ['The one the AI gave', 'Fixed'],
       campos: { '#total': '1,250', '#people': '5' }, boton: '#calc',
-      dice: ['$1,250 between five is $250. It misread the comma.', '$250 each. Now it is right.'],
+      dice: ['$1,250 between five. Does that look right?', 'It was $250 each. It had misread the comma.'],
     },
   },
 }

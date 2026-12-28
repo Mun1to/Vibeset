@@ -10,7 +10,7 @@ import { ORDEN_MCP, PORTADA } from '../../data/portada'
 import { TEXTOS } from '../../data/i18nDentro'
 import { rutaDe } from '../../lib/rutas'
 import { useEsOscuro } from '../../lib/tema'
-import { avisarPuerta } from '../../lib/puerta'
+import { avisarPuerta, useEmpezada } from '../../lib/puerta'
 import { EJEMPLOS_PORTADA } from '../../lib/portada'
 import { Nudos } from '../Plano'
 import './portada.css'
@@ -68,6 +68,7 @@ export default function Portada({ t, lang, totals }) {
   const oscuro = useEsOscuro()
   const dentro = { ...t, ...TEXTOS[lang] }
   const { skill, consejo } = VITRINA[lang]
+  const empezada = useEmpezada()
   // Mientras se ve el botón grande, el de la barra no sale.
   const grande = useRef(null)
   useEffect(() => {
@@ -97,7 +98,7 @@ export default function Portada({ t, lang, totals }) {
             <h1>{p.titulo.map((l) => <span key={l}>{l} </span>)}</h1>
             <p className="po-sub">{p.sub}</p>
             <div ref={grande} className="po-botones">
-              <Link to={rutaDe('guia', 'first-link', lang)} className="boton-1">{p.empezar}</Link>
+              <Link to={rutaDe('guia', 'first-link', lang)} className="boton-1">{empezada ? t.seguirWeb : p.empezar}</Link>
               <Link to={rutaDe('components', null, lang)} className="boton-2">{p.ver}</Link>
             </div>
             <p className="po-promesa">{p.promesa}</p>
@@ -135,7 +136,7 @@ export default function Portada({ t, lang, totals }) {
           <div>
             <h2>{p.agentes}</h2>
             <p className="po-sub">{p.agentesSub}</p>
-            <CopiarAgente t={t} texto={ORDEN_MCP} etiqueta={p.copiarOrden} clase="boton-1 po-blanco">
+            <CopiarAgente t={dentro} texto={ORDEN_MCP} etiqueta={p.copiarOrden} pegar={p.pegarOrden} clase="boton-1 po-blanco" className="po-orden-mcp">
               <a href="/api/mcp" target="_blank" rel="noreferrer" className="boton-2 po-otros">{p.otros}</a>
             </CopiarAgente>
           </div>

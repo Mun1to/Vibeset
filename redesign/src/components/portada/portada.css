@@ -83,7 +83,7 @@
 .po-igual { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
 .po-blanco { margin-top: 1.7rem; min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.0625rem; background: #fff; color: #173a9e; }
 .po-blanco:hover { background: #e6edff; }
-.po-hueco { min-height: 36rem; }
+.po-hueco { min-height: 40rem; }
 .po-prueba { width: min(100%, 420px); margin-inline: auto; padding: 1.25rem; border-radius: 24px; background: #0c0d10; box-shadow: 0 34px 70px -24px rgb(5 16 60 / .8); }
 .po-dos { display: grid; grid-template-columns: 1fr 1fr; }
 .po-dos button { min-height: 2.75rem; font-size: 1rem; font-weight: 600; color: #a1a1aa; border-bottom: 3px solid rgb(255 255 255 / .14); cursor: pointer; transition: 160ms; }
@@ -92,7 +92,8 @@
 .po-calcula { margin-top: 1rem; height: 468px; border-radius: 14px; overflow: hidden; background: #f2f4f8; }
 .po-calcula iframe { display: block; width: 360px; height: 468px; margin-inline: auto; border: 0; }
 .po-prueba > p { min-height: 3.2em; margin-top: 1rem; font-size: 1.0625rem; font-weight: 600; text-wrap: pretty; }
-.po-mal { color: #ff9d9d; } .po-bien { color: #7ee2a8; }
+.po-prueba > p { color: #fff; } .po-prueba > .po-bien { color: #7ee2a8; }
+.po-azul :is([role="status"] > p, .solo-tactil) { color: #fff; }
 .po-papel { background: var(--v-suelo); }
 .po-centro { text-align: center; margin-bottom: clamp(2rem, 4vw, 3.5rem) !important; }
 
@@ -126,7 +127,9 @@
 .po-terminal i { font-style: normal; font-weight: 700; color: #7db2ff; }
 .po-terminal .po-dicho { margin-top: .35rem; color: #7ee2a8; }
 .po-terminal .po-dicho:nth-of-type(3) { margin-top: .9rem; color: #a1a1aa; }
-.po-otros { margin-top: 1.7rem; min-height: 3.25rem; }
+/* Lo que dice dónde se pega, justo debajo del botón que se ha pulsado. */
+.po-orden-mcp > :nth-child(2) { order: 1; width: 100%; }
+.po-otros { margin-top: 1rem; min-height: 3.25rem; }
 .po-papel:last-child { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
 .po-dudas { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
 .po-dudas > :first-child { position: sticky; top: 7rem; }
@@ -151,7 +154,9 @@
 @media (max-width: 40rem) {
   .po-rejilla { gap: .7rem; }
   .po-tarjeta { padding: 1rem; border-radius: 16px; }
-  .po-tarjeta > p, .po-flecha, .po-rotulo > svg:first-child { display: none; }
+  .po-flecha, .po-rotulo > svg:first-child { display: none; }
+  .po-tarjeta > p { font-size: .9375rem; line-height: 1.35; text-wrap: pretty; } .po-tarjeta > .po-muestra { margin-top: auto; }
+  .po-tarjeta > p { padding-bottom: .8rem; }
   .po-rotulo { justify-content: space-between; } .po-rotulo h3 { font-size: 1.0625rem; } .po-rotulo span { font-size: .9375rem; }
   .po-muestra { height: auto; aspect-ratio: 16 / 10; margin-top: .8rem; }
   .po-muestra :is(.po-orden, pre) { display: grid; align-content: center; padding: .6rem .7rem; font-size: .8125rem; }
@@ -159,7 +164,7 @@
   .po-orden b { margin: 0; font-size: .8125rem; }
   .po-muestra blockquote { padding: .8rem; font-size: 1.0625rem; }
   .po-prueba { padding: 1rem .75rem; }
-  .po-calcula { height: 440px; } .po-calcula iframe { width: 360px; margin-inline: calc(50% - 180px); }
+  .po-calcula iframe { width: 360px; margin-inline: calc(50% - 180px); }
   .po-botones > *, .po-pie :is(.boton-1, .boton-2), .po-blanco { width: 100%; }
 }
 /* La pausa del logo, por encima de la ventana y no pisándole el borde. */
