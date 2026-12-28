@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import { ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Plus } from 'lucide-react'
 import { NIVELES, NIVEL_POR_DEFECTO, PASOS, leToca } from '../data/guia'
 import { CASOS } from '../data/casos'
 import { ENCARGOS } from '../data/encargos'
@@ -159,7 +159,7 @@ export default function GuiaView({ lang }) {
             <li key={c.key}>
               <Link to={rutaDe('guia', c.key, lang)}>
                 <Terminal lineas={c[lang].muestra} />
-                <h3>{c[lang].nombre}</h3>
+                <h3>{c[lang].nombre} <ArrowRight size={22} aria-hidden="true" /></h3>
                 <p>{c[lang].frase}</p>
               </Link>
             </li>

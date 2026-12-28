@@ -46,12 +46,13 @@
 .gu-casos a:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
 .gu-casos .gu-terminal { padding: 1.5rem 1.6rem; border-radius: 18px; font-size: clamp(.9375rem, 1.3vw, 1.0625rem); box-shadow: 0 24px 50px -28px rgb(5 16 60 / .9); transition: translate 200ms cubic-bezier(.2, .8, .2, 1); }
 .gu-casos a:hover .gu-terminal { translate: 0 -4px; }
-.gu-casos h3 { margin-top: 1.1rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; }
-.gu-casos a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.gu-casos h3 { display: flex; align-items: center; gap: .5rem; margin-top: 1.1rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -.025em; }
+.gu-casos h3 svg { flex: none; transition: translate 200ms cubic-bezier(.2, .8, .2, 1); }
+.gu-casos a:hover h3 svg { translate: 5px 0; }
 .gu-casos a > p { margin-top: .3rem; max-width: 46ch; font-size: 1.0625rem; line-height: 1.5; color: #eaf0ff; text-wrap: pretty; }
 
-.gu-leer { background: var(--v-suelo); padding-block: clamp(1.6rem, 3vw, 2.4rem) calc(var(--lamina) + clamp(1.6rem, 3vw, 2.4rem)); }
-.gu-leer > details { width: min(860px, 100% - 2 * clamp(1.1rem, 4vw, 3rem)); margin-inline: auto; }
+.gu-leer { background: var(--v-suelo); padding-block: 1.6rem; }
+.gu-leer > details { width: var(--ancho); margin-inline: auto; }
 .gu-abre h2 { flex: 1; font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
 .gu-abre:hover h2 { color: var(--v-acento); }
 .gu-leer .gu-abre span { font-size: 1.0625rem; }
@@ -72,6 +73,12 @@
 @media (max-width: 40rem) {
   .gu-canal { width: 100%; }
   .gu-niveles { flex-direction: column; }
+  /* En el móvil los casos son cuatro renglones: con sus terminales eran dos pantallas más. */
+  .gu-casos .gu-terminal { display: none; }
+  .gu-casos ul { gap: 0; }
+  .gu-casos li { border-top: 1px solid rgb(255 255 255 / .3); }
+  .gu-casos a { padding-block: 1.1rem; border-radius: 0; }
+  .gu-casos h3 { justify-content: space-between; margin-top: 0; font-size: 1.375rem; }
   .gu-leer summary { flex-wrap: wrap; gap: .2rem 1rem; }
   .gu-leer summary h3 { flex-basis: 75%; }
   .gu-leer summary span { order: 3; flex-basis: 100%; }
