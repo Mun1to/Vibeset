@@ -339,6 +339,30 @@ for (const e of ENCARGOS) {
   }
 }
 
+// El archivo de normas se escribe con lo que se rellena, y la captura del programa llega.
+grupo('encargos nuevos: el archivo y la captura', async ({ ir, ev, escribir, copiado, comprobar }) => {
+  const reglas = ENCARGOS.find((x) => x.key === 'your-rules')
+  const suyo = reglas.campos[0].es.ejemplo
+  await ir('/start/your-rules?paso=1')
+  await escribir('main textarea', suyo)
+  await esperar(300)
+  comprobar('el archivo lleva lo escrito', (await ev(`document.querySelector('main pre').textContent`)).includes(suyo))
+
+  const paso = reglas.pasos.findIndex((p) => p.id === 'anade')
+  await ir(`/start/your-rules?paso=${paso + 1}`)
+  await escribir('main textarea', 'Una norma nueva')
+  await ev(`[...document.querySelectorAll('main button')].find((b) => b.textContent.trim() === ${J(reglas.pasos[paso].es.copiar)}).click()`)
+  await esperar(200)
+  comprobar('la norma nueva viaja en el mensaje', (await copiado()).includes('- Una norma nueva'))
+
+  const abre = ENCARGOS.find((x) => x.key === 'first-agent').pasos.findIndex((p) => p.id === 'abre')
+  for (const idioma of ['', '/en']) {
+    await ir(`${idioma}/start/first-agent?paso=${abre + 1}`)
+    await esperar(400)
+    comprobar(`la captura se ve (${idioma ? 'en' : 'es'})`, await ev(`document.querySelector('main figure img')?.naturalWidth`) === 1000)
+  }
+})
+
 // Lo que se elige en vez de escribirse: llega a la petición con todas sus palabras, un color
 // propio también, y lo que venga escrito por otro en el enlace no pasa.
 grupo('las tres decisiones', async ({ ir, ev, copiado, otroAparato, comprobar }) => {

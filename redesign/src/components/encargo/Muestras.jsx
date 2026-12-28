@@ -4,6 +4,7 @@ import { Cota } from '../Plano'
 import { huecosDe, rellenar, trozosDePlantilla, valoresDe } from '../../lib/encargo'
 import { conAncho, corteLimpio } from '../../lib/marco'
 import { useAncho, useEjemplo } from './ejemplos'
+import { Archivo, Captura } from './Piezas'
 
 // Lo que tiene que salir en cada paso de un encargo, al lado de lo que hay que hacer.
 
@@ -453,7 +454,10 @@ export function Navegador({ encargo, ejemplo, usuario, lang, corta }) {
   )
 }
 
-const TIPOS = { huecos: Huecos, peticion: Peticion, telefono: Telefono, ventana: VentanaDelPaso, compara: Compara, panel: Panel }
+const TIPOS = {
+  huecos: Huecos, peticion: Peticion, telefono: Telefono, ventana: VentanaDelPaso, compara: Compara, panel: Panel,
+  archivo: Archivo, captura: Captura,
+}
 
 export default function Muestra(props) {
   const Tipo = TIPOS[props.muestra.tipo]

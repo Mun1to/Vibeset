@@ -1,5 +1,5 @@
 {
-  "porNacer": ["guia/first-agent", "guia/your-rules"],
+  "porNacer": [],
   "es": [
     {"q": "desplegable", "sirve": ["components/acordeonFaq", "components/menuRamas"]},
     {"q": "menú desplegable", "sirve": ["components/menuRamas", "components/headerPildora"]},
