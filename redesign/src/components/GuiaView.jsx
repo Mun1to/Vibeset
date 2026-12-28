@@ -8,8 +8,6 @@ import { TEXTOS } from '../data/i18nDentro'
 import { leerAvance } from '../lib/encargo'
 import { trozosDe } from '../lib/marcado'
 import { rutaDe, slugLenguaje } from '../lib/rutas'
-import vscodeEs from '../assets/vscode-es.webp'
-import vscodeEn from '../assets/vscode-en.webp'
 import { Nudos } from './Plano'
 import { Pagina } from './encargo/Muestras'
 import { useAncho, useEjemplo } from './encargo/ejemplos'
@@ -39,30 +37,46 @@ function Vista({ encargo, lang, delante }) {
   // La de delante enseña hasta el primer proyecto, que en estrecho ocupa más renglones.
   const h = delante ? (w < 400 ? 480 : 430) : 300
   const cabe = encargo.key === 'check'
-  const escala = cabe ? Math.min(0.92, w / 360) : delante ? 0.75 : h / 900
-  const ancho = cabe ? 360 : w / escala
+  // La que no parece de plantilla es una frase y un botón: se enseña con un ancho en el que
+  // caben los dos enteros en los dos idiomas, centrada en su propio color.
+  const lema = encargo.key === 'not-a-template'
+  const escala = cabe ? Math.min(0.92, w / 360) : lema ? Math.min((w - 32) / 640, h / 560) : delante ? 0.75 : h / 900
+  const ancho = cabe ? 360 : lema ? 640 : w / escala
   return (
     <div ref={caja} className="gu-vista" style={{ height: h }} aria-hidden="true" data-demo>
       {html && w > 0 && (
         <div style={{ position: 'absolute', inset: 0, marginInline: 'auto', width: ancho * escala }}>
-          <Pagina key={ancho} html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={900} escala={escala} corta={h / escala - 12} />
+          <Pagina key={ancho} html={html} titulo={encargo[lang].nombre} ancho={ancho} alto={lema ? h / escala : 900} escala={escala} corta={h / escala - 12} />
         </div>
       )}
     </div>
   )
 }
 
+// Una terminal de cuatro renglones: lo que se pide, lo que contesta, lo que sale bien y lo que
+// sale mal, cada uno por su primera letra.
+const TONOS = { '>': 'gu-pide', '✓': 'gu-bien', '✗': 'gu-mal', '#': 'gu-titulo', '·': 'gu-callado' }
+function Terminal({ lineas, className = '' }) {
+  return (
+    <div className={`gu-terminal ${className}`} aria-hidden="true" data-demo>
+      {lineas.map((l, i) => <p key={i} className={TONOS[l[0]]}>{l}</p>)}
+    </div>
+  )
+}
+
 // Los dos encargos que no acaban en una página enseñan otra cosa: el archivo de normas que te
-// llevas y el editor en el que estrenas agente.
+// llevas y lo que hace un agente cuando se le pide algo.
+const AGENTE = {
+  es: ['> Crea en esta carpeta una página con mi nombre y lo que sé hacer', '· Voy a crear un archivo. No toco nada más.', '✓ Creado index.html', 'Ábrelo con doble clic.'],
+  en: ['> Create a page in this folder with my name and what I can do', '· I will create one file and touch nothing else.', '✓ Created index.html', 'Double-click to open it.'],
+}
 const NORMAS = {
   es: ['Los textos, en español.', 'No añadas librerías sin preguntarme.', 'Pruébala en el móvil antes de decir que está.'],
   en: ['Keep every text in English.', 'Ask me before adding a library.', 'Try it on a phone before you say it is done.'],
 }
 
 function Otra({ cual, lang }) {
-  if (cual === 'first-agent') {
-    return <img className="gu-vista gu-editor" src={lang === 'es' ? vscodeEs : vscodeEn} width="1000" height="640" alt="" loading="lazy" data-demo />
-  }
+  if (cual === 'first-agent') return <Terminal lineas={AGENTE[lang]} className="gu-vista gu-agente" />
   return (
     <div className="gu-vista gu-normas" aria-hidden="true" data-demo>
       <b>AGENTS.md</b>
@@ -144,6 +158,7 @@ export default function GuiaView({ lang }) {
           {CASOS.map((c) => (
             <li key={c.key}>
               <Link to={rutaDe('guia', c.key, lang)}>
+                <Terminal lineas={c[lang].muestra} />
                 <h3>{c[lang].nombre}</h3>
                 <p>{c[lang].frase}</p>
               </Link>
@@ -153,7 +168,13 @@ export default function GuiaView({ lang }) {
       </section>
 
       <section className="gu-leer">
-        <h2>{t.guiaLeer}</h2>
+        {/* Plegado entero: diez renglones iguales eran media página de gris. */}
+        <details>
+        <summary className="gu-abre">
+          <h2>{t.guiaLeer}</h2>
+          <span>{t.guiaLeerCuantas(PASOS.length)}</span>
+          <Plus size={26} aria-hidden="true" />
+        </summary>
         <ol>
         {PASOS.map((paso) => {
           const d = paso[lang] ?? paso.es
@@ -239,6 +260,7 @@ export default function GuiaView({ lang }) {
           )
         })}
         </ol>
+        </details>
       </section>
 
       {quizOpen && (

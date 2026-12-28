@@ -257,6 +257,9 @@ grupo('guía', async ({ ir, ev, comprobar }) => {
 
   await ir('/start?nivel=cero')
   comprobar('el nivel se lee de la dirección', await nivel() === 'No he programado nunca', await nivel())
+  // Las lecturas van plegadas: hasta que no se abren, no se leen ellas ni sus marcas.
+  comprobar('las lecturas empiezan plegadas', await ev(`!document.body.innerText.includes('te lo puedes saltar')`))
+  await ev(`document.querySelector('.gu-abre').click()`)
   comprobar('marca lo que te puedes saltar en vez de esconderlo', await ev(`document.body.innerText.includes('te lo puedes saltar')`))
   // Dos glosarios: el de palabras básicas es solo del nivel cero, el de vocabulario de
   // agentes sale en los tres, porque ese no lo sabe nadie por haber programado.
