@@ -5,6 +5,13 @@ import { rutaDe } from './rutas.js'
 const REPO = 'https://github.com/Mun1to/Vibeset'
 const CATALOGO = ['concepts', 'components', 'skills', 'resources', 'consejos', 'languages']
 
+// Los casos de `/start`. El cuarto, el del MCP, sale arriba con su propio nombre. No se leen
+// de `casos.js` porque el pie viaja con la portada y allí sobra su texto.
+const CASOS = {
+  es: [['Los cuatro agujeros', 'four-holes'], ['El ataque que no era', 'fake-attack'], ['Enseña tu proyecto', 'show-your-project']],
+  en: [['The four holes', 'four-holes'], ['The attack that wasn’t', 'fake-attack'], ['Show your project', 'show-your-project']],
+}
+
 export const gruposDelPie = (t, lang) => [
   {
     nombre: t.pieEmpezar,
@@ -12,8 +19,8 @@ export const gruposDelPie = (t, lang) => [
       [t.pieEncargo, rutaDe('guia', 'first-link', lang)],
       [t.guiaTitle, rutaDe('guia', null, lang)],
       [t.piePalabras, rutaDe('guia', 'glossary', lang)],
-      // La página del propio servidor, que cuenta cómo se conecta.
-      [t.pieMcp, '/api/mcp', 'fuera'],
+      [t.pieMcp, rutaDe('guia', 'what-is-mcp', lang)],
+      ...CASOS[lang].map(([nombre, key]) => [nombre, rutaDe('guia', key, lang)]),
     ],
   },
   {

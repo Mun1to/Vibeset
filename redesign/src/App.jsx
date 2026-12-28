@@ -4,7 +4,7 @@ import TopBar from './components/TopBar'
 import AvisoIdioma from './components/AvisoIdioma'
 import NoEncontrado from './components/NoEncontrado'
 import Pie from './components/Pie'
-import { leerRuta, rutaDe, traducirRuta } from './lib/rutas'
+import { CASOS_DE_START, leerRuta, rutaDe, traducirRuta } from './lib/rutas'
 import { guardarIdioma } from './lib/idioma'
 import { useTema } from './lib/tema'
 import { metaDePagina, useMeta } from './lib/meta'
@@ -28,6 +28,7 @@ const Guia = lazy(() => import('./components/GuiaView'))
 // ni la portada ni la propia guía los necesitan para pintarse.
 const Encargo = lazy(() => import('./components/EncargoView'))
 const Glosario = lazy(() => import('./components/GlosarioView'))
+const Caso = lazy(() => import('./components/CasoView'))
 const Quien = lazy(() => import('./components/QuienView'))
 const Portada = lazy(() => import('./components/portada/Portada'))
 
@@ -122,7 +123,9 @@ export default function App() {
           </Suspense>
         ) : enPaginaDeGuia ? (
           <Suspense fallback={ESPERANDO}>
-            {ficha === 'glossary' ? <Glosario lang={lang} /> : <Encargo lang={lang} slug={ficha} />}
+            {ficha === 'glossary' ? <Glosario lang={lang} />
+              : CASOS_DE_START.includes(ficha) ? <Caso lang={lang} slug={ficha} />
+                : <Encargo lang={lang} slug={ficha} />}
           </Suspense>
         ) : enQuien ? (
           <Suspense fallback={ESPERANDO}>

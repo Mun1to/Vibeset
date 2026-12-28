@@ -24,6 +24,9 @@ const RUTA_DE_SECCION = {
 // una ficha rara», y `/about/loquesea` tampoco existe.
 const SIN_FICHAS = new Set(['home', 'about'])
 
+// Las páginas de `/start` que pinta `CasoView`. El texto está en `data/casos.js`.
+export const CASOS_DE_START = ['four-holes', 'fake-attack', 'show-your-project', 'what-is-mcp']
+
 const SECCION_DE_RUTA = Object.fromEntries(
   Object.entries(RUTA_DE_SECCION).map(([seccion, ruta]) => [ruta, seccion]),
 )

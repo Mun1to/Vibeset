@@ -23,6 +23,7 @@ import { DIEZ } from '../src/data/diezLenguajes.js'
 import { COLECCIONES } from '../src/data/colecciones.js'
 import { ENCARGOS } from '../src/data/encargos.js'
 import { GLOSARIO, PALABRAS } from '../src/data/glosario.js'
+import { CASOS } from '../src/data/casos.js'
 import { I18N } from '../src/data/i18n.js'
 import { TEXTOS } from '../src/data/i18nDentro.js'
 import { LANGUAGES } from '../src/data/languages.js'
@@ -679,6 +680,53 @@ grupo('salto de página', async ({ otroAparato, comprobar }) => {
     comprobar(`${ruta} no salta al cargar`, salto < 0.05, salto.toFixed(3))
   }
 })
+
+// Los casos de /start: cada uno, su pieza tocada de principio a fin.
+for (const lang of ['es', 'en']) {
+  grupo(`casos (${lang})`, async ({ ir, ev, escribir, copiado, comprobar }) => {
+    const pre = lang === 'en' ? '/en' : ''
+    const [agujeros, , ensena, mcp] = CASOS
+    const texto = () => ev(`document.querySelector('main').innerText`)
+    const pulsar = (rotulo) => ev(`[...document.querySelectorAll('main button')].find((b) => b.innerText.startsWith(${J(rotulo)})).click()`)
+
+    await ir(`${pre}/start/four-holes`)
+    for (const a of agujeros.agujeros) {
+      await pulsar(a[lang].nombre)
+      await esperar(100)
+      await pulsar(agujeros[lang].cerrar)
+      await esperar(100)
+    }
+    comprobar('se cierran los cuatro', (await texto()).includes(agujeros[lang].cuenta(4)))
+    await pulsar(TEXTOS[lang].casoCopiar)
+    comprobar('copia la petición del agujero', await copiado() === agujeros.agujeros[3][lang].pide, await copiado())
+
+    await ir(`${pre}/start/fake-attack`)
+    const cifra = () => ev(`Number(document.querySelector('main .tabular-nums').textContent)`)
+    await esperar(1200)
+    const antes = await cifra()
+    comprobar('el contador sube', antes > 1, String(antes))
+    await pulsar(CASOS[1][lang].arreglar)
+    await esperar(200)
+    const parado = await cifra()
+    await esperar(900)
+    comprobar('con el arreglo se para', await cifra() === parado, `${parado} y luego ${await cifra()}`)
+
+    await ir(`${pre}/start/show-your-project`)
+    await escribir('main textarea', 'uno de prueba')
+    await esperar(100)
+    await pulsar(ensena[lang].copiar)
+    comprobar('lo escrito sale en el README', (await copiado()).includes('uno de prueba'), await copiado())
+
+    await ir(`${pre}/start/what-is-mcp`)
+    await pulsar(mcp.pasos[2][lang].nombre)
+    await esperar(100)
+    comprobar('enseña la búsqueda', (await texto()).includes('tools/call'))
+    await pulsar('Cursor')
+    await esperar(100)
+    await pulsar(TEXTOS[lang].casoCopiar)
+    comprobar('copia la configuración del agente', await copiado() === mcp.agentes[2].codigo, await copiado())
+  })
+}
 
 // ---------------------------------------------------------------- el programa
 

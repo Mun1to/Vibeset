@@ -7,6 +7,7 @@ import { SKILL_ITEMS } from './skills.js'
 import { CONSEJOS, CONSEJO_GRUPOS } from './consejos.js'
 import { ENCARGOS } from './encargos.js'
 import { GLOSARIO, PALABRAS } from './glosario.js'
+import { CASOS } from './casos.js'
 import { SINONIMOS } from './sinonimos.js'
 import { I18N } from './i18n.js'
 import { nombreDe } from '../lib/nombreDe.js'
@@ -70,8 +71,16 @@ export function construirIndice(lang) {
     })
   }
 
+  for (const c of CASOS) {
+    meter({
+      seccion: 'guia', clave: c.key, titulo: c[lang].nombre, sub: primeraFrase(c[lang].frase),
+      ruta: rutaDe('guia', c.key, lang), otros: c.busca,
+      texto: `${c[lang].metaTitulo} ${c[lang].metaDesc}`,
+    })
+  }
+
   meter({
-    seccion: 'guia', clave: GLOSARIO.key, titulo: GLOSARIO[lang].nombre, sub: GLOSARIO[lang].frase,
+    seccion: 'guia', clave: GLOSARIO.key,titulo: GLOSARIO[lang].nombre, sub: GLOSARIO[lang].frase,
     ruta: rutaDe('guia', GLOSARIO.key, lang), otros: 'glosario glossary vocabulario vocabulary palabras words',
   })
   for (const p of PALABRAS) {

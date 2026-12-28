@@ -1,5 +1,5 @@
 {
-  "porNacer": ["guia/first-agent", "guia/your-rules", "guia/show-your-project", "guia/four-holes", "guia/what-is-mcp"],
+  "porNacer": ["guia/first-agent", "guia/your-rules"],
   "es": [
     {"q": "desplegable", "sirve": ["components/acordeonFaq", "components/menuRamas"]},
     {"q": "menú desplegable", "sirve": ["components/menuRamas", "components/headerPildora"]},
