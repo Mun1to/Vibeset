@@ -453,6 +453,20 @@ export const FICHAS_COMPONENTE = {
       { es: 'Espera a que acabe: los segundos se paran.', en: 'Wait for it to finish: the seconds stop.' },
     ],
   },
+  revealEscalonado: {
+    que: {
+      es: 'Al bajar, las partes de un bloque aparecen una detrás de otra.',
+      en: 'As you scroll, the parts of a block appear one after another.',
+    },
+    trampa: {
+      es: 'Si el texto empieza escondido desde el CSS y el guion falla, la página queda en blanco: se esconde solo cuando el guion ya ha arrancado.',
+      en: 'If the text starts hidden from the CSS and the script fails, the page stays blank: hide it only once the script has started.',
+    },
+    comprueba: [
+      { es: 'Baja hasta el bloque: las partes entran en orden, de una en una.', en: 'Scroll to the block: the parts come in in order, one at a time.' },
+      { solo: 'ordenador', es: 'Ve con el tabulador a un botón del bloque: se ve en cuanto recibe el foco.', en: 'Tab to a button inside the block: it shows as soon as it gets focus.' },
+    ],
+  },
   botonMecha: {
     que: {
       es: 'Un botón que espera unos segundos antes de actuar, por si te arrepientes.',

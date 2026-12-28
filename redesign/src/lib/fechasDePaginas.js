@@ -46,6 +46,7 @@ const FICHAS = {
   guia: [
     { archivo: 'src/data/encargos.js', inicio: CLAVE_FICHA },
     { archivo: 'src/data/glosario.js', inicio: /^ {2}key: '(.+)',$/ },
+    { archivo: 'src/data/casos.js', inicio: CLAVE_FICHA },
   ],
 }
 

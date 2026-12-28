@@ -33,6 +33,7 @@ import { trozosDe } from './marcado.js'
 import { NIVELES, PASOS } from '../data/guia.js'
 import { ENCARGOS } from '../data/encargos.js'
 import { GLOSARIO } from '../data/glosario.js'
+import { CASOS } from '../data/casos.js'
 import { mensajeFalta, peticionEntera } from './encargo.js'
 import { REVISADOS, cuesta } from './dinero.js'
 import { fechaLarga } from './fecha.js'
@@ -342,6 +343,27 @@ const glosario = (t, lang) => `
     `<h3 id="${key}">${esc(d.palabra)}</h3><p><b>${esc(d.corto)}</b> ${esc(d.def)}</p>${p(d.donde)}<pre><code>${esc(d.asi)}</code></pre>` +
     (va ? `<p>${a(rutaDe(va.seccion, va.ficha ?? null, lang) + (va.cat ? `?cat=${va.cat}` : ''), va[lang])}</p>` : '')).join('')}`).join('')}`
 
+// Un caso de /start: lo que enseña su pieza, puesto seguido.
+const caso = (c, t, lang) => {
+  const d = c[lang]
+  const pre = (x) => `<pre><code>${esc(x)}</code></pre>`
+  const pieza = {
+    'four-holes': () => c.agujeros.map((x) => `<h2>${esc(x[lang].nombre)}</h2><h3>${esc(d.entra)}</h3>${pre(x[lang].ataque)}<h3>${esc(d.sale)}</h3>${pre(x[lang].abierto)}<h3>${esc(d.cerrar)}</h3>${pre(x[lang].cerrado)}<h3>${esc(d.pideRotulo)}</h3>${p(x[lang].pide)}`).join(''),
+    'fake-attack': () => p(d.roto) + p(d.arreglado) + ul(d.datos.map(([cifra, que]) => `<b>${esc(cifra)}</b> ${esc(que)}`)) + p(d.leccion),
+    'show-your-project': () => c.campos.map((x) => `<h2>${esc(x[lang].rotulo)}</h2>${p(x[lang].hueco)}`).join('') + pre(d.vacio),
+    'what-is-mcp': () => c.pasos.map((x) => `<h2>${esc(x[lang].nombre)}</h2>${p(x[lang].dice)}<h3>${esc(d.manda)}</h3>${pre(JSON.stringify(x.manda, null, 2))}<h3>${esc(d.contesta)}</h3>${pre(JSON.stringify(x.contesta, null, 2))}`).join('') +
+      `<h2>${esc(d.conecta)}</h2>${c.agentes.map((x) => `<h3>${esc(x.nombre)}</h3>${p(x[lang])}${pre(x.codigo)}<p>${a(x.url, d.doc)}</p>`).join('')}`,
+  }[c.key]
+  return `
+  <p>${a(rutaDe('guia', null, lang), t.encargoVolver)}</p>
+  <h1>${esc(d.nombre)}</h1>
+  ${p(d.frase)}
+  ${pieza()}
+  ${p(d.nota)}
+  ${ul(c.fuentes.map((f) => a(f.url, f[lang])))}
+  ${p(t.casoFirma(c.revisado))}`
+}
+
 const quien = (t, lang) => `
   <h1>${esc(t.quienTitulo)}</h1>
   ${ul([a(rutaDe('guia', 'first-link', lang), t.quienEmpezar)])}
@@ -363,7 +385,7 @@ export function contenidoDePagina({ vista, ficha, lang, t }) {
     : vista === 'resources' ? listaRecursos(t, lang)
     : vista === 'concepts' ? (ficha ? fichaConcepto(ficha, t, lang) : listaConceptos(t, lang))
     : vista === 'consejos' ? listaConsejos(t, lang)
-    : vista === 'guia' ? (!ficha ? guia(t, lang) : ficha === GLOSARIO ? glosario(t, lang) : encargo(ficha, t, lang))
+    : vista === 'guia' ? (!ficha ? guia(t, lang) : ficha === GLOSARIO ? glosario(t, lang) : CASOS.includes(ficha) ? caso(ficha, t, lang) : encargo(ficha, t, lang))
     : vista === 'about' ? quien(t, lang)
     : home(t, lang)
 

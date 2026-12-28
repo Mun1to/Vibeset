@@ -17,6 +17,35 @@
 // en el historial de commits.
 export const PROPIOS_NUEVOS = [
   {
+    key: 'revealEscalonado',
+    group: 'scroll',
+    origin: 'propio',
+    clase: 'pieza',
+    component: 'RevealEscalonado',
+    name: 'Revelado escalonado',
+    nameEn: 'Staggered reveal',
+    url: null,
+    install: null,
+    deps: [],
+    labels: ['CSS', 'sin dependencias', 'scroll', 'teclado'],
+    tag: {
+      es: 'las piezas de un bloque entran una detrás de otra al asomar',
+      en: 'the parts of a block come in one after another as it shows up',
+    },
+    desc: {
+      es: 'Un bloque entra por partes: titular, explicación, prueba y botón, con una pausa corta entre cada una. Hay un solo observador para todo el grupo y el movimiento lo hace el navegador con CSS. El texto solo se esconde cuando el guion ya está corriendo, así que si falla se lee entero. Lo que recibe el foco del teclado aparece al momento, y con el dial de movimiento a cero las piezas aparecen sin desplazarse.',
+      en: 'A block comes in part by part: headline, explanation, proof and button, with a short pause between them. There is one observer for the whole group and the browser does the movement with CSS. The text is hidden only once the script is running, so if it fails you read all of it. Whatever gets keyboard focus shows at once, and with the motion dial at zero the parts appear without moving.',
+    },
+    defaults: { paso: 0.09, recorrido: 26, duracion: 0.8, repetir: false, gain: 1 },
+    controls: [
+      { key: 'paso', type: 'range', min: 0.02, max: 0.4, step: 0.01, label: { es: 'Entre una y otra (s)', en: 'Between parts (s)' } },
+      { key: 'recorrido', type: 'range', min: 0, max: 60, step: 2, label: { es: 'Recorrido (px)', en: 'Travel (px)' } },
+      { key: 'duracion', type: 'range', min: 0.2, max: 1.6, step: 0.1, label: { es: 'Dura (s)', en: 'Lasts (s)' } },
+      { key: 'repetir', type: 'bool', label: { es: 'Se repite al volver', en: 'Replays on return' } },
+      { key: 'gain', type: 'range', min: 0, max: 1, step: 0.05, label: { es: 'Movimiento', en: 'Motion' } },
+    ],
+  },
+  {
     key: 'textoDestello',
     group: 'texto',
     origin: 'propio',
