@@ -6,8 +6,8 @@
 
 **One place with everything you need to build for the web**
 
-100 programming languages, 87 frontend tools, 41 design techniques, 43 live components,
-21 agent skills and 39 tips, plus an MCP server for agents. Free, bilingual, no sign-up, no tracking.
+100 programming languages, 87 frontend tools, 41 design techniques, 44 live components,
+23 agent skills and 39 tips, plus an MCP server for agents. Free, bilingual, no sign-up, no tracking.
 
 <a href="https://vibeset.dev"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/download-web-dark.svg"><img src=".github/readme/download-web-light.svg" alt="Open vibeset.dev"></picture></a>
 
@@ -33,9 +33,9 @@
 | **100 languages** | Year, creator, paradigm, popularity, extensions, ecosystem, pros and cons, and a code example that shows what the thing actually looks like. Search by name, use case or extension (`.py`, `.rs`), filter by category, compare up to three side by side, or take a short quiz that recommends one based on what you want to build, your level and what you value. |
 | **87 frontend resources** | The tools that are worth the afternoon: AI interface generators, ready made blocks, CSS frameworks, component libraries, animation, icons, colour, backgrounds, typography and inspiration. |
 | **41 web design concepts** | Parallax, smooth scroll, scroll-driven animations, 3D tilt, glassmorphism, View Transitions, container queries, Core Web Vitals and more. Each one with what it is, what it is for, and a copyable example of the smallest code that makes it work. |
-| **43 live components** | Cloth, peel, ASCII, dithering, chromatic bloom, emboss and more, each one running at full size with its controls exposed. Move the knobs and copy the code with your values already in it. The ones written for Vibeset are MIT: the sliding pill header, the FAQ accordion, the matryoshka parallax and a large set of pieces written from scratch (text, micro-interactions, interface, Canvas 2D and shaders); the rest are third-party effects, each crediting and linking its author. |
+| **44 live components** | Cloth, peel, ASCII, dithering, chromatic bloom, emboss and more, each one running at full size with its controls exposed. Move the knobs and copy the code with your values already in it. The ones written for Vibeset are MIT: the sliding pill header, the FAQ accordion, the matryoshka parallax and a large set of pieces written from scratch (text, micro-interactions, interface, Canvas 2D and shaders); the rest are third-party effects, each crediting and linking its author. |
 | **Pieces that do what a React Bits component does, written from scratch** | React Bits is MIT with Commons Clause, which forbids redistributing its components, so none of its code is here. Where we wanted the same idea we wrote our own piece, with its own name and props, and the foot of that piece's page carries our analysis of the original: when to use it, what it costs, what its code says about accessibility, the prompt to ask your agent for it and the install command of the original, in case you would rather use that one. |
-| **21 agent skills** | Instructions you hand your coding agent once and it knows for good: check a screen on mobile, audit accessibility, review a diff, debug down to the root cause, write a commit message. Copy the `SKILL.md`, drop it in its folder, or install the ten published as plugins with two commands: `/plugin marketplace add Mun1to/Vibeset` and then `/plugin install <name>@vibeset`. |
+| **23 agent skills** | Instructions you hand your coding agent once and it knows for good: check a screen on mobile, audit accessibility, review a diff, debug down to the root cause, write a commit message. Copy the `SKILL.md`, drop it in its folder, or install the ten published as plugins with two commands: `/plugin marketplace add Mun1to/Vibeset` and then `/plugin install <name>@vibeset`. |
 | **39 tips** | Short things you learn by losing afternoons, ours and whatever people send in. Open to contributions through a pull request. |
 
 ## Why it exists

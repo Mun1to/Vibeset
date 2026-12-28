@@ -24,6 +24,67 @@ export const hasOwnRepo = (item) => Boolean(item.repo)
 export const repoOf = (item) => item.repo || VIBESET_REPO
 export const repoLabel = (item) => repoOf(item).replace('https://github.com/', '')
 
+// El aviso que la licencia MIT obliga a llevar en lo que se adapta de ese repositorio.
+const LICENCIA_MATT = `\`\`\`
+MIT License
+
+Copyright (c) 2026 Matt Pocock
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+\`\`\``
+
+// El hook de la skill Freno. Va con String.raw para que las barras de las expresiones
+// lleguen tal cual al archivo que se copia.
+const GUION_FRENO = String.raw`import { readFileSync } from 'node:fs'
+
+const orden = JSON.parse(readFileSync(0, 'utf8')).tool_input?.command ?? ''
+const GIT = /\bgit(?:\s+-[Cc]\s+(?:"[^"]*"|'[^']*'|\S+)|\s+--\S+)*\s+/.source
+const PELIGROS = [
+  /push\b/,
+  /reset\b[^;&|\n]*\s--hard\b/,
+  /clean\b[^;&|\n]*\s(?:-[a-zA-Z]*f|--force\b)/,
+  /branch\b[^;&|\n]*\s(?:-D\b|--delete\s+--force|--force\s+--delete)/,
+  /(?:checkout|restore)\b[^;&|\n]*\s\.(?=\s|$|[;&|])/,
+  /add\b[^;&|\n]*\s(?:-A\b|--all\b|\.(?=\s|$|[;&|]))/,
+  /commit\b[^;&|\n]*\s--no-verify\b/,
+]
+
+if (PELIGROS.some((p) => new RegExp(GIT + p.source).test(orden))) {
+  console.error('MENSAJE')
+  process.exit(2)
+}`
+
+const guionFreno = (mensaje) => GUION_FRENO.replace('MENSAJE', mensaje)
+
+const AJUSTE_FRENO = `{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "node \\"$CLAUDE_PROJECT_DIR/.claude/hooks/freno.mjs\\"" }
+        ]
+      }
+    ]
+  }
+}`
+
 export const SKILL_GROUPS = [
   { key: 'web', label: { es: 'Web y diseño', en: 'Web and design' } },
   { key: 'codigo', label: { es: 'Código', en: 'Code' } },
@@ -2485,6 +2546,125 @@ It keeps the tasks and their ids, leaves a copy in \`<ruta>.bak\`, and the open 
   },
 
   {
+    key: 'freno',
+    group: 'flujo',
+    name: 'freno',
+    nameEn: 'git-brake',
+    extra: [['disable-model-invocation', 'true']],
+    files: ['SKILL.md'],
+    es: {
+      label: 'Freno',
+      what: 'Instala un aviso que corta los comandos de git que borran o publican antes de que el agente los lance.',
+      when: 'Antes de dejar que un agente toque un repositorio que te importa.',
+      description: 'Instala un hook de Claude Code que bloquea git push, reset --hard, clean -f, branch -D y otros comandos destructivos antes de ejecutarse. Úsalo cuando se pida proteger un repositorio o que no se pueda subir nada sin permiso.',
+      body: `# Freno
+
+Un hook es un programa que se ejecuta solo en un momento fijo. Este se ejecuta antes de
+cada orden de terminal de Claude Code y, si la orden borra trabajo o publica, la para.
+Una norma escrita depende de que el agente se acuerde. El hook no.
+
+## Qué corta
+
+- \`git push\`, en todas sus formas.
+- \`git reset --hard\` y \`git clean -f\`.
+- \`git branch -D\`, \`git checkout .\` y \`git restore .\`.
+- \`git add -A\`, \`git add --all\` y \`git add .\`: los archivos se nombran.
+- \`git commit --no-verify\`.
+
+## Qué no corta
+
+Solo mira el texto de la orden. Se le escapan los alias, una orden guardada dentro de un
+script y cualquier cosa que no esté en la lista. Puede cortar de más, por ejemplo si el
+texto de un commit nombra uno de esos comandos. Es un freno, no una caja fuerte.
+
+## Instalarlo
+
+Necesita Node. Primero lee \`.claude/settings.json\`: si ya hay hooks, añade este sin
+borrar los otros.
+
+1. Guarda esto en \`.claude/hooks/freno.mjs\`:
+
+\`\`\`js
+${guionFreno('Bloqueado por el freno: esta orden borra trabajo o publica. Pide permiso a la persona y que la lance ella.')}
+\`\`\`
+
+2. Añade esto a \`.claude/settings.json\`:
+
+\`\`\`json
+${AJUSTE_FRENO}
+\`\`\`
+
+## Comprobar que funciona
+
+Pide al agente \`git push --dry-run\`. Tiene que salir el mensaje del freno. Si no sale,
+el hook no está puesto, por bien que se lea el archivo.
+
+Cuando de verdad quieras subir algo, lanza tú la orden en tu terminal.
+
+## Origen y licencia
+
+Adaptada de git-guardrails-claude-code, del repositorio mattpocock/skills (licencia MIT).
+
+${LICENCIA_MATT}`,
+    },
+    en: {
+      label: 'Git brake',
+      what: 'Installs a stop for git commands that delete or publish, before the agent runs them.',
+      when: 'Before you let an agent touch a repository you care about.',
+      description: 'Installs a Claude Code hook that blocks git push, reset --hard, clean -f, branch -D and other destructive commands before they run. Use it when asked to protect a repository or to stop anything being pushed without permission.',
+      body: `# Git brake
+
+A hook is a program that runs by itself at a fixed moment. This one runs before every
+terminal command of Claude Code and, if the command deletes work or publishes, stops it.
+A written rule depends on the agent remembering it. A hook does not.
+
+## What it blocks
+
+- \`git push\`, in every form.
+- \`git reset --hard\` and \`git clean -f\`.
+- \`git branch -D\`, \`git checkout .\` and \`git restore .\`.
+- \`git add -A\`, \`git add --all\` and \`git add .\`: name the files.
+- \`git commit --no-verify\`.
+
+## What it does not block
+
+It only reads the text of the command. Aliases, a command kept inside a script and
+anything outside the list get through. It can block too much, for instance when a commit
+message names one of those commands. It is a brake, not a vault.
+
+## Install it
+
+It needs Node. First read \`.claude/settings.json\`: if there are hooks already, add this
+one without removing the others.
+
+1. Save this as \`.claude/hooks/freno.mjs\`:
+
+\`\`\`js
+${guionFreno('Blocked by the git brake: this command deletes work or publishes. Ask the person and let them run it.')}
+\`\`\`
+
+2. Add this to \`.claude/settings.json\`:
+
+\`\`\`json
+${AJUSTE_FRENO}
+\`\`\`
+
+## Check that it works
+
+Ask the agent for \`git push --dry-run\`. The brake message has to appear. If it does not,
+the hook is not installed, however right the file looks.
+
+When you really want to publish, run the command yourself in your terminal.
+
+## Source and licence
+
+Adapted from git-guardrails-claude-code, in the mattpocock/skills repository (MIT licence).
+
+${LICENCIA_MATT}`,
+    },
+  },
+
+  {
     key: 'plan-antes-de-codigo',
     group: 'flujo',
     name: 'plan-antes-de-codigo',
@@ -2623,6 +2803,118 @@ intention, not the change.
   use them; if it does not, do not introduce them.
 
 Never commit unasked, and never push without explicit permission.`,
+    },
+  },
+
+  {
+    key: 'pauta',
+    group: 'escritura',
+    name: 'pauta',
+    nameEn: 'agent-docs',
+    files: ['SKILL.md'],
+    es: {
+      label: 'Pauta',
+      what: 'Cómo escribir un AGENTS.md o una skill que el agente abra de verdad y siga igual cada vez.',
+      when: 'Al crear o tocar un AGENTS.md, un CLAUDE.md o un SKILL.md, o cuando una skill no salte.',
+      description: 'Cómo escribir un documento que va a leer un agente: una skill, un AGENTS.md, un CLAUDE.md o un archivo al que apunta otro. Úsalo al crear o editar cualquiera de ellos, cuando una skill no se active cuando debería o cuando salte sin venir a cuento.',
+      body: `# Pauta
+
+Para cualquier documento que lee un agente. Cambia el envoltorio; la forma de escribir no.
+
+## La descripción decide si se abre
+
+El agente ve primero una línea: la descripción de la skill o la frase que nombra un
+archivo. Según cómo esté escrita, lo abre o no. Arregla esa línea antes que el contenido.
+
+Tiene que decir dos cosas: qué es el material y en qué casos hay que abrirlo.
+
+- La primera palabra es la que más pesa. Pon delante el disparo.
+- Un disparo por caso. Dos sinónimos del mismo caso son uno escrito dos veces.
+- No repitas lo que el nombre ya dice.
+
+## Cuándo desactivar que salte sola
+
+En Claude Code, \`disable-model-invocation: true\` hace que la skill solo se lance si
+alguien escribe su nombre. Ponlo en lo que se pide a propósito: un cierre, un instalador,
+un interrogatorio. El precio es que el agente deja de ver que existe.
+
+## El cuerpo
+
+- Escribe pasos, no un resultado. Fiable es que recorra el mismo camino cada vez.
+- Lo que evita el fallo caro, arriba.
+- Ordena: «haz X», y no «podrías considerar X».
+- Di también cuándo no usarlo. Una skill que salta a cada rato se acaba ignorando.
+- Si es largo, pártelo en archivos y apunta a ellos desde el principal.
+- Pon un ejemplo con el formato exacto cuando la salida se revise a ojo.
+- Nada de claves ni rutas de tu ordenador si el repositorio puede ser público.
+
+## Revisar uno que ya existe
+
+1. Lee solo la descripción. Di tres situaciones en las que debe saltar. Si no puedes,
+   el fallo está ahí.
+2. Junta los disparos repetidos.
+3. Si ha saltado sin venir a cuento, desactiva la invocación automática.
+4. Mira el cuerpo: si describe un resultado, reescríbelo como pasos.
+5. Comprueba que dice cuándo no usarse.
+6. Pruébalo pidiéndole al agente la tarea. Leerlo no es probarlo.
+
+## Origen y licencia
+
+Adaptada de writing-for-agents, del repositorio mattpocock/skills (licencia MIT).
+
+${LICENCIA_MATT}`,
+    },
+    en: {
+      label: 'Agent docs',
+      what: 'How to write an AGENTS.md or a skill that the agent really opens and follows the same way every time.',
+      when: 'When you create or edit an AGENTS.md, a CLAUDE.md or a SKILL.md, or when a skill does not fire.',
+      description: 'How to write a document an agent will read: a skill, an AGENTS.md, a CLAUDE.md or a file another one points to. Use it when creating or editing any of them, when a skill does not fire when it should or when it fires for no reason.',
+      body: `# Agent docs
+
+For any document an agent reads. The wrapper changes; the way of writing does not.
+
+## The description decides whether it opens
+
+The agent first sees one line: the skill description or the sentence that names a file.
+The wording decides whether it opens it. Fix that line before the content.
+
+It has to say two things: what the material is and in which cases to open it.
+
+- The first word weighs the most. Put the trigger first.
+- One trigger per case. Two synonyms of one case are one case written twice.
+- Do not repeat what the name already says.
+
+## When to stop it firing by itself
+
+In Claude Code, \`disable-model-invocation: true\` makes the skill run only when someone
+types its name. Use it for things you ask for on purpose: a wrap-up, an installer, an
+interview. The price is that the agent no longer sees it exists.
+
+## The body
+
+- Write steps, not a result. Reliable means it walks the same path every time.
+- Put what prevents the costly mistake at the top.
+- Give orders: “do X”, not “you might consider X”.
+- Say when not to use it too. A skill that fires all the time gets ignored.
+- If it is long, split it into files and point to them from the main one.
+- Add an example in the exact format when the output is checked by eye.
+- No keys or paths from your computer if the repository may become public.
+
+## Review one you already have
+
+1. Read only the description. Name three situations where it must fire. If you cannot,
+   the fault is there.
+2. Merge repeated triggers.
+3. If it has fired for no reason, turn automatic invocation off.
+4. Look at the body: if it describes a result, rewrite it as steps.
+5. Check that it says when not to be used.
+6. Test it by asking the agent for the task. Reading it is not testing it.
+
+## Source and licence
+
+Adapted from writing-for-agents, in the mattpocock/skills repository (MIT licence).
+
+${LICENCIA_MATT}`,
     },
   },
 
