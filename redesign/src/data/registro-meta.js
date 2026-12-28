@@ -64,6 +64,7 @@ export const META_CASA = {
   textoOrbita: { arquetipos: ['marca-creativa', 'portfolio', 'lanzamiento', 'evento'], costeMovimiento: 'medio', cumpleDial: true, a11y: 'ok' },
   selectorGoma: { arquetipos: ['saas', 'marca-creativa', 'portfolio'], costeMovimiento: 'bajo', cumpleDial: true, a11y: 'ok' },
   lineaPensando: { arquetipos: ['saas'], costeMovimiento: 'bajo', cumpleDial: true, a11y: 'ok' },
+  revealEscalonado: { arquetipos: ['saas', 'marca-creativa', 'portfolio', 'lanzamiento', 'editorial', 'ecommerce'], costeMovimiento: 'bajo', cumpleDial: true, a11y: 'ok' },
   botonMecha: { arquetipos: ['saas', 'fintech', 'ecommerce'], costeMovimiento: 'bajo', cumpleDial: true, a11y: 'ok' },
   // Solo se mueve con el ratón y es adorno: no cuenta para nada que dependa de ella.
   miraCursor: { arquetipos: ['marca-creativa', 'portfolio', 'lanzamiento'], costeMovimiento: 'bajo', cumpleDial: true, a11y: 'decorativo' },

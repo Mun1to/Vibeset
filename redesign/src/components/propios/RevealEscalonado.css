@@ -1,0 +1,17 @@
+/* La transición va en la pieza de dentro del grupo, así que lo que metas conserva la suya. */
+.re-listo > .re-pieza {
+  opacity: 0;
+  translate: 0 var(--re-recorrido);
+  transition:
+    opacity var(--re-dura) cubic-bezier(.22, 1, .36, 1),
+    translate var(--re-dura) cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--re-i) * var(--re-paso));
+}
+
+.re-listo.re-dentro > .re-pieza,
+.re-listo > .re-pieza:focus-within {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.re-listo > .re-pieza:focus-within { transition-delay: 0s; }

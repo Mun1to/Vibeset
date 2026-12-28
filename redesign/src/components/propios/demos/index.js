@@ -33,4 +33,5 @@ export const DEMOS_PROPIOS = {
   curvasNivel: lazy(() => import('./CurvasNivel')),
   hazLaser: lazy(() => import('./HazLaser')),
   pinturaMetal: lazy(() => import('./PinturaMetal')),
+  revealEscalonado: lazy(() => import('./RevealEscalonado')),
 }
