@@ -30,6 +30,6 @@
 .sk-marca[data-activo] { outline-width: 2px; background: rgb(37 99 235 / .12); }
 
 @media (width >= 64rem) {
-  .sk-ejemplo { grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 3rem; row-gap: 2.25rem; }
+  .sk-ejemplo { grid-template-columns: minmax(0, 46rem) minmax(min-content, 1fr); grid-template-rows: auto 1fr; column-gap: 3rem; row-gap: 2.25rem; }
   .sk-pagina { grid-area: 1 / 2 / span 2; }
 }
